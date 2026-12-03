@@ -1,0 +1,662 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`convertMessagesToSdkMessages (recorded) > assistant reasoning goes before its text 1`] = `
+{
+  "bridge": [],
+  "result": [
+    {
+      "content": [
+        {
+          "text": "q",
+          "type": "text",
+        },
+      ],
+      "role": "user",
+    },
+    {
+      "content": [
+        {
+          "text": "first",
+          "type": "reasoning",
+        },
+        {
+          "text": "second",
+          "type": "reasoning",
+        },
+        {
+          "text": "answer",
+          "type": "text",
+        },
+      ],
+      "role": "assistant",
+    },
+  ],
+}
+`;
+
+exports[`convertMessagesToSdkMessages (recorded) > files by kind and provider 1`] = `
+{
+  "anthropic": {
+    "bridge": [
+      [
+        "read",
+        "f-notes.txt.txt",
+        false,
+      ],
+      [
+        "read",
+        "f-broken.txt.txt",
+        false,
+      ],
+      [
+        "base64File",
+        "f-paper.pdf.pdf",
+      ],
+      [
+        "read",
+        "f-sheet.xlsx.xlsx",
+        true,
+      ],
+      [
+        "base64Image",
+        "f-photo.jpg.jpg",
+      ],
+    ],
+    "result": [
+      {
+        "content": [
+          {
+            "text": "read these",
+            "type": "text",
+          },
+          {
+            "text": "notes.txt
+contents of f-notes.txt.txt",
+            "type": "text",
+          },
+          {
+            "data": "pdf64(f-paper.pdf.pdf)",
+            "filename": "paper.pdf",
+            "mediaType": "application/pdf",
+            "type": "file",
+          },
+          {
+            "text": "sheet.xlsx
+contents of f-sheet.xlsx.xlsx",
+            "type": "text",
+          },
+          {
+            "data": "b64(f-photo.jpg.jpg)",
+            "filename": "photo.jpg",
+            "mediaType": "image/jpeg",
+            "type": "file",
+          },
+        ],
+        "role": "user",
+      },
+    ],
+  },
+  "deepseek": {
+    "bridge": [
+      [
+        "read",
+        "f-notes.txt.txt",
+        false,
+      ],
+      [
+        "read",
+        "f-broken.txt.txt",
+        false,
+      ],
+      [
+        "read",
+        "f-paper.pdf.pdf",
+        true,
+      ],
+      [
+        "read",
+        "f-sheet.xlsx.xlsx",
+        true,
+      ],
+    ],
+    "result": [
+      {
+        "content": [
+          {
+            "text": "read these",
+            "type": "text",
+          },
+          {
+            "text": "notes.txt
+contents of f-notes.txt.txt",
+            "type": "text",
+          },
+          {
+            "text": "paper.pdf
+contents of f-paper.pdf.pdf",
+            "type": "text",
+          },
+          {
+            "text": "sheet.xlsx
+contents of f-sheet.xlsx.xlsx",
+            "type": "text",
+          },
+        ],
+        "role": "user",
+      },
+    ],
+  },
+  "gemini": {
+    "bridge": [
+      [
+        "read",
+        "f-notes.txt.txt",
+        false,
+      ],
+      [
+        "read",
+        "f-broken.txt.txt",
+        false,
+      ],
+      [
+        "base64File",
+        "f-paper.pdf.pdf",
+      ],
+      [
+        "read",
+        "f-sheet.xlsx.xlsx",
+        true,
+      ],
+      [
+        "base64Image",
+        "f-photo.jpg.jpg",
+      ],
+    ],
+    "result": [
+      {
+        "content": [
+          {
+            "text": "read these",
+            "type": "text",
+          },
+          {
+            "text": "notes.txt
+contents of f-notes.txt.txt",
+            "type": "text",
+          },
+          {
+            "data": "pdf64(f-paper.pdf.pdf)",
+            "filename": "paper.pdf",
+            "mediaType": "application/pdf",
+            "type": "file",
+          },
+          {
+            "text": "sheet.xlsx
+contents of f-sheet.xlsx.xlsx",
+            "type": "text",
+          },
+          {
+            "data": "b64(f-photo.jpg.jpg)",
+            "filename": "photo.jpg",
+            "mediaType": "image/jpg",
+            "type": "file",
+          },
+        ],
+        "role": "user",
+      },
+    ],
+  },
+  "openai": {
+    "bridge": [
+      [
+        "read",
+        "f-notes.txt.txt",
+        false,
+      ],
+      [
+        "read",
+        "f-broken.txt.txt",
+        false,
+      ],
+      [
+        "base64File",
+        "f-paper.pdf.pdf",
+      ],
+      [
+        "read",
+        "f-sheet.xlsx.xlsx",
+        true,
+      ],
+      [
+        "base64Image",
+        "f-photo.jpg.jpg",
+      ],
+    ],
+    "result": [
+      {
+        "content": [
+          {
+            "text": "read these",
+            "type": "text",
+          },
+          {
+            "text": "notes.txt
+contents of f-notes.txt.txt",
+            "type": "text",
+          },
+          {
+            "data": "pdf64(f-paper.pdf.pdf)",
+            "filename": "paper.pdf",
+            "mediaType": "application/pdf",
+            "type": "file",
+          },
+          {
+            "text": "sheet.xlsx
+contents of f-sheet.xlsx.xlsx",
+            "type": "text",
+          },
+          {
+            "data": "b64(f-photo.jpg.jpg)",
+            "filename": "photo.jpg",
+            "mediaType": "image/jpg",
+            "type": "file",
+          },
+        ],
+        "role": "user",
+      },
+    ],
+  },
+}
+`;
+
+exports[`convertMessagesToSdkMessages (recorded) > files on an assistant message 1`] = `
+{
+  "bridge": [
+    [
+      "read",
+      "f-out.txt.txt",
+      false,
+    ],
+    [
+      "base64File",
+      "f-report.pdf.pdf",
+    ],
+  ],
+  "result": [
+    {
+      "content": [
+        {
+          "text": "q",
+          "type": "text",
+        },
+      ],
+      "role": "user",
+    },
+    {
+      "content": [
+        {
+          "text": "see files",
+          "type": "text",
+        },
+        {
+          "text": "out.txt
+contents of f-out.txt.txt",
+          "type": "text",
+        },
+        {
+          "data": "pdf64(f-report.pdf.pdf)",
+          "filename": "report.pdf",
+          "mediaType": "application/pdf",
+          "type": "file",
+        },
+      ],
+      "role": "assistant",
+    },
+  ],
+}
+`;
+
+exports[`convertMessagesToSdkMessages (recorded) > image editing models get the previous generated image 1`] = `
+{
+  "merged": {
+    "bridge": [],
+    "result": [
+      {
+        "content": [
+          {
+            "text": "draw a cat",
+            "type": "text",
+          },
+        ],
+        "role": "user",
+      },
+      {
+        "content": [
+          {
+            "text": "[Image]",
+            "type": "text",
+          },
+        ],
+        "role": "assistant",
+      },
+      {
+        "content": [
+          {
+            "text": "make it blue",
+            "type": "text",
+          },
+          {
+            "image": "R0VO",
+            "mediaType": "image/png",
+            "type": "image",
+          },
+        ],
+        "role": "user",
+      },
+    ],
+  },
+  "noPreviousImage": {
+    "bridge": [],
+    "result": [
+      {
+        "content": [
+          {
+            "text": "draw",
+            "type": "text",
+          },
+        ],
+        "role": "user",
+      },
+      {
+        "content": [
+          {
+            "text": "no image",
+            "type": "text",
+          },
+        ],
+        "role": "assistant",
+      },
+      {
+        "content": [
+          {
+            "text": "again",
+            "type": "text",
+          },
+        ],
+        "role": "user",
+      },
+    ],
+  },
+  "noUser": {
+    "bridge": [],
+    "result": [
+      {
+        "content": [
+          {
+            "text": "[Image]",
+            "type": "text",
+          },
+        ],
+        "role": "assistant",
+      },
+    ],
+  },
+}
+`;
+
+exports[`convertMessagesToSdkMessages (recorded) > images on vision and non-vision models 1`] = `
+{
+  "text": {
+    "bridge": [
+      [
+        "base64Image",
+        "img1.png",
+      ],
+      [
+        "base64Image",
+        "missing.png",
+      ],
+    ],
+    "result": [
+      {
+        "content": [
+          {
+            "text": "look",
+            "type": "text",
+          },
+        ],
+        "role": "user",
+      },
+    ],
+  },
+  "vision": {
+    "bridge": [
+      [
+        "base64Image",
+        "img1.png",
+      ],
+      [
+        "base64Image",
+        "missing.png",
+      ],
+    ],
+    "result": [
+      {
+        "content": [
+          {
+            "text": "look",
+            "type": "text",
+          },
+          {
+            "image": "QUJD",
+            "mediaType": "image/png",
+            "type": "image",
+          },
+          {
+            "image": "REVG",
+            "type": "image",
+          },
+          {
+            "image": "https://img.test/cat.png",
+            "type": "image",
+          },
+          {
+            "image": "b64(img1.png)",
+            "mediaType": "image/png",
+            "type": "image",
+          },
+        ],
+        "role": "user",
+      },
+    ],
+  },
+}
+`;
+
+exports[`convertMessagesToSdkMessages (recorded) > large PDFs: uploaded, too big, or sent by file id 1`] = `
+{
+  "anthropicTooBig": {
+    "bridge": [
+      [
+        "read",
+        "f-big.pdf.pdf",
+        true,
+      ],
+    ],
+    "result": [
+      {
+        "content": [
+          {
+            "text": "x",
+            "type": "text",
+          },
+          {
+            "text": "big.pdf
+contents of f-big.pdf.pdf",
+            "type": "text",
+          },
+        ],
+        "role": "user",
+      },
+    ],
+  },
+  "geminiUpload": {
+    "bridge": [
+      [
+        "retrieve",
+        "gemini",
+        "f-big.pdf",
+      ],
+      [
+        "upload",
+        "gemini",
+        "big.pdf",
+        null,
+      ],
+      [
+        "read",
+        "f-big.pdf.pdf",
+        true,
+      ],
+    ],
+    "result": [
+      {
+        "content": [
+          {
+            "text": "x",
+            "type": "text",
+          },
+          {
+            "text": "big.pdf
+contents of f-big.pdf.pdf",
+            "type": "text",
+          },
+        ],
+        "role": "user",
+      },
+    ],
+  },
+  "qwenLongKnown": {
+    "bridge": [
+      [
+        "retrieve",
+        "dashscope",
+        "f-doc.pdf",
+      ],
+    ],
+    "result": [
+      {
+        "content": "fileid://remote-1",
+        "role": "system",
+      },
+      {
+        "content": "",
+        "role": "user",
+      },
+    ],
+  },
+  "qwenLongPurposeMismatch": {
+    "bridge": [
+      [
+        "retrieve",
+        "dashscope",
+        "f-doc.pdf",
+      ],
+      [
+        "read",
+        "f-doc.pdf.pdf",
+        true,
+      ],
+    ],
+    "result": [
+      {
+        "content": [
+          {
+            "text": "x",
+            "type": "text",
+          },
+          {
+            "text": "doc.pdf
+contents of f-doc.pdf.pdf",
+            "type": "text",
+          },
+        ],
+        "role": "user",
+      },
+    ],
+  },
+  "qwenLongUpload": {
+    "bridge": [
+      [
+        "retrieve",
+        "dashscope",
+        "f-doc.pdf",
+      ],
+      [
+        "upload",
+        "dashscope",
+        "doc.pdf",
+        "file-extract",
+      ],
+    ],
+    "result": [
+      {
+        "content": "fileid://uploaded-1",
+        "role": "system",
+      },
+      {
+        "content": [
+          {
+            "text": "summarise",
+            "type": "text",
+          },
+        ],
+        "role": "user",
+      },
+    ],
+  },
+}
+`;
+
+exports[`convertMessagesToSdkMessages (recorded) > plain text conversation with a system message 1`] = `
+{
+  "bridge": [],
+  "result": [
+    {
+      "content": [
+        {
+          "text": "be brief",
+          "type": "text",
+        },
+      ],
+      "role": "user",
+    },
+    {
+      "content": [
+        {
+          "text": "hello",
+          "type": "text",
+        },
+      ],
+      "role": "user",
+    },
+    {
+      "content": [
+        {
+          "text": "hi there",
+          "type": "text",
+        },
+      ],
+      "role": "assistant",
+    },
+    {
+      "content": [],
+      "role": "user",
+    },
+    {
+      "content": [],
+      "role": "assistant",
+    },
+  ],
+}
+`;

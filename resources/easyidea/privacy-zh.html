@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隐私协议</title>
+    <style>
+        :root {
+            --text: #333;
+            --heading: #1f1f1f;
+            --muted: #666;
+            --link: #0066cc;
+            --rule: #e0e0e0;
+            --thumb: rgba(0, 0, 0, 0.2);
+            --track: rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark {
+            --text: rgba(255, 255, 255, 0.8);
+            --heading: rgba(255, 255, 255, 0.92);
+            --muted: rgba(255, 255, 255, 0.5);
+            --link: #4da6ff;
+            --rule: rgba(255, 255, 255, 0.1);
+            --thumb: rgba(255, 255, 255, 0.2);
+            --track: rgba(255, 255, 255, 0.05);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            margin: 0 auto;
+            background: transparent;
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        h1 { margin-bottom: 20px; color: var(--heading); font-size: 24px; font-weight: 600; }
+        h2 { margin: 24px 0 12px; color: var(--heading); font-size: 18px; font-weight: 600; }
+        p { margin: 12px 0; }
+        ul { margin: 12px 0; padding-left: 24px; }
+        li { margin: 6px 0; }
+        a { color: var(--link); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { font-size: 0.92em; }
+
+        .content-wrapper { overflow-y: auto; padding-right: 10px; }
+        .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--track); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: var(--thumb); border-radius: 4px; }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (new URLSearchParams(window.location.search).get('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.body.classList.add('dark');
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div class="content-wrapper">
+        <h1>隐私协议</h1>
+
+        <p>
+            EasyIdea 是一款用于科研工作的桌面软件。您的工作内容保存在您自己的电脑上，只有在您使用的功能确实需要时，才会把数据发送出去。本协议说明数据存放在哪里、什么情况下会离开您的电脑，以及 EasyIdea 不做哪些事。
+        </p>
+
+        <h2>一、保存在您电脑上的数据</h2>
+        <ul>
+            <li><strong>您的项目</strong>：文献、PDF、笔记、写作稿、代码、图表、报告及其 Git 历史，保存在您选定的项目文件夹中。</li>
+            <li><strong>软件数据</strong>：设置、对话记录、添加到对话中的文件、您为模型服务填写的 API Key，以及 EasyIdea 账号的登录状态，保存在本机的 EasyIdea 数据目录中（操作系统的应用数据目录，或您在设置中指定的目录）。</li>
+            <li><strong>AI 引擎数据</strong>：AI 引擎的会话和长期记忆，以及 EasyIdea 为它安装的工具（如 uv、bun、Git），保存在您用户目录下的 <code>.easyidea</code> 文件夹中。</li>
+            <li><strong>日志和崩溃报告</strong>：写入数据目录下的 <code>logs</code> 文件夹。崩溃报告不会上传，EasyIdea 也不会自行把日志发送到任何地方；需要时您可以自己把日志附在求助信息里。</li>
+        </ul>
+
+        <h2>二、EasyIdea 账号</h2>
+        <p>使用 EasyIdea 托管模型和云端功能需要登录账号。登录和使用这些功能时，EasyIdea 服务器会收到并保存：</p>
+        <ul>
+            <li>您的手机号或邮箱（用于接收验证码）、用户名和头像；</li>
+            <li>登录所用设备的信息：EasyIdea 首次启动时生成的设备 ID、电脑名称、操作系统、CPU 类型和 CPU 型号，便于您识别已登录的设备；</li>
+            <li>您的套餐与额度，以及用量记录（使用了哪些功能和模型、用了多少），用于计费和额度管理。</li>
+        </ul>
+
+        <h2>三、发给 AI 模型的请求</h2>
+        <ul>
+            <li>使用云端模型时，对话内容会发送给该模型服务：您发送的消息、AI 为完成任务而读取的文件和网页内容，以及工具结果。</li>
+            <li>使用您自己配置的服务商（使用您自己的 API Key）时，EasyIdea 直接把这些内容发给该服务商。</li>
+            <li>使用 EasyIdea 托管模型时，内容经 EasyIdea 服务器转发给上游模型服务商。</li>
+            <li>在您本机运行的模型（例如通过 Ollama 或 OpenVINO Model Server）在本机接收这些内容，不会离开您的电脑。</li>
+        </ul>
+
+        <h2>四、其他会发送数据的功能</h2>
+        <ul>
+            <li><strong>云端 PDF 解析</strong>：PDF 上传到 EasyIdea 服务器，由 PaddleOCR 识别后把结果返回。第一次上传前软件会先征求您的同意。</li>
+            <li><strong>文献检索与下载</strong>：检索词、标题和 DOI 会发送给公开的学术服务（如 Semantic Scholar、Crossref、OpenAlex、arXiv、Europe PMC、DBLP、Unpaywall）以及出版商网站。</li>
+            <li><strong>AI 生图</strong>：提示词（改图时还有原图）经 EasyIdea 服务器发送给生图模型。</li>
+            <li><strong>远程工作区</strong>：文件和命令通过 SSH 发送到您添加的服务器。</li>
+            <li><strong>聊天软件集成</strong>：如果您把 Research Claw 接入钉钉或飞书，消息会通过您配置的机器人与这些服务往来。</li>
+        </ul>
+
+        <h2>五、AI 的操作、MCP 服务器与工具</h2>
+        <p>
+            AI 完成任务时会按需要直接读写项目中的文件、运行命令，这些操作以您的用户权限执行，多数情况下不会逐项请您确认。请只在您信任的项目文件夹中使用这些功能，并定期为项目存档（内置的 Git 历史），以便恢复改动。
+        </p>
+        <p>
+            MCP 服务器（内置的或您添加的）为 AI 提供额外的工具。在您电脑上运行的服务器以您的用户权限运行，会按其功能读取文件、访问网络；远程 MCP 服务器会收到其工具的输入内容。各服务器按其自身条款处理这些数据。
+        </p>
+
+        <h2>六、软件更新</h2>
+        <p>
+            EasyIdea 会访问 <code>officialsite.honeymeta.com</code> 检查新版本，并从 <code>releases.honeymeta.com</code> 下载。这些请求会带上 EasyIdea 版本号、操作系统和 CPU 类型，以及第二部分提到的设备 ID。
+        </p>
+
+        <h2>七、EasyIdea 不做的事</h2>
+        <ul>
+            <li>不收集使用统计、行为分析数据或崩溃报告；</li>
+            <li>除第三、四部分所述情况外，不上传您的项目或对话记录；</li>
+            <li>您填写的 API Key 只发送给其所属的服务，不发往别处；</li>
+            <li>没有云端备份或同步服务，数据留在其存放的位置。请您自行备份数据目录和项目文件夹；</li>
+            <li>我们不出售个人信息或对话内容。</li>
+        </ul>
+
+        <h2>八、第三方服务</h2>
+        <p>
+            模型服务商、学术数据库、出版商、MCP 服务器和聊天平台按各自的服务条款和隐私政策处理其收到的数据。处理敏感或未公开的研究数据时，您可以使用本地模型，并关闭云端 PDF 解析。
+        </p>
+
+        <h2>九、您的选择</h2>
+        <ul>
+            <li>您可以随时查看、修改、删除本机上的数据，也可以关闭单项功能；</li>
+            <li>离开电脑时，可以用设置中的隐私锁锁定软件；</li>
+            <li>如需删除 EasyIdea 服务器上的账号数据，请与我们联系（见第十一部分）。</li>
+        </ul>
+
+        <h2>十、未成年人</h2>
+        <p>EasyIdea 不面向 18 岁以下的未成年人。未成年人请在监护人的指导下使用。</p>
+
+        <h2>十一、协议更新与联系方式</h2>
+        <p>
+            法律法规或 EasyIdea 的功能发生变化时，我们会更新本协议，并在新版本生效前在软件中展示。如果您不同意更新后的协议，可以停止使用 EasyIdea。
+        </p>
+        <ul>
+            <li>网站：<a href="https://officialsite.honeymeta.com" target="_blank"
+                    rel="noopener noreferrer">https://officialsite.honeymeta.com</a></li>
+            <li>邮箱：dev@honeymeta.com</li>
+        </ul>
+
+        <div class="footer">最后更新日期：2026 年 12 月 1 日</div>
+    </div>
+</body>
+
+</html>

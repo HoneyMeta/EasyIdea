@@ -1,0 +1,284 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MCP marketplace > installs the npm option and opens the new server 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "args": [
+          "-y",
+          "@example/weather@1.2.0",
+        ],
+        "command": "bunx",
+        "description": "Forecasts for any city",
+        "env": {
+          "UNITS": "",
+          "WEATHER_KEY": "",
+        },
+        "id": "nano21-1",
+        "installSource": "registry",
+        "installedAt": 1700000000000,
+        "isActive": false,
+        "isTrusted": false,
+        "logoUrl": "https://weather.example/icon.png",
+        "name": "io.example/weather",
+        "provider": "Official MCP Registry",
+        "providerUrl": "https://weather.example",
+        "registryUrl": "https://registry.npmjs.org",
+        "searchKey": "registry:io.example/weather",
+        "shouldConfig": true,
+        "tags": [
+          "registry",
+          "npm",
+          "official",
+        ],
+        "type": "stdio",
+      },
+      "type": "mcp/addMCPServer",
+    },
+  ],
+  "locations": [
+    "/settings/mcp/marketplaces",
+    "/settings/mcp/settings/nano21-1",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.market.added_to_installed {"name":"Weather"}",
+    ],
+  ],
+}
+`;
+
+exports[`MCP marketplace > installs the pypi option and opens the new server 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "args": [
+          "notes-mcp",
+        ],
+        "command": "uvx",
+        "env": {},
+        "id": "nano21-1",
+        "installSource": "registry",
+        "installedAt": 1700000000000,
+        "isActive": false,
+        "isTrusted": false,
+        "name": "io.other/notes",
+        "provider": "MCP Registry",
+        "searchKey": "registry:io.other/notes",
+        "shouldConfig": false,
+        "tags": [
+          "registry",
+          "pypi",
+        ],
+        "type": "stdio",
+      },
+      "type": "mcp/addMCPServer",
+    },
+  ],
+  "locations": [
+    "/settings/mcp/marketplaces",
+    "/settings/mcp/settings/nano21-1",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.market.added_to_installed {"name":"io.other/notes"}",
+    ],
+  ],
+}
+`;
+
+exports[`MCP marketplace > installs the remote option and opens the new server 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "baseUrl": "https://weather.example/mcp",
+        "description": "Forecasts for any city",
+        "headers": {
+          "X-API-Key": "",
+        },
+        "id": "nano21-1",
+        "installSource": "registry",
+        "installedAt": 1700000000000,
+        "isActive": false,
+        "isTrusted": false,
+        "logoUrl": "https://weather.example/icon.png",
+        "name": "io.example/weather",
+        "provider": "Official MCP Registry",
+        "providerUrl": "https://weather.example",
+        "searchKey": "registry:io.example/weather",
+        "shouldConfig": true,
+        "tags": [
+          "registry",
+          "official",
+        ],
+        "type": "streamableHttp",
+      },
+      "type": "mcp/addMCPServer",
+    },
+  ],
+  "locations": [
+    "/settings/mcp/marketplaces",
+    "/settings/mcp/settings/nano21-1",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.market.added_to_installed {"name":"Weather"}",
+    ],
+  ],
+}
+`;
+
+exports[`MCP marketplace > lists registry entries as cards and asks for the first page > cards 1`] = `
+[
+  "[input:search placeholder="settings.mcp.market.search_placeholder"]",
+  "[button]",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "[input:search role=combobox]",
+  "(title "settings.mcp.market.type_all")",
+  "settings.mcp.market.type_all",
+  "[input:search role=combobox]",
+  "(title "settings.mcp.market.sort_official")",
+  "settings.mcp.market.sort_official",
+  "<alert-info>",
+  "settings.mcp.market.registry_title settings.mcp.market.registry_description",
+  "[img https://weather.example/icon.png alt=io.example/weather]",
+  "Weather io.example/weather",
+  "<tag-default>",
+  "settings.mcp.market.discoverable Forecasts for any city",
+  "<tag-gold>",
+  "Official",
+  "<tag-blue>",
+  "v 1.2.0",
+  "<tag-geekblue>",
+  "Remote (HTTP)",
+  "<tag-geekblue>",
+  "npm",
+  "<tag-default>",
+  "Docker",
+  "[button "settings.mcp.market.view_details" .btn-color-link.btn-variant-link]",
+  "io.other/notes io.other/notes",
+  "<tag-success>",
+  "settings.mcp.market.installed settings.mcp.market.no_description",
+  "<tag-geekblue>",
+  "PyPI",
+  "[button "settings.mcp.market.view_details" .btn-color-link.btn-variant-link]",
+  "[button "settings.mcp.market.load_more" .btn-color-default.btn-variant-outlined]",
+]
+`;
+
+exports[`MCP marketplace > lists registry entries as cards and asks for the first page > queries 1`] = `
+[
+  {
+    "cursor": undefined,
+    "packageType": "all",
+    "query": "",
+    "sort": "official",
+  },
+]
+`;
+
+exports[`MCP marketplace > loads more and filters by search, package type and sort > after more 1`] = `
+[
+  "io.other/notes io.other/notes",
+  "io.third/x io.third/x",
+]
+`;
+
+exports[`MCP marketplace > loads more and filters by search, package type and sort > queries 1`] = `
+[
+  {
+    "cursor": undefined,
+    "packageType": "all",
+    "query": "",
+    "sort": "official",
+  },
+  {
+    "cursor": "cursor-2",
+    "packageType": "all",
+    "query": "",
+    "sort": "official",
+  },
+  {
+    "cursor": undefined,
+    "packageType": "all",
+    "query": "notes",
+    "sort": "official",
+  },
+]
+`;
+
+exports[`MCP marketplace > opens the details drawer of an entry 1`] = `
+[
+  "[button]",
+  "Weather Forecasts for any city",
+  "<tag-gold>",
+  "Official",
+  "<tag-blue>",
+  "v 1.2.0",
+  "[button "settings.mcp.market.website" .btn-color-link.btn-variant-link]",
+  "[button "settings.mcp.market.repository" .btn-color-link.btn-variant-link]",
+  "Remote (HTTP)",
+  "[button "settings.mcp.market.install" .btn-color-primary.btn-variant-solid]",
+  "settings.mcp.market.need_config {"vars":"X-API-Key"} npm bunx -y @example/weather@1.2.0",
+  "[button "settings.mcp.market.install" .btn-color-primary.btn-variant-solid]",
+  "settings.mcp.market.need_config {"vars":"WEATHER_KEY, UNITS"} Docker",
+  "[button "settings.mcp.market.unsupported" disabled .btn-color-default.btn-variant-outlined]",
+  "Containers are not supported",
+]
+`;
+
+exports[`MCP marketplace > updates a server installed from the registry in place > updated 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "args": [
+          "-y",
+          "@example/weather@1.2.0",
+        ],
+        "command": "bunx",
+        "description": "Forecasts for any city",
+        "env": {
+          "UNITS": "",
+          "WEATHER_KEY": "",
+        },
+        "id": "mine",
+        "installSource": "registry",
+        "installedAt": 5,
+        "isActive": true,
+        "isTrusted": false,
+        "logoUrl": "https://weather.example/icon.png",
+        "name": "io.example/weather",
+        "provider": "Official MCP Registry",
+        "providerUrl": "https://weather.example",
+        "registryUrl": "https://registry.npmjs.org",
+        "searchKey": "registry:io.example/weather",
+        "shouldConfig": true,
+        "tags": [
+          "registry",
+          "npm",
+          "official",
+        ],
+        "type": "stdio",
+      },
+      "type": "mcp/updateMCPServer",
+    },
+  ],
+  "locations": [
+    "/settings/mcp/marketplaces",
+    "/settings/mcp/settings/mine",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.market.added_to_installed {"name":"Weather"}",
+    ],
+  ],
+}
+`;

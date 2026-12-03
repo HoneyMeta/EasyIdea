@@ -1,0 +1,664 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`applyStayContextEntity > appends the entity to the label and rebuilds the prompt 1`] = `
+{
+  "entityId": "f1",
+  "entityLabel": "main.tex",
+  "entityType": "file",
+  "label": "项目《铸件缺陷检测》 / 论文写作 / main.tex",
+  "moduleKey": "writing",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 论文写作 / main.tex
+- 当前路由：/project/p1/writing
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/writing",
+}
+`;
+
+exports[`resolveResearchClawStayContext >  1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目列表",
+  "moduleKey": null,
+  "projectId": null,
+  "projectLabel": null,
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目列表
+- 当前路由：/
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/",
+}
+`;
+
+exports[`resolveResearchClawStayContext > / 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目列表",
+  "moduleKey": null,
+  "projectId": null,
+  "projectLabel": null,
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目列表
+- 当前路由：/
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /enterprise 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "enterprise",
+  "moduleKey": null,
+  "projectId": null,
+  "projectLabel": null,
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：enterprise
+- 当前路由：/enterprise
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/enterprise",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /growth 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "growth",
+  "moduleKey": null,
+  "projectId": null,
+  "projectLabel": null,
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：growth
+- 当前路由：/growth
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/growth",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目《铸件缺陷检测》 / 灵感图",
+  "moduleKey": "idea",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 灵感图
+- 当前路由：/project/p1
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/%E6%A8%A1%E5%9D%97 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目《铸件缺陷检测》 / 模块",
+  "moduleKey": "%E6%A8%A1%E5%9D%97",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 模块
+- 当前路由：/project/p1/%E6%A8%A1%E5%9D%97
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/%E6%A8%A1%E5%9D%97",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/authors 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目《铸件缺陷检测》 / 作者信息",
+  "moduleKey": "authors",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 作者信息
+- 当前路由：/project/p1/authors
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/authors",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/coding 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目《铸件缺陷检测》 / 实验代码",
+  "moduleKey": "coding",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 实验代码
+- 当前路由：/project/p1/coding
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/coding",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/datahub 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目《铸件缺陷检测》 / 图表中心",
+  "moduleKey": "datahub",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 图表中心
+- 当前路由：/project/p1/datahub
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/datahub",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/datahub/d1/editor 1`] = `
+{
+  "entityId": "d1",
+  "entityLabel": "混淆矩阵",
+  "entityType": "datahub-item",
+  "label": "项目《铸件缺陷检测》的图片《混淆矩阵》编辑器",
+  "moduleKey": "datahub",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》的图片《混淆矩阵》编辑器
+- 当前路由：/project/p1/datahub/d1/editor
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/datahub/d1/editor",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/datahub/d2/editor 1`] = `
+{
+  "entityId": "d2",
+  "entityLabel": "d2",
+  "entityType": "datahub-item",
+  "label": "项目《铸件缺陷检测》的表格《d2》编辑器",
+  "moduleKey": "datahub",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》的表格《d2》编辑器
+- 当前路由：/project/p1/datahub/d2/editor
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/datahub/d2/editor",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/datahub/d9/editor 1`] = `
+{
+  "entityId": "d9",
+  "entityLabel": "d9",
+  "entityType": "datahub-item",
+  "label": "项目《铸件缺陷检测》的图表《d9》编辑器",
+  "moduleKey": "datahub",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》的图表《d9》编辑器
+- 当前路由：/project/p1/datahub/d9/editor
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/datahub/d9/editor",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/git 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目《铸件缺陷检测》 / 项目 Git",
+  "moduleKey": "git",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 项目 Git
+- 当前路由：/project/p1/git
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/git",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/idea 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目《铸件缺陷检测》 / 灵感图",
+  "moduleKey": "idea",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 灵感图
+- 当前路由：/project/p1/idea
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/idea",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/journals 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目《铸件缺陷检测》 / 期刊模块",
+  "moduleKey": "journals",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 期刊模块
+- 当前路由：/project/p1/journals
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/journals",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/journals/detail/j1 1`] = `
+{
+  "entityId": "j1",
+  "entityLabel": "j1",
+  "entityType": "journal-detail",
+  "label": "项目《铸件缺陷检测》 / 期刊模块 / j1",
+  "moduleKey": "journals",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 期刊模块 / j1
+- 当前路由：/project/p1/journals/detail/j1
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/journals/detail/j1",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/journals/detail/j1/Nature%20Communications 1`] = `
+{
+  "entityId": "j1",
+  "entityLabel": "Nature Communications",
+  "entityType": "journal-detail",
+  "label": "项目《铸件缺陷检测》 / 期刊模块 / Nature Communications",
+  "moduleKey": "journals",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 期刊模块 / Nature Communications
+- 当前路由：/project/p1/journals/detail/j1/Nature%20Communications
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/journals/detail/j1/Nature%20Communications",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/journals/submit/s1 1`] = `
+{
+  "entityId": "s1",
+  "entityLabel": "IEEE TII",
+  "entityType": "journal-submission-session",
+  "label": "项目《铸件缺陷检测》的期刊投稿《IEEE TII》",
+  "moduleKey": "journals",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》的期刊投稿《IEEE TII》
+- 当前路由：/project/p1/journals/submit/s1
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/journals/submit/s1",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/journals/submit/s9 1`] = `
+{
+  "entityId": "s9",
+  "entityLabel": "s9",
+  "entityType": "journal-submission-session",
+  "label": "项目《铸件缺陷检测》的期刊投稿《s9》",
+  "moduleKey": "journals",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》的期刊投稿《s9》
+- 当前路由：/project/p1/journals/submit/s9
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/journals/submit/s9",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/memory 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目《铸件缺陷检测》 / memory",
+  "moduleKey": "memory",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / memory
+- 当前路由：/project/p1/memory
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/memory",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/references 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目《铸件缺陷检测》 / 参考文献",
+  "moduleKey": "references",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 参考文献
+- 当前路由：/project/p1/references
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/references",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/references/view/r1 1`] = `
+{
+  "entityId": "r1",
+  "entityLabel": "A paper",
+  "entityType": "reference",
+  "label": "项目《铸件缺陷检测》 / 参考文献 / A paper",
+  "moduleKey": "references",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 参考文献 / A paper
+- 当前路由：/project/p1/references/view/r1
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/references/view/r1",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/references/view/r9 1`] = `
+{
+  "entityId": "r9",
+  "entityLabel": "r9",
+  "entityType": "reference",
+  "label": "项目《铸件缺陷检测》 / 参考文献 / r9",
+  "moduleKey": "references",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 参考文献 / r9
+- 当前路由：/project/p1/references/view/r9
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/references/view/r9",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/report 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目《铸件缺陷检测》 / 一秒报告",
+  "moduleKey": "report",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 一秒报告
+- 当前路由：/project/p1/report
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/report",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/skills/list 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目《铸件缺陷检测》 / 技能",
+  "moduleKey": "skills",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 技能
+- 当前路由：/project/p1/skills/list
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/skills/list",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p1/writing 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目《铸件缺陷检测》 / 论文写作",
+  "moduleKey": "writing",
+  "projectId": "p1",
+  "projectLabel": "铸件缺陷检测",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《铸件缺陷检测》 / 论文写作
+- 当前路由：/project/p1/writing
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p1/writing",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /project/p9/idea 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目《项目 p9》 / 灵感图",
+  "moduleKey": "idea",
+  "projectId": "p9",
+  "projectLabel": "项目 p9",
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目《项目 p9》 / 灵感图
+- 当前路由：/project/p9/idea
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/project/p9/idea",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /projects 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "项目列表",
+  "moduleKey": null,
+  "projectId": null,
+  "projectLabel": null,
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：项目列表
+- 当前路由：/projects
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/projects",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /quick-docx/C%3A%2Fdocs%2Fa.docx 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "quick-docx / C:/docs/a.docx",
+  "moduleKey": null,
+  "projectId": null,
+  "projectLabel": null,
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：quick-docx / C:/docs/a.docx
+- 当前路由：/quick-docx/C%3A%2Fdocs%2Fa.docx
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/quick-docx/C%3A%2Fdocs%2Fa.docx",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /settings 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "设置 / 设置",
+  "moduleKey": null,
+  "projectId": null,
+  "projectLabel": null,
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：设置 / 设置
+- 当前路由：/settings
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/settings",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /settings/%E0%A4%A 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "设置 / %E0%A4%A",
+  "moduleKey": null,
+  "projectId": null,
+  "projectLabel": null,
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：设置 / %E0%A4%A
+- 当前路由：/settings/%E0%A4%A
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/settings/%E0%A4%A",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /settings/%E5%85%B3%E4%BA%8E 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "设置 / 关于",
+  "moduleKey": null,
+  "projectId": null,
+  "projectLabel": null,
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：设置 / 关于
+- 当前路由：/settings/%E5%85%B3%E4%BA%8E
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/settings/%E5%85%B3%E4%BA%8E",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /settings/general 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "设置 / 通用设置",
+  "moduleKey": null,
+  "projectId": null,
+  "projectLabel": null,
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：设置 / 通用设置
+- 当前路由：/settings/general
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/settings/general",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /settings/mcp/servers 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "设置 / mcp",
+  "moduleKey": null,
+  "projectId": null,
+  "projectLabel": null,
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：设置 / mcp
+- 当前路由：/settings/mcp/servers
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/settings/mcp/servers",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /settings/provider 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "设置 / 模型设置",
+  "moduleKey": null,
+  "projectId": null,
+  "projectLabel": null,
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：设置 / 模型设置
+- 当前路由：/settings/provider
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/settings/provider",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /settings/research-claw 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "设置 / 科研Claw 设置",
+  "moduleKey": null,
+  "projectId": null,
+  "projectLabel": null,
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：设置 / 科研Claw 设置
+- 当前路由：/settings/research-claw
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/settings/research-claw",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /topic-plaza 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "topic-plaza",
+  "moduleKey": null,
+  "projectId": null,
+  "projectLabel": null,
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：topic-plaza
+- 当前路由：/topic-plaza
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/topic-plaza",
+}
+`;
+
+exports[`resolveResearchClawStayContext > /wizard 1`] = `
+{
+  "entityId": null,
+  "entityLabel": null,
+  "entityType": null,
+  "label": "wizard",
+  "moduleKey": null,
+  "projectId": null,
+  "projectLabel": null,
+  "promptContext": "以下是当前本地用户在 EasyIdea 主界面的停留位置：
+- 当前停留：wizard
+- 当前路由：/wizard
+如果用户在科研Claw小窗或通用AI对话里直接说“继续”“改一下”“帮我补充一下”等省略对象的话，优先理解为针对这个当前停留页面或其正在查看的对象。",
+  "route": "/wizard",
+}
+`;

@@ -1,0 +1,5675 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`block manager > throttles same-type updates and writes through on type changes and completion 1`] = `
+[
+  {
+    "throttled": [
+      "b1",
+      {
+        "content": "a",
+      },
+    ],
+  },
+  {
+    "throttled": [
+      "b1",
+      {
+        "content": "ab",
+      },
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "b1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "t",
+      },
+      "id": "b2",
+    },
+  },
+  {
+    "saveBlock": [
+      "b2",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "b2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "tt",
+      },
+      "id": "b2",
+    },
+  },
+  {
+    "saveBlock": [
+      "b2",
+    ],
+  },
+  {
+    "action": "newMessages/removeMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "late",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "id": "late",
+      "messageId": "assistant-1",
+      "type": "main_text",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "late",
+      "blockType": "main_text",
+      "messageId": "assistant-1",
+    },
+  },
+]
+`;
+
+exports[`completion > finishes a non-success status without fallback or naming 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "paused",
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "paused",
+      },
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "paused",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`completion > notifies after a long run in the background and estimates missing usage 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "throttled": [
+      "id-1",
+      {
+        "citationReferences": [],
+        "content": "A long answer that keeps going well beyond fifty characters in total.",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "A long answer that keeps going well beyond fifty characters in total.",
+        "status": "success",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "notify": {
+      "channel": "system",
+      "message": "A long answer that keeps going well beyond fift...",
+      "silent": false,
+      "source": "assistant",
+      "title": "notification.assistant",
+      "type": "success",
+    },
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "metrics": {
+          "completion_tokens": 0,
+          "time_completion_millsec": 1000,
+        },
+        "status": "success",
+        "usage": {
+          "completion_tokens": 0,
+          "prompt_tokens": 0,
+          "total_tokens": 0,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "metrics": {
+          "completion_tokens": 0,
+          "time_completion_millsec": 1000,
+        },
+        "status": "success",
+        "usage": {
+          "completion_tokens": 0,
+          "prompt_tokens": 0,
+          "total_tokens": 0,
+        },
+      },
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "estimateUsage": [
+      "user-1",
+      "assistant-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "metrics": {
+          "completion_tokens": 50,
+          "time_completion_millsec": 1000,
+        },
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "metrics": {
+          "completion_tokens": 50,
+          "time_completion_millsec": 1000,
+        },
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "trackUsage": {
+      "input_tokens": 100,
+      "model": "m1",
+      "output_tokens": 50,
+      "provider": "openai",
+    },
+  },
+]
+`;
+
+exports[`completion > reports an explanation after tools that all succeeded 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "metadata": {
+          "rawMcpToolResponse": {
+            "arguments": {},
+            "id": "t",
+            "status": "pending",
+            "tool": {
+              "id": "srv__ok",
+              "inputSchema": {},
+              "name": "ok",
+              "serverId": "srv",
+              "serverName": "Server",
+              "type": "mcp",
+            },
+          },
+        },
+        "status": "pending",
+        "toolName": "ok",
+        "type": "tool",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "fine",
+        "metadata": {
+          "rawMcpToolResponse": {
+            "arguments": {},
+            "id": "t",
+            "response": "fine",
+            "status": "done",
+            "tool": {
+              "id": "srv__ok",
+              "inputSchema": {},
+              "name": "ok",
+              "serverId": "srv",
+              "serverName": "Server",
+              "type": "mcp",
+            },
+          },
+        },
+        "status": "success",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "content": "工具已执行，但 AI 未继续返回后续说明。你可以发送“继续执行”让它接着完成。",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "status": "success",
+      "type": "main_text",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "main_text",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "content": "工具已执行，但 AI 未继续返回后续说明。你可以发送“继续执行”让它接着完成。",
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "status": "success",
+          "type": "main_text",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-2",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "trackUsage": {
+      "input_tokens": 100,
+      "model": "m1",
+      "output_tokens": 50,
+      "provider": "openai",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`completion > takes completion tokens from usage and never estimates for OpenRouter 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "throttled": [
+      "id-1",
+      {
+        "citationReferences": [],
+        "content": "x",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "x",
+        "status": "success",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "metrics": {
+          "completion_tokens": 3,
+          "time_completion_millsec": 5,
+        },
+        "status": "success",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 7,
+          "total_tokens": 0,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "metrics": {
+          "completion_tokens": 3,
+          "time_completion_millsec": 5,
+        },
+        "status": "success",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 7,
+          "total_tokens": 0,
+        },
+      },
+    },
+  },
+  {
+    "trackUsage": {
+      "input_tokens": 7,
+      "model": "m1",
+      "output_tokens": 3,
+      "provider": "openrouter",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`completion > writes the generic fallback when nothing visible came back, and none after an image 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "content": "本轮模型未返回可见正文。我已保留上下文，你可以发送“继续”继续当前任务，或稍后重试。",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "status": "success",
+      "type": "main_text",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "main_text",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "content": "本轮模型未返回可见正文。我已保留上下文，你可以发送“继续”继续当前任务，或稍后重试。",
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "status": "success",
+          "type": "main_text",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-2",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "trackUsage": {
+      "input_tokens": 100,
+      "model": "m1",
+      "output_tokens": 50,
+      "provider": "openai",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`errors and stops > handles an error before any block exists, and ignores "no output generated" 1`] = `
+[
+  {
+    "quotaDialog": "auth failed",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "error": {
+        "cause": ""[undefined]"",
+        "message": "auth failed",
+        "name": "Error",
+        "stack": "<stack>",
+      },
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "success",
+      "type": "error",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "error",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "error": {
+            "cause": ""[undefined]"",
+            "message": "auth failed",
+            "name": "Error",
+            "stack": "<stack>",
+          },
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "success",
+          "type": "error",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "error",
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "error",
+      },
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "error": "auth failed",
+      "id": "assistant-1",
+      "status": "error",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`errors and stops > keeps the partial text, adds an error block and fails the message 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "throttled": [
+      "id-1",
+      {
+        "citationReferences": [],
+        "content": "Hello ",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "quotaDialog": "Test error",
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "error",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "error": {
+        "cause": ""[undefined]"",
+        "message": "Test error",
+        "name": "Error",
+        "stack": "<stack>",
+      },
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "status": "success",
+      "type": "error",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "error",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "error": {
+            "cause": ""[undefined]"",
+            "message": "Test error",
+            "name": "Error",
+            "stack": "<stack>",
+          },
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "status": "success",
+          "type": "error",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "error",
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "error",
+      },
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "error": "Test error",
+      "id": "assistant-1",
+      "status": "error",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`errors and stops > reports a failing callback as an error of the stream 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "quotaDialog": "callback broke",
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "error",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "error": {
+        "cause": ""[undefined]"",
+        "message": "callback broke",
+        "name": "Error",
+        "stack": "<stack>",
+      },
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "status": "success",
+      "type": "error",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "error",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "error": {
+            "cause": ""[undefined]"",
+            "message": "callback broke",
+            "name": "Error",
+            "stack": "<stack>",
+          },
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "status": "success",
+          "type": "error",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "error",
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "error",
+      },
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "error": "callback broke",
+      "id": "assistant-1",
+      "status": "error",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`errors and stops > treats an abort as a pause and the message as finished 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "throttled": [
+      "id-1",
+      {
+        "citationReferences": [],
+        "content": "Partial text...",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "quotaDialog": "Request was aborted.",
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "paused",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "error": {
+        "cause": ""[undefined]"",
+        "message": "pause_placeholder",
+        "name": "Error",
+        "stack": "<stack>",
+      },
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "status": "success",
+      "type": "error",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "error",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "error": {
+            "cause": ""[undefined]"",
+            "message": "pause_placeholder",
+            "name": "Error",
+            "stack": "<stack>",
+          },
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "status": "success",
+          "type": "error",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+      },
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "error": "Request was aborted.",
+      "id": "assistant-1",
+      "status": "pause",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`images and video > creates finished image blocks directly and handles empty image results 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "throttled": [
+      "id-1",
+      {
+        "citationReferences": [],
+        "content": "see:",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "see:",
+        "status": "success",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "metadata": {
+        "generateImageResponse": {
+          "images": [],
+          "type": "url",
+        },
+      },
+      "status": "success",
+      "type": "image",
+      "url": "placeholder_image_url",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "image",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "metadata": {
+            "generateImageResponse": {
+              "images": [],
+              "type": "url",
+            },
+          },
+          "status": "success",
+          "type": "image",
+          "url": "placeholder_image_url",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-3",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-3",
+      "messageId": "assistant-1",
+      "status": "pending",
+      "type": "image",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-3",
+      "blockType": "image",
+      "messageId": "assistant-1",
+      "status": "pending",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-3",
+          "messageId": "assistant-1",
+          "status": "pending",
+          "type": "image",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+          "id-3",
+        ],
+      },
+    },
+  },
+  {
+    "throttled": [
+      "id-3",
+      {
+        "status": "success",
+      },
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-4",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-4",
+      "messageId": "assistant-1",
+      "metadata": {
+        "k": 1,
+      },
+      "status": "success",
+      "type": "video",
+      "url": "https://v.test/a.mp4",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-4",
+      "blockType": "video",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-4",
+          "messageId": "assistant-1",
+          "metadata": {
+            "k": 1,
+          },
+          "status": "success",
+          "type": "video",
+          "url": "https://v.test/a.mp4",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+          "id-3",
+          "id-4",
+        ],
+      },
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-5",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "filePath": "/tmp/b.mp4",
+      "id": "id-5",
+      "messageId": "assistant-1",
+      "metadata": {},
+      "status": "success",
+      "type": "video",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-5",
+      "blockType": "video",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "filePath": "/tmp/b.mp4",
+          "id": "id-5",
+          "messageId": "assistant-1",
+          "metadata": {},
+          "status": "success",
+          "type": "video",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+          "id-3",
+          "id-4",
+          "id-5",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-5",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-5",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-5",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "trackUsage": {
+      "input_tokens": 100,
+      "model": "m1",
+      "output_tokens": 50,
+      "provider": "openai",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`images and video > runs an image from placeholder to its final url without a fallback text 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "pending",
+        "type": "image",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "metadata": {
+          "generateImageResponse": {
+            "images": [
+              "data:image/png;base64,AAA",
+            ],
+            "type": "base64",
+          },
+        },
+        "status": "streaming",
+        "url": "data:image/png;base64,AAA",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "metadata": {
+          "generateImageResponse": {
+            "images": [
+              "data:image/png;base64,BBB",
+            ],
+            "type": "base64",
+          },
+        },
+        "status": "success",
+        "url": "data:image/png;base64,BBB",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+      },
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`search results from the model > adds a citation after existing text and references it from that text 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "throttled": [
+      "id-1",
+      {
+        "citationReferences": [],
+        "content": "answer",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "answer",
+        "status": "success",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "citationReferences": [
+          {
+            "citationBlockId": "id-2",
+            "citationBlockSource": "openai",
+          },
+        ],
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "response": {
+        "results": [
+          {
+            "url": "http://o.test",
+          },
+        ],
+        "source": "openai",
+      },
+      "status": "success",
+      "type": "citation",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "citation",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "response": {
+            "results": [
+              {
+                "url": "http://o.test",
+              },
+            ],
+            "source": "openai",
+          },
+          "status": "success",
+          "type": "citation",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-2",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "trackUsage": {
+      "input_tokens": 100,
+      "model": "m1",
+      "output_tokens": 50,
+      "provider": "openai",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`search results from the model > records an external tool result in its own citation block 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "citation",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "citation",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "citation",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "response": {
+          "results": [
+            {
+              "title": "E",
+              "url": "http://x.test",
+            },
+          ],
+          "source": "websearch",
+        },
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-2",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-2",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+      },
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`search results from the model > turns the placeholder into a citation block and links it from later text 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "processing",
+        "type": "citation",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "response": {
+          "results": [
+            {
+              "title": "T",
+              "url": "http://e.test",
+            },
+          ],
+          "source": "websearch",
+        },
+        "status": "success",
+        "type": "citation",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "content": "",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "status": "streaming",
+      "type": "main_text",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "main_text",
+      "messageId": "assistant-1",
+      "status": "streaming",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "content": "",
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "status": "streaming",
+          "type": "main_text",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "throttled": [
+      "id-2",
+      {
+        "citationReferences": [
+          {
+            "citationBlockId": "id-1",
+            "citationBlockSource": "websearch",
+          },
+        ],
+        "content": "per [1]",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "per [1]",
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-2",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-2",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "trackUsage": {
+      "input_tokens": 100,
+      "model": "m1",
+      "output_tokens": 50,
+      "provider": "openai",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`text > ignores a text completion without an open text block 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "content": "本轮模型未返回可见正文。我已保留上下文，你可以发送“继续”继续当前任务，或稍后重试。",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "success",
+      "type": "main_text",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "main_text",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "content": "本轮模型未返回可见正文。我已保留上下文，你可以发送“继续”继续当前任务，或稍后重试。",
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "success",
+          "type": "main_text",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "trackUsage": {
+      "input_tokens": 100,
+      "model": "m1",
+      "output_tokens": 50,
+      "provider": "openai",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`text > opens a new main text block for a second text segment 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "throttled": [
+      "id-1",
+      {
+        "citationReferences": [],
+        "content": "one",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "one",
+        "status": "success",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "content": "",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "status": "streaming",
+      "type": "main_text",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "main_text",
+      "messageId": "assistant-1",
+      "status": "streaming",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "content": "",
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "status": "streaming",
+          "type": "main_text",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "throttled": [
+      "id-2",
+      {
+        "citationReferences": [],
+        "content": "two",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "two",
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-2",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-2",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "trackUsage": {
+      "input_tokens": 100,
+      "model": "m1",
+      "output_tokens": 50,
+      "provider": "openai",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`text > streams one main text block to success and completes the message 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "throttled": [
+      "id-1",
+      {
+        "citationReferences": [],
+        "content": "Hello ",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "throttled": [
+      "id-1",
+      {
+        "citationReferences": [],
+        "content": "Hello world!",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "Hello world!",
+        "status": "success",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "metrics": {
+          "completion_tokens": 50,
+          "time_completion_millsec": 1000,
+        },
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "metrics": {
+          "completion_tokens": 50,
+          "time_completion_millsec": 1000,
+        },
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "trackUsage": {
+      "input_tokens": 100,
+      "model": "m1",
+      "output_tokens": 50,
+      "provider": "openai",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`thinking > adds a friendly fallback text when only thinking came back 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "thinking_millsec": 0,
+        "type": "thinking",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "throttled": [
+      "id-1",
+      {
+        "content": "让我想想",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "让我想想",
+        "status": "success",
+        "thinking_millsec": "<elapsed>",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "content": "模型返回了思考过程，但没有给出最终答复。我已保留上下文，你可以发送“继续”继续当前任务，或稍后重试。",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "status": "success",
+      "type": "main_text",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "main_text",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "content": "模型返回了思考过程，但没有给出最终答复。我已保留上下文，你可以发送“继续”继续当前任务，或稍后重试。",
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "status": "success",
+          "type": "main_text",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-2",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 0,
+          "prompt_tokens": 10,
+          "total_tokens": 10,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 0,
+          "prompt_tokens": 10,
+          "total_tokens": 10,
+        },
+      },
+    },
+  },
+  {
+    "trackUsage": {
+      "input_tokens": 10,
+      "model": "m1",
+      "output_tokens": 0,
+      "provider": "openai",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "estimateUsage": [
+      "user-1",
+      "assistant-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "trackUsage": {
+      "input_tokens": 100,
+      "model": "m1",
+      "output_tokens": 50,
+      "provider": "openai",
+    },
+  },
+]
+`;
+
+exports[`thinking > keeps the thinking time when the user stops mid-thought 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "thinking_millsec": 0,
+        "type": "thinking",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "throttled": [
+      "id-1",
+      {
+        "content": "hmm",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "quotaDialog": "stopped",
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "paused",
+        "thinking_millsec": "<elapsed>",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "error": {
+        "cause": ""[undefined]"",
+        "message": "pause_placeholder",
+        "name": "AbortError",
+        "stack": "<stack>",
+      },
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "status": "success",
+      "type": "error",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "error",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "error": {
+            "cause": ""[undefined]"",
+            "message": "pause_placeholder",
+            "name": "AbortError",
+            "stack": "<stack>",
+          },
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "status": "success",
+          "type": "error",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+      },
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "error": "stopped",
+      "id": "assistant-1",
+      "status": "pause",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`thinking > turns the placeholder into a thinking block with its elapsed time, then text 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "thinking_millsec": 0,
+        "type": "thinking",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "throttled": [
+      "id-1",
+      {
+        "content": "Let me think...",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "throttled": [
+      "id-1",
+      {
+        "content": "Final thoughts",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "Final thoughts",
+        "status": "success",
+        "thinking_millsec": "<elapsed>",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "content": "",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "status": "streaming",
+      "type": "main_text",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "main_text",
+      "messageId": "assistant-1",
+      "status": "streaming",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "content": "",
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "status": "streaming",
+          "type": "main_text",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "throttled": [
+      "id-2",
+      {
+        "citationReferences": [],
+        "content": "Answer",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "Answer",
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-2",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-2",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "trackUsage": {
+      "input_tokens": 100,
+      "model": "m1",
+      "output_tokens": 50,
+      "provider": "openai",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`tools > fills the placeholder with a tool block and completes it 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "metadata": {
+          "rawMcpToolResponse": {
+            "arguments": {
+              "a": 1,
+            },
+            "id": "call-1",
+            "response": "",
+            "status": "pending",
+            "tool": {
+              "id": "srv__test-tool",
+              "inputSchema": {},
+              "name": "test-tool",
+              "serverId": "srv",
+              "serverName": "Server",
+              "type": "mcp",
+            },
+          },
+        },
+        "status": "pending",
+        "toolName": "test-tool",
+        "type": "tool",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "Tool result",
+        "metadata": {
+          "rawMcpToolResponse": {
+            "arguments": {
+              "a": 1,
+            },
+            "id": "call-1",
+            "response": "Tool result",
+            "status": "done",
+            "tool": {
+              "id": "srv__test-tool",
+              "inputSchema": {},
+              "name": "test-tool",
+              "serverId": "srv",
+              "serverName": "Server",
+              "type": "mcp",
+            },
+          },
+        },
+        "status": "success",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "content": "工具已执行，但 AI 未继续返回后续说明。你可以发送“继续执行”让它接着完成。",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "status": "success",
+      "type": "main_text",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "main_text",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "content": "工具已执行，但 AI 未继续返回后续说明。你可以发送“继续执行”让它接着完成。",
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "status": "success",
+          "type": "main_text",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-2",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+      },
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`tools > stores tool payloads as plain data and links search results as citations 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "throttled": [
+      "id-1",
+      {
+        "citationReferences": [],
+        "content": "intro",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "intro",
+        "status": "success",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "metadata": {
+        "rawMcpToolResponse": {
+          "arguments": {
+            "fn": "[Function named]",
+            "self": "<cycle>",
+            "when": "2026-01-01T00:00:00.000Z",
+          },
+          "id": "ws",
+          "status": "pending",
+          "tool": {
+            "id": "srv__builtin_web_search",
+            "inputSchema": {},
+            "name": "builtin_web_search",
+            "serverId": "srv",
+            "serverName": "Server",
+            "type": "mcp",
+          },
+        },
+      },
+      "status": "pending",
+      "toolId": "ws",
+      "toolName": "builtin_web_search",
+      "type": "tool",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "tool",
+      "messageId": "assistant-1",
+      "status": "pending",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "metadata": {
+            "rawMcpToolResponse": {
+              "arguments": {
+                "fn": "[Function named]",
+                "self": "<cycle>",
+                "when": "2026-01-01T00:00:00.000Z",
+              },
+              "id": "ws",
+              "status": "pending",
+              "tool": {
+                "id": "srv__builtin_web_search",
+                "inputSchema": {},
+                "name": "builtin_web_search",
+                "serverId": "srv",
+                "serverName": "Server",
+                "type": "mcp",
+              },
+            },
+          },
+          "status": "pending",
+          "toolId": "ws",
+          "toolName": "builtin_web_search",
+          "type": "tool",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": {
+          "query": "q",
+          "results": [
+            {
+              "content": "c",
+              "title": "T",
+              "url": "https://x.test",
+            },
+          ],
+        },
+        "metadata": {
+          "rawMcpToolResponse": {
+            "arguments": {
+              "error": {
+                "message": "inner",
+                "name": "Error",
+                "stack": "<stack>",
+              },
+            },
+            "id": "ws",
+            "response": {
+              "query": "q",
+              "results": [
+                {
+                  "content": "c",
+                  "title": "T",
+                  "url": "https://x.test",
+                },
+              ],
+            },
+            "status": "done",
+            "tool": {
+              "id": "srv__builtin_web_search",
+              "inputSchema": {},
+              "name": "builtin_web_search",
+              "serverId": "srv",
+              "serverName": "Server",
+              "type": "mcp",
+            },
+          },
+        },
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-3",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-3",
+      "messageId": "assistant-1",
+      "response": {
+        "results": {
+          "query": "q",
+          "results": [
+            {
+              "content": "c",
+              "title": "T",
+              "url": "https://x.test",
+            },
+          ],
+        },
+        "source": "websearch",
+      },
+      "status": "success",
+      "type": "citation",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-3",
+      "blockType": "citation",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-3",
+          "messageId": "assistant-1",
+          "response": {
+            "results": {
+              "query": "q",
+              "results": [
+                {
+                  "content": "c",
+                  "title": "T",
+                  "url": "https://x.test",
+                },
+              ],
+            },
+            "source": "websearch",
+          },
+          "status": "success",
+          "type": "citation",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+          "id-3",
+        ],
+      },
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-4",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "content": "",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-4",
+      "messageId": "assistant-1",
+      "status": "streaming",
+      "type": "main_text",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-4",
+      "blockType": "main_text",
+      "messageId": "assistant-1",
+      "status": "streaming",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "content": "",
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-4",
+          "messageId": "assistant-1",
+          "status": "streaming",
+          "type": "main_text",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+          "id-3",
+          "id-4",
+        ],
+      },
+    },
+  },
+  {
+    "throttled": [
+      "id-4",
+      {
+        "citationReferences": [
+          {
+            "citationBlockId": "id-3",
+            "citationBlockSource": "websearch",
+          },
+        ],
+        "content": "cited [1]",
+        "status": "streaming",
+      },
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-4",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "cited [1]",
+        "status": "success",
+      },
+      "id": "id-4",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-4",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-4",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-4",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-4",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "trackUsage": {
+      "input_tokens": 100,
+      "model": "m1",
+      "output_tokens": 50,
+      "provider": "openai",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`tools > streams arguments, marks failures and cancellations, then explains the silent stop 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-1",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "messageId": "assistant-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-1",
+      "blockType": "unknown",
+      "messageId": "assistant-1",
+      "status": "processing",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "messageId": "assistant-1",
+          "status": "processing",
+          "type": "unknown",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "success",
+      },
+      "id": "id-1",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-1",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "assistant-1",
+      "metadata": {
+        "rawMcpToolResponse": {
+          "arguments": {
+            "partial": true,
+          },
+          "id": "call-2",
+          "status": "streaming",
+          "tool": {
+            "id": "srv__broken",
+            "inputSchema": {},
+            "name": "broken",
+            "serverId": "srv",
+            "serverName": "Server",
+            "type": "mcp",
+          },
+        },
+      },
+      "status": "pending",
+      "toolId": "call-2",
+      "toolName": "broken",
+      "type": "tool",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "tool",
+      "messageId": "assistant-1",
+      "status": "pending",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-2",
+          "messageId": "assistant-1",
+          "metadata": {
+            "rawMcpToolResponse": {
+              "arguments": {
+                "partial": true,
+              },
+              "id": "call-2",
+              "status": "streaming",
+              "tool": {
+                "id": "srv__broken",
+                "inputSchema": {},
+                "name": "broken",
+                "serverId": "srv",
+                "serverName": "Server",
+                "type": "mcp",
+              },
+            },
+          },
+          "status": "pending",
+          "toolId": "call-2",
+          "toolName": "broken",
+          "type": "tool",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "throttled": [
+      "id-2",
+      {
+        "metadata": {
+          "rawMcpToolResponse": {
+            "arguments": {
+              "partial": true,
+            },
+            "id": "call-2",
+            "status": "streaming",
+            "tool": {
+              "id": "srv__broken",
+              "inputSchema": {},
+              "name": "broken",
+              "serverId": "srv",
+              "serverName": "Server",
+              "type": "mcp",
+            },
+          },
+        },
+        "status": "pending",
+      },
+    ],
+  },
+  {
+    "throttled": [
+      "id-2",
+      {
+        "metadata": {
+          "rawMcpToolResponse": {
+            "arguments": {
+              "partial": false,
+            },
+            "id": "call-2",
+            "status": "streaming",
+            "tool": {
+              "id": "srv__broken",
+              "inputSchema": {},
+              "name": "broken",
+              "serverId": "srv",
+              "serverName": "Server",
+              "type": "mcp",
+            },
+          },
+        },
+        "status": "pending",
+      },
+    ],
+  },
+  {
+    "cancelThrottle": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": {
+          "message": "boom",
+        },
+        "error": {
+          "details": {
+            "message": "boom",
+          },
+          "message": "Tool execution failed/error",
+          "name": null,
+          "stack": null,
+        },
+        "metadata": {
+          "rawMcpToolResponse": {
+            "arguments": {},
+            "id": "call-2",
+            "response": {
+              "message": "boom",
+            },
+            "status": "error",
+            "tool": {
+              "id": "srv__broken",
+              "inputSchema": {},
+              "name": "broken",
+              "serverId": "srv",
+              "serverName": "Server",
+              "type": "mcp",
+            },
+          },
+        },
+        "status": "error",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-3",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-3",
+      "messageId": "assistant-1",
+      "metadata": {
+        "rawMcpToolResponse": {
+          "arguments": {},
+          "id": "call-3",
+          "status": "pending",
+          "tool": {
+            "id": "srv__slow",
+            "inputSchema": {},
+            "name": "slow",
+            "serverId": "srv",
+            "serverName": "Server",
+            "type": "mcp",
+          },
+        },
+      },
+      "status": "pending",
+      "toolId": "call-3",
+      "toolName": "slow",
+      "type": "tool",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-3",
+      "blockType": "tool",
+      "messageId": "assistant-1",
+      "status": "pending",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-3",
+          "messageId": "assistant-1",
+          "metadata": {
+            "rawMcpToolResponse": {
+              "arguments": {},
+              "id": "call-3",
+              "status": "pending",
+              "tool": {
+                "id": "srv__slow",
+                "inputSchema": {},
+                "name": "slow",
+                "serverId": "srv",
+                "serverName": "Server",
+                "type": "mcp",
+              },
+            },
+          },
+          "status": "pending",
+          "toolId": "call-3",
+          "toolName": "slow",
+          "type": "tool",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+          "id-3",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-3",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "stopped",
+        "metadata": {
+          "rawMcpToolResponse": {
+            "arguments": {},
+            "id": "call-3",
+            "response": "stopped",
+            "status": "cancelled",
+            "tool": {
+              "id": "srv__slow",
+              "inputSchema": {},
+              "name": "slow",
+              "serverId": "srv",
+              "serverName": "Server",
+              "type": "mcp",
+            },
+          },
+        },
+        "status": "success",
+      },
+      "id": "id-3",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-3",
+    ],
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-4",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "content": "部分工具已执行但存在失败项，AI 未继续返回处理说明。你可以发送“继续执行”或根据错误缩小范围后重试。",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-4",
+      "messageId": "assistant-1",
+      "status": "success",
+      "type": "main_text",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-4",
+      "blockType": "main_text",
+      "messageId": "assistant-1",
+      "status": "success",
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [
+        {
+          "content": "部分工具已执行但存在失败项，AI 未继续返回处理说明。你可以发送“继续执行”或根据错误缩小范围后重试。",
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-4",
+          "messageId": "assistant-1",
+          "status": "success",
+          "type": "main_text",
+        },
+      ],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-1",
+          "id-2",
+          "id-3",
+          "id-4",
+        ],
+      },
+    },
+  },
+  {
+    "cancelThrottle": [
+      "id-4",
+    ],
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-4",
+    },
+  },
+  {
+    "saveBlock": [
+      "id-4",
+    ],
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "saveUpdates": {
+      "blocks": [],
+      "messageId": "assistant-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 100,
+          "total_tokens": 150,
+        },
+      },
+    },
+  },
+  {
+    "trackUsage": {
+      "input_tokens": 100,
+      "model": "m1",
+      "output_tokens": 50,
+      "provider": "openai",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "assistant-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;

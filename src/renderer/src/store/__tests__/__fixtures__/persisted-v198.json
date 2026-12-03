@@ -1,0 +1,299 @@
+{
+  "full": {
+    "settings": {
+      "language": "zh-cn",
+      "sidebarIcons": {
+        "visible": ["projects", "paintings", "code_tools", "openclaw"],
+        "disabled": ["minapp", "git"]
+      },
+      "codeEditor": {
+        "fontSize": 15
+      },
+      "webdavHost": "https://dav.example.com",
+      "webdavPass": "secret",
+      "s3": {
+        "bucket": "b"
+      },
+      "notionApiKey": "k",
+      "enableQuickAssistant": true,
+      "readClipboardAtStartup": false,
+      "notification": {
+        "backup": true,
+        "assistant": true
+      },
+      "exportMenuOptions": {
+        "notion": true,
+        "yuque": false,
+        "markdown": true,
+        "siyuan": true
+      },
+      "topicNamingPrompt": "keep me"
+    },
+    "llm": {
+      "providers": [
+        null,
+        {
+          "name": "no id"
+        },
+        {
+          "id": "easyidea",
+          "name": "EasyIdea",
+          "apiHost": "",
+          "models": [
+            {
+              "id": "old-model",
+              "provider": "easyidea",
+              "name": "Old"
+            }
+          ]
+        },
+        {
+          "id": "openai",
+          "name": "OpenAI",
+          "apiHost": "https://api.openai.com",
+          "models": [
+            {
+              "id": "gpt-a",
+              "provider": "openai",
+              "name": "A",
+              "contextWindow": 128000
+            },
+            {
+              "id": "gpt-b",
+              "provider": "openai",
+              "name": "B"
+            },
+            {
+              "id": "gpt-c",
+              "provider": "openai",
+              "name": "C",
+              "max_context_tokens": "64000"
+            },
+            {
+              "id": "gpt-d",
+              "provider": "openai",
+              "name": "D",
+              "maxContextTokens": 0,
+              "context_length": 32000
+            }
+          ]
+        }
+      ],
+      "defaultModel": {
+        "id": "gpt-b",
+        "provider": "openai",
+        "name": "B"
+      },
+      "topicNamingModel": {
+        "id": "gpt-a",
+        "provider": "openai",
+        "name": "A"
+      },
+      "quickModel": {
+        "id": "missing",
+        "provider": "openai",
+        "name": "?"
+      },
+      "translateModel": null
+    },
+    "assistants": {
+      "defaultAssistant": {
+        "id": "default",
+        "model": {
+          "id": "gpt-c",
+          "provider": "openai",
+          "name": "C"
+        },
+        "knowledge_bases": [
+          {
+            "id": "kb"
+          }
+        ],
+        "knowledgeRecognition": "on"
+      },
+      "assistants": [
+        {
+          "id": "a1",
+          "model": {
+            "id": "gpt-b",
+            "provider": "openai",
+            "name": "B"
+          },
+          "knowledge_bases": []
+        },
+        {
+          "id": "a2",
+          "defaultModel": {
+            "id": "gpt-d",
+            "provider": "openai",
+            "name": "D"
+          }
+        }
+      ],
+      "presets": [
+        {
+          "id": "p1",
+          "knowledgeRecognition": "off"
+        }
+      ]
+    },
+    "shortcuts": {
+      "shortcuts": [
+        {
+          "key": "zoom_in",
+          "shortcut": ["CommandOrControl", "="],
+          "enabled": true
+        },
+        {
+          "key": "mini_window",
+          "shortcut": ["CommandOrControl", "E"],
+          "enabled": false
+        },
+        {
+          "key": "search_message_in_chat",
+          "shortcut": ["CommandOrControl", "F"],
+          "enabled": true
+        },
+        {
+          "key": "selection_assistant_toggle",
+          "shortcut": [],
+          "enabled": false
+        }
+      ]
+    },
+    "researchClaw": {
+      "enabled": false
+    },
+    "websearch": {
+      "compressionConfig": {
+        "method": "rag",
+        "documentCount": 5
+      }
+    },
+    "billing": {
+      "summary": {
+        "balance": 3
+      },
+      "plans": [],
+      "loading": true
+    },
+    "paintings": {
+      "items": [1]
+    },
+    "minapps": {
+      "enabled": []
+    },
+    "translate": {},
+    "note": {},
+    "codeTools": {},
+    "selectionStore": {},
+    "knowledge": {
+      "bases": []
+    },
+    "preprocess": {},
+    "backup": {
+      "webdavSync": {}
+    },
+    "nutstore": {
+      "nutstoreToken": "t"
+    },
+    "mcp": {
+      "servers": []
+    },
+    "_persist": {
+      "version": 198,
+      "rehydrated": false
+    }
+  },
+  "sparse": {
+    "llm": {
+      "providers": "not-an-array"
+    },
+    "researchClaw": {
+      "enabled": true,
+      "floatingBubbleEnabled": false,
+      "silentModeEnabled": true,
+      "contextScope": "project"
+    },
+    "_persist": {
+      "version": 198,
+      "rehydrated": false
+    }
+  },
+  "noShortcutsMatch": {
+    "settings": {
+      "language": "en",
+      "sidebarIcons": {
+        "visible": ["mcp"],
+        "disabled": []
+      }
+    },
+    "llm": {
+      "providers": []
+    },
+    "assistants": {
+      "defaultAssistant": {
+        "id": "d"
+      },
+      "assistants": []
+    },
+    "shortcuts": {
+      "shortcuts": [
+        {
+          "key": "zoom_out",
+          "shortcut": [],
+          "enabled": true
+        }
+      ]
+    },
+    "_persist": {
+      "version": 198,
+      "rehydrated": false
+    }
+  },
+  "fromV213": {
+    "settings": {
+      "language": "ja",
+      "sidebarIcons": {
+        "visible": ["git", "paintings"],
+        "disabled": []
+      },
+      "codeEditor": {
+        "lineNumbers": false
+      },
+      "webdavHost": "x"
+    },
+    "llm": {
+      "providers": []
+    },
+    "assistants": {
+      "defaultAssistant": {
+        "id": "d",
+        "knowledge_bases": [1]
+      },
+      "assistants": []
+    },
+    "shortcuts": {
+      "shortcuts": [
+        {
+          "key": "mini_window",
+          "shortcut": [],
+          "enabled": true
+        },
+        {
+          "key": "selection_assistant_select_text",
+          "shortcut": [],
+          "enabled": true
+        }
+      ]
+    },
+    "researchClaw": {
+      "enabled": false
+    },
+    "backup": {},
+    "_persist": {
+      "version": 213,
+      "rehydrated": false
+    }
+  }
+}

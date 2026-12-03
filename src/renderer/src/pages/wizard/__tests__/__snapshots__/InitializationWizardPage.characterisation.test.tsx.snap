@@ -1,0 +1,223 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the connection step > asks for no key when the provider needs none 1`] = `
+{
+  "description": "wizard.api.key.optional",
+  "keyField": false,
+  "next": false,
+  "notRequired": true,
+}
+`;
+
+exports[`the connection step > checks nothing when no model is picked, or the provider has none 1`] = `
+{
+  "picked": 0,
+  "toasts": [
+    [
+      "error",
+      {
+        "title": "settings.provider.no_models_for_check",
+      },
+    ],
+  ],
+}
+`;
+
+exports[`the connection step > checks one key against the picked model and shows the outcome 1`] = `
+{
+  "failedTag": "{}",
+  "failedToasts": [
+    [
+      "error",
+      {
+        "title": "message.api.connection.failed",
+      },
+    ],
+  ],
+  "passed": {
+    "checked": [
+      [
+        {
+          "apiHost": "https://integrate.api.nvidia.com",
+          "apiKey": " k1 ",
+          "enabled": true,
+          "id": "nvidia",
+          "isSystem": true,
+          "models": [
+            {
+              "group": "g",
+              "id": "nvidia-chat",
+              "name": "NVIDIA-CHAT",
+              "provider": "nvidia",
+            },
+          ],
+          "name": "NVIDIA",
+          "type": "openai",
+        },
+        {
+          "group": "g",
+          "id": "nvidia-chat",
+          "name": "NVIDIA-CHAT",
+          "provider": "nvidia",
+        },
+      ],
+      [
+        {
+          "apiHost": "https://integrate.api.nvidia.com",
+          "apiKey": " k1 ",
+          "enabled": true,
+          "id": "nvidia",
+          "isSystem": true,
+          "models": [
+            {
+              "group": "g",
+              "id": "nvidia-chat",
+              "name": "NVIDIA-CHAT",
+              "provider": "nvidia",
+            },
+          ],
+          "name": "NVIDIA",
+          "type": "openai",
+        },
+        {
+          "group": "g",
+          "id": "nvidia-chat",
+          "name": "NVIDIA-CHAT",
+          "provider": "nvidia",
+        },
+      ],
+    ],
+    "tag": "NVIDIA-CHAT",
+    "toasts": [
+      [
+        "success",
+        {
+          "title": "message.api.connection.success",
+        },
+      ],
+    ],
+  },
+  "picked": [
+    {
+      "provider": {
+        "apiHost": "https://integrate.api.nvidia.com",
+        "apiKey": " k1 ",
+        "enabled": false,
+        "id": "nvidia",
+        "isSystem": true,
+        "models": [
+          {
+            "group": "g",
+            "id": "nvidia-chat",
+            "name": "NVIDIA-CHAT",
+            "provider": "nvidia",
+          },
+        ],
+        "name": "NVIDIA",
+        "type": "openai",
+      },
+    },
+    {
+      "provider": {
+        "apiHost": "https://integrate.api.nvidia.com",
+        "apiKey": " k1 ",
+        "enabled": false,
+        "id": "nvidia",
+        "isSystem": true,
+        "models": [
+          {
+            "group": "g",
+            "id": "nvidia-chat",
+            "name": "NVIDIA-CHAT",
+            "provider": "nvidia",
+          },
+        ],
+        "name": "NVIDIA",
+        "type": "openai",
+      },
+    },
+  ],
+}
+`;
+
+exports[`the connection step > needs a key before checking, and opens the key list for several keys 1`] = `
+{
+  "keyLists": [
+    {
+      "providerId": "nvidia",
+      "providerType": "llm",
+      "title": "Nvidia settings.provider.api.key.list.title",
+    },
+  ],
+  "picked": [],
+  "updates": [
+    {
+      "apiKey": "k1, k2",
+      "enabled": true,
+      "id": "nvidia",
+    },
+    {
+      "apiKey": "k1, k2",
+      "enabled": true,
+      "id": "nvidia",
+    },
+  ],
+}
+`;
+
+exports[`the connection step > offers to reset a host that differs from the provider default 1`] = `
+{
+  "afterReset": "https://integrate.api.nvidia.com",
+  "before": false,
+  "typed": true,
+}
+`;
+
+exports[`the connection step > opens on the default provider with its key and host, and previews the chat endpoint > preview 1`] = `"settings.provider.api_host_preview{"url":"https://integrate.api.nvidia.com/v1/chat/completions"}"`;
+
+exports[`the connection step > opens on the default provider with its key and host, and previews the chat endpoint > typed host 1`] = `"settings.provider.api_host_preview{"url":"https://proxy.example/v1/chat/completions"}"`;
+
+exports[`the connection step > opens the model manager after saving the provider 1`] = `
+{
+  "open": true,
+  "updates": [
+    {
+      "apiKey": "k9",
+      "enabled": true,
+      "id": "nvidia",
+    },
+  ],
+}
+`;
+
+exports[`the connection step > refuses a malformed host and saves the provider before moving on 1`] = `
+{
+  "disabledForBadHost": true,
+  "step": true,
+  "updates": [
+    {
+      "apiHost": "https://nv.proxy.test/",
+      "apiKey": "k1",
+      "enabled": true,
+      "id": "nvidia",
+    },
+  ],
+}
+`;
+
+exports[`the model step > picks the provider model and finishes with it as the default 1`] = `
+{
+  "defaults": [
+    [
+      "default",
+      "nvidia-chat",
+    ],
+    [
+      "quick",
+      "nvidia-chat",
+    ],
+  ],
+  "picked": "{"id":"nvidia-chat","provider":"nvidia"}",
+  "where": "/projects",
+}
+`;

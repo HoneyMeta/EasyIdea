@@ -1,0 +1,123 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ConfirmDialog > asks at the given point and answers 1`] = `
+"<div .-translate-x-1/2.-translate-y-full.fixed.z-[99999].mt-[-8px].transform>
+  <div .flex.min-w-[160px].items-center.rounded-lg.border.border-[var(--color-border)].bg-[var(--color-background)].p-3.shadow-[0_4px_12px_rgba(0,0,0,0.15)]>
+    <div .mr-2.text-sm.leading-[1.4]>
+      "Paste as file?"
+    <div .flex.justify-center.gap-2>
+      <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-circle.ant-btn-default.ant-btn-dangerous.ant-btn-color-dangerous.ant-btn-variant-outlined.ant-btn-sm.ant-btn-icon-only type="button">
+        <span .ant-btn-icon>
+          <svg>
+            <path>
+      <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-circle.ant-btn-primary.ant-btn-color-primary.ant-btn-variant-solid.ant-btn-sm.ant-btn-icon-only type="button">
+        <span .ant-btn-icon>
+          <svg>
+            <path>"
+`;
+
+exports[`CustomCollapse > starts open, folds on click and reports the open panels 1`] = `
+"<div .ant-collapse.ant-collapse-icon-position-start.ant-collapse-borderless.css-dev-only-do-not-override-l9pxc0>
+  <div .ant-collapse-item.ant-collapse-item-active>
+    <div .ant-collapse-header role="button" aria-expanded="true" aria-disabled="false">
+      <div .ant-collapse-expand-icon>
+        <svg .ant-collapse-arrow>
+          <path>
+      <span .ant-collapse-header-text>
+        "Models"
+      <div .ant-collapse-extra>
+        <span>
+          "3"
+    <div .ant-collapse-content.ant-collapse-content-active>
+      <div .ant-collapse-content-box>
+        <p>
+          "body""
+`;
+
+exports[`ExpandableText > folds long text into one line until expanded 1`] = `
+"<div>
+  <div>
+    "A long model description"
+  <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-link.ant-btn-color-link.ant-btn-variant-link type="button">
+    <span>
+      "common.collapse""
+`;
+
+exports[`HorizontalScrollContainer > offers a scroll button while the content overflows 1`] = `
+"<div .tab-scroll-container>
+  <div>
+    <span>
+      "one"
+    <span>
+      "two""
+`;
+
+exports[`ListItem > shows icon, title, subtitle and right content 1`] = `
+"<div .active>
+  <div>
+    <span>
+      <i data-icon="true">
+    <div>
+      <span .ant-typography.ant-typography-ellipsis.ant-typography-ellipsis-single-line.css-dev-only-do-not-override-l9pxc0 aria-describedby="test-id">
+        "MCP Servers"
+      <div>
+        "3 running"
+    <div>
+      <b>
+        "›""
+`;
+
+exports[`PageLoading > adds the long-wait hint after six seconds 1`] = `
+"<div role="status" aria-busy="true">
+  <div>
+    <div>
+      <svg>
+        <path>
+    <div>
+      <div>
+        "common.loading_title"
+      <div>
+        "common.loading_description"
+    <div aria-hidden="true">
+      <div>
+    <div>
+      "common.loading_long_hint""
+`;
+
+exports[`Scrollbar > passes its attributes on and reports scrolls 1`] = `
+"<div .list data-x="1">
+  <p>
+    "content""
+`;
+
+exports[`Selector > shows the label of the value and changes it from the menu 1`] = `
+"<div .ant-dropdown-trigger>
+  "中文"
+  <svg>
+    <path>"
+`;
+
+exports[`presentational pieces > render as before 1`] = `
+{
+  "button": "<button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-circle.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.flex.h-[30px].w-[30px].cursor-pointer.flex-row.items-center.justify-center.border-none.p-0.text-base.transition-all.duration-300.ease-in-out.[&_.anticon]:text-icon.[&_.icon]:text-icon.[&_.lucide]:text-icon.[&_.anticon]:text-primary!.[&_.icon]:text-primary!.[&_.lucide]:text-primary! type="button">
+  <i .icon>",
+  "divider": "<div>
+  <span>
+    "Servers"
+  <div>",
+  "help": "<svg role="img" aria-label="Help" aria-describedby="test-id">
+  <path>",
+  "info": "<svg role="img" aria-label="Information" aria-describedby="test-id">
+  <path>",
+  "light": "<div>",
+  "skeleton": "<div .ant-skeleton.ant-skeleton-element.ant-skeleton-active.css-dev-only-do-not-override-l9pxc0>
+  <span .ant-skeleton-input.ant-skeleton-input-sm>",
+  "spinner": "<div>
+  <svg>
+    <path>
+  <span>
+    "Searching"",
+  "warn": "<svg role="img" aria-label="Information" aria-describedby="test-id">
+  <path>",
+}
+`;

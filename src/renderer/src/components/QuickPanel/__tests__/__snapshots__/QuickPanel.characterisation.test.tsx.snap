@@ -1,0 +1,136 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`quick panel view > moves the focus with the arrow and page keys 1`] = `
+[
+  "ArrowDown -> Item 1",
+  "ArrowUp -> Item 20",
+  "ArrowUp -> Item 19",
+  "ArrowDown -> Item 20",
+  "ArrowDown -> Item 1",
+  "PageDown -> Item 8",
+  "PageDown -> Item 15",
+  "PageDown -> Item 20",
+  "PageDown -> Item 20",
+  "PageUp -> Item 13",
+  "PageUp -> Item 6",
+  "PageUp -> Item 1",
+  "PageUp -> Item 1",
+  "Ctrl+ArrowDown -> Item 8",
+  "Ctrl+ArrowDown -> Item 15",
+  "Ctrl+ArrowDown -> Item 20",
+  "Ctrl+ArrowDown -> Item 1",
+  "Ctrl+ArrowUp -> Item 20",
+  "Ctrl+ArrowUp -> Item 13",
+  "ArrowUp -> Item 12",
+]
+`;
+
+exports[`quick panel view > ranks the matches 1`] = `
+[
+  "plot",
+  "plotting",
+  "xy",
+  "zplotx",
+  "my plot",
+  "p-l-o-t",
+]
+`;
+
+exports[`quick panel view > renders the rows and the footer 1`] = `
+"<div .visible data-testid="quick-panel">
+  <div>
+    <div data-testid="rows" data-size="155" data-pointer="none">
+      <div>
+        <div data-id="0">
+          <div>
+            <span>
+              "/"
+            <span>
+              "Plain"
+          <div>
+            <span>
+              "one"
+            <span>
+      <div>
+        <div .selected data-id="1">
+          <div>
+            <span>
+              "/"
+            <span>
+              "Chosen"
+          <div>
+            <span>
+              <svg>
+                <path>
+      <div>
+        <div data-id="2">
+          <div>
+            <span>
+              "/"
+            <span>
+              "Folder"
+          <div>
+            <span>
+              <svg>
+                <path>
+      <div>
+        <div .disabled data-id="3">
+          <div>
+            <span>
+              "/"
+            <span>
+              "Locked"
+          <div>
+            <span>
+      <div>
+        <div data-id="4">
+          <div>
+            <span>
+              "/"
+            <span>
+              "Tagged"
+          <div>
+            <span>
+              "current"
+    <div>
+      <div>
+        "Pick one"
+      <div>
+        <span>
+          "ESC"
+          "settings.quickPanel.close"
+        <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+          "▲▼"
+          "settings.quickPanel.select"
+        <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+          "↩︎"
+          "settings.quickPanel.confirm""
+`;
+
+exports[`quick panel view > shows the paging and menu hints when the footer is wide 1`] = `
+"<div>
+  <div>
+    "Pick one"
+  <div>
+    <span>
+      "ESC"
+      "settings.quickPanel.close"
+    <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+      "▲▼"
+      "settings.quickPanel.select"
+    <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+      <span>
+        "Ctrl"
+      "+ ▲▼"
+      "settings.quickPanel.page"
+    <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+      <span>
+        "Ctrl"
+      "+ ◀︎▶︎"
+      "settings.quickPanel.back"
+      "/"
+      "settings.quickPanel.forward"
+    <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+      "↩︎"
+      "settings.quickPanel.confirm""
+`;

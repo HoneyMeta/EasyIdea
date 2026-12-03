@@ -1,0 +1,2800 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`keys (recorded) > Backspace removes an empty table, Mod-Backspace any table 1`] = `
+{
+  "afterBackspace": "<table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p>a</p></th><th colspan="1" rowspan="1"><p>b</p></th></tr><tr><td colspan="1" rowspan="1"><p>1</p></td><td colspan="1" rowspan="1"><p>2</p></td></tr></tbody></table><p data-source-line="5">after</p>",
+  "afterModBackspace": "<p data-source-line="5">after</p>",
+  "empty": "<p data-source-line="5">after</p>",
+}
+`;
+
+exports[`keys (recorded) > Tab moves between table cells and adds a row at the end 1`] = `
+{
+  "first": 9,
+  "html": "<table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p>a</p></th><th colspan="1" rowspan="1"><p>b</p></th></tr><tr><td colspan="1" rowspan="1"><p>1</p></td><td colspan="1" rowspan="1"><p>2</p></td></tr><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table><p></p>",
+}
+`;
+
+exports[`keys (recorded) > Tab, Shift-Tab and Enter inside a code block 1`] = `
+{
+  "afterTab": "  first
+
+    
+
+",
+  "end": "  first
+
+  
+
+",
+  "html": "<pre class="code-block-shiki" data-theme="one-light"><code class="language-js">  first
+
+  </code></pre><p></p>",
+}
+`;
+
+exports[`paste (recorded) > pastes plain text inside a code block 1`] = `
+"<pre class="code-block-shiki" data-theme="one-light"><code class="language-text">x
+# not a heading
+&lt;b&gt;tag&lt;/b&gt;</code></pre><p></p>"
+`;
+
+exports[`paste (recorded) > pastes text as markdown, inline in a line and as blocks on an empty line 1`] = `
+{
+  "inLine": "<p data-source-line="1">ab</p><p data-source-line="1"><strong>bold</strong> text</p><p data-source-line="1">c</p>",
+  "onEmpty": "<h1 data-source-line="1">Heading</h1><ul data-source-line="3"><li data-source-line="3"><p>item</p></li></ul><table style="min-width: 25px;"><colgroup><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p>a</p></th></tr><tr><td colspan="1" rowspan="1"><p>1</p></td></tr></tbody></table><p></p>",
+}
+`;
+
+exports[`saved content (recorded) > HTML: code block with theme 1`] = `
+{
+  "html": "<pre class="code-block-shiki" data-theme="github-dark"><code class="language-ts">let x = 1</code></pre><p></p>",
+  "json": {
+    "content": [
+      {
+        "attrs": {
+          "language": "ts",
+          "theme": "github-dark",
+        },
+        "content": [
+          {
+            "text": "let x = 1",
+            "type": "text",
+          },
+        ],
+        "type": "codeBlock",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": null,
+        },
+        "type": "paragraph",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "\`\`\`ts
+let x = 1
+\`\`\`",
+}
+`;
+
+exports[`saved content (recorded) > HTML: header column 1`] = `
+{
+  "html": "<table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p>Rows</p></th><td colspan="1" rowspan="1"><p>x</p></td></tr><tr><th colspan="1" rowspan="1"><p>Cols</p></th><td colspan="1" rowspan="1"><p>y</p></td></tr></tbody></table><p></p>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "Rows",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "x",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "Cols",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "y",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": null,
+        },
+        "type": "paragraph",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "| Rows | x   |
+| --- | --- |
+| Cols | y   |",
+}
+`;
+
+exports[`saved content (recorded) > HTML: image attributes 1`] = `
+{
+  "html": "<p></p><img class="rich-editor-image" src="data:image/png;base64,QUJD" alt="tiny" title="t" width="20" height="10"><p></p>",
+  "json": {
+    "content": [
+      {
+        "attrs": {
+          "dataSourceLine": null,
+        },
+        "type": "paragraph",
+      },
+      {
+        "attrs": {
+          "alt": "tiny",
+          "height": 10,
+          "src": "data:image/png;base64,QUJD",
+          "title": "t",
+          "width": 20,
+        },
+        "type": "image",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": null,
+        },
+        "type": "paragraph",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "![tiny](data:image/png;base64,QUJD "t")",
+}
+`;
+
+exports[`saved content (recorded) > HTML: links with titles 1`] = `
+{
+  "html": "<p><a href="https://a.test" title="A" class="rich-editor-link">a</a> no href</p>",
+  "json": {
+    "content": [
+      {
+        "attrs": {
+          "dataSourceLine": null,
+        },
+        "content": [
+          {
+            "marks": [
+              {
+                "attrs": {
+                  "href": "https://a.test",
+                  "title": "A",
+                },
+                "type": "enhancedLink",
+              },
+            ],
+            "text": "a",
+            "type": "text",
+          },
+          {
+            "text": " no href",
+            "type": "text",
+          },
+        ],
+        "type": "paragraph",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "[a](https://a.test "A") no href",
+}
+`;
+
+exports[`saved content (recorded) > HTML: merged cells and widths 1`] = `
+{
+  "html": "<table style="width: 290px;"><colgroup><col style="width: 120px;"><col style="width: 80px;"><col style="width: 90px;"></colgroup><tbody><tr><th colspan="2" rowspan="1" colwidth="120,80"><p>wide head</p></th><th colspan="1" rowspan="1" colwidth="90"><p>c</p></th></tr><tr><td colspan="1" rowspan="2" colwidth="120"><p>tall</p></td><td colspan="1" rowspan="1" colwidth="80"><p>b</p></td><td colspan="1" rowspan="1" colwidth="90"><p></p></td></tr><tr><td colspan="1" rowspan="1" colwidth="80"><p>中文</p></td><td colspan="1" rowspan="1" colwidth="90"><p></p></td></tr></tbody></table><p></p>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 2,
+                  "colwidth": [
+                    120,
+                    80,
+                  ],
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "wide head",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": [
+                    90,
+                  ],
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "c",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+            ],
+            "type": "tableRow",
+          },
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": [
+                    120,
+                  ],
+                  "rowspan": 2,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "tall",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": [
+                    80,
+                  ],
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "b",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": [
+                    90,
+                  ],
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": [
+                    80,
+                  ],
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "中文",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": [
+                    90,
+                  ],
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": null,
+        },
+        "type": "paragraph",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "| wide head |   | c   |
+| --- | --- | --- |
+| tall | b   |     |
+| 中文  |     |",
+}
+`;
+
+exports[`saved content (recorded) > HTML: nested cell content 1`] = `
+{
+  "html": "<table style="min-width: 25px;"><colgroup><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="1" rowspan="1"><p><strong>bold</strong></p></td></tr></tbody></table><ul><li><p>in list</p></li></ul><table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="1" rowspan="1"><img class="rich-editor-image" src="https://example.com/a.png"></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table><pre class="code-block-shiki" data-theme="one-light"><code class="language-text">x()</code></pre><p></p>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "marks": [
+                          {
+                            "type": "bold",
+                          },
+                        ],
+                        "text": "bold",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": null,
+        },
+        "content": [
+          {
+            "attrs": {
+              "dataSourceLine": null,
+            },
+            "content": [
+              {
+                "attrs": {
+                  "dataSourceLine": null,
+                },
+                "content": [
+                  {
+                    "text": "in list",
+                    "type": "text",
+                  },
+                ],
+                "type": "paragraph",
+              },
+            ],
+            "type": "listItem",
+          },
+        ],
+        "type": "bulletList",
+      },
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "alt": null,
+                      "height": null,
+                      "src": "https://example.com/a.png",
+                      "title": null,
+                      "width": null,
+                    },
+                    "type": "image",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+      {
+        "attrs": {
+          "language": "text",
+          "theme": "one-light",
+        },
+        "content": [
+          {
+            "text": "x()",
+            "type": "text",
+          },
+        ],
+        "type": "codeBlock",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": null,
+        },
+        "type": "paragraph",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "| **bold** |
+| --- |
+
+-   in list
+    
+
+| ![](https://example.com/a.png) |     |
+| --- | --- |
+
+\`\`\`text
+x()
+\`\`\`",
+}
+`;
+
+exports[`saved content (recorded) > HTML: placeholders 1`] = `
+{
+  "html": "<div data-math-type="inline" data-type="math-placeholder"></div><div data-type="image-placeholder"></div><p></p>",
+  "json": {
+    "content": [
+      {
+        "attrs": {
+          "mathType": "inline",
+        },
+        "type": "mathPlaceholder",
+      },
+      {
+        "type": "imagePlaceholder",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": null,
+        },
+        "type": "paragraph",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "",
+}
+`;
+
+exports[`saved content (recorded) > HTML: source lines 1`] = `
+{
+  "html": "<p data-source-line="3">line</p><h2 data-source-line="5">head</h2><hr data-source-line="7"><p></p>",
+  "json": {
+    "content": [
+      {
+        "attrs": {
+          "dataSourceLine": "3",
+        },
+        "content": [
+          {
+            "text": "line",
+            "type": "text",
+          },
+        ],
+        "type": "paragraph",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": "5",
+          "level": 2,
+        },
+        "content": [
+          {
+            "text": "head",
+            "type": "text",
+          },
+        ],
+        "type": "heading",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": "7",
+        },
+        "type": "horizontalRule",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": null,
+        },
+        "type": "paragraph",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "line
+
+## head
+
+---",
+}
+`;
+
+exports[`saved content (recorded) > HTML: task list and math 1`] = `
+{
+  "html": "<ul data-type="taskList"><li data-checked="true" data-type="taskItem"><label><input type="checkbox" checked="checked"><span></span></label><div><p>done</p></div></li></ul><div data-latex="a^2" data-type="block-math"></div><p>x <span data-latex="b" data-type="inline-math"></span></p>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "attrs": {
+              "checked": true,
+            },
+            "content": [
+              {
+                "attrs": {
+                  "dataSourceLine": null,
+                },
+                "content": [
+                  {
+                    "text": "done",
+                    "type": "text",
+                  },
+                ],
+                "type": "paragraph",
+              },
+            ],
+            "type": "taskItem",
+          },
+        ],
+        "type": "taskList",
+      },
+      {
+        "attrs": {
+          "latex": "a^2",
+        },
+        "type": "blockMath",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": null,
+        },
+        "content": [
+          {
+            "text": "x ",
+            "type": "text",
+          },
+          {
+            "attrs": {
+              "latex": "b",
+            },
+            "type": "inlineMath",
+          },
+        ],
+        "type": "paragraph",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "- [x] done <!-- div-format -->
+
+$$a^2$$
+
+x $b$",
+}
+`;
+
+exports[`saved content (recorded) > HTML: yaml div 1`] = `
+{
+  "html": "<div data-content="k: v
+---" data-type="yaml-front-matter">k: v
+---</div><p>after</p>",
+  "json": {
+    "content": [
+      {
+        "attrs": {
+          "content": "k: v
+---",
+        },
+        "type": "yamlFrontMatter",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": null,
+        },
+        "content": [
+          {
+            "text": "after",
+            "type": "text",
+          },
+        ],
+        "type": "paragraph",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "---
+k: v
+---
+
+after",
+}
+`;
+
+exports[`saved content (recorded) > JSON documents load and save unchanged 1`] = `
+{
+  "content": [
+    {
+      "attrs": {
+        "dataSourceLine": null,
+        "level": 2,
+      },
+      "content": [
+        {
+          "text": "标题",
+          "type": "text",
+        },
+      ],
+      "type": "heading",
+    },
+    {
+      "attrs": {
+        "dataSourceLine": null,
+      },
+      "content": [
+        {
+          "marks": [
+            {
+              "attrs": {
+                "href": "https://x.test",
+                "title": null,
+              },
+              "type": "enhancedLink",
+            },
+          ],
+          "text": "link",
+          "type": "text",
+        },
+        {
+          "attrs": {
+            "latex": "x",
+          },
+          "type": "inlineMath",
+        },
+      ],
+      "type": "paragraph",
+    },
+    {
+      "attrs": {
+        "language": "python",
+        "theme": "one-light",
+      },
+      "content": [
+        {
+          "text": "pass",
+          "type": "text",
+        },
+      ],
+      "type": "codeBlock",
+    },
+    {
+      "attrs": {
+        "latex": "y",
+      },
+      "type": "blockMath",
+    },
+    {
+      "attrs": {
+        "alt": null,
+        "height": null,
+        "src": "https://img.test/a.png",
+        "title": null,
+        "width": null,
+      },
+      "type": "image",
+    },
+    {
+      "content": [
+        {
+          "attrs": {
+            "checked": true,
+          },
+          "content": [
+            {
+              "attrs": {
+                "dataSourceLine": null,
+              },
+              "content": [
+                {
+                  "text": "t",
+                  "type": "text",
+                },
+              ],
+              "type": "paragraph",
+            },
+          ],
+          "type": "taskItem",
+        },
+      ],
+      "type": "taskList",
+    },
+    {
+      "attrs": {
+        "content": "a: 1
+---",
+      },
+      "type": "yamlFrontMatter",
+    },
+    {
+      "attrs": {
+        "dataSourceLine": null,
+      },
+      "type": "paragraph",
+    },
+  ],
+  "type": "doc",
+}
+`;
+
+exports[`saved content (recorded) > JSON documents load and save unchanged 2`] = `
+"<h2>标题</h2><p><a href="https://x.test" class="rich-editor-link">link</a><span data-latex="x" data-type="inline-math"></span></p><pre class="code-block-shiki" data-theme="one-light"><code class="language-python">pass</code></pre><div data-latex="y" data-type="block-math"></div><img class="rich-editor-image" src="https://img.test/a.png"><ul data-type="taskList"><li data-checked="true" data-type="taskItem"><label><input type="checkbox" checked="checked"><span></span></label><div><p>t</p></div></li></ul><div data-content="a: 1
+---" data-type="yaml-front-matter">a: 1
+---</div><p></p>"
+`;
+
+exports[`saved content (recorded) > markdown: CJK text 1`] = `
+{
+  "html": "<h1 data-source-line="1">研究笔记</h1><p data-source-line="3">这是一段<strong>中文</strong>文本，包含<code>代码</code>和<a href="https://xn--fsqu00a.xn--0zwm56d" class="rich-editor-link">链接</a>。</p><ul data-source-line="5"><li data-source-line="5"><p>第一项</p></li><li data-source-line="6"><p>第二项：混合 English 与 日本語テキスト</p></li></ul>",
+  "json": {
+    "content": [
+      {
+        "attrs": {
+          "dataSourceLine": "1",
+          "level": 1,
+        },
+        "content": [
+          {
+            "text": "研究笔记",
+            "type": "text",
+          },
+        ],
+        "type": "heading",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": "3",
+        },
+        "content": [
+          {
+            "text": "这是一段",
+            "type": "text",
+          },
+          {
+            "marks": [
+              {
+                "type": "bold",
+              },
+            ],
+            "text": "中文",
+            "type": "text",
+          },
+          {
+            "text": "文本，包含",
+            "type": "text",
+          },
+          {
+            "marks": [
+              {
+                "type": "code",
+              },
+            ],
+            "text": "代码",
+            "type": "text",
+          },
+          {
+            "text": "和",
+            "type": "text",
+          },
+          {
+            "marks": [
+              {
+                "attrs": {
+                  "href": "https://xn--fsqu00a.xn--0zwm56d",
+                  "title": null,
+                },
+                "type": "enhancedLink",
+              },
+            ],
+            "text": "链接",
+            "type": "text",
+          },
+          {
+            "text": "。",
+            "type": "text",
+          },
+        ],
+        "type": "paragraph",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": "5",
+        },
+        "content": [
+          {
+            "attrs": {
+              "dataSourceLine": "5",
+            },
+            "content": [
+              {
+                "attrs": {
+                  "dataSourceLine": null,
+                },
+                "content": [
+                  {
+                    "text": "第一项",
+                    "type": "text",
+                  },
+                ],
+                "type": "paragraph",
+              },
+            ],
+            "type": "listItem",
+          },
+          {
+            "attrs": {
+              "dataSourceLine": "6",
+            },
+            "content": [
+              {
+                "attrs": {
+                  "dataSourceLine": null,
+                },
+                "content": [
+                  {
+                    "text": "第二项：混合 English 与 日本語テキスト",
+                    "type": "text",
+                  },
+                ],
+                "type": "paragraph",
+              },
+            ],
+            "type": "listItem",
+          },
+        ],
+        "type": "bulletList",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "# 研究笔记
+
+这是一段**中文**文本，包含\`代码\`和[链接](https://xn--fsqu00a.xn--0zwm56d)。
+
+-   第一项
+    
+-   第二项：混合 English 与 日本語テキスト",
+  "savedTwice": "# 研究笔记
+
+这是一段**中文**文本，包含\`代码\`和[链接](https://xn--fsqu00a.xn--0zwm56d)。
+
+-   第一项
+    
+-   第二项：混合 English 与 日本語テキスト",
+}
+`;
+
+exports[`saved content (recorded) > markdown: code blocks 1`] = `
+{
+  "html": "<pre class="code-block-shiki" data-theme="one-light"><code class="language-javascript">const a = 1
+  indented()
+</code></pre><pre class="code-block-shiki" data-theme="one-light"><code class="language-text">no language
+</code></pre><pre class="code-block-shiki" data-theme="one-light"><code class="language-python">print(1)
+</code></pre>",
+  "json": {
+    "content": [
+      {
+        "attrs": {
+          "language": "javascript",
+          "theme": "one-light",
+        },
+        "content": [
+          {
+            "text": "const a = 1
+  indented()
+",
+            "type": "text",
+          },
+        ],
+        "type": "codeBlock",
+      },
+      {
+        "attrs": {
+          "language": "text",
+          "theme": "one-light",
+        },
+        "content": [
+          {
+            "text": "no language
+",
+            "type": "text",
+          },
+        ],
+        "type": "codeBlock",
+      },
+      {
+        "attrs": {
+          "language": "python",
+          "theme": "one-light",
+        },
+        "content": [
+          {
+            "text": "print(1)
+",
+            "type": "text",
+          },
+        ],
+        "type": "codeBlock",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "\`\`\`javascript
+const a = 1
+  indented()
+\`\`\`
+
+\`\`\`text
+no language
+\`\`\`
+
+\`\`\`python
+print(1)
+\`\`\`",
+  "savedTwice": "\`\`\`javascript
+const a = 1
+  indented()
+\`\`\`
+
+\`\`\`text
+no language
+\`\`\`
+
+\`\`\`python
+print(1)
+\`\`\`",
+}
+`;
+
+exports[`saved content (recorded) > markdown: custom tags and brackets 1`] = `
+{
+  "html": "<p data-source-line="1">Keep &lt;custom-tag&gt;text&lt;/custom-tag&gt; and [[wiki link]] and [plain] here.</p>",
+  "json": {
+    "content": [
+      {
+        "attrs": {
+          "dataSourceLine": "1",
+        },
+        "content": [
+          {
+            "text": "Keep <custom-tag>text</custom-tag> and [[wiki link]] and [plain] here.",
+            "type": "text",
+          },
+        ],
+        "type": "paragraph",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "Keep <custom-tag>text</custom-tag> and [[wiki link]] and [plain] here.",
+  "savedTwice": "Keep <custom-tag>text</custom-tag> and [[wiki link]] and [plain] here.",
+}
+`;
+
+exports[`saved content (recorded) > markdown: empty 1`] = `
+{
+  "html": "<p></p>",
+  "json": {
+    "content": [
+      {
+        "attrs": {
+          "dataSourceLine": null,
+        },
+        "type": "paragraph",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "",
+  "savedTwice": "",
+}
+`;
+
+exports[`saved content (recorded) > markdown: front matter 1`] = `
+{
+  "html": "<div data-content="title: Note
+tags:
+  - a
+  - b
+---" data-type="yaml-front-matter">title: Note
+tags:
+  - a
+  - b
+---</div><h1 data-source-line="8">Body</h1>",
+  "json": {
+    "content": [
+      {
+        "attrs": {
+          "content": "title: Note
+tags:
+  - a
+  - b
+---",
+        },
+        "type": "yamlFrontMatter",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": "8",
+          "level": 1,
+        },
+        "content": [
+          {
+            "text": "Body",
+            "type": "text",
+          },
+        ],
+        "type": "heading",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "---
+title: Note
+tags:
+  - a
+  - b
+---
+
+# Body",
+  "savedTwice": "---
+title: Note
+tags:
+  - a
+  - b
+---
+
+# Body",
+}
+`;
+
+exports[`saved content (recorded) > markdown: headings and marks 1`] = `
+{
+  "html": "<h1 data-source-line="1">Title</h1><h2 data-source-line="3">Sub <strong>bold</strong> <em>em</em> <s>gone</s> <code>code</code> <u>under</u></h2><h3 data-source-line="5">Three</h3><p data-source-line="7">Plain line<br>after a break</p><hr data-source-line="9"><blockquote data-source-line="11"><p data-source-line="11">quoted lines</p></blockquote>",
+  "json": {
+    "content": [
+      {
+        "attrs": {
+          "dataSourceLine": "1",
+          "level": 1,
+        },
+        "content": [
+          {
+            "text": "Title",
+            "type": "text",
+          },
+        ],
+        "type": "heading",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": "3",
+          "level": 2,
+        },
+        "content": [
+          {
+            "text": "Sub ",
+            "type": "text",
+          },
+          {
+            "marks": [
+              {
+                "type": "bold",
+              },
+            ],
+            "text": "bold",
+            "type": "text",
+          },
+          {
+            "text": " ",
+            "type": "text",
+          },
+          {
+            "marks": [
+              {
+                "type": "italic",
+              },
+            ],
+            "text": "em",
+            "type": "text",
+          },
+          {
+            "text": " ",
+            "type": "text",
+          },
+          {
+            "marks": [
+              {
+                "type": "strike",
+              },
+            ],
+            "text": "gone",
+            "type": "text",
+          },
+          {
+            "text": " ",
+            "type": "text",
+          },
+          {
+            "marks": [
+              {
+                "type": "code",
+              },
+            ],
+            "text": "code",
+            "type": "text",
+          },
+          {
+            "text": " ",
+            "type": "text",
+          },
+          {
+            "marks": [
+              {
+                "type": "underline",
+              },
+            ],
+            "text": "under",
+            "type": "text",
+          },
+        ],
+        "type": "heading",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": "5",
+          "level": 3,
+        },
+        "content": [
+          {
+            "text": "Three",
+            "type": "text",
+          },
+        ],
+        "type": "heading",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": "7",
+        },
+        "content": [
+          {
+            "text": "Plain line",
+            "type": "text",
+          },
+          {
+            "type": "hardBreak",
+          },
+          {
+            "text": "after a break",
+            "type": "text",
+          },
+        ],
+        "type": "paragraph",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": "9",
+        },
+        "type": "horizontalRule",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": "11",
+        },
+        "content": [
+          {
+            "attrs": {
+              "dataSourceLine": "11",
+            },
+            "content": [
+              {
+                "text": "quoted lines",
+                "type": "text",
+              },
+            ],
+            "type": "paragraph",
+          },
+        ],
+        "type": "blockquote",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "# Title
+
+## Sub **bold** *em* ~~gone~~ \`code\` <u>under</u>
+
+### Three
+
+Plain line<br>after a break
+
+---
+
+> quoted lines",
+  "savedTwice": "# Title
+
+## Sub **bold** *em* ~~gone~~ \`code\` <u>under</u>
+
+### Three
+
+Plain line<br>after a break
+
+---
+
+> quoted lines",
+}
+`;
+
+exports[`saved content (recorded) > markdown: images and links 1`] = `
+{
+  "html": "<p data-source-line="1"></p><img class="rich-editor-image" src="https://example.com/cat.png" alt="cat" title="A cat"><p data-source-line="3"><a href="https://easyidea.test" class="rich-editor-link">EasyIdea</a> and <a href="https://auto.test" class="rich-editor-link">https://auto.test</a> and <a href="mailto:a@b.test" class="rich-editor-link">mail</a></p>",
+  "json": {
+    "content": [
+      {
+        "attrs": {
+          "dataSourceLine": "1",
+        },
+        "type": "paragraph",
+      },
+      {
+        "attrs": {
+          "alt": "cat",
+          "height": null,
+          "src": "https://example.com/cat.png",
+          "title": "A cat",
+          "width": null,
+        },
+        "type": "image",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": "3",
+        },
+        "content": [
+          {
+            "marks": [
+              {
+                "attrs": {
+                  "href": "https://easyidea.test",
+                  "title": null,
+                },
+                "type": "enhancedLink",
+              },
+            ],
+            "text": "EasyIdea",
+            "type": "text",
+          },
+          {
+            "text": " and ",
+            "type": "text",
+          },
+          {
+            "marks": [
+              {
+                "attrs": {
+                  "href": "https://auto.test",
+                  "title": null,
+                },
+                "type": "enhancedLink",
+              },
+            ],
+            "text": "https://auto.test",
+            "type": "text",
+          },
+          {
+            "text": " and ",
+            "type": "text",
+          },
+          {
+            "marks": [
+              {
+                "attrs": {
+                  "href": "mailto:a@b.test",
+                  "title": null,
+                },
+                "type": "enhancedLink",
+              },
+            ],
+            "text": "mail",
+            "type": "text",
+          },
+        ],
+        "type": "paragraph",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "![cat](https://example.com/cat.png "A cat")
+
+[EasyIdea](https://easyidea.test) and [https://auto.test](https://auto.test) and [mail](mailto:a@b.test)",
+  "savedTwice": "![cat](https://example.com/cat.png "A cat")
+
+[EasyIdea](https://easyidea.test) and [https://auto.test](https://auto.test) and [mail](mailto:a@b.test)",
+}
+`;
+
+exports[`saved content (recorded) > markdown: lists 1`] = `
+{
+  "html": "<ul data-source-line="1"><li data-source-line="1"><p>one</p></li><li data-source-line="2"><p>two</p><ul data-source-line="3"><li data-source-line="3"><p>nested</p></li></ul></li></ul><ol data-source-line="5"><li data-source-line="5"><p>first</p></li><li data-source-line="6"><p>second</p></li></ol><ul data-type="taskList"><li data-checked="false" data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>open task</p></div></li><li data-checked="true" data-type="taskItem"><label><input type="checkbox" checked="checked"><span></span></label><div><p>done task</p></div></li></ul>",
+  "json": {
+    "content": [
+      {
+        "attrs": {
+          "dataSourceLine": "1",
+        },
+        "content": [
+          {
+            "attrs": {
+              "dataSourceLine": "1",
+            },
+            "content": [
+              {
+                "attrs": {
+                  "dataSourceLine": null,
+                },
+                "content": [
+                  {
+                    "text": "one",
+                    "type": "text",
+                  },
+                ],
+                "type": "paragraph",
+              },
+            ],
+            "type": "listItem",
+          },
+          {
+            "attrs": {
+              "dataSourceLine": "2",
+            },
+            "content": [
+              {
+                "attrs": {
+                  "dataSourceLine": null,
+                },
+                "content": [
+                  {
+                    "text": "two",
+                    "type": "text",
+                  },
+                ],
+                "type": "paragraph",
+              },
+              {
+                "attrs": {
+                  "dataSourceLine": "3",
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": "3",
+                    },
+                    "content": [
+                      {
+                        "attrs": {
+                          "dataSourceLine": null,
+                        },
+                        "content": [
+                          {
+                            "text": "nested",
+                            "type": "text",
+                          },
+                        ],
+                        "type": "paragraph",
+                      },
+                    ],
+                    "type": "listItem",
+                  },
+                ],
+                "type": "bulletList",
+              },
+            ],
+            "type": "listItem",
+          },
+        ],
+        "type": "bulletList",
+      },
+      {
+        "attrs": {
+          "dataSourceLine": "5",
+          "start": 1,
+          "type": null,
+        },
+        "content": [
+          {
+            "attrs": {
+              "dataSourceLine": "5",
+            },
+            "content": [
+              {
+                "attrs": {
+                  "dataSourceLine": null,
+                },
+                "content": [
+                  {
+                    "text": "first",
+                    "type": "text",
+                  },
+                ],
+                "type": "paragraph",
+              },
+            ],
+            "type": "listItem",
+          },
+          {
+            "attrs": {
+              "dataSourceLine": "6",
+            },
+            "content": [
+              {
+                "attrs": {
+                  "dataSourceLine": null,
+                },
+                "content": [
+                  {
+                    "text": "second",
+                    "type": "text",
+                  },
+                ],
+                "type": "paragraph",
+              },
+            ],
+            "type": "listItem",
+          },
+        ],
+        "type": "orderedList",
+      },
+      {
+        "content": [
+          {
+            "attrs": {
+              "checked": false,
+            },
+            "content": [
+              {
+                "attrs": {
+                  "dataSourceLine": null,
+                },
+                "content": [
+                  {
+                    "text": "open task",
+                    "type": "text",
+                  },
+                ],
+                "type": "paragraph",
+              },
+            ],
+            "type": "taskItem",
+          },
+          {
+            "attrs": {
+              "checked": true,
+            },
+            "content": [
+              {
+                "attrs": {
+                  "dataSourceLine": null,
+                },
+                "content": [
+                  {
+                    "text": "done task",
+                    "type": "text",
+                  },
+                ],
+                "type": "paragraph",
+              },
+            ],
+            "type": "taskItem",
+          },
+        ],
+        "type": "taskList",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "-   one
+    
+-   two
+    
+    -   nested
+        
+
+1.  first
+    
+2.  second
+    
+
+- [ ] open task <!-- div-format -->
+
+- [x] done task <!-- div-format -->",
+  "savedTwice": "-   one
+    
+-   two
+    
+    -   nested
+        
+
+1.  first
+    
+2.  second
+    
+
+- [ ] open task <!-- div-format -->
+
+- [x] done task <!-- div-format -->",
+}
+`;
+
+exports[`saved content (recorded) > markdown: math 1`] = `
+{
+  "html": "<p data-source-line="1">Inline <span data-latex="E=mc^2" data-type="inline-math"></span> here.</p><div data-latex="\\int_0^1 x\\,dx" data-type="block-math"></div><div data-latex="a+b" data-type="block-math"></div>",
+  "json": {
+    "content": [
+      {
+        "attrs": {
+          "dataSourceLine": "1",
+        },
+        "content": [
+          {
+            "text": "Inline ",
+            "type": "text",
+          },
+          {
+            "attrs": {
+              "latex": "E=mc^2",
+            },
+            "type": "inlineMath",
+          },
+          {
+            "text": " here.",
+            "type": "text",
+          },
+        ],
+        "type": "paragraph",
+      },
+      {
+        "attrs": {
+          "latex": "\\int_0^1 x\\,dx",
+        },
+        "type": "blockMath",
+      },
+      {
+        "attrs": {
+          "latex": "a+b",
+        },
+        "type": "blockMath",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "Inline $E=mc^2$ here.
+
+$$\\int_0^1 x\\,dx$$
+
+$$a+b$$",
+  "savedTwice": "Inline $E=mc^2$ here.
+
+$$\\int_0^1 x\\,dx$$
+
+$$a+b$$",
+}
+`;
+
+exports[`saved content (recorded) > markdown: tables 1`] = `
+{
+  "html": "<table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p>Name</p></th><th colspan="1" rowspan="1"><p>Year</p></th></tr><tr><td colspan="1" rowspan="1"><p>A</p></td><td colspan="1" rowspan="1"><p>1</p></td></tr><tr><td colspan="1" rowspan="1"><p><strong>B</strong></p></td><td colspan="1" rowspan="1"><p><span data-latex="x^2" data-type="inline-math"></span></p></td></tr></tbody></table><table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p>a</p></th><th colspan="1" rowspan="1"><p>b</p></th><th colspan="1" rowspan="1"><p>c</p></th></tr><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p>x</p></td></tr><tr><td colspan="1" rowspan="1"><p>中文</p></td><td colspan="1" rowspan="1"><p>表格</p></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "Name",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "Year",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+            ],
+            "type": "tableRow",
+          },
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "A",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "1",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "marks": [
+                          {
+                            "type": "bold",
+                          },
+                        ],
+                        "text": "B",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "attrs": {
+                          "latex": "x^2",
+                        },
+                        "type": "inlineMath",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "a",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "b",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "c",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+            ],
+            "type": "tableRow",
+          },
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "x",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "中文",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "content": [
+                      {
+                        "text": "表格",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "dataSourceLine": null,
+                    },
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+    ],
+    "type": "doc",
+  },
+  "markdown": "| Name | Year |
+| --- | --- |
+| A   | 1   |
+| **B** | $x^2$ |
+
+| a   | b   | c   |
+| --- | --- | --- |
+|     |     | x   |
+| 中文  | 表格  |     |",
+  "savedTwice": "| Name | Year |
+| --- | --- |
+| A   | 1   |
+| **B** | $x^2$ |
+
+| a   | b   | c   |
+| --- | --- | --- |
+|     |     | x   |
+| 中文  | 表格  |     |",
+}
+`;
+
+exports[`saved content (recorded) > reports the markdown after each change 1`] = `
+[
+  "start",
+  "start more",
+]
+`;
+
+exports[`schema (recorded) > has the same nodes, marks and attributes 1`] = `
+{
+  "marks": {
+    "bold": [],
+    "code": [],
+    "enhancedLink": [
+      "href",
+      "title",
+    ],
+    "italic": [],
+    "strike": [],
+    "underline": [],
+  },
+  "nodes": {
+    "blockMath": {
+      "atom": true,
+      "attrs": [
+        "latex",
+      ],
+      "content": null,
+      "group": "block",
+      "inline": false,
+    },
+    "blockquote": {
+      "atom": false,
+      "attrs": [
+        "dataSourceLine",
+      ],
+      "content": "block+",
+      "group": "block",
+      "inline": false,
+    },
+    "bulletList": {
+      "atom": false,
+      "attrs": [
+        "dataSourceLine",
+      ],
+      "content": "listItem+",
+      "group": "block list",
+      "inline": false,
+    },
+    "codeBlock": {
+      "atom": false,
+      "attrs": [
+        "language",
+        "theme",
+      ],
+      "content": "text*",
+      "group": "block",
+      "inline": false,
+    },
+    "doc": {
+      "atom": false,
+      "attrs": [],
+      "content": "block+",
+      "group": null,
+      "inline": false,
+    },
+    "hardBreak": {
+      "atom": false,
+      "attrs": [],
+      "content": null,
+      "group": "inline",
+      "inline": true,
+    },
+    "heading": {
+      "atom": false,
+      "attrs": [
+        "dataSourceLine",
+        "level",
+      ],
+      "content": "inline*",
+      "group": "block",
+      "inline": false,
+    },
+    "horizontalRule": {
+      "atom": false,
+      "attrs": [
+        "dataSourceLine",
+      ],
+      "content": null,
+      "group": "block",
+      "inline": false,
+    },
+    "image": {
+      "atom": false,
+      "attrs": [
+        "alt",
+        "height",
+        "src",
+        "title",
+        "width",
+      ],
+      "content": null,
+      "group": "block",
+      "inline": false,
+    },
+    "imagePlaceholder": {
+      "atom": true,
+      "attrs": [],
+      "content": null,
+      "group": "block",
+      "inline": false,
+    },
+    "inlineMath": {
+      "atom": true,
+      "attrs": [
+        "latex",
+      ],
+      "content": null,
+      "group": "inline",
+      "inline": true,
+    },
+    "listItem": {
+      "atom": false,
+      "attrs": [
+        "dataSourceLine",
+      ],
+      "content": "paragraph block*",
+      "group": null,
+      "inline": false,
+    },
+    "mathPlaceholder": {
+      "atom": true,
+      "attrs": [
+        "mathType",
+      ],
+      "content": null,
+      "group": "block",
+      "inline": false,
+    },
+    "mention": {
+      "atom": true,
+      "attrs": [
+        "label",
+        "mentionSuggestionChar",
+      ],
+      "content": null,
+      "group": "inline",
+      "inline": true,
+    },
+    "orderedList": {
+      "atom": false,
+      "attrs": [
+        "dataSourceLine",
+        "start",
+        "type",
+      ],
+      "content": "listItem+",
+      "group": "block list",
+      "inline": false,
+    },
+    "paragraph": {
+      "atom": false,
+      "attrs": [
+        "dataSourceLine",
+      ],
+      "content": "inline*",
+      "group": "block",
+      "inline": false,
+    },
+    "table": {
+      "atom": false,
+      "attrs": [],
+      "content": "tableRow+",
+      "group": "block",
+      "inline": false,
+    },
+    "tableCell": {
+      "atom": false,
+      "attrs": [
+        "colspan",
+        "colwidth",
+        "rowspan",
+      ],
+      "content": "(paragraph | image)+",
+      "group": null,
+      "inline": false,
+    },
+    "tableHeader": {
+      "atom": false,
+      "attrs": [
+        "colspan",
+        "colwidth",
+        "rowspan",
+      ],
+      "content": "paragraph+",
+      "group": null,
+      "inline": false,
+    },
+    "tableRow": {
+      "atom": false,
+      "attrs": [],
+      "content": "(tableCell | tableHeader)*",
+      "group": null,
+      "inline": false,
+    },
+    "taskItem": {
+      "atom": false,
+      "attrs": [
+        "checked",
+      ],
+      "content": "paragraph block*",
+      "group": null,
+      "inline": false,
+    },
+    "taskList": {
+      "atom": false,
+      "attrs": [],
+      "content": "taskItem+",
+      "group": "block list",
+      "inline": false,
+    },
+    "text": {
+      "atom": false,
+      "attrs": [],
+      "content": null,
+      "group": "inline",
+      "inline": false,
+    },
+    "yamlFrontMatter": {
+      "atom": true,
+      "attrs": [
+        "content",
+      ],
+      "content": null,
+      "group": "block",
+      "inline": false,
+    },
+  },
+}
+`;
+
+exports[`slash menu (recorded) > lists and filters the commands 1`] = `
+{
+  "all": [
+    "bold",
+    "italic",
+    "underline",
+    "strike",
+    "inlineCode",
+    "paragraph",
+    "heading1",
+    "heading2",
+    "heading3",
+    "bulletList",
+    "orderedList",
+    "codeBlock",
+    "blockquote",
+    "divider",
+    "image",
+    "link",
+    "table",
+    "taskList",
+    "hardBreak",
+    "inlineMath",
+    "blockMath",
+    "undo",
+    "redo",
+  ],
+  "code": [
+    "codeBlock",
+    "inlineCode",
+  ],
+  "head": [
+    "heading1",
+    "heading2",
+    "heading3",
+  ],
+  "list": [
+    "bulletList",
+    "orderedList",
+    "taskList",
+  ],
+  "math": [
+    "blockMath",
+    "inlineMath",
+  ],
+  "none": [],
+}
+`;
+
+exports[`slash menu (recorded) > runs a command after removing the typed text 1`] = `
+{
+  "blockMath": "<div data-math-type="block" data-type="math-placeholder"></div><p></p>",
+  "blockquote": "<blockquote><p></p></blockquote><p></p>",
+  "bulletList": "<ul><li><p></p></li></ul><p></p>",
+  "codeBlock": "<pre class="code-block-shiki" data-theme="one-light"><code class="language-text"></code></pre><p></p>",
+  "divider": "<hr><p></p>",
+  "hardBreak": "<p><br></p>",
+  "heading1": "<h1></h1><p></p>",
+  "image": "<div data-type="image-placeholder"></div><p></p>",
+  "inlineMath": "<div data-math-type="inline" data-type="math-placeholder"></div><p></p>",
+  "table": "<table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p></p></th><th colspan="1" rowspan="1"><p></p></th><th colspan="1" rowspan="1"><p></p></th></tr><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td></tr><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table><p></p>",
+  "taskList": "<ul data-type="taskList"><li data-checked="false" data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p></p></div></li></ul><p></p>",
+}
+`;
+
+exports[`toolbar (recorded) > button blockMath on a selected word 1`] = `
+{
+  "html": "<div data-math-type="block" data-type="math-placeholder"></div><p data-source-line="1"> world</p>",
+  "markdown": "world",
+  "pressed": "false",
+}
+`;
+
+exports[`toolbar (recorded) > button blockquote on a selected word 1`] = `
+{
+  "html": "<blockquote><p data-source-line="1">hello world</p></blockquote><p></p>",
+  "markdown": "> hello world",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > button bold on a selected word 1`] = `
+{
+  "html": "<p data-source-line="1"><strong>hello</strong> world</p>",
+  "markdown": "**hello** world",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > button bulletList on a selected word 1`] = `
+{
+  "html": "<ul><li><p data-source-line="1">hello world</p></li></ul><p></p>",
+  "markdown": "-   hello world",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > button code on a selected word 1`] = `
+{
+  "html": "<p data-source-line="1"><code>hello</code> world</p>",
+  "markdown": "\`hello\` world",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > button codeBlock on a selected word 1`] = `
+{
+  "html": "<pre class="code-block-shiki" data-theme="one-light"><code class="language-text">hello world</code></pre><p></p>",
+  "markdown": "\`\`\`text
+hello world
+\`\`\`",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > button heading1 on a selected word 1`] = `
+{
+  "html": "<h1 data-source-line="1">hello world</h1><p></p>",
+  "markdown": "# hello world",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > button heading2 on a selected word 1`] = `
+{
+  "html": "<h2 data-source-line="1">hello world</h2><p></p>",
+  "markdown": "## hello world",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > button heading3 on a selected word 1`] = `
+{
+  "html": "<h3 data-source-line="1">hello world</h3><p></p>",
+  "markdown": "### hello world",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > button image on a selected word 1`] = `
+{
+  "html": "<div data-type="image-placeholder"></div><p data-source-line="1"> world</p>",
+  "markdown": "world",
+  "pressed": "false",
+}
+`;
+
+exports[`toolbar (recorded) > button inlineMath on a selected word 1`] = `
+{
+  "html": "<div data-math-type="inline" data-type="math-placeholder"></div><p data-source-line="1"> world</p>",
+  "markdown": "world",
+  "pressed": "false",
+}
+`;
+
+exports[`toolbar (recorded) > button italic on a selected word 1`] = `
+{
+  "html": "<p data-source-line="1"><em>hello</em> world</p>",
+  "markdown": "*hello* world",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > button link on a selected word 1`] = `
+{
+  "html": "<p data-source-line="1"><a href="hello" class="rich-editor-link">hello</a> world</p>",
+  "markdown": "[hello](hello) world",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > button orderedList on a selected word 1`] = `
+{
+  "html": "<ol><li><p data-source-line="1">hello world</p></li></ol><p></p>",
+  "markdown": "1.  hello world",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > button paragraph on a selected word 1`] = `
+{
+  "html": "<p data-source-line="1">hello world</p>",
+  "markdown": "hello world",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > button strike on a selected word 1`] = `
+{
+  "html": "<p data-source-line="1"><s>hello</s> world</p>",
+  "markdown": "~~hello~~ world",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > button table on a selected word 1`] = `
+{
+  "html": "<table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p></p></th><th colspan="1" rowspan="1"><p></p></th><th colspan="1" rowspan="1"><p></p></th></tr><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td></tr><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table><p data-source-line="1"> world</p>",
+  "markdown": "|     |     |     |
+| --- | --- | --- |
+|     |     |     |
+|     |     |     |
+
+world",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > button taskList on a selected word 1`] = `
+{
+  "html": "<ul data-type="taskList"><li data-checked="false" data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p data-source-line="1">hello world</p></div></li></ul><p></p>",
+  "markdown": "- [ ] hello world <!-- div-format -->",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > button underline on a selected word 1`] = `
+{
+  "html": "<p data-source-line="1"><u>hello</u> world</p>",
+  "markdown": "<u>hello</u> world",
+  "pressed": "true",
+}
+`;
+
+exports[`toolbar (recorded) > is hidden when the note is read-only 1`] = `"user-select: text;"`;
+
+exports[`toolbar (recorded) > shows the same buttons in the same order 1`] = `
+[
+  {
+    "button": "toolbar-bold",
+    "label": "Bold",
+  },
+  {
+    "button": "toolbar-italic",
+    "label": "Italic",
+  },
+  {
+    "button": "toolbar-underline",
+    "label": "Underline",
+  },
+  {
+    "button": "toolbar-strike",
+    "label": "Strikethrough",
+  },
+  {
+    "button": "toolbar-code",
+    "label": "Inline Code",
+  },
+  {
+    "divider": true,
+  },
+  {
+    "button": "toolbar-paragraph",
+    "label": "Paragraph",
+  },
+  {
+    "button": "toolbar-heading1",
+    "label": "Heading 1",
+  },
+  {
+    "button": "toolbar-heading2",
+    "label": "Heading 2",
+  },
+  {
+    "button": "toolbar-heading3",
+    "label": "Heading 3",
+  },
+  {
+    "divider": true,
+  },
+  {
+    "button": "toolbar-bulletList",
+    "label": "Bullet List",
+  },
+  {
+    "button": "toolbar-orderedList",
+    "label": "Ordered List",
+  },
+  {
+    "button": "toolbar-codeBlock",
+    "label": "Code Block",
+  },
+  {
+    "button": "toolbar-blockquote",
+    "label": "Quote",
+  },
+  {
+    "button": "toolbar-taskList",
+    "label": "Task List",
+  },
+  {
+    "button": "toolbar-inlineMath",
+    "label": "Inline Equation",
+  },
+  {
+    "button": "toolbar-blockMath",
+    "label": "Block Math",
+  },
+  {
+    "divider": true,
+  },
+  {
+    "button": "toolbar-table",
+    "label": "Table",
+  },
+  {
+    "divider": true,
+  },
+  {
+    "button": "toolbar-image",
+    "label": "Image",
+  },
+  {
+    "button": "toolbar-link",
+    "label": "Link",
+  },
+  {
+    "divider": true,
+  },
+  {
+    "button": "toolbar-undo",
+    "label": "Undo",
+  },
+  {
+    "button": "toolbar-redo",
+    "label": "Redo",
+  },
+]
+`;
+
+exports[`toolbar (recorded) > the table button deletes the table the cursor is in 1`] = `
+{
+  "html": "<p data-source-line="5">after</p>",
+  "label": "Delete table",
+}
+`;
+
+exports[`toolbar (recorded) > undo and redo buttons 1`] = `
+{
+  "afterRedo": "<p data-source-line="1">one two</p>",
+  "afterUndo": "<p data-source-line="1">one</p>",
+  "states": [
+    {
+      "redo": true,
+      "undo": false,
+    },
+    {
+      "redo": false,
+      "undo": true,
+    },
+  ],
+}
+`;
+
+exports[`typing shortcuts (recorded) > blockMath 1`] = `"<p>$$a+b$$</p>"`;
+
+exports[`typing shortcuts (recorded) > bold 1`] = `"<p>**b**</p>"`;
+
+exports[`typing shortcuts (recorded) > bullet 1`] = `"<p>- </p>"`;
+
+exports[`typing shortcuts (recorded) > code 1`] = `"<p>\`\`\`js </p>"`;
+
+exports[`typing shortcuts (recorded) > heading 1`] = `"<p>## </p>"`;
+
+exports[`typing shortcuts (recorded) > inlineCode 1`] = `"<p>\`c\`</p>"`;
+
+exports[`typing shortcuts (recorded) > inlineMath 1`] = `"<p>x $y$</p>"`;
+
+exports[`typing shortcuts (recorded) > italic 1`] = `"<p>*i*</p>"`;
+
+exports[`typing shortcuts (recorded) > ordered 1`] = `"<p>1. </p>"`;
+
+exports[`typing shortcuts (recorded) > plainCode 1`] = `"<p>\`\`\` </p>"`;
+
+exports[`typing shortcuts (recorded) > quote 1`] = `"<p>&gt; </p>"`;
+
+exports[`typing shortcuts (recorded) > rule 1`] = `"<p>---</p>"`;
+
+exports[`typing shortcuts (recorded) > strike 1`] = `"<p>~~s~~</p>"`;
+
+exports[`typing shortcuts (recorded) > task 1`] = `"<p>[ ] </p>"`;
+
+exports[`typing shortcuts (recorded) > tilde 1`] = `"<p>~~~py </p>"`;
+
+exports[`typing shortcuts (recorded) > typography 1`] = `"<p>-- "quoted" ... (c)</p>"`;

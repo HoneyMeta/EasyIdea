@@ -1,0 +1,7024 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`provider setup (recorded) > AWS Bedrock with IAM keys and with an API key 1`] = `
+{
+  "apiKey": {
+    "adapted": {
+      "apiHost": "",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "aws-bedrock",
+      "isSystem": true,
+      "name": "AWS Bedrock",
+      "type": "aws-bedrock",
+    },
+    "config": {
+      "options": {
+        "apiKey": "bedrock-api-key",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "region": "us-west-2",
+      },
+      "providerId": "bedrock",
+    },
+    "created": [
+      {
+        "id": "bedrock",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "bedrock",
+  },
+  "iam": {
+    "adapted": {
+      "apiHost": "",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "aws-bedrock",
+      "isSystem": true,
+      "name": "AWS Bedrock",
+      "type": "aws-bedrock",
+    },
+    "config": {
+      "options": {
+        "accessKeyId": "AKIDTEST",
+        "apiKey": "sk-test",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "region": "us-west-2",
+        "secretAccessKey": "secret-test",
+      },
+      "providerId": "bedrock",
+    },
+    "created": [
+      {
+        "id": "bedrock",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "bedrock",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > Azure OpenAI by API version, with Claude deployments 1`] = `
+{
+  "  v1  /claude-sonnet-4-5": {
+    "adapted": {
+      "anthropicApiHost": "https://res.openai.azure.com/anthropic/v1",
+      "apiHost": "https://res.openai.azure.com/anthropic/v1",
+      "apiKey": "sk-custom",
+      "apiVersion": "  v1  ",
+      "id": "azure-anthropic",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "anthropic",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://res.openai.azure.com/anthropic/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "azure-anthropic",
+    },
+    "created": [
+      {
+        "id": "azure-anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "azure-anthropic",
+  },
+  "  v1  /gpt-4o": {
+    "adapted": {
+      "apiHost": "https://res.openai.azure.com/openai",
+      "apiKey": "sk-custom",
+      "apiVersion": "  v1  ",
+      "id": "azure-openai",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "azure-openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "apiVersion": "v1",
+        "baseURL": "https://res.openai.azure.com/openai",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "azure",
+    },
+    "created": [
+      {
+        "id": "azure",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "azure",
+  },
+  "2024-10-21/claude-sonnet-4-5": {
+    "adapted": {
+      "anthropicApiHost": "https://res.openai.azure.com/anthropic/v1",
+      "apiHost": "https://res.openai.azure.com/anthropic/v1",
+      "apiKey": "sk-custom",
+      "apiVersion": "2024-10-21",
+      "id": "azure-anthropic",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "anthropic",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://res.openai.azure.com/anthropic/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "azure-anthropic",
+    },
+    "created": [
+      {
+        "id": "azure-anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "azure-anthropic",
+  },
+  "2024-10-21/gpt-4o": {
+    "adapted": {
+      "apiHost": "https://res.openai.azure.com/openai",
+      "apiKey": "sk-custom",
+      "apiVersion": "2024-10-21",
+      "id": "azure-openai",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "azure-openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "apiVersion": "2024-10-21",
+        "baseURL": "https://res.openai.azure.com/openai",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+        "useDeploymentBasedUrls": true,
+      },
+      "providerId": "azure",
+    },
+    "created": [
+      {
+        "id": "azure",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "azure",
+  },
+  "2025-04-01-preview/claude-sonnet-4-5": {
+    "adapted": {
+      "anthropicApiHost": "https://res.openai.azure.com/anthropic/v1",
+      "apiHost": "https://res.openai.azure.com/anthropic/v1",
+      "apiKey": "sk-custom",
+      "apiVersion": "2025-04-01-preview",
+      "id": "azure-anthropic",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "anthropic",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://res.openai.azure.com/anthropic/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "azure-anthropic",
+    },
+    "created": [
+      {
+        "id": "azure-anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "azure-anthropic",
+  },
+  "2025-04-01-preview/gpt-4o": {
+    "adapted": {
+      "apiHost": "https://res.openai.azure.com/openai",
+      "apiKey": "sk-custom",
+      "apiVersion": "2025-04-01-preview",
+      "id": "azure-openai",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "azure-openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "apiVersion": "2025-04-01-preview",
+        "baseURL": "https://res.openai.azure.com/openai",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+        "useDeploymentBasedUrls": true,
+      },
+      "providerId": "azure",
+    },
+    "created": [
+      {
+        "id": "azure",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "azure",
+  },
+  "none/claude-sonnet-4-5": {
+    "adapted": {
+      "anthropicApiHost": "https://res.openai.azure.com/anthropic/v1",
+      "apiHost": "https://res.openai.azure.com/anthropic/v1",
+      "apiKey": "sk-custom",
+      "apiVersion": "",
+      "id": "azure-anthropic",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "anthropic",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://res.openai.azure.com/anthropic/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "azure-anthropic",
+    },
+    "created": [
+      {
+        "id": "azure-anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "azure-anthropic",
+  },
+  "none/gpt-4o": {
+    "adapted": {
+      "apiHost": "https://res.openai.azure.com/openai",
+      "apiKey": "sk-custom",
+      "apiVersion": "",
+      "id": "azure-openai",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "azure-openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "apiVersion": "",
+        "baseURL": "https://res.openai.azure.com/openai",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "azure",
+    },
+    "created": [
+      {
+        "id": "azure",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "azure",
+  },
+  "preview/claude-sonnet-4-5": {
+    "adapted": {
+      "anthropicApiHost": "https://res.openai.azure.com/anthropic/v1",
+      "apiHost": "https://res.openai.azure.com/anthropic/v1",
+      "apiKey": "sk-custom",
+      "apiVersion": "preview",
+      "id": "azure-anthropic",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "anthropic",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://res.openai.azure.com/anthropic/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "azure-anthropic",
+    },
+    "created": [
+      {
+        "id": "azure-anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "azure-anthropic",
+  },
+  "preview/gpt-4o": {
+    "adapted": {
+      "apiHost": "https://res.openai.azure.com/openai",
+      "apiKey": "sk-custom",
+      "apiVersion": "preview",
+      "id": "azure-openai",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "azure-openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "apiVersion": "preview",
+        "baseURL": "https://res.openai.azure.com/openai",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "responses",
+      },
+      "providerId": "azure-responses",
+    },
+    "created": [
+      {
+        "id": "azure-responses",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "azure-responses",
+  },
+  "v1/claude-sonnet-4-5": {
+    "adapted": {
+      "anthropicApiHost": "https://res.openai.azure.com/anthropic/v1",
+      "apiHost": "https://res.openai.azure.com/anthropic/v1",
+      "apiKey": "sk-custom",
+      "apiVersion": "v1",
+      "id": "azure-anthropic",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "anthropic",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://res.openai.azure.com/anthropic/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "azure-anthropic",
+    },
+    "created": [
+      {
+        "id": "azure-anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "azure-anthropic",
+  },
+  "v1/gpt-4o": {
+    "adapted": {
+      "apiHost": "https://res.openai.azure.com/openai",
+      "apiKey": "sk-custom",
+      "apiVersion": "v1",
+      "id": "azure-openai",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "azure-openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "apiVersion": "v1",
+        "baseURL": "https://res.openai.azure.com/openai",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "responses",
+      },
+      "providerId": "azure-responses",
+    },
+    "created": [
+      {
+        "id": "azure-responses",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "azure-responses",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > Copilot and Anthropic with an API key 1`] = `
+{
+  "claudeKey": {
+    "adapted": {
+      "anthropicApiHost": "https://api.anthropic.com/v1",
+      "apiHost": "https://api.anthropic.com/v1",
+      "apiKey": "sk-test",
+      "authType": "apiKey",
+      "enabled": false,
+      "id": "anthropic",
+      "isSystem": true,
+      "name": "Claude",
+      "type": "anthropic",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.anthropic.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "anthropic",
+    },
+    "created": [
+      {
+        "id": "anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "anthropic",
+  },
+  "copilot": {
+    "adapted": {
+      "apiHost": "https://api.githubcopilot.com",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "extra_headers": {
+        "X-Own": "mine",
+      },
+      "id": "copilot",
+      "isAuthed": false,
+      "isSystem": true,
+      "name": "Github Copilot",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.githubcopilot.com",
+        "headers": {
+          "Copilot-Integration-Id": "vscode-chat",
+          "Editor-Plugin-Version": "copilot-chat/0.26.7",
+          "Editor-Version": "vscode/1.104.1",
+          "User-Agent": "GitHubCopilotChat/0.26.7",
+          "X-Own": "mine",
+          "X-Stored-Copilot": "kept",
+          "copilot-vision-request": "true",
+          "editor-plugin-version": "copilot-chat/0.26.7",
+          "editor-version": "vscode/1.104.1",
+        },
+        "name": "copilot",
+      },
+      "providerId": "github-copilot-openai-compatible",
+    },
+    "created": [
+      {
+        "id": "github-copilot-openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": {
+      "options": {
+        "apiKey": "copilot-session-token",
+        "baseURL": "https://api.githubcopilot.com",
+        "headers": {
+          "Copilot-Integration-Id": "vscode-chat",
+          "Editor-Plugin-Version": "copilot-chat/0.26.7",
+          "Editor-Version": "vscode/1.104.1",
+          "User-Agent": "GitHubCopilotChat/0.26.7",
+          "X-Own": "mine",
+          "X-Stored-Copilot": "kept",
+          "copilot-vision-request": "true",
+          "editor-plugin-version": "copilot-chat/0.26.7",
+          "editor-version": "vscode/1.104.1",
+        },
+        "name": "copilot",
+      },
+      "providerId": "github-copilot-openai-compatible",
+    },
+    "sdkId": "github-copilot-openai-compatible",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > EasyIdea personal and enterprise providers, by endpoint type 1`] = `
+{
+  "enterprise/none | enterprise/openai | enterprise/anthropic | enterprise/gemini | enterprise/openai-response | enterprise/image-generation": {
+    "adapted": {
+      "anthropicApiHost": "https://easyidea.pro/api/enterprise/v1",
+      "apiHost": "https://easyidea.pro/api/enterprise",
+      "apiKey": "sk-test",
+      "easyideaMode": "enterprise",
+      "enabled": false,
+      "id": "easyidea-enterprise",
+      "isSystem": true,
+      "name": "EasyIdea Enterprise",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "login-access-token",
+        "baseURL": "https://easyidea.pro/api/enterprise",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "Authorization": "Bearer login-access-token",
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "easyidea-enterprise",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "easyidea-enterprise",
+  },
+  "personal/anthropic": {
+    "adapted": {
+      "anthropicApiHost": "https://easyidea.pro/api/easyidea/v1",
+      "apiHost": "https://easyidea.pro/api/easyidea",
+      "apiKey": "sk-test",
+      "easyideaMode": "personal",
+      "enabled": true,
+      "id": "easyidea",
+      "isSystem": true,
+      "name": "EasyIdea",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "anthropicBaseURL": "https://easyidea.pro/api/easyidea/v1",
+        "apiKey": "login-access-token",
+        "baseURL": "https://easyidea.pro/api/easyidea",
+        "endpoint": "",
+        "endpointType": "anthropic",
+        "fetch": "[function]",
+        "geminiBaseURL": "https://easyidea.pro/api/easyidea/v1beta/models",
+        "headers": {
+          "Authorization": "Bearer login-access-token",
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "easyidea",
+    },
+    "created": [
+      {
+        "id": "easyidea-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "easyidea",
+  },
+  "personal/gemini": {
+    "adapted": {
+      "anthropicApiHost": "https://easyidea.pro/api/easyidea/v1",
+      "apiHost": "https://easyidea.pro/api/easyidea",
+      "apiKey": "sk-test",
+      "easyideaMode": "personal",
+      "enabled": true,
+      "id": "easyidea",
+      "isSystem": true,
+      "name": "EasyIdea",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "anthropicBaseURL": "https://easyidea.pro/api/easyidea/v1",
+        "apiKey": "login-access-token",
+        "baseURL": "https://easyidea.pro/api/easyidea",
+        "endpoint": "",
+        "endpointType": "gemini",
+        "fetch": "[function]",
+        "geminiBaseURL": "https://easyidea.pro/api/easyidea/v1beta/models",
+        "headers": {
+          "Authorization": "Bearer login-access-token",
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "easyidea",
+    },
+    "created": [
+      {
+        "id": "easyidea-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "easyidea",
+  },
+  "personal/image-generation": {
+    "adapted": {
+      "anthropicApiHost": "https://easyidea.pro/api/easyidea/v1",
+      "apiHost": "https://easyidea.pro/api/easyidea",
+      "apiKey": "sk-test",
+      "easyideaMode": "personal",
+      "enabled": true,
+      "id": "easyidea",
+      "isSystem": true,
+      "name": "EasyIdea",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "anthropicBaseURL": "https://easyidea.pro/api/easyidea/v1",
+        "apiKey": "login-access-token",
+        "baseURL": "https://easyidea.pro/api/easyidea",
+        "endpoint": "",
+        "endpointType": "image-generation",
+        "fetch": "[function]",
+        "geminiBaseURL": "https://easyidea.pro/api/easyidea/v1beta/models",
+        "headers": {
+          "Authorization": "Bearer login-access-token",
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "easyidea",
+    },
+    "created": [
+      {
+        "id": "easyidea-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "easyidea",
+  },
+  "personal/logged-out": {
+    "adapted": {
+      "anthropicApiHost": "https://easyidea.pro/api/easyidea/v1",
+      "apiHost": "https://easyidea.pro/api/easyidea",
+      "apiKey": "sk-test",
+      "easyideaMode": "personal",
+      "enabled": true,
+      "id": "easyidea",
+      "isSystem": true,
+      "name": "EasyIdea",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "anthropicBaseURL": "https://easyidea.pro/api/easyidea/v1",
+        "baseURL": "https://easyidea.pro/api/easyidea",
+        "endpoint": "",
+        "fetch": "[function]",
+        "geminiBaseURL": "https://easyidea.pro/api/easyidea/v1beta/models",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "easyidea",
+    },
+    "created": [
+      {
+        "id": "easyidea-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "easyidea",
+  },
+  "personal/none": {
+    "adapted": {
+      "anthropicApiHost": "https://easyidea.pro/api/easyidea/v1",
+      "apiHost": "https://easyidea.pro/api/easyidea",
+      "apiKey": "sk-test",
+      "easyideaMode": "personal",
+      "enabled": true,
+      "id": "easyidea",
+      "isSystem": true,
+      "name": "EasyIdea",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "anthropicBaseURL": "https://easyidea.pro/api/easyidea/v1",
+        "apiKey": "login-access-token",
+        "baseURL": "https://easyidea.pro/api/easyidea",
+        "endpoint": "",
+        "fetch": "[function]",
+        "geminiBaseURL": "https://easyidea.pro/api/easyidea/v1beta/models",
+        "headers": {
+          "Authorization": "Bearer login-access-token",
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "easyidea",
+    },
+    "created": [
+      {
+        "id": "easyidea-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "easyidea",
+  },
+  "personal/openai": {
+    "adapted": {
+      "anthropicApiHost": "https://easyidea.pro/api/easyidea/v1",
+      "apiHost": "https://easyidea.pro/api/easyidea",
+      "apiKey": "sk-test",
+      "easyideaMode": "personal",
+      "enabled": true,
+      "id": "easyidea",
+      "isSystem": true,
+      "name": "EasyIdea",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "anthropicBaseURL": "https://easyidea.pro/api/easyidea/v1",
+        "apiKey": "login-access-token",
+        "baseURL": "https://easyidea.pro/api/easyidea",
+        "endpoint": "",
+        "endpointType": "openai",
+        "fetch": "[function]",
+        "geminiBaseURL": "https://easyidea.pro/api/easyidea/v1beta/models",
+        "headers": {
+          "Authorization": "Bearer login-access-token",
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "easyidea",
+    },
+    "created": [
+      {
+        "id": "easyidea-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "easyidea",
+  },
+  "personal/openai-response": {
+    "adapted": {
+      "anthropicApiHost": "https://easyidea.pro/api/easyidea/v1",
+      "apiHost": "https://easyidea.pro/api/easyidea",
+      "apiKey": "sk-test",
+      "easyideaMode": "personal",
+      "enabled": true,
+      "id": "easyidea",
+      "isSystem": true,
+      "name": "EasyIdea",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "anthropicBaseURL": "https://easyidea.pro/api/easyidea/v1",
+        "apiKey": "login-access-token",
+        "baseURL": "https://easyidea.pro/api/easyidea",
+        "endpoint": "",
+        "endpointType": "openai-response",
+        "fetch": "[function]",
+        "geminiBaseURL": "https://easyidea.pro/api/easyidea/v1beta/models",
+        "headers": {
+          "Authorization": "Bearer login-access-token",
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "easyidea",
+    },
+    "created": [
+      {
+        "id": "easyidea-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "easyidea",
+  },
+  "unmanaged/anthropic": {
+    "adapted": {
+      "apiHost": "https://self.test/api/easyidea",
+      "apiKey": "sk-custom",
+      "id": "easyidea",
+      "isSystem": false,
+      "name": "EasyIdea",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "anthropicBaseURL": "https://easyidea.pro/api/easyidea/v1",
+        "apiKey": "sk-custom",
+        "baseURL": "https://self.test/api/easyidea",
+        "endpoint": "",
+        "endpointType": "anthropic",
+        "fetch": "[function]",
+        "geminiBaseURL": "https://easyidea.pro/api/easyidea/v1beta/models",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "easyidea",
+    },
+    "created": [
+      {
+        "id": "easyidea-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "easyidea",
+  },
+  "unmanaged/gemini": {
+    "adapted": {
+      "apiHost": "https://self.test/api/easyidea",
+      "apiKey": "sk-custom",
+      "id": "easyidea",
+      "isSystem": false,
+      "name": "EasyIdea",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "anthropicBaseURL": "https://easyidea.pro/api/easyidea/v1",
+        "apiKey": "sk-custom",
+        "baseURL": "https://self.test/api/easyidea",
+        "endpoint": "",
+        "endpointType": "gemini",
+        "fetch": "[function]",
+        "geminiBaseURL": "https://easyidea.pro/api/easyidea/v1beta/models",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "easyidea",
+    },
+    "created": [
+      {
+        "id": "easyidea-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "easyidea",
+  },
+  "unmanaged/image-generation": {
+    "adapted": {
+      "apiHost": "https://self.test/api/easyidea",
+      "apiKey": "sk-custom",
+      "id": "easyidea",
+      "isSystem": false,
+      "name": "EasyIdea",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "anthropicBaseURL": "https://easyidea.pro/api/easyidea/v1",
+        "apiKey": "sk-custom",
+        "baseURL": "https://self.test/api/easyidea",
+        "endpoint": "",
+        "endpointType": "image-generation",
+        "fetch": "[function]",
+        "geminiBaseURL": "https://easyidea.pro/api/easyidea/v1beta/models",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "easyidea",
+    },
+    "created": [
+      {
+        "id": "easyidea-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "easyidea",
+  },
+  "unmanaged/none": {
+    "adapted": {
+      "apiHost": "https://self.test/api/easyidea",
+      "apiKey": "sk-custom",
+      "id": "easyidea",
+      "isSystem": false,
+      "name": "EasyIdea",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "anthropicBaseURL": "https://easyidea.pro/api/easyidea/v1",
+        "apiKey": "sk-custom",
+        "baseURL": "https://self.test/api/easyidea",
+        "endpoint": "",
+        "fetch": "[function]",
+        "geminiBaseURL": "https://easyidea.pro/api/easyidea/v1beta/models",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "easyidea",
+    },
+    "created": [
+      {
+        "id": "easyidea-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "easyidea",
+  },
+  "unmanaged/openai": {
+    "adapted": {
+      "apiHost": "https://self.test/api/easyidea",
+      "apiKey": "sk-custom",
+      "id": "easyidea",
+      "isSystem": false,
+      "name": "EasyIdea",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "anthropicBaseURL": "https://easyidea.pro/api/easyidea/v1",
+        "apiKey": "sk-custom",
+        "baseURL": "https://self.test/api/easyidea",
+        "endpoint": "",
+        "endpointType": "openai",
+        "fetch": "[function]",
+        "geminiBaseURL": "https://easyidea.pro/api/easyidea/v1beta/models",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "easyidea",
+    },
+    "created": [
+      {
+        "id": "easyidea-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "easyidea",
+  },
+  "unmanaged/openai-response": {
+    "adapted": {
+      "apiHost": "https://self.test/api/easyidea",
+      "apiKey": "sk-custom",
+      "id": "easyidea",
+      "isSystem": false,
+      "name": "EasyIdea",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "anthropicBaseURL": "https://easyidea.pro/api/easyidea/v1",
+        "apiKey": "sk-custom",
+        "baseURL": "https://self.test/api/easyidea",
+        "endpoint": "",
+        "endpointType": "openai-response",
+        "fetch": "[function]",
+        "geminiBaseURL": "https://easyidea.pro/api/easyidea/v1beta/models",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "easyidea",
+    },
+    "created": [
+      {
+        "id": "easyidea-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "easyidea",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > Vertex AI, configured and not 1`] = `
+{
+  "configured/claude-sonnet-4-5@20250929": {
+    "adapted": {
+      "apiHost": "https://us-east5-aiplatform.googleapis.com/v1/projects/vx-project/locations/us-east5",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "google-vertex-anthropic",
+      "isSystem": true,
+      "isVertex": true,
+      "name": "VertexAI",
+      "type": "vertexai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://us-east5-aiplatform.googleapis.com/v1/projects/vx-project/locations/us-east5/publishers/anthropic/models",
+        "endpoint": "",
+        "fetch": "[function]",
+        "googleCredentials": {
+          "clientEmail": "robot@vx-project.iam.test",
+          "privateKey": "-----BEGIN PRIVATE KEY-----
+QUJDREVGR0hJ
+-----END PRIVATE KEY-----",
+        },
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "location": "us-east5",
+        "project": "vx-project",
+      },
+      "providerId": "google-vertex-anthropic",
+    },
+    "created": [
+      {
+        "id": "google-vertex-anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "google-vertex-anthropic",
+  },
+  "configured/gemini-2.5-pro | configured/imagen-4.0-generate-001": {
+    "adapted": {
+      "apiHost": "https://us-east5-aiplatform.googleapis.com/v1/projects/vx-project/locations/us-east5",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "vertexai",
+      "isSystem": true,
+      "isVertex": true,
+      "name": "VertexAI",
+      "type": "vertexai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://us-east5-aiplatform.googleapis.com/v1/projects/vx-project/locations/us-east5/publishers/google",
+        "endpoint": "",
+        "fetch": "[function]",
+        "googleCredentials": {
+          "clientEmail": "robot@vx-project.iam.test",
+          "privateKey": "-----BEGIN PRIVATE KEY-----
+QUJDREVGR0hJ
+-----END PRIVATE KEY-----",
+        },
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "location": "us-east5",
+        "project": "vx-project",
+      },
+      "providerId": "google-vertex",
+    },
+    "created": [
+      {
+        "id": "google-vertex",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "google-vertex",
+  },
+  "unconfigured/gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://us-east5-aiplatform.googleapis.com/v1/projects/vx-project/locations/us-east5",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "vertexai",
+      "isSystem": true,
+      "isVertex": true,
+      "name": "VertexAI",
+      "type": "vertexai",
+    },
+    "error": "VertexAI is not configured. Please configure project, location and service account credentials.",
+    "modernSdk": false,
+    "sdkId": "google-vertex",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > adapting without a model only formats the host 1`] = `
+[
+  [
+    "nvidia",
+    "https://integrate.api.nvidia.com/v1",
+    null,
+  ],
+  [
+    "groq",
+    "https://api.groq.com/openai/v1",
+    null,
+  ],
+  [
+    "gemini",
+    "https://generativelanguage.googleapis.com/v1beta",
+    null,
+  ],
+  [
+    "github",
+    "https://models.github.ai/inference",
+    null,
+  ],
+  [
+    "cerebras",
+    "https://api.cerebras.ai/v1",
+    null,
+  ],
+  [
+    "silicon",
+    "https://api.siliconflow.cn/v1",
+    "https://api.siliconflow.cn/v1",
+  ],
+  [
+    "openrouter",
+    "https://openrouter.ai/api/v1",
+    null,
+  ],
+  [
+    "fireworks",
+    "https://api.fireworks.ai/inference/v1",
+    null,
+  ],
+  [
+    "together",
+    "https://api.together.xyz/v1",
+    null,
+  ],
+  [
+    "hyperbolic",
+    "https://api.hyperbolic.xyz/v1",
+    null,
+  ],
+  [
+    "deepseek",
+    "https://api.deepseek.com/v1",
+    "https://api.deepseek.com/anthropic/v1",
+  ],
+  [
+    "zhipu",
+    "https://open.bigmodel.cn/api/paas/v4",
+    "https://open.bigmodel.cn/api/anthropic/v1",
+  ],
+  [
+    "dashscope",
+    "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "https://dashscope.aliyuncs.com/apps/anthropic/v1",
+  ],
+  [
+    "doubao",
+    "https://ark.cn-beijing.volces.com/api/v3",
+    null,
+  ],
+  [
+    "moonshot",
+    "https://api.moonshot.cn/v1",
+    "https://api.moonshot.cn/anthropic/v1",
+  ],
+  [
+    "baichuan",
+    "https://api.baichuan-ai.com/v1",
+    null,
+  ],
+  [
+    "stepfun",
+    "https://api.stepfun.com/v1",
+    null,
+  ],
+  [
+    "minimax",
+    "https://api.minimaxi.com/v1",
+    "https://api.minimaxi.com/anthropic/v1",
+  ],
+  [
+    "yi",
+    "https://api.lingyiwanwu.com/v1",
+    null,
+  ],
+  [
+    "hunyuan",
+    "https://api.hunyuan.cloud.tencent.com/v1",
+    null,
+  ],
+  [
+    "infini",
+    "https://cloud.infini-ai.com/maas/v1",
+    null,
+  ],
+  [
+    "modelscope",
+    "https://api-inference.modelscope.cn/v1",
+    "https://api-inference.modelscope.cn/v1",
+  ],
+  [
+    "xirang",
+    "https://wishub-x1.ctyun.cn/v1",
+    null,
+  ],
+  [
+    "baidu-cloud",
+    "https://qianfan.baidubce.com/v2",
+    null,
+  ],
+  [
+    "tencent-cloud-ti",
+    "https://api.lkeap.cloud.tencent.com/v1",
+    null,
+  ],
+  [
+    "qiniu",
+    "https://api.qnaigc.com/v1",
+    "https://api.qnaigc.com/v1",
+  ],
+  [
+    "mimo",
+    "https://api.xiaomimimo.com/v1",
+    "https://api.xiaomimimo.com/anthropic/v1",
+  ],
+  [
+    "easyidea",
+    "https://easyidea.pro/api/easyidea",
+    "https://easyidea.pro/api/easyidea/v1",
+  ],
+  [
+    "easyidea-enterprise",
+    "https://easyidea.pro/api/enterprise",
+    "https://easyidea.pro/api/enterprise/v1",
+  ],
+  [
+    "aihubmix",
+    "https://aihubmix.com/v1",
+    "https://aihubmix.com/v1",
+  ],
+  [
+    "ovms",
+    "http://localhost:8000/v3",
+    null,
+  ],
+  [
+    "ocoolai",
+    "https://api.ocoolai.com/v1",
+    null,
+  ],
+  [
+    "alayanew",
+    "https://deepseek.alayanew.com/v1",
+    null,
+  ],
+  [
+    "dmxapi",
+    "https://www.dmxapi.cn/v1",
+    "https://www.dmxapi.cn/v1",
+  ],
+  [
+    "aionly",
+    "https://api.aiionly.com/v1",
+    null,
+  ],
+  [
+    "burncloud",
+    "https://ai.burncloud.com/v1",
+    null,
+  ],
+  [
+    "tokenflux",
+    "https://api.tokenflux.ai/openai/v1",
+    "https://api.tokenflux.ai/anthropic/v1",
+  ],
+  [
+    "302ai",
+    "https://api.302.ai/v1",
+    "https://api.302.ai/v1",
+  ],
+  [
+    "cephalon",
+    "https://cephalon.cloud/user-center/v1/model",
+    null,
+  ],
+  [
+    "lanyun",
+    "https://maas-api.lanyun.net/v1",
+    null,
+  ],
+  [
+    "ph8",
+    "https://ph8.co/v1",
+    null,
+  ],
+  [
+    "sophnet",
+    "https://www.sophnet.com/api/open-apis/v1",
+    null,
+  ],
+  [
+    "ppio",
+    "https://api.ppinfra.com/v3/openai",
+    null,
+  ],
+  [
+    "ollama",
+    "http://localhost:11434/api",
+    null,
+  ],
+  [
+    "new-api",
+    "http://localhost:3000/v1",
+    "http://localhost:3000/v1",
+  ],
+  [
+    "lmstudio",
+    "http://localhost:1234/v1",
+    null,
+  ],
+  [
+    "anthropic",
+    "https://api.anthropic.com/v1",
+    "https://api.anthropic.com/v1",
+  ],
+  [
+    "openai",
+    "https://api.openai.com/v1",
+    null,
+  ],
+  [
+    "azure-openai",
+    "/openai",
+    null,
+  ],
+  [
+    "vertexai",
+    "https://us-east5-aiplatform.googleapis.com/v1/projects/vx-project/locations/us-east5",
+    null,
+  ],
+  [
+    "copilot",
+    "https://api.githubcopilot.com",
+    null,
+  ],
+  [
+    "grok",
+    "https://api.x.ai/v1",
+    null,
+  ],
+  [
+    "mistral",
+    "https://api.mistral.ai/v1",
+    null,
+  ],
+  [
+    "jina",
+    "https://api.jina.ai/v1",
+    null,
+  ],
+  [
+    "perplexity",
+    "https://api.perplexity.ai",
+    null,
+  ],
+  [
+    "gpustack",
+    "",
+    null,
+  ],
+  [
+    "voyageai",
+    "https://api.voyageai.com/v1",
+    null,
+  ],
+  [
+    "aws-bedrock",
+    "",
+    null,
+  ],
+  [
+    "poe",
+    "https://api.poe.com/v1",
+    null,
+  ],
+  [
+    "longcat",
+    "https://api.longcat.chat/openai/v1",
+    "https://api.longcat.chat/anthropic/v1",
+  ],
+  [
+    "huggingface",
+    "https://router.huggingface.co/v1",
+    null,
+  ],
+  [
+    "gateway",
+    "https://ai-gateway.vercel.sh/v1/ai",
+    null,
+  ],
+]
+`;
+
+exports[`provider setup (recorded) > aihubmix routes by model family 1`] = `
+{
+  "gemini-2.5-flash-nothink | gemini-2.5-pro-search | gemini-embedding-001 | deepseek-chat": {
+    "adapted": {
+      "anthropicApiHost": "https://aihubmix.com/v1",
+      "apiHost": "https://aihubmix.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "aihubmix",
+      "isSystem": true,
+      "name": "AiHubMix",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://aihubmix.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "aihubmix",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "aihubmix",
+  },
+  "gpt-4.1": {
+    "adapted": {
+      "anthropicApiHost": "https://aihubmix.com/v1",
+      "apiHost": "https://aihubmix.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "aihubmix",
+      "isSystem": true,
+      "name": "AiHubMix",
+      "type": "openai-response",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://aihubmix.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Api-Key": "sk-test",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "responses",
+      },
+      "providerId": "openai",
+    },
+    "created": [
+      {
+        "id": "openai",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "openai",
+  },
+  "imagen-4": {
+    "adapted": {
+      "anthropicApiHost": "https://aihubmix.com/v1",
+      "apiHost": "https://aihubmix.com/gemini/v1beta",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "aihubmix",
+      "isSystem": true,
+      "name": "AiHubMix",
+      "type": "gemini",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://aihubmix.com/gemini/v1beta",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "google",
+    },
+    "created": [
+      {
+        "id": "google",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "google",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > custom Anthropic, Gemini, Ollama, New API and gateway providers 1`] = `
+{
+  "anthropic/none": {
+    "adapted": {
+      "anthropicApiHost": "https://claude.test/v1",
+      "apiHost": "https://claude.test/v1",
+      "apiKey": "sk-custom",
+      "id": "my-claude",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "anthropic",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://claude.test/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "anthropic",
+    },
+    "created": [
+      {
+        "id": "anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "anthropic",
+  },
+  "anthropicHost/none": {
+    "adapted": {
+      "anthropicApiHost": "https://claude-alt.test/v1",
+      "apiHost": "https://claude-alt.test/v1",
+      "apiKey": "sk-custom",
+      "id": "my-claude2",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "anthropic",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://claude-alt.test/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "anthropic",
+    },
+    "created": [
+      {
+        "id": "anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "anthropic",
+  },
+  "gateway/none": {
+    "adapted": {
+      "apiHost": "https://ai-gateway.test/v1/ai",
+      "apiKey": "sk-custom",
+      "id": "my-gateway",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "gateway",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://ai-gateway.test/v1/ai",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "gateway",
+    },
+    "created": [
+      {
+        "id": "gateway",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "gateway",
+  },
+  "gemini/none": {
+    "adapted": {
+      "apiHost": "https://gem.test/v1beta",
+      "apiKey": "sk-custom",
+      "id": "my-gemini",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "gemini",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://gem.test/v1beta",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "google",
+    },
+    "created": [
+      {
+        "id": "google",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "google",
+  },
+  "geminiSharp/none": {
+    "adapted": {
+      "apiHost": "https://gem.test/v1beta",
+      "apiKey": "sk-custom",
+      "id": "my-gemini2",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "gemini",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://gem.test/v1beta",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "google",
+    },
+    "created": [
+      {
+        "id": "google",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "google",
+  },
+  "newApi/anthropic": {
+    "adapted": {
+      "anthropicApiHost": "https://newapi.test/v1",
+      "apiHost": "https://newapi.test/v1",
+      "apiKey": "sk-custom",
+      "id": "my-newapi",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "anthropic",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://newapi.test/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "anthropic",
+    },
+    "created": [
+      {
+        "id": "anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "anthropic",
+  },
+  "newApi/gemini": {
+    "adapted": {
+      "apiHost": "https://newapi.test/v1beta",
+      "apiKey": "sk-custom",
+      "id": "my-newapi",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "gemini",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://newapi.test/v1beta",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "google",
+    },
+    "created": [
+      {
+        "id": "google",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "google",
+  },
+  "newApi/none": {
+    "adapted": {
+      "apiHost": "https://newapi.test/v1",
+      "apiKey": "sk-custom",
+      "id": "my-newapi",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "new-api",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://newapi.test/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "my-newapi",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "my-newapi",
+  },
+  "newApi/openai | newApi/image-generation": {
+    "adapted": {
+      "apiHost": "https://newapi.test/v1",
+      "apiKey": "sk-custom",
+      "id": "my-newapi",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://newapi.test/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "my-newapi",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "my-newapi",
+  },
+  "newApi/openai-response": {
+    "adapted": {
+      "apiHost": "https://newapi.test/v1",
+      "apiKey": "sk-custom",
+      "id": "my-newapi",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "openai-response",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://newapi.test/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Api-Key": "sk-custom",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "responses",
+      },
+      "providerId": "openai",
+    },
+    "created": [
+      {
+        "id": "openai",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "openai",
+  },
+  "ollama/none": {
+    "adapted": {
+      "apiHost": "http://localhost:11434/api",
+      "apiKey": "",
+      "id": "my-ollama",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "ollama",
+    },
+    "config": {
+      "options": {
+        "apiKey": "",
+        "baseURL": "http://localhost:11434/api",
+        "headers": {},
+      },
+      "providerId": "ollama",
+    },
+    "created": [
+      {
+        "id": "ollama",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "ollama",
+  },
+  "ollamaKey/none": {
+    "adapted": {
+      "apiHost": "http://localhost:11434/api",
+      "apiKey": "ok",
+      "id": "my-ollama2",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "ollama",
+    },
+    "config": {
+      "options": {
+        "apiKey": "ok",
+        "baseURL": "http://localhost:11434/api",
+        "headers": {
+          "Authorization": "Bearer ok",
+        },
+      },
+      "providerId": "ollama",
+    },
+    "created": [
+      {
+        "id": "ollama",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "ollama",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > custom OpenAI-compatible providers 1`] = `
+{
+  "headers/gpt-4o | headers/o3 | headers/gpt-4o-search-preview": {
+    "adapted": {
+      "apiHost": "https://custom.test/v1",
+      "apiKey": "sk-custom",
+      "extra_headers": {
+        "X-Api-Key": "own",
+        "X-Team": "blue",
+      },
+      "id": "custom",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://custom.test/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Api-Key": "own",
+          "X-Team": "blue",
+          "X-Title": "EasyIdea",
+        },
+        "name": "custom",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "custom",
+  },
+  "imageEndpoint/gpt-4o | imageEndpoint/o3 | imageEndpoint/gpt-4o-search-preview": {
+    "adapted": {
+      "apiHost": "https://custom.test/v1/images/generations",
+      "apiKey": "sk-custom",
+      "id": "custom",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://custom.test/v1/images/generations",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "custom",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "custom",
+  },
+  "includeUsage/off": {
+    "adapted": {
+      "apiHost": "https://custom.test/v1",
+      "apiKey": "sk-custom",
+      "id": "custom",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://custom.test/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "includeUsage": false,
+        "name": "custom",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "custom",
+  },
+  "includeUsage/on": {
+    "adapted": {
+      "apiHost": "https://custom.test/v1",
+      "apiKey": "sk-custom",
+      "id": "custom",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://custom.test/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "includeUsage": true,
+        "name": "custom",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "custom",
+  },
+  "noDeveloperRole/gpt-4o | noDeveloperRole/o3 | noDeveloperRole/gpt-4o-search-preview": {
+    "adapted": {
+      "apiHost": "https://custom.test/v1",
+      "apiKey": "sk-custom",
+      "apiOptions": {
+        "isNotSupportDeveloperRole": true,
+      },
+      "id": "custom",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://custom.test/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "custom",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "custom",
+  },
+  "noStreamOptions/gpt-4o | noStreamOptions/o3 | noStreamOptions/gpt-4o-search-preview": {
+    "adapted": {
+      "apiHost": "https://custom.test/v1",
+      "apiKey": "sk-custom",
+      "apiOptions": {
+        "isNotSupportStreamOptions": true,
+      },
+      "id": "custom",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://custom.test/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "custom",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "custom",
+  },
+  "officialHost/gpt-4o | officialHost/o3 | officialHost/gpt-4o-search-preview": {
+    "adapted": {
+      "apiHost": "https://api.openai.com/v1",
+      "apiKey": "sk-custom",
+      "id": "my-openai",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://api.openai.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "openai-chat",
+    },
+    "created": [
+      {
+        "id": "openai-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "openai-chat",
+  },
+  "plain/gpt-4o | plain/o3 | plain/gpt-4o-search-preview | trailingSlash/gpt-4o | trailingSlash/o3 | trailingSlash/gpt-4o-search-preview": {
+    "adapted": {
+      "apiHost": "https://custom.test/v1",
+      "apiKey": "sk-custom",
+      "id": "custom",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://custom.test/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "custom",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "custom",
+  },
+  "responses/gpt-4o | responses/o3": {
+    "adapted": {
+      "apiHost": "https://custom.test/v1",
+      "apiKey": "sk-custom",
+      "id": "custom-resp",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "openai-response",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://custom.test/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Api-Key": "sk-custom",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "responses",
+      },
+      "providerId": "openai",
+    },
+    "created": [
+      {
+        "id": "openai",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "openai",
+  },
+  "responses/gpt-4o-search-preview": {
+    "adapted": {
+      "apiHost": "https://custom.test/v1",
+      "apiKey": "sk-custom",
+      "id": "custom-resp",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "openai-response",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://custom.test/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Api-Key": "sk-custom",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "openai",
+    },
+    "created": [
+      {
+        "id": "openai-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "openai",
+  },
+  "sharp/gpt-4o | sharp/o3 | sharp/gpt-4o-search-preview": {
+    "adapted": {
+      "apiHost": "https://custom.test/api/chat/completions",
+      "apiKey": "sk-custom",
+      "id": "custom",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://custom.test/api/chat/completions",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "custom",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "custom",
+  },
+  "versioned/gpt-4o | versioned/o3 | versioned/gpt-4o-search-preview": {
+    "adapted": {
+      "apiHost": "https://custom.test/v2",
+      "apiKey": "sk-custom",
+      "id": "custom",
+      "isSystem": false,
+      "name": "Custom",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-custom",
+        "baseURL": "https://custom.test/v2",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "custom",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "custom",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider 302ai 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://api.302.ai/v1",
+      "apiHost": "https://api.302.ai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "302ai",
+      "isSystem": true,
+      "name": "302.AI",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.302.ai/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "302ai",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "302ai",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://api.302.ai/v1",
+      "apiHost": "https://api.302.ai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "302ai",
+      "isSystem": true,
+      "name": "302.AI",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.302.ai/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "302ai",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "302ai",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider aihubmix 1`] = `
+{
+  "claude-sonnet-4-5": {
+    "adapted": {
+      "anthropicApiHost": "https://aihubmix.com/v1",
+      "apiHost": "https://aihubmix.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "aihubmix",
+      "isSystem": true,
+      "name": "AiHubMix",
+      "type": "anthropic",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://aihubmix.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "anthropic",
+    },
+    "created": [
+      {
+        "id": "anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "anthropic",
+  },
+  "gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://aihubmix.com/v1",
+      "apiHost": "https://aihubmix.com/gemini/v1beta",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "aihubmix",
+      "isSystem": true,
+      "name": "AiHubMix",
+      "type": "gemini",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://aihubmix.com/gemini/v1beta",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "google",
+    },
+    "created": [
+      {
+        "id": "google",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "google",
+  },
+  "gpt-4o": {
+    "adapted": {
+      "anthropicApiHost": "https://aihubmix.com/v1",
+      "apiHost": "https://aihubmix.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "aihubmix",
+      "isSystem": true,
+      "name": "AiHubMix",
+      "type": "openai-response",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://aihubmix.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Api-Key": "sk-test",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "responses",
+      },
+      "providerId": "openai",
+    },
+    "created": [
+      {
+        "id": "openai",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "openai",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://aihubmix.com/v1",
+      "apiHost": "https://aihubmix.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "aihubmix",
+      "isSystem": true,
+      "name": "AiHubMix",
+      "type": "openai-response",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://aihubmix.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Api-Key": "sk-test",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "responses",
+      },
+      "providerId": "openai",
+    },
+    "created": [
+      {
+        "id": "openai",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "openai",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider aionly 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.aiionly.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "aionly",
+      "isSystem": true,
+      "name": "AIOnly",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.aiionly.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "aionly",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "aionly",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.aiionly.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "aionly",
+      "isSystem": true,
+      "name": "AIOnly",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.aiionly.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "aionly",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "aionly",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider alayanew 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://deepseek.alayanew.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "alayanew",
+      "isSystem": true,
+      "name": "AlayaNew",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://deepseek.alayanew.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "alayanew",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "alayanew",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://deepseek.alayanew.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "alayanew",
+      "isSystem": true,
+      "name": "AlayaNew",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://deepseek.alayanew.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "alayanew",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "alayanew",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider anthropic 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://api.anthropic.com/v1",
+      "apiHost": "https://api.anthropic.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "anthropic",
+      "isSystem": true,
+      "name": "Claude",
+      "type": "anthropic",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.anthropic.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "anthropic",
+    },
+    "created": [
+      {
+        "id": "anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "anthropic",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://api.anthropic.com/v1",
+      "apiHost": "https://api.anthropic.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "anthropic",
+      "isSystem": true,
+      "name": "Claude",
+      "type": "anthropic",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.anthropic.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "anthropic",
+    },
+    "created": [
+      {
+        "id": "anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "anthropic",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider aws-bedrock 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "aws-bedrock",
+      "isSystem": true,
+      "name": "AWS Bedrock",
+      "type": "aws-bedrock",
+    },
+    "config": {
+      "options": {
+        "accessKeyId": "AKIDTEST",
+        "apiKey": "sk-test",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "region": "us-west-2",
+        "secretAccessKey": "secret-test",
+      },
+      "providerId": "bedrock",
+    },
+    "created": [
+      {
+        "id": "bedrock",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "bedrock",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "aws-bedrock",
+      "isSystem": true,
+      "name": "AWS Bedrock",
+      "type": "aws-bedrock",
+    },
+    "config": {
+      "options": {
+        "accessKeyId": "AKIDTEST",
+        "apiKey": "sk-test",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "region": "us-west-2",
+        "secretAccessKey": "secret-test",
+      },
+      "providerId": "bedrock",
+    },
+    "created": [
+      {
+        "id": "bedrock",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "bedrock",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider azure-openai 1`] = `
+{
+  "claude-sonnet-4-5": {
+    "adapted": {
+      "anthropicApiHost": "anthropic/v1",
+      "apiHost": "anthropic/v1",
+      "apiKey": "sk-test",
+      "apiVersion": "",
+      "enabled": false,
+      "id": "azure-anthropic",
+      "isSystem": true,
+      "name": "Azure OpenAI",
+      "type": "anthropic",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "anthropic/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "azure-anthropic",
+    },
+    "created": [
+      {
+        "id": "azure-anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "azure-anthropic",
+  },
+  "gpt-4o | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "/openai",
+      "apiKey": "sk-test",
+      "apiVersion": "",
+      "enabled": false,
+      "id": "azure-openai",
+      "isSystem": true,
+      "name": "Azure OpenAI",
+      "type": "azure-openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "apiVersion": "",
+        "baseURL": "/openai",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "azure",
+    },
+    "created": [
+      {
+        "id": "azure",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "azure",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "/openai",
+      "apiKey": "sk-test",
+      "apiVersion": "",
+      "enabled": false,
+      "id": "azure-openai",
+      "isSystem": true,
+      "name": "Azure OpenAI",
+      "type": "azure-openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "apiVersion": "",
+        "baseURL": "/openai",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "azure",
+    },
+    "created": [
+      {
+        "id": "azure",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "azure",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider baichuan 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.baichuan-ai.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "baichuan",
+      "isSystem": true,
+      "name": "BAICHUAN AI",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.baichuan-ai.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "baichuan",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "baichuan",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.baichuan-ai.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "baichuan",
+      "isSystem": true,
+      "name": "BAICHUAN AI",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.baichuan-ai.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "baichuan",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "baichuan",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider baidu-cloud 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://qianfan.baidubce.com/v2",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "baidu-cloud",
+      "isSystem": true,
+      "name": "Baidu Cloud",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://qianfan.baidubce.com/v2",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "baidu-cloud",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "baidu-cloud",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://qianfan.baidubce.com/v2",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "baidu-cloud",
+      "isSystem": true,
+      "name": "Baidu Cloud",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://qianfan.baidubce.com/v2",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "baidu-cloud",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "baidu-cloud",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider burncloud 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://ai.burncloud.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "burncloud",
+      "isSystem": true,
+      "name": "BurnCloud",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://ai.burncloud.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "burncloud",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "burncloud",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://ai.burncloud.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "burncloud",
+      "isSystem": true,
+      "name": "BurnCloud",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://ai.burncloud.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "burncloud",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "burncloud",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider cephalon 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://cephalon.cloud/user-center/v1/model",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "cephalon",
+      "isSystem": true,
+      "name": "Cephalon",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://cephalon.cloud/user-center/v1/model",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "cephalon",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "cephalon",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://cephalon.cloud/user-center/v1/model",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "cephalon",
+      "isSystem": true,
+      "name": "Cephalon",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://cephalon.cloud/user-center/v1/model",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "cephalon",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "cephalon",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider cerebras 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.cerebras.ai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "cerebras",
+      "isSystem": true,
+      "name": "Cerebras AI",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.cerebras.ai/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "cerebras",
+    },
+    "created": [
+      {
+        "id": "cerebras",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "cerebras",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.cerebras.ai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "cerebras",
+      "isSystem": true,
+      "name": "Cerebras AI",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.cerebras.ai/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "cerebras",
+    },
+    "created": [
+      {
+        "id": "cerebras",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "cerebras",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider copilot 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro | o3": {
+    "adapted": {
+      "apiHost": "https://api.githubcopilot.com",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "copilot",
+      "isAuthed": false,
+      "isSystem": true,
+      "name": "Github Copilot",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.githubcopilot.com",
+        "headers": {
+          "Copilot-Integration-Id": "vscode-chat",
+          "Editor-Plugin-Version": "copilot-chat/0.26.7",
+          "Editor-Version": "vscode/1.104.1",
+          "User-Agent": "GitHubCopilotChat/0.26.7",
+          "X-Stored-Copilot": "kept",
+          "copilot-vision-request": "true",
+          "editor-plugin-version": "copilot-chat/0.26.7",
+          "editor-version": "vscode/1.104.1",
+        },
+        "name": "copilot",
+      },
+      "providerId": "github-copilot-openai-compatible",
+    },
+    "created": [
+      {
+        "id": "github-copilot-openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": {
+      "options": {
+        "apiKey": "copilot-session-token",
+        "baseURL": "https://api.githubcopilot.com",
+        "headers": {
+          "Copilot-Integration-Id": "vscode-chat",
+          "Editor-Plugin-Version": "copilot-chat/0.26.7",
+          "Editor-Version": "vscode/1.104.1",
+          "User-Agent": "GitHubCopilotChat/0.26.7",
+          "X-Stored-Copilot": "kept",
+          "copilot-vision-request": "true",
+          "editor-plugin-version": "copilot-chat/0.26.7",
+          "editor-version": "vscode/1.104.1",
+        },
+        "name": "copilot",
+      },
+      "providerId": "github-copilot-openai-compatible",
+    },
+    "sdkId": "github-copilot-openai-compatible",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider dashscope 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://dashscope.aliyuncs.com/apps/anthropic/v1",
+      "apiHost": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "dashscope",
+      "isSystem": true,
+      "name": "Bailian",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "dashscope",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "dashscope",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://dashscope.aliyuncs.com/apps/anthropic/v1",
+      "apiHost": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "dashscope",
+      "isSystem": true,
+      "name": "Bailian",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "dashscope",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "dashscope",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider deepseek 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://api.deepseek.com/anthropic/v1",
+      "apiHost": "https://api.deepseek.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "deepseek",
+      "isSystem": true,
+      "name": "deepseek",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.deepseek.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "deepseek",
+    },
+    "created": [
+      {
+        "id": "deepseek",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "deepseek",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://api.deepseek.com/anthropic/v1",
+      "apiHost": "https://api.deepseek.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "deepseek",
+      "isSystem": true,
+      "name": "deepseek",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.deepseek.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "deepseek",
+    },
+    "created": [
+      {
+        "id": "deepseek",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "deepseek",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider dmxapi 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://www.dmxapi.cn/v1",
+      "apiHost": "https://www.dmxapi.cn/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "dmxapi",
+      "isSystem": true,
+      "name": "DMXAPI",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://www.dmxapi.cn/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "dmxapi",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "dmxapi",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://www.dmxapi.cn/v1",
+      "apiHost": "https://www.dmxapi.cn/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "dmxapi",
+      "isSystem": true,
+      "name": "DMXAPI",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://www.dmxapi.cn/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "dmxapi",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "dmxapi",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider doubao 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://ark.cn-beijing.volces.com/api/v3",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "doubao",
+      "isSystem": true,
+      "name": "doubao",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://ark.cn-beijing.volces.com/api/v3",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "doubao",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "doubao",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://ark.cn-beijing.volces.com/api/v3",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "doubao",
+      "isSystem": true,
+      "name": "doubao",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://ark.cn-beijing.volces.com/api/v3",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "doubao",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "doubao",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider easyidea 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://easyidea.pro/api/easyidea/v1",
+      "apiHost": "https://easyidea.pro/api/easyidea",
+      "apiKey": "sk-test",
+      "easyideaMode": "personal",
+      "enabled": true,
+      "id": "easyidea",
+      "isSystem": true,
+      "name": "EasyIdea",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "anthropicBaseURL": "https://easyidea.pro/api/easyidea/v1",
+        "apiKey": "login-access-token",
+        "baseURL": "https://easyidea.pro/api/easyidea",
+        "endpoint": "",
+        "fetch": "[function]",
+        "geminiBaseURL": "https://easyidea.pro/api/easyidea/v1beta/models",
+        "headers": {
+          "Authorization": "Bearer login-access-token",
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "easyidea",
+    },
+    "created": [
+      {
+        "id": "easyidea-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "easyidea",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://easyidea.pro/api/easyidea/v1",
+      "apiHost": "https://easyidea.pro/api/easyidea",
+      "apiKey": "sk-test",
+      "easyideaMode": "personal",
+      "enabled": true,
+      "id": "easyidea",
+      "isSystem": true,
+      "name": "EasyIdea",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "anthropicBaseURL": "https://easyidea.pro/api/easyidea/v1",
+        "apiKey": "login-access-token",
+        "baseURL": "https://easyidea.pro/api/easyidea",
+        "endpoint": "",
+        "geminiBaseURL": "https://easyidea.pro/api/easyidea/v1beta/models",
+        "headers": {
+          "Authorization": "Bearer login-access-token",
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "chat",
+      },
+      "providerId": "easyidea",
+    },
+    "created": [
+      {
+        "id": "easyidea-chat",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "easyidea",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider easyidea-enterprise 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://easyidea.pro/api/enterprise/v1",
+      "apiHost": "https://easyidea.pro/api/enterprise",
+      "apiKey": "sk-test",
+      "easyideaMode": "enterprise",
+      "enabled": false,
+      "id": "easyidea-enterprise",
+      "isSystem": true,
+      "name": "EasyIdea Enterprise",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "login-access-token",
+        "baseURL": "https://easyidea.pro/api/enterprise",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "Authorization": "Bearer login-access-token",
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "easyidea-enterprise",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "easyidea-enterprise",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://easyidea.pro/api/enterprise/v1",
+      "apiHost": "https://easyidea.pro/api/enterprise",
+      "apiKey": "sk-test",
+      "easyideaMode": "enterprise",
+      "enabled": false,
+      "id": "easyidea-enterprise",
+      "isSystem": true,
+      "name": "EasyIdea Enterprise",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "login-access-token",
+        "baseURL": "https://easyidea.pro/api/enterprise",
+        "endpoint": "",
+        "headers": {
+          "Authorization": "Bearer login-access-token",
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "easyidea-enterprise",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "easyidea-enterprise",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider fireworks 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "fireworks",
+      "isSystem": true,
+      "name": "Fireworks",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.fireworks.ai/inference/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "fireworks",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "fireworks",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "fireworks",
+      "isSystem": true,
+      "name": "Fireworks",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.fireworks.ai/inference/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "fireworks",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "fireworks",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider gateway 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://ai-gateway.vercel.sh/v1/ai",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "gateway",
+      "isSystem": true,
+      "name": "Vercel AI Gateway",
+      "type": "gateway",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://ai-gateway.vercel.sh/v1/ai",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "gateway",
+    },
+    "created": [
+      {
+        "id": "gateway",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "gateway",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://ai-gateway.vercel.sh/v1/ai",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "gateway",
+      "isSystem": true,
+      "name": "Vercel AI Gateway",
+      "type": "gateway",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://ai-gateway.vercel.sh/v1/ai",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "gateway",
+    },
+    "created": [
+      {
+        "id": "gateway",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "gateway",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider gemini 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://generativelanguage.googleapis.com/v1beta",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "gemini",
+      "isSystem": true,
+      "isVertex": false,
+      "name": "Gemini",
+      "type": "gemini",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://generativelanguage.googleapis.com/v1beta",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "google",
+    },
+    "created": [
+      {
+        "id": "google",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "google",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://generativelanguage.googleapis.com/v1beta",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "gemini",
+      "isSystem": true,
+      "isVertex": false,
+      "name": "Gemini",
+      "type": "gemini",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://generativelanguage.googleapis.com/v1beta",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "google",
+    },
+    "created": [
+      {
+        "id": "google",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "google",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider github 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://models.github.ai/inference",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "github",
+      "isSystem": true,
+      "name": "Github Models",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://models.github.ai/inference",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "github",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "github",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://models.github.ai/inference",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "github",
+      "isSystem": true,
+      "name": "Github Models",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://models.github.ai/inference",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "github",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "github",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider gpustack 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "gpustack",
+      "isSystem": true,
+      "name": "GPUStack",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "gpustack",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "gpustack",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "gpustack",
+      "isSystem": true,
+      "name": "GPUStack",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "gpustack",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "gpustack",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider grok 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.x.ai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "grok",
+      "isSystem": true,
+      "name": "Grok",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.x.ai/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "xai",
+    },
+    "created": [
+      {
+        "id": "xai",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "xai",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.x.ai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "grok",
+      "isSystem": true,
+      "name": "Grok",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.x.ai/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "xai",
+    },
+    "created": [
+      {
+        "id": "xai",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "xai",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider groq 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.groq.com/openai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "groq",
+      "isSystem": true,
+      "name": "Groq",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.groq.com/openai/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "groq",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "groq",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.groq.com/openai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "groq",
+      "isSystem": true,
+      "name": "Groq",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.groq.com/openai/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "groq",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "groq",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider huggingface 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://router.huggingface.co/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "huggingface",
+      "isSystem": true,
+      "name": "Hugging Face",
+      "type": "openai-response",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://router.huggingface.co/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "responses",
+      },
+      "providerId": "huggingface",
+    },
+    "created": [
+      {
+        "id": "huggingface",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "huggingface",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://router.huggingface.co/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "huggingface",
+      "isSystem": true,
+      "name": "Hugging Face",
+      "type": "openai-response",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://router.huggingface.co/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "responses",
+      },
+      "providerId": "huggingface",
+    },
+    "created": [
+      {
+        "id": "huggingface",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "huggingface",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider hunyuan 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.hunyuan.cloud.tencent.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "hunyuan",
+      "isSystem": true,
+      "name": "hunyuan",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.hunyuan.cloud.tencent.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "hunyuan",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "hunyuan",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.hunyuan.cloud.tencent.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "hunyuan",
+      "isSystem": true,
+      "name": "hunyuan",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.hunyuan.cloud.tencent.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "hunyuan",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "hunyuan",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider hyperbolic 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.hyperbolic.xyz/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "hyperbolic",
+      "isSystem": true,
+      "name": "Hyperbolic",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.hyperbolic.xyz/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "hyperbolic",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "hyperbolic",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.hyperbolic.xyz/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "hyperbolic",
+      "isSystem": true,
+      "name": "Hyperbolic",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.hyperbolic.xyz/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "hyperbolic",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "hyperbolic",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider infini 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://cloud.infini-ai.com/maas/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "infini",
+      "isSystem": true,
+      "name": "Infini",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://cloud.infini-ai.com/maas/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "infini",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "infini",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://cloud.infini-ai.com/maas/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "infini",
+      "isSystem": true,
+      "name": "Infini",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://cloud.infini-ai.com/maas/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "infini",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "infini",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider jina 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.jina.ai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "jina",
+      "isSystem": true,
+      "name": "Jina",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.jina.ai/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "jina",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "jina",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.jina.ai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "jina",
+      "isSystem": true,
+      "name": "Jina",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.jina.ai/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "jina",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "jina",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider lanyun 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://maas-api.lanyun.net/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "lanyun",
+      "isSystem": true,
+      "name": "LANYUN",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://maas-api.lanyun.net/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "lanyun",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "lanyun",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://maas-api.lanyun.net/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "lanyun",
+      "isSystem": true,
+      "name": "LANYUN",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://maas-api.lanyun.net/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "lanyun",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "lanyun",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider lmstudio 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "http://localhost:1234/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "lmstudio",
+      "isSystem": true,
+      "name": "LM Studio",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "http://localhost:1234/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "lmstudio",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "lmstudio",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "http://localhost:1234/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "lmstudio",
+      "isSystem": true,
+      "name": "LM Studio",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "http://localhost:1234/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "lmstudio",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "lmstudio",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider longcat 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://api.longcat.chat/anthropic/v1",
+      "apiHost": "https://api.longcat.chat/openai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "longcat",
+      "isSystem": true,
+      "name": "LongCat",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.longcat.chat/openai/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "longcat",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "longcat",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://api.longcat.chat/anthropic/v1",
+      "apiHost": "https://api.longcat.chat/openai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "longcat",
+      "isSystem": true,
+      "name": "LongCat",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.longcat.chat/openai/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "longcat",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "longcat",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider mimo 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://api.xiaomimimo.com/anthropic/v1",
+      "apiHost": "https://api.xiaomimimo.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "mimo",
+      "isSystem": true,
+      "name": "Xiaomi MiMo",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.xiaomimimo.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "mimo",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "mimo",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://api.xiaomimimo.com/anthropic/v1",
+      "apiHost": "https://api.xiaomimimo.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "mimo",
+      "isSystem": true,
+      "name": "Xiaomi MiMo",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.xiaomimimo.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "mimo",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "mimo",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider minimax 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://api.minimaxi.com/anthropic/v1",
+      "apiHost": "https://api.minimaxi.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "minimax",
+      "isSystem": true,
+      "name": "MiniMax",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.minimaxi.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "minimax",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "minimax",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://api.minimaxi.com/anthropic/v1",
+      "apiHost": "https://api.minimaxi.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "minimax",
+      "isSystem": true,
+      "name": "MiniMax",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.minimaxi.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "minimax",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "minimax",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider mistral 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.mistral.ai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "mistral",
+      "isSystem": true,
+      "name": "Mistral",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.mistral.ai/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "mistral",
+    },
+    "created": [
+      {
+        "id": "mistral",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "mistral",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.mistral.ai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "mistral",
+      "isSystem": true,
+      "name": "Mistral",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.mistral.ai/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "mistral",
+    },
+    "created": [
+      {
+        "id": "mistral",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "mistral",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider modelscope 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://api-inference.modelscope.cn/v1",
+      "apiHost": "https://api-inference.modelscope.cn/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "modelscope",
+      "isSystem": true,
+      "name": "ModelScope",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api-inference.modelscope.cn/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "modelscope",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "modelscope",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://api-inference.modelscope.cn/v1",
+      "apiHost": "https://api-inference.modelscope.cn/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "modelscope",
+      "isSystem": true,
+      "name": "ModelScope",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api-inference.modelscope.cn/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "modelscope",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "modelscope",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider moonshot 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://api.moonshot.cn/anthropic/v1",
+      "apiHost": "https://api.moonshot.cn/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "moonshot",
+      "isSystem": true,
+      "name": "Kimi",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.moonshot.cn/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "moonshot",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "moonshot",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://api.moonshot.cn/anthropic/v1",
+      "apiHost": "https://api.moonshot.cn/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "moonshot",
+      "isSystem": true,
+      "name": "Kimi",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.moonshot.cn/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "moonshot",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "moonshot",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider new-api 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "http://localhost:3000/v1",
+      "apiHost": "http://localhost:3000/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "new-api",
+      "isSystem": true,
+      "name": "New API",
+      "type": "new-api",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "http://localhost:3000/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "new-api",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "new-api",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "http://localhost:3000/v1",
+      "apiHost": "http://localhost:3000/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "new-api",
+      "isSystem": true,
+      "name": "New API",
+      "type": "new-api",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "http://localhost:3000/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "new-api",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "new-api",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider nvidia 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://integrate.api.nvidia.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "nvidia",
+      "isSystem": true,
+      "name": "nvidia",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "nvidia",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "nvidia",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://integrate.api.nvidia.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "nvidia",
+      "isSystem": true,
+      "name": "nvidia",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://integrate.api.nvidia.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "nvidia",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "nvidia",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider ocoolai 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.ocoolai.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "ocoolai",
+      "isSystem": true,
+      "name": "ocoolAI",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.ocoolai.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "ocoolai",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "ocoolai",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.ocoolai.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "ocoolai",
+      "isSystem": true,
+      "name": "ocoolAI",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.ocoolai.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "ocoolai",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "ocoolai",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider ollama 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro | o3": {
+    "adapted": {
+      "apiHost": "http://localhost:11434/api",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "ollama",
+      "isSystem": true,
+      "name": "Ollama",
+      "type": "ollama",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "http://localhost:11434/api",
+        "headers": {
+          "Authorization": "Bearer sk-test",
+        },
+      },
+      "providerId": "ollama",
+    },
+    "created": [
+      {
+        "id": "ollama",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "ollama",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider openai 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.openai.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "openai",
+      "isSystem": true,
+      "name": "OpenAI",
+      "serviceTier": "auto",
+      "type": "openai-response",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.openai.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Api-Key": "sk-test",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "responses",
+      },
+      "providerId": "openai",
+    },
+    "created": [
+      {
+        "id": "openai",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "openai",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.openai.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "openai",
+      "isSystem": true,
+      "name": "OpenAI",
+      "serviceTier": "auto",
+      "type": "openai-response",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.openai.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Api-Key": "sk-test",
+          "X-Title": "EasyIdea",
+        },
+        "mode": "responses",
+      },
+      "providerId": "openai",
+    },
+    "created": [
+      {
+        "id": "openai",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "openai",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider openrouter 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://openrouter.ai/api/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "openrouter",
+      "isSystem": true,
+      "name": "OpenRouter",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://openrouter.ai/api/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "openrouter",
+    },
+    "created": [
+      {
+        "id": "openrouter",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "openrouter",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://openrouter.ai/api/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "openrouter",
+      "isSystem": true,
+      "name": "OpenRouter",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://openrouter.ai/api/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "openrouter",
+    },
+    "created": [
+      {
+        "id": "openrouter",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "openrouter",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider ovms 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "http://localhost:8000/v3",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "ovms",
+      "isSystem": true,
+      "name": "OpenVINO Model Server",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "http://localhost:8000/v3",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "ovms",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "ovms",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "http://localhost:8000/v3",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "ovms",
+      "isSystem": true,
+      "name": "OpenVINO Model Server",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "http://localhost:8000/v3",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "ovms",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "ovms",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider perplexity 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.perplexity.ai",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "perplexity",
+      "isSystem": true,
+      "name": "Perplexity",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.perplexity.ai",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "perplexity",
+    },
+    "created": [
+      {
+        "id": "perplexity",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "perplexity",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.perplexity.ai",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "perplexity",
+      "isSystem": true,
+      "name": "Perplexity",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.perplexity.ai",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "perplexity",
+    },
+    "created": [
+      {
+        "id": "perplexity",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "perplexity",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider ph8 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://ph8.co/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "ph8",
+      "isSystem": true,
+      "name": "PH8",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://ph8.co/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "ph8",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "ph8",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://ph8.co/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "ph8",
+      "isSystem": true,
+      "name": "PH8",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://ph8.co/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "ph8",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "ph8",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider poe 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro | o3": {
+    "adapted": {
+      "apiHost": "https://api.poe.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "poe",
+      "isSystem": true,
+      "name": "Poe",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.poe.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "poe",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "poe",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider ppio 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.ppinfra.com/v3/openai",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "ppio",
+      "isSystem": true,
+      "name": "PPIO",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.ppinfra.com/v3/openai",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "ppio",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "ppio",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.ppinfra.com/v3/openai",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "ppio",
+      "isSystem": true,
+      "name": "PPIO",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.ppinfra.com/v3/openai",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "ppio",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "ppio",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider qiniu 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro | o3": {
+    "adapted": {
+      "anthropicApiHost": "https://api.qnaigc.com/v1",
+      "apiHost": "https://api.qnaigc.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "qiniu",
+      "isSystem": true,
+      "name": "Qiniu",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.qnaigc.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "qiniu",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "qiniu",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider silicon 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://api.siliconflow.cn/v1",
+      "apiHost": "https://api.siliconflow.cn/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "silicon",
+      "isSystem": true,
+      "name": "Silicon",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.siliconflow.cn/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "silicon",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "silicon",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://api.siliconflow.cn/v1",
+      "apiHost": "https://api.siliconflow.cn/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "silicon",
+      "isSystem": true,
+      "name": "Silicon",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.siliconflow.cn/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "silicon",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "silicon",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider sophnet 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://www.sophnet.com/api/open-apis/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "sophnet",
+      "isSystem": true,
+      "name": "SophNet",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://www.sophnet.com/api/open-apis/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "sophnet",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "sophnet",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://www.sophnet.com/api/open-apis/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "sophnet",
+      "isSystem": true,
+      "name": "SophNet",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://www.sophnet.com/api/open-apis/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "sophnet",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "sophnet",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider stepfun 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.stepfun.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "stepfun",
+      "isSystem": true,
+      "name": "StepFun",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.stepfun.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "stepfun",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "stepfun",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.stepfun.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "stepfun",
+      "isSystem": true,
+      "name": "StepFun",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.stepfun.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "stepfun",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "stepfun",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider tencent-cloud-ti 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.lkeap.cloud.tencent.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "tencent-cloud-ti",
+      "isSystem": true,
+      "name": "Tencent Cloud TI",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.lkeap.cloud.tencent.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "tencent-cloud-ti",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "tencent-cloud-ti",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.lkeap.cloud.tencent.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "tencent-cloud-ti",
+      "isSystem": true,
+      "name": "Tencent Cloud TI",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.lkeap.cloud.tencent.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "tencent-cloud-ti",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "tencent-cloud-ti",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider together 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.together.xyz/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "together",
+      "isSystem": true,
+      "name": "Together",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.together.xyz/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "together",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "together",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.together.xyz/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "together",
+      "isSystem": true,
+      "name": "Together",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.together.xyz/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "together",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "together",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider tokenflux 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://api.tokenflux.ai/anthropic/v1",
+      "apiHost": "https://api.tokenflux.ai/openai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "tokenflux",
+      "isSystem": true,
+      "name": "TokenFlux",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.tokenflux.ai/openai/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "openrouter",
+    },
+    "created": [
+      {
+        "id": "openrouter",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "openrouter",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://api.tokenflux.ai/anthropic/v1",
+      "apiHost": "https://api.tokenflux.ai/openai/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "tokenflux",
+      "isSystem": true,
+      "name": "TokenFlux",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.tokenflux.ai/openai/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+      },
+      "providerId": "openrouter",
+    },
+    "created": [
+      {
+        "id": "openrouter",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "openrouter",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider vertexai 1`] = `
+{
+  "claude-sonnet-4-5": {
+    "adapted": {
+      "apiHost": "https://us-east5-aiplatform.googleapis.com/v1/projects/vx-project/locations/us-east5",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "google-vertex-anthropic",
+      "isSystem": true,
+      "isVertex": true,
+      "name": "VertexAI",
+      "type": "vertexai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://us-east5-aiplatform.googleapis.com/v1/projects/vx-project/locations/us-east5/publishers/anthropic/models",
+        "endpoint": "",
+        "fetch": "[function]",
+        "googleCredentials": {
+          "clientEmail": "robot@vx-project.iam.test",
+          "privateKey": "-----BEGIN PRIVATE KEY-----
+QUJDREVGR0hJ
+-----END PRIVATE KEY-----",
+        },
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "location": "us-east5",
+        "project": "vx-project",
+      },
+      "providerId": "google-vertex-anthropic",
+    },
+    "created": [
+      {
+        "id": "google-vertex-anthropic",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "google-vertex-anthropic",
+  },
+  "gpt-4o | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://us-east5-aiplatform.googleapis.com/v1/projects/vx-project/locations/us-east5",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "vertexai",
+      "isSystem": true,
+      "isVertex": true,
+      "name": "VertexAI",
+      "type": "vertexai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://us-east5-aiplatform.googleapis.com/v1/projects/vx-project/locations/us-east5/publishers/google",
+        "endpoint": "",
+        "fetch": "[function]",
+        "googleCredentials": {
+          "clientEmail": "robot@vx-project.iam.test",
+          "privateKey": "-----BEGIN PRIVATE KEY-----
+QUJDREVGR0hJ
+-----END PRIVATE KEY-----",
+        },
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "location": "us-east5",
+        "project": "vx-project",
+      },
+      "providerId": "google-vertex",
+    },
+    "created": [
+      {
+        "id": "google-vertex",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "google-vertex",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://us-east5-aiplatform.googleapis.com/v1/projects/vx-project/locations/us-east5",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "vertexai",
+      "isSystem": true,
+      "isVertex": true,
+      "name": "VertexAI",
+      "type": "vertexai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://us-east5-aiplatform.googleapis.com/v1/projects/vx-project/locations/us-east5/publishers/google",
+        "endpoint": "",
+        "googleCredentials": {
+          "clientEmail": "robot@vx-project.iam.test",
+          "privateKey": "-----BEGIN PRIVATE KEY-----
+QUJDREVGR0hJ
+-----END PRIVATE KEY-----",
+        },
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "location": "us-east5",
+        "project": "vx-project",
+      },
+      "providerId": "google-vertex",
+    },
+    "created": [
+      {
+        "id": "google-vertex",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": true,
+    "prepared": "= config",
+    "sdkId": "google-vertex",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider voyageai 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.voyageai.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "voyageai",
+      "isSystem": true,
+      "name": "VoyageAI",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.voyageai.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "voyageai",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "voyageai",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.voyageai.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "voyageai",
+      "isSystem": true,
+      "name": "VoyageAI",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.voyageai.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "voyageai",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "voyageai",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider xirang 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://wishub-x1.ctyun.cn/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "xirang",
+      "isSystem": true,
+      "name": "Xirang",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://wishub-x1.ctyun.cn/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "xirang",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "xirang",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://wishub-x1.ctyun.cn/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "xirang",
+      "isSystem": true,
+      "name": "Xirang",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://wishub-x1.ctyun.cn/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "xirang",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "xirang",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider yi 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "apiHost": "https://api.lingyiwanwu.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "yi",
+      "isSystem": true,
+      "name": "Yi",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.lingyiwanwu.com/v1",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "yi",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "yi",
+  },
+  "o3": {
+    "adapted": {
+      "apiHost": "https://api.lingyiwanwu.com/v1",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "yi",
+      "isSystem": true,
+      "name": "Yi",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://api.lingyiwanwu.com/v1",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "yi",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "yi",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > system provider zhipu 1`] = `
+{
+  "gpt-4o | claude-sonnet-4-5 | gemini-2.5-pro": {
+    "adapted": {
+      "anthropicApiHost": "https://open.bigmodel.cn/api/anthropic/v1",
+      "apiHost": "https://open.bigmodel.cn/api/paas/v4",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "zhipu",
+      "isSystem": true,
+      "name": "ZhiPu",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://open.bigmodel.cn/api/paas/v4",
+        "endpoint": "",
+        "fetch": "[function]",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "zhipu",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "zhipu",
+  },
+  "o3": {
+    "adapted": {
+      "anthropicApiHost": "https://open.bigmodel.cn/api/anthropic/v1",
+      "apiHost": "https://open.bigmodel.cn/api/paas/v4",
+      "apiKey": "sk-test",
+      "enabled": false,
+      "id": "zhipu",
+      "isSystem": true,
+      "name": "ZhiPu",
+      "type": "openai",
+    },
+    "config": {
+      "options": {
+        "apiKey": "sk-test",
+        "baseURL": "https://open.bigmodel.cn/api/paas/v4",
+        "endpoint": "",
+        "headers": {
+          "HTTP-Referer": "https://officialsite.honeymeta.com",
+          "X-Title": "EasyIdea",
+        },
+        "name": "zhipu",
+      },
+      "providerId": "openai-compatible",
+    },
+    "created": [
+      {
+        "id": "openai-compatible",
+        "settings": "= prepared options",
+      },
+    ],
+    "modernSdk": false,
+    "prepared": "= config",
+    "sdkId": "zhipu",
+  },
+}
+`;
+
+exports[`provider setup (recorded) > the developer-role fix rewrites developer messages to system ones 1`] = `
+[
+  "{"messages":[{"role":"system","content":"a"},{"role":"user"}]}",
+  "{"input":[{"role":"system","content":"b"}],"keep":true}",
+  "{"messages":[{"role":"system","content":"c"}]}",
+  "not json",
+  undefined,
+]
+`;

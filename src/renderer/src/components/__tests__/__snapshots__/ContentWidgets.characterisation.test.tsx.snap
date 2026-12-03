@@ -1,0 +1,92 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FileItem > falls back to a file icon and leaves out a missing extra 1`] = `
+"<div>
+  <div>
+    <div>
+      <div>
+        <svg>
+          <path>
+      <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-stretch.ant-flex-justify-center.ant-flex-vertical>
+        <div>
+          "notes"
+      <div>"
+`;
+
+exports[`FileItem > shows the caller's icon, name, extra and actions, with the caller's style 1`] = `
+"<div>
+  <div>
+    <div>
+      <div>
+        <span data-testid="logo">
+          "G"
+      <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-stretch.ant-flex-justify-center.ant-flex-vertical>
+        <div>
+          <b>
+            "gpt-5"
+        <div>
+          <i>
+            "fast model"
+      <div>
+        <button type="button">
+          "add""
+`;
+
+exports[`OGCard > draws a title block when the page has no image, and falls back to the link 1`] = `
+"<div>
+  <div>
+    <div>
+      <div .flex.h-36.items-center.justify-center.bg-accent.p-4>
+        <h2 .font-bold.text-2xl>
+          "example.com"
+    <div>
+      <div>
+        <img data-testid="favicon" data-host="example.com" alt="https://example.com/post">
+        <h1 .ant-typography.css-dev-only-do-not-override-l9pxc0>
+          "example.com"
+      <div .ant-typography.ant-typography-ellipsis.ant-typography-ellipsis-multiple-line.css-dev-only-do-not-override-l9pxc0 title="https://example.com/post">
+        "https://example.com/post""
+`;
+
+exports[`OGCard > draws a title block when the page has no image, and falls back to the link 2`] = `
+"<div>
+  <div>
+    <div>
+      <div .flex.h-36.items-center.justify-center.bg-accent.p-4>
+        <h2 .font-bold.text-2xl>
+    <div>
+      <div>
+        <h1 .ant-typography.css-dev-only-do-not-override-l9pxc0>
+      <div .ant-typography.ant-typography-ellipsis.ant-typography-ellipsis-multiple-line.css-dev-only-do-not-override-l9pxc0 title="not a url">
+        "not a url""
+`;
+
+exports[`OGCard > shows a skeleton while loading and asks for the page only once shown 1`] = `
+"<div>
+  <div>
+    <div .ant-skeleton.ant-skeleton-element.ant-skeleton-active.css-dev-only-do-not-override-l9pxc0>
+      <div .ant-skeleton-image>
+        <svg .ant-skeleton-image-svg>
+          <title>
+            "Image placeholder"
+          <path .ant-skeleton-image-path>
+    <div .ant-skeleton.ant-skeleton-active.css-dev-only-do-not-override-l9pxc0>
+      <div .ant-skeleton-content>
+        <h3 .ant-skeleton-title>
+        <ul .ant-skeleton-paragraph>
+          <li>"
+`;
+
+exports[`OGCard > shows the page image, favicon, title and description 1`] = `
+"<div>
+  <div>
+    <div>
+      <img alt="Cover" src="https://example.com/cover.png">
+    <div>
+      <div>
+        <img data-testid="favicon" data-host="example.com" alt="https://example.com/post">
+        <h1 .ant-typography.css-dev-only-do-not-override-l9pxc0>
+          "A post"
+      <div .ant-typography.ant-typography-ellipsis.ant-typography-ellipsis-multiple-line.css-dev-only-do-not-override-l9pxc0 title="About things">
+        "About things""
+`;

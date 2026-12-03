@@ -1,0 +1,355 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`top tab bar > asks before closing a quick document with unsaved edits 1`] = `
+{
+  "cancelText": "common.cancel",
+  "closable": true,
+  "content": "coding.unsavedChangesDesc",
+  "maskClosable": false,
+  "okText": "common.save",
+  "title": "coding.unsavedChanges",
+}
+`;
+
+exports[`top tab bar > falls back to generic titles when the records are missing 1`] = `
+[
+  "title.home",
+  "projects.title",
+  "j1",
+  "tabContainer.aiSubmission",
+  "tabContainer.referenceViewer",
+  "tabContainer.untitledChart",
+]
+`;
+
+exports[`top tab bar > offers sign-in from the avatar when signed out 1`] = `
+"<div>
+  <i data-stub="update">
+  <i data-stub="tasks">
+  <i data-stub="bell">
+  <div>
+    <span .ant-avatar.ant-avatar-circle.ant-avatar-image.css-dev-only-do-not-override-l9pxc0>
+      <img src="/src/renderer/src/assets/images/avatar.png">
+  <div>
+    <svg>
+      <path>"
+`;
+
+exports[`top tab bar > opens or focuses one tab per route > active tab per route 1`] = `
+[
+  [
+    "/settings/provider",
+    "settings",
+  ],
+  [
+    "/project/p1/idea",
+    "project:p1",
+  ],
+  [
+    "/project/p1/coding?file=a.ts",
+    "project:p1",
+  ],
+  [
+    "/project/p1/journals/detail/j1/my-journal",
+    "project-journal:p1:j1",
+  ],
+  [
+    "/project/p1/journals/submit/s1",
+    "project-submit:p1:s1",
+  ],
+  [
+    "/project/p1/references/view/r1",
+    "project-reference-viewer:p1:r1",
+  ],
+  [
+    "/project/p1/datahub/d1/editor",
+    "project-datahub:p1:d1",
+  ],
+  [
+    "/project/p1/datahub/d2/editor?fromTab=x",
+    "project-datahub:p1:d2",
+  ],
+  [
+    "/quick-docx/QzovZG9jcy9SZXBvcnQuZG9jeA",
+    "quick-docx:QzovZG9jcy9SZXBvcnQuZG9jeA",
+  ],
+  [
+    "/topic-plaza",
+    "topic-plaza",
+  ],
+  [
+    "/growth",
+    "growth",
+  ],
+  [
+    "/enterprise",
+    "enterprise",
+  ],
+  [
+    "/wizard",
+    "wizard",
+  ],
+  [
+    "/settings",
+    "settings",
+  ],
+  [
+    "/",
+    "home",
+  ],
+  [
+    "/settings/general",
+    "settings",
+  ],
+]
+`;
+
+exports[`top tab bar > opens or focuses one tab per route > open tabs 1`] = `
+[
+  {
+    "id": "home",
+    "path": "/projects",
+  },
+  {
+    "id": "settings",
+    "path": "/settings/general",
+  },
+  {
+    "id": "project:p1",
+    "path": "/project/p1/coding?file=a.ts",
+  },
+  {
+    "id": "project-journal:p1:j1",
+    "path": "/project/p1/journals/detail/j1/my-journal",
+  },
+  {
+    "id": "project-submit:p1:s1",
+    "path": "/project/p1/journals/submit/s1",
+  },
+  {
+    "id": "project-reference-viewer:p1:r1",
+    "path": "/project/p1/references/view/r1",
+  },
+  {
+    "id": "project-datahub:p1:d1",
+    "path": "/project/p1/datahub/d1/editor",
+  },
+  {
+    "id": "project-datahub:p1:d2",
+    "path": "/project/p1/datahub/d2/editor?fromTab=x",
+  },
+  {
+    "id": "quick-docx:QzovZG9jcy9SZXBvcnQuZG9jeA",
+    "path": "/quick-docx/QzovZG9jcy9SZXBvcnQuZG9jeA",
+  },
+  {
+    "id": "topic-plaza",
+    "path": "/topic-plaza",
+  },
+  {
+    "id": "growth",
+    "path": "/growth",
+  },
+  {
+    "id": "enterprise",
+    "path": "/enterprise",
+  },
+  {
+    "id": "wizard",
+    "path": "/wizard",
+  },
+]
+`;
+
+exports[`top tab bar > opens or focuses one tab per route > titles 1`] = `
+[
+  "title.home",
+  "title.settings",
+  "Thesis",
+  "my journal | Thesis",
+  "tabContainer.aiSubmissionWith",
+  "Attention is all you need",
+  "Growth chart",
+  "tabContainer.untitledChart",
+  "Report.docx",
+  "topicPlaza.title",
+  "title.my_invite_code",
+  "tabContainer.enterpriseManagement",
+  "wizard",
+]
+`;
+
+exports[`top tab bar > renders the routed page only where no tab pool takes over 1`] = `
+[
+  [
+    "/settings/provider",
+    true,
+  ],
+  [
+    "/project/p1/journals/submit/s1",
+    false,
+  ],
+  [
+    "/project/p1/journals/detail/j1",
+    false,
+  ],
+  [
+    "/project/p1/references/view/r1",
+    false,
+  ],
+  [
+    "/project/p1/idea",
+    true,
+  ],
+]
+`;
+
+exports[`top tab bar > shows an icon for each kind of tab 1`] = `
+"<div .tabs-sortable>
+  <div data-sortable-item="home">
+    <div title="title.home">
+      <div>
+        <span>
+          <svg>
+            <path>
+        <span>
+          "title.home"
+  <div data-sortable-item="settings">
+    <div title="title.settings">
+      <div>
+        <span>
+          <svg>
+            <path>
+        <span>
+          "title.settings"
+      <span .close-button data-no-dnd="true">
+        <svg>
+          <path>
+  <div data-sortable-item="project:p1">
+    <div title="Thesis">
+      <div>
+        <span>
+          <svg>
+            <path>
+        <span>
+          "Thesis"
+      <span .close-button data-no-dnd="true">
+        <svg>
+          <path>
+  <div data-sortable-item="project-journal:p1:j1">
+    <div title="x | Thesis">
+      <div>
+        <span>
+          <svg>
+            <path>
+        <span>
+          "x | Thesis"
+      <span .close-button data-no-dnd="true">
+        <svg>
+          <path>
+  <div data-sortable-item="project-submit:p1:s1">
+    <div title="tabContainer.aiSubmissionWith">
+      <div>
+        <span>
+          <svg>
+            <path>
+        <span>
+          "tabContainer.aiSubmissionWith"
+      <span .close-button data-no-dnd="true">
+        <svg>
+          <path>
+  <div data-sortable-item="project-reference-viewer:p1:r1">
+    <div title="Attention is all you need">
+      <div>
+        <span>
+          <svg>
+            <path>
+        <span>
+          "Attention is all you need"
+      <span .close-button data-no-dnd="true">
+        <svg>
+          <path>
+  <div data-sortable-item="project-datahub:p1:d1">
+    <div title="Growth chart">
+      <div>
+        <span>
+          <svg>
+            <path>
+        <span>
+          "Growth chart"
+      <span .close-button data-no-dnd="true">
+        <svg>
+          <path>
+  <div data-sortable-item="quick-docx:L3RtcC9hLmRvY3g">
+    <div title="a.docx">
+      <div>
+        <span>
+          <svg>
+            <path>
+        <span>
+          "a.docx"
+      <span .close-button data-no-dnd="true">
+        <svg>
+          <path>
+  <div data-sortable-item="topic-plaza">
+    <div title="topicPlaza.title">
+      <div>
+        <span>
+        <span>
+          "topicPlaza.title"
+      <span .close-button data-no-dnd="true">
+        <svg>
+          <path>
+  <div data-sortable-item="growth">
+    <div title="title.my_invite_code">
+      <div>
+        <span>
+          <svg>
+            <path>
+        <span>
+          "title.my_invite_code"
+      <span .close-button data-no-dnd="true">
+        <svg>
+          <path>
+  <div data-sortable-item="enterprise">
+    <div title="tabContainer.enterpriseManagement">
+      <div>
+        <span>
+          <svg>
+            <path>
+        <span>
+          "tabContainer.enterpriseManagement"
+      <span .close-button data-no-dnd="true">
+        <svg>
+          <path>
+  <div data-sortable-item="wizard">
+    <div title="wizard">
+      <div>
+        <span>
+        <span>
+          "wizard"
+      <span .close-button data-no-dnd="true">
+        <svg>
+          <path>
+  <div data-sortable-item="unknown-page">
+    <div title="unknown-page">
+      <div>
+        <span>
+        <span>
+          "unknown-page"
+      <span .close-button data-no-dnd="true">
+        <svg>
+          <path>"
+`;
+
+exports[`top tab bar > starts with the home tab on the projects page 1`] = `
+"<div .tabs-sortable>
+  <div data-sortable-item="home">
+    <div title="title.home">
+      <div>
+        <span>
+          <svg>
+            <path>
+        <span>
+          "title.home""
+`;

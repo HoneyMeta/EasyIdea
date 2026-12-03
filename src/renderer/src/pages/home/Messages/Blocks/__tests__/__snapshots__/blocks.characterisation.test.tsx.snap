@@ -1,0 +1,527 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`citation blocks > opens citation links in the browser or as local files > memory popover 1`] = `
+"div.ant-popover-content
+  div.ant-popover-inner id="test-id" role="tooltip"
+    div.ant-popover-title
+      div
+        "message.citations"
+    div.ant-popover-inner-content
+      div
+        div
+          div
+            div.ant-dropdown-trigger
+              div
+                a.text-nowrap href=""
+                  "Memory h"
+                div
+                  "1"
+                div
+                  i data-icon="Copy" data-size="14"
+              div.selectable-text
+                "fact""
+`;
+
+exports[`citation blocks > shows searching, web citations, Gemini grounding and memories > blocks 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+  div data-stand-in="spinner"
+    "message.searching"
+div.block-wrapper style="opacity: 1; transform: none;"
+  button.ant-btn.ant-btn-text.ant-btn-color-default.ant-btn-variant-text aria-describedby="test-id" type="button"
+    div
+      div style="z-index: 3;"
+        div
+      div style="z-index: 2;"
+        div
+      div style="z-index: 1;"
+        div
+    span
+      "message.citation{"count":4}"
+div.block-wrapper style="opacity: 1; transform: none;"
+  button.ant-btn.ant-btn-text.ant-btn-color-default.ant-btn-variant-text aria-describedby="test-id" type="button"
+    div
+      div style="z-index: 1;"
+        div
+    span
+      "message.citation{"count":1}"
+  div
+    style
+    div.carousel
+      a.chip
+        "q"
+div.block-wrapper style="opacity: 1; transform: none;"
+  button.ant-btn.ant-btn-text.ant-btn-color-default.ant-btn-variant-text aria-describedby="test-id" type="button"
+    div
+      div style="z-index: 1;"
+        i data-icon="FileMagnifyingGlass"
+    span
+      "message.citation{"count":1}"
+div.block-wrapper style="opacity: 1; transform: none;"
+div.block-wrapper style="opacity: 1; transform: none;""
+`;
+
+exports[`citation blocks > shows searching, web citations, Gemini grounding and memories > gemini styles 1`] = `
+"body[theme-mode="light"] { .a { background-color: var(--color-background-soft); } } .chip {
+ background-color: var(--color-background)!important;
+} .gradient {  color: x; }"
+`;
+
+exports[`citation blocks > shows searching, web citations, Gemini grounding and memories > web popover 1`] = `
+"div.ant-popover-content
+  div.ant-popover-inner id="test-id" role="tooltip"
+    div.ant-popover-title
+      div
+        "message.citations"
+    div.ant-popover-inner-content
+      div
+        div
+          div
+            div.ant-dropdown-trigger
+              div
+                img alt="One" src="https://icon.horse/icon/one.example.com"
+                a.text-nowrap href="https://one.example.com/a"
+                  "One"
+                div
+                  "1"
+                div
+                  i data-icon="Copy" data-size="14"
+              div.selectable-text
+                "Content of Content of Content of Content of Content of Content of Content of Content of Content of C..."
+        div
+          div
+            div.ant-dropdown-trigger
+              div
+                img alt="" src="https://icon.horse/icon/two.example.com"
+                a.text-nowrap href="https://two.example.com/b"
+                  span.hostname
+                div
+                  "2"
+                div
+                  i data-icon="Copy" data-size="14"
+              div.selectable-text
+                "Content of Content of Content of Content of Content of Content of Content of Content of Content of C..."
+        div
+          div
+            div.ant-dropdown-trigger
+              div
+                img alt="Three" src="https://icon.horse/icon/three.example.com"
+                a.text-nowrap href="https://three.example.com/c"
+                  "Three"
+                div
+                  "3"
+                div
+                  i data-icon="Copy" data-size="14"
+              div.selectable-text
+                "Content of Content of Content of Content of Content of Content of Content of Content of Content of C..."
+        div
+          div
+            div.ant-dropdown-trigger
+              div
+                img alt="Four" src="https://icon.horse/icon/four.example.com"
+                a.text-nowrap href="https://four.example.com/d"
+                  "Four"
+                div
+                  "4"
+                div
+                  i data-icon="Copy" data-size="14"
+              div.selectable-text
+                "Content of Content of Content of Content of Content of Content of Content of Content of Content of C...""
+`;
+
+exports[`error blocks > names the error by its i18n key, its message key, its HTTP status or its message 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+  div.ant-alert.ant-alert-error.ant-alert-with-description.ant-alert-no-icon data-show="true" role="alert" style="cursor: pointer;"
+    div.ant-alert-content
+      div.ant-alert-description
+        span data-trans="error.no_api_key" data-values="{"provider":"provider-label:openai"}"
+          a href="/settings/provider" style="color: var(--color-link);"
+            "provider-label:openai"
+    div.ant-alert-action
+      button.ant-btn.ant-btn-default.ant-btn-color-default.ant-btn-variant-text type="button"
+        span
+          "error.inspectButton"
+    button.ant-alert-close-icon tabindex="0" type="button"
+      span.anticon.anticon-close aria-label="close" role="img"
+        svg aria-hidden="true" data-icon="close" height="1em" viewBox="64 64 896 896" width="1em"
+          path d="M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div.ant-alert.ant-alert-error.ant-alert-with-description.ant-alert-no-icon data-show="true" role="alert" style="cursor: pointer;"
+    div.ant-alert-content
+      div.ant-alert-description
+        "error.quota_exceeded"
+    div.ant-alert-action
+      button.ant-btn.ant-btn-default.ant-btn-color-default.ant-btn-variant-text type="button"
+        span
+          "error.inspectButton"
+    button.ant-alert-close-icon tabindex="0" type="button"
+      span.anticon.anticon-close aria-label="close" role="img"
+        svg aria-hidden="true" data-icon="close" height="1em" viewBox="64 64 896 896" width="1em"
+          path d="M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div.ant-alert.ant-alert-error.ant-alert-with-description.ant-alert-no-icon data-show="true" role="alert" style="cursor: pointer;"
+    div.ant-alert-content
+      div.ant-alert-message
+        "Too many requests"
+      div.ant-alert-description
+        "http-label:429"
+    div.ant-alert-action
+      button.ant-btn.ant-btn-default.ant-btn-color-default.ant-btn-variant-text type="button"
+        span
+          "error.inspectButton"
+    button.ant-alert-close-icon tabindex="0" type="button"
+      span.anticon.anticon-close aria-label="close" role="img"
+        svg aria-hidden="true" data-icon="close" height="1em" viewBox="64 64 896 896" width="1em"
+          path d="M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div.ant-alert.ant-alert-error.ant-alert-with-description.ant-alert-no-icon data-show="true" role="alert" style="cursor: pointer;"
+    div.ant-alert-content
+      div.ant-alert-message
+        "Bad gateway"
+      div.ant-alert-description
+        "http-label:502"
+    div.ant-alert-action
+      button.ant-btn.ant-btn-default.ant-btn-color-default.ant-btn-variant-text type="button"
+        span
+          "error.inspectButton"
+    button.ant-alert-close-icon tabindex="0" type="button"
+      span.anticon.anticon-close aria-label="close" role="img"
+        svg aria-hidden="true" data-icon="close" height="1em" viewBox="64 64 896 896" width="1em"
+          path d="M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div.ant-alert.ant-alert-error.ant-alert-with-description.ant-alert-no-icon data-show="true" role="alert" style="cursor: pointer;"
+    div.ant-alert-content
+      div.ant-alert-description
+        "Teapot"
+    div.ant-alert-action
+      button.ant-btn.ant-btn-default.ant-btn-color-default.ant-btn-variant-text type="button"
+        span
+          "error.inspectButton"
+    button.ant-alert-close-icon tabindex="0" type="button"
+      span.anticon.anticon-close aria-label="close" role="img"
+        svg aria-hidden="true" data-icon="close" height="1em" viewBox="64 64 896 896" width="1em"
+          path d="M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div.ant-alert.ant-alert-error.ant-alert-with-description.ant-alert-no-icon data-show="true" role="alert" style="cursor: pointer;"
+    div.ant-alert-content
+      div.ant-alert-description
+        "Something odd"
+    div.ant-alert-action
+      button.ant-btn.ant-btn-default.ant-btn-color-default.ant-btn-variant-text type="button"
+        span
+          "error.inspectButton"
+    button.ant-alert-close-icon tabindex="0" type="button"
+      span.anticon.anticon-close aria-label="close" role="img"
+        svg aria-hidden="true" data-icon="close" height="1em" viewBox="64 64 896 896" width="1em"
+          path d="M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div.ant-alert.ant-alert-error.ant-alert-with-description.ant-alert-no-icon data-show="true" role="alert" style="cursor: pointer;"
+    div.ant-alert-content
+      div.ant-alert-description
+        "whatever"
+    div.ant-alert-action
+      button.ant-btn.ant-btn-default.ant-btn-color-default.ant-btn-variant-text type="button"
+        span
+          "error.inspectButton"
+    button.ant-alert-close-icon tabindex="0" type="button"
+      span.anticon.anticon-close aria-label="close" role="img"
+        svg aria-hidden="true" data-icon="close" height="1em" viewBox="64 64 896 896" width="1em"
+          path d="M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div.ant-alert.ant-alert-error.ant-alert-with-description.ant-alert-no-icon data-show="true" role="alert" style="cursor: pointer;"
+    div.ant-alert-content
+      div.ant-alert-description
+        "error.chat.response"
+    div.ant-alert-action
+      button.ant-btn.ant-btn-default.ant-btn-color-default.ant-btn-variant-text type="button"
+        span
+          "error.inspectButton"
+    button.ant-alert-close-icon tabindex="0" type="button"
+      span.anticon.anticon-close aria-label="close" role="img"
+        svg aria-hidden="true" data-icon="close" height="1em" viewBox="64 64 896 896" width="1em"
+          path d="M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z""
+`;
+
+exports[`error blocks > opens the details from the alert and from its button, and hides them for paused replies > paused 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+  div.ant-alert.ant-alert-error.ant-alert-with-description.ant-alert-no-icon data-show="true" role="alert" style="cursor: default;"
+    div.ant-alert-content
+      div.ant-alert-description
+        "paused"
+    button.ant-alert-close-icon tabindex="0" type="button"
+      span.anticon.anticon-close aria-label="close" role="img"
+        svg aria-hidden="true" data-icon="close" height="1em" viewBox="64 64 896 896" width="1em"
+          path d="M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z""
+`;
+
+exports[`file blocks > lists the file and opens its preview 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+  div.message-attachments style="margin-top: 2px; margin-bottom: 8px;"
+    span.ant-upload-wrapper
+      div.ant-upload.ant-upload-select.ant-upload-disabled.ant-upload-hidden
+        span.ant-upload.ant-upload-disabled
+          input disabled="" style="display: none;" type="file"
+      div.ant-upload-list.ant-upload-list-text
+        div.ant-upload-list-item-container
+          div.ant-upload-list-item.ant-upload-list-item-done
+            div.ant-upload-icon
+              span.anticon.anticon-paper-clip aria-label="paper-clip" role="img"
+                svg aria-hidden="true" data-icon="paper-clip" height="1em" viewBox="64 64 896 896" width="1em"
+                  path d="M779.3 196.6c-94.2-94.2-247.6-94.2-341.7 0l-261 260.8c-1.7 1.7-2.6 4-2.6 6.4s.9 4.7 2.6 6.4l36.9 36.9a9 9 0 0012.7 0l261-260.8c32.4-32.4 75.5-50.2 121.3-50.2s88.9 17.8 121.2 50.2c32.4 32.4 50.2 75.5 50.2 121.2 0 45.8-17.8 88.8-50.2 121.2l-266 265.9-43.1 43.1c-40.3 40.3-105.8 40.3-146.1 0-19.5-19.5-30.2-45.4-30.2-73s10.7-53.5 30.2-73l263.9-263.8c6.7-6.6 15.5-10.3 24.9-10.3h.1c9.4 0 18.1 3.7 24.7 10.3 6.7 6.7 10.3 15.5 10.3 24.9 0 9.3-3.7 18.1-10.3 24.7L372.4 653c-1.7 1.7-2.6 4-2.6 6.4s.9 4.7 2.6 6.4l36.9 36.9a9 9 0 0012.7 0l215.6-215.6c19.9-19.9 30.8-46.3 30.8-74.4s-11-54.6-30.8-74.4c-41.1-41.1-107.9-41-149 0L463 364 224.8 602.1A172.22 172.22 0 00174 724.8c0 46.3 18.1 89.8 50.8 122.5 33.9 33.8 78.3 50.7 122.7 50.7 44.4 0 88.8-16.9 122.6-50.7l309.2-309C824.8 492.7 850 432 850 367.5c.1-64.6-25.1-125.3-70.7-170.9z"
+            a.ant-upload-list-item-name href="file:///safe/doc.pdf" rel="noopener noreferrer" target="_blank" title="name:origin-doc.pdf"
+              "name:origin-doc.pdf"
+            span.ant-upload-list-item-actions
+div.block-wrapper style="opacity: 1; transform: none;"
+  div.message-attachments style="margin-top: 2px; margin-bottom: 8px;"
+    span.ant-upload-wrapper
+      div.ant-upload.ant-upload-select.ant-upload-disabled.ant-upload-hidden
+        span.ant-upload.ant-upload-disabled
+          input disabled="" style="display: none;" type="file"
+      div.ant-upload-list.ant-upload-list-text
+        div.ant-upload-list-item-container
+          div.ant-upload-list-item.ant-upload-list-item-done
+            div.ant-upload-icon
+              span.anticon.anticon-paper-clip aria-label="paper-clip" role="img"
+                svg aria-hidden="true" data-icon="paper-clip" height="1em" viewBox="64 64 896 896" width="1em"
+                  path d="M779.3 196.6c-94.2-94.2-247.6-94.2-341.7 0l-261 260.8c-1.7 1.7-2.6 4-2.6 6.4s.9 4.7 2.6 6.4l36.9 36.9a9 9 0 0012.7 0l261-260.8c32.4-32.4 75.5-50.2 121.3-50.2s88.9 17.8 121.2 50.2c32.4 32.4 50.2 75.5 50.2 121.2 0 45.8-17.8 88.8-50.2 121.2l-266 265.9-43.1 43.1c-40.3 40.3-105.8 40.3-146.1 0-19.5-19.5-30.2-45.4-30.2-73s10.7-53.5 30.2-73l263.9-263.8c6.7-6.6 15.5-10.3 24.9-10.3h.1c9.4 0 18.1 3.7 24.7 10.3 6.7 6.7 10.3 15.5 10.3 24.9 0 9.3-3.7 18.1-10.3 24.7L372.4 653c-1.7 1.7-2.6 4-2.6 6.4s.9 4.7 2.6 6.4l36.9 36.9a9 9 0 0012.7 0l215.6-215.6c19.9-19.9 30.8-46.3 30.8-74.4s-11-54.6-30.8-74.4c-41.1-41.1-107.9-41-149 0L463 364 224.8 602.1A172.22 172.22 0 00174 724.8c0 46.3 18.1 89.8 50.8 122.5 33.9 33.8 78.3 50.7 122.7 50.7 44.4 0 88.8-16.9 122.6-50.7l309.2-309C824.8 492.7 850 432 850 367.5c.1-64.6-25.1-125.3-70.7-170.9z"
+            a.ant-upload-list-item-name href="file:///safe/notes.txt" rel="noopener noreferrer" target="_blank" title="name:origin-notes.txt"
+              "name:origin-notes.txt"
+            span.ant-upload-list-item-actions
+div.block-wrapper style="opacity: 1; transform: none;""
+`;
+
+exports[`image blocks > shows one image, a group of images, pending and failed images 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+  div
+    img data-stand-in="image-viewer" src="file:///safe/pic.png" style="width: 60%; max-width: 60%; max-height: min(420px, 45vh); padding: 0px; border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.12); box-sizing: border-box; background: rgba(255, 255, 255, 0.96);"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div data-block="t" data-sanitize="true" data-stand-in="markdown" data-status="success"
+    "between"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div
+    div
+      img data-stand-in="image-viewer" src="https://g/1.png" style="width: 280px; height: 280px; object-fit: cover; padding: 0px; border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.12); box-sizing: border-box; background: rgba(255, 255, 255, 0.96);"
+      img data-stand-in="image-viewer" src="https://g/2.png" style="width: 280px; height: 280px; object-fit: cover; padding: 0px; border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.12); box-sizing: border-box; background: rgba(255, 255, 255, 0.96);"
+    div
+      img data-stand-in="image-viewer" src="file:///raw/unsafe-pic.png" style="width: 280px; height: 280px; object-fit: cover; padding: 0px; border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.12); box-sizing: border-box; background: rgba(255, 255, 255, 0.96);"
+    div.ant-skeleton.ant-skeleton-element.ant-skeleton-active
+      div.ant-skeleton-image style="width: 200px; height: 200px;"
+        svg.ant-skeleton-image-svg viewBox="0 0 1098 1024" xmlns="http://www.w3.org/2000/svg"
+          title
+            "Image placeholder"
+          path.ant-skeleton-image-path d="M365.714286 329.142857q0 45.714286-32.036571 77.677714t-77.677714 32.036571-77.677714-32.036571-32.036571-77.677714 32.036571-77.677714 77.677714-32.036571 77.677714 32.036571 32.036571 77.677714zM950.857143 548.571429l0 256-804.571429 0 0-109.714286 182.857143-182.857143 91.428571 91.428571 292.571429-292.571429zM1005.714286 146.285714l-914.285714 0q-7.460571 0-12.873143 5.412571t-5.412571 12.873143l0 694.857143q0 7.460571 5.412571 12.873143t12.873143 5.412571l914.285714 0q7.460571 0 12.873143-5.412571t5.412571-12.873143l0-694.857143q0-7.460571-5.412571-12.873143t-12.873143-5.412571zM1097.142857 164.571429l0 694.857143q0 37.741714-26.843429 64.585143t-64.585143 26.843429l-914.285714 0q-37.741714 0-64.585143-26.843429t-26.843429-64.585143l0-694.857143q0-37.741714 26.843429-64.585143t64.585143-26.843429l914.285714 0q37.741714 0 64.585143 26.843429t26.843429 64.585143z"
+    div"
+`;
+
+exports[`main text blocks > renders assistant text as sanitised markdown, and user text as plain text unless the setting says otherwise > assistant 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+  div data-block="m1" data-sanitize="true" data-stand-in="markdown" data-status="success"
+    "Hello **there** second line""
+`;
+
+exports[`main text blocks > renders assistant text as sanitised markdown, and user text as plain text unless the setting says otherwise > user markdown 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+  div data-block="m1" data-sanitize="false" data-stand-in="markdown" data-status="success"
+    "Hello **there** second line""
+`;
+
+exports[`main text blocks > renders assistant text as sanitised markdown, and user text as plain text unless the setting says otherwise > user plain 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+  p.markdown style="white-space: pre-wrap;"
+    "Hello **there** second line""
+`;
+
+exports[`main text blocks > renders code blocks the same way as main text 1`] = `"div.block-wrapper style="opacity: 1; transform: none;""`;
+
+exports[`main text blocks > turns citation marks into citation tags when the text refers to a citation block 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+  div data-block="txt" data-sanitize="true" data-stand-in="markdown" data-status="success"
+    "One [<sup data-citation='{&quot;id&quot;:1,&quot;url&quot;:&quot;https://a.example.com/x&quot;,&quot;title&quot;:&quot;A&quot;,&quot;content&quot;:&quot;Alpha content&quot;}'>1</sup>](https://a.example.com/x) two [<sup data-citation='{&quot;id&quot;:2,&quot;url&quot;:&quot;https://b.example.com/y&quot;,&quot;title&quot;:&quot;B&quot;,&quot;content&quot;:&quot;Beta&quot;}'>2</sup>](https://b.example.com/y) three [3] \`[1]\`"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div data-block="nocite" data-sanitize="true" data-stand-in="markdown" data-status="success"
+    "Plain [1]""
+`;
+
+exports[`thinking blocks > collapses finished thoughts when auto-collapse is on, or when the caller forces it > auto collapse 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+  div.ant-collapse.ant-collapse-icon-position-start.ant-collapse-ghost.ant-collapse-small.message-thought-container
+    div.ant-collapse-item
+      div.ant-collapse-header aria-disabled="false" aria-expanded="false" role="button" tabindex="0"
+        span.ant-collapse-header-text
+          div data-expanded="false" data-stand-in="thinking-effect" data-thinking="false"
+            span data-part="time"
+              "chat.deeply_thought{"seconds":"2.3"}"
+            span data-part="content"
+              "step one step two""
+`;
+
+exports[`thinking blocks > shows finished thoughts expanded with a copy button and the thinking time 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+  div.ant-collapse.ant-collapse-icon-position-start.ant-collapse-ghost.ant-collapse-small.message-thought-container
+    div.ant-collapse-item.ant-collapse-item-active
+      div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+        span.ant-collapse-header-text
+          div data-expanded="true" data-stand-in="thinking-effect" data-thinking="false"
+            span data-part="time"
+              "chat.deeply_thought{"seconds":"2.3"}"
+            span data-part="content"
+              "step one step two"
+      div.ant-collapse-content.ant-collapse-content-active
+        div.ant-collapse-content-box
+          div style="font-family: var(--font-family); font-size: 14px;"
+            button.message-action-button aria-describedby="test-id" aria-label="common.copy"
+              svg.lucide.lucide-copy aria-hidden="true" height="14" viewBox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"
+                rect height="14" width="14"
+                path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+            div data-block="th" data-sanitize="true" data-stand-in="markdown" data-status="success"
+              "step one step two""
+`;
+
+exports[`tool block group > summarises the group: count, elapsed time of the first unfinished call and its status > finished with errors 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-ghost.ant-collapse-small
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div
+            i.tool-icon data-icon="Wrench" data-size="16"
+            span.tool-count
+              "message.tools.groupHeader{"count":3}"
+          div
+            span
+              "耗时 2.5s"
+            span
+              "message.tools.cancelled"
+              i.lucide-custom data-icon="X" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box
+        div
+          div data-block-id="a"
+            div data-block="a" data-stand-in="message-tools" data-status="done"
+          div data-block-id="b"
+            div data-block="b" data-stand-in="message-tools" data-status="error"
+          div data-block-id="c"
+            div data-block="c" data-stand-in="message-tools" data-status="cancelled""
+`;
+
+exports[`tool block group > summarises the group: count, elapsed time of the first unfinished call and its status > running 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-ghost.ant-collapse-small
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div
+            i.tool-icon data-icon="Wrench" data-size="16"
+            span.tool-count
+              "message.tools.groupHeader{"count":3}"
+          div
+            span
+              "已耗时 5.0s"
+            span
+              "message.tools.invoking"
+              i data-icon="LoadingIcon"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box
+        div
+          div data-block-id="a"
+            div data-block="a" data-stand-in="message-tools" data-status="done"
+          div data-block-id="b"
+            div data-block="b" data-stand-in="message-tools" data-status="invoking"
+          div data-block-id="c"
+            div data-block="c" data-stand-in="message-tools" data-status="pending""
+`;
+
+exports[`tool, placeholder and other blocks > renders each tool block on its own with the images it generated 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+  div data-block="tool1" data-stand-in="message-tools" data-status="done"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div data-block="tool2" data-stand-in="message-tools" data-status="done"
+  div data-images="["https://img.example.com/out.png"]" data-stand-in="attachments" data-variant="generated""
+`;
+
+exports[`tool, placeholder and other blocks > shows the loading placeholder while the reply is processing, and nothing for unknown blocks > error 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+div.block-wrapper style="opacity: 1; transform: none;"
+div.block-wrapper style="opacity: 1; transform: none;""
+`;
+
+exports[`tool, placeholder and other blocks > shows the loading placeholder while the reply is processing, and nothing for unknown blocks > paused 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+div.block-wrapper style="opacity: 1; transform: none;"
+div.block-wrapper style="opacity: 1; transform: none;""
+`;
+
+exports[`tool, placeholder and other blocks > shows the loading placeholder while the reply is processing, and nothing for unknown blocks > pending 1`] = `
+"div.block-wrapper style="opacity: 0; transform: translateX(10px);"
+div.block-wrapper style="opacity: 0; transform: translateX(10px);"
+div.block-wrapper style="opacity: 0; transform: translateX(10px);"
+div.block-wrapper style="opacity: 0; transform: translateX(10px);"
+  div
+    div data-color="var(--color-text-1)" data-size="8" data-speed="0.8" data-stand-in="beat-loader""
+`;
+
+exports[`tool, placeholder and other blocks > shows the loading placeholder while the reply is processing, and nothing for unknown blocks > processing 1`] = `
+"div.block-wrapper style="opacity: 0; transform: translateX(10px);"
+div.block-wrapper style="opacity: 0; transform: translateX(10px);"
+div.block-wrapper style="opacity: 0; transform: translateX(10px);"
+div.block-wrapper style="opacity: 0; transform: translateX(10px);"
+  div
+    div data-color="var(--color-text-1)" data-size="8" data-speed="0.8" data-stand-in="beat-loader""
+`;
+
+exports[`tool, placeholder and other blocks > shows the loading placeholder while the reply is processing, and nothing for unknown blocks > searching 1`] = `
+"div.block-wrapper style="opacity: 0; transform: translateX(10px);"
+div.block-wrapper style="opacity: 0; transform: translateX(10px);"
+div.block-wrapper style="opacity: 0; transform: translateX(10px);"
+div.block-wrapper style="opacity: 0; transform: translateX(10px);"
+  div
+    div data-color="var(--color-text-1)" data-size="8" data-speed="0.8" data-stand-in="beat-loader""
+`;
+
+exports[`tool, placeholder and other blocks > shows the loading placeholder while the reply is processing, and nothing for unknown blocks > success 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+div.block-wrapper style="opacity: 1; transform: none;"
+div.block-wrapper style="opacity: 1; transform: none;""
+`;
+
+exports[`translation blocks > shows a loader until the translation arrives, then the markdown 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+  div.ant-divider.ant-divider-horizontal.ant-divider-with-text.ant-divider-with-text-center role="separator" style="margin: 0px 0px 10px 0px;"
+    span.ant-divider-inner-text
+      i data-icon="Translate"
+  i data-color="var(--color-text-2)" data-icon="LoadingIcon"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div.ant-divider.ant-divider-horizontal.ant-divider-with-text.ant-divider-with-text-center role="separator" style="margin: 0px 0px 10px 0px;"
+    span.ant-divider-inner-text
+      i data-icon="Translate"
+  i data-color="var(--color-text-2)" data-icon="LoadingIcon"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div.ant-divider.ant-divider-horizontal.ant-divider-with-text.ant-divider-with-text-center role="separator" style="margin: 0px 0px 10px 0px;"
+    span.ant-divider-inner-text
+      i data-icon="Translate"
+  div data-block="tr3" data-sanitize="true" data-stand-in="markdown" data-status="success"
+    "Translated text""
+`;
+
+exports[`video blocks > plays local videos from their start time, groups blocks of the same file and reports what it cannot play 1`] = `
+"div.block-wrapper style="opacity: 1; transform: none;"
+  div
+    video data-controls="true" data-stand-in="player" src="file:///v/a.mp4" style="height: 100%; width: 100%;"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div data-block="tx" data-sanitize="true" data-stand-in="markdown" data-status="success"
+    "text"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div
+    video data-controls="true" data-stand-in="player" src="file:///v/b.mp4" style="height: 100%; width: 100%;"
+div.block-wrapper style="opacity: 1; transform: none;"
+  div
+    div
+      "message.video.error.unsupported_type""
+`;

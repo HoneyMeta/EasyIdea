@@ -1,0 +1,59 @@
+{
+  "name": "@easyidea/ai-sdk-provider",
+  "version": "0.1.4",
+  "description": "Vercel AI SDK provider for the models hosted by EasyIdea (OpenAI, Anthropic and Gemini style endpoints)",
+  "keywords": [
+    "ai-sdk",
+    "provider",
+    "easyidea",
+    "vercel-ai-sdk"
+  ],
+  "author": "HoneyMeta (EasyIdea) <dev@honeymeta.com>",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://officialsite.honeymeta.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HoneyMeta/EasyIdea.git",
+    "directory": "packages/ai-sdk-provider"
+  },
+  "bugs": {},
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@ai-sdk/anthropic": "^2.0.59",
+    "@ai-sdk/google": "^2.0.23",
+    "@ai-sdk/openai": "^2.0.64",
+    "ai": "^5.0.26"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "1.0.28",
+    "@ai-sdk/provider": "^2.0.0",
+    "@ai-sdk/provider-utils": "^3.0.17"
+  },
+  "devDependencies": {
+    "tsdown": "^0.20.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.2.4"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.js"
+    }
+  }
+}

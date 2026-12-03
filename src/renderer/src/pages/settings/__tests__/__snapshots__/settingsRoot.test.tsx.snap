@@ -1,0 +1,509 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`about > checks for updates and finds none, or fails 1`] = `
+{
+  "dialog": [],
+  "failed": {
+    "actions": [
+      {
+        "payload": {
+          "checking": true,
+        },
+        "type": "runtime/setUpdateState",
+      },
+      {
+        "payload": {
+          "checking": false,
+        },
+        "type": "runtime/setUpdateState",
+      },
+    ],
+    "api": [
+      [
+        "checkForUpdate",
+      ],
+    ],
+    "locations": [
+      "/",
+    ],
+    "ui": [
+      [
+        "toast.error",
+        "settings.about.updateError",
+      ],
+    ],
+  },
+  "none": {
+    "actions": [
+      {
+        "payload": {
+          "checking": true,
+        },
+        "type": "runtime/setUpdateState",
+      },
+      {
+        "payload": {
+          "checking": false,
+        },
+        "type": "runtime/setUpdateState",
+      },
+    ],
+    "api": [
+      [
+        "checkForUpdate",
+      ],
+    ],
+    "locations": [
+      "/",
+    ],
+    "ui": [],
+  },
+}
+`;
+
+exports[`about > checks for updates and opens the dialog when one is found 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "checking": true,
+      },
+      "type": "runtime/setUpdateState",
+    },
+    {
+      "payload": {
+        "available": true,
+        "checking": false,
+        "ignore": false,
+        "info": {
+          "releaseNotes": "## New
+- Faster search
+- Dark mode",
+          "version": "2.1.0",
+        },
+      },
+      "type": "runtime/setUpdateState",
+    },
+  ],
+  "api": [
+    [
+      "checkForUpdate",
+    ],
+  ],
+  "dialog": [
+    {
+      "mode": "available",
+      "releaseInfo": {
+        "releaseNotes": "## New
+- Faster search
+- Dark mode",
+        "version": "2.1.0",
+      },
+    },
+  ],
+  "locations": [
+    "/",
+  ],
+  "ui": [],
+}
+`;
+
+exports[`about > hides the update controls in the portable build 1`] = `
+[
+  "settings.about.title",
+  "[img /src/renderer/src/assets/images/logo.png]",
+  "EasyIdea settings.about.description",
+  "<tag-cyan>",
+  "v 2.0.46 settings.about.aboutUs.title",
+  "[img /src/renderer/src/assets/images/companyLogo.png]",
+  "settings.about.aboutUs.companyName Fengyuan Technology (Zhengzhou) Co., Ltd. settings.about.aboutUs.description settings.about.aboutUs.officialWebsite",
+  "[button "officialsite.honeymeta.com" .btn-color-default.btn-variant-outlined]",
+  "settings.about.aboutUs.businessEmail dev@honeymeta.com settings.about.aboutUs.address settings.about.aboutUs.addressValue",
+]
+`;
+
+exports[`about > opens the downloaded update and the links 1`] = `
+{
+  "actions": [],
+  "api": [
+    [
+      "openWebsite",
+      "https://officialsite.honeymeta.com/releases",
+    ],
+    [
+      "openWebsite",
+      "https://officialsite.honeymeta.com",
+    ],
+    [
+      "openWebsite",
+      "https://officialsite.honeymeta.com",
+    ],
+  ],
+  "dialog": [
+    {
+      "mode": "downloaded",
+      "releaseInfo": {
+        "releaseNotes": "## New
+- Faster search
+- Dark mode",
+        "version": "2.1.0",
+      },
+    },
+  ],
+  "locations": [
+    "/",
+  ],
+  "ui": [],
+}
+`;
+
+exports[`about > shows an update that is available 1`] = `
+[
+  "settings.about.title",
+  "[img /src/renderer/src/assets/images/logo.png]",
+  "EasyIdea settings.about.description",
+  "<tag-cyan>",
+  "v 2.0.46",
+  "[button "settings.about.checkUpdate.available" .btn-color-default.btn-variant-outlined]",
+  "settings.general.auto_check_update.title",
+  "[switch on]",
+  "settings.about.checkUpdate.available settings.about.updateAvailable {"version":"2.1.0"} update.downloadReadyDescription",
+  "[button "button.download" .btn-color-default.btn-variant-outlined]",
+  "update.featuresTitle Faster search Dark mode settings.about.aboutUs.title",
+  "[img /src/renderer/src/assets/images/companyLogo.png]",
+  "settings.about.aboutUs.companyName Fengyuan Technology (Zhengzhou) Co., Ltd. settings.about.aboutUs.description settings.about.aboutUs.officialWebsite",
+  "[button "officialsite.honeymeta.com" .btn-color-default.btn-variant-outlined]",
+  "settings.about.aboutUs.businessEmail dev@honeymeta.com settings.about.aboutUs.address settings.about.aboutUs.addressValue",
+]
+`;
+
+exports[`about > shows an update that is downloaded 1`] = `
+[
+  "settings.about.title",
+  "[img /src/renderer/src/assets/images/logo.png]",
+  "EasyIdea settings.about.description",
+  "<tag-cyan>",
+  "v 2.0.46",
+  "[button "update.install" .btn-color-default.btn-variant-outlined]",
+  "settings.general.auto_check_update.title",
+  "[switch on]",
+  "update.installingPackageReady {"version":"2.1.0"} update.downloadedTitle update.downloadedDescription",
+  "[button "update.install" .btn-color-primary.btn-variant-solid]",
+  "update.downloadedReadyCheck update.downloadedRestartCheck update.featuresTitle Faster search Dark mode settings.about.aboutUs.title",
+  "[img /src/renderer/src/assets/images/companyLogo.png]",
+  "settings.about.aboutUs.companyName Fengyuan Technology (Zhengzhou) Co., Ltd. settings.about.aboutUs.description settings.about.aboutUs.officialWebsite",
+  "[button "officialsite.honeymeta.com" .btn-color-default.btn-variant-outlined]",
+  "settings.about.aboutUs.businessEmail dev@honeymeta.com settings.about.aboutUs.address settings.about.aboutUs.addressValue",
+]
+`;
+
+exports[`about > shows an update that is downloading 1`] = `
+[
+  "settings.about.title",
+  "[img /src/renderer/src/assets/images/logo.png]",
+  "EasyIdea settings.about.description",
+  "<tag-cyan>",
+  "v 2.0.46",
+  "[button "settings.about.downloading" disabled .btn-color-default.btn-variant-outlined]",
+  "settings.general.auto_check_update.title",
+  "[switch on]",
+  "settings.about.downloading update.downloadActiveTitle update.downloadActiveDescription",
+  "[button "update.viewUpdate" .btn-color-default.btn-variant-outlined]",
+  "update.downloadProgressLabel 42 % update.featuresTitle Faster search Dark mode settings.about.aboutUs.title",
+  "[img /src/renderer/src/assets/images/companyLogo.png]",
+  "settings.about.aboutUs.companyName Fengyuan Technology (Zhengzhou) Co., Ltd. settings.about.aboutUs.description settings.about.aboutUs.officialWebsite",
+  "[button "officialsite.honeymeta.com" .btn-color-default.btn-variant-outlined]",
+  "settings.about.aboutUs.businessEmail dev@honeymeta.com settings.about.aboutUs.address settings.about.aboutUs.addressValue",
+]
+`;
+
+exports[`about > shows the version, the update switch and the company 1`] = `
+[
+  "settings.about.title",
+  "[img /src/renderer/src/assets/images/logo.png]",
+  "EasyIdea settings.about.description",
+  "<tag-cyan>",
+  "v 2.0.46",
+  "[button "settings.about.checkUpdate.label" .btn-color-default.btn-variant-outlined]",
+  "settings.general.auto_check_update.title",
+  "[switch on]",
+  "settings.about.aboutUs.title",
+  "[img /src/renderer/src/assets/images/companyLogo.png]",
+  "settings.about.aboutUs.companyName Fengyuan Technology (Zhengzhou) Co., Ltd. settings.about.aboutUs.description settings.about.aboutUs.officialWebsite",
+  "[button "officialsite.honeymeta.com" .btn-color-default.btn-variant-outlined]",
+  "settings.about.aboutUs.businessEmail dev@honeymeta.com settings.about.aboutUs.address settings.about.aboutUs.addressValue",
+]
+`;
+
+exports[`about > switches automatic update checks 1`] = `
+{
+  "actions": [
+    {
+      "payload": false,
+      "type": "settings/setAutoCheckUpdate",
+    },
+    {
+      "payload": false,
+      "type": "settings/setAutoCheckUpdate",
+    },
+  ],
+  "api": [
+    [
+      "setAutoUpdate",
+      false,
+    ],
+    [
+      "getAppInfo",
+    ],
+    [
+      "setAutoUpdate",
+      false,
+    ],
+  ],
+  "locations": [
+    "/",
+  ],
+  "ui": [],
+}
+`;
+
+exports[`general settings > changes the language everywhere 1`] = `
+{
+  "actions": [
+    {
+      "payload": "en-US",
+      "type": "settings/setLanguage",
+    },
+  ],
+  "api": [
+    [
+      "setLanguage",
+      "en-US",
+    ],
+  ],
+  "locations": [
+    "/",
+  ],
+  "stored": "en-US",
+  "ui": [],
+}
+`;
+
+exports[`general settings > confirms hardware acceleration and restarts the app 1`] = `
+{
+  "actions": [
+    {
+      "payload": true,
+      "type": "settings/setDisableHardwareAcceleration",
+    },
+  ],
+  "api": [
+    [
+      "setDisableHardwareAcceleration",
+      true,
+    ],
+    [
+      "relaunchApp",
+    ],
+  ],
+  "locations": [
+    "/",
+  ],
+  "ui": [
+    [
+      "modal.confirm",
+      "settings.hardware_acceleration.confirm.title",
+      "settings.hardware_acceleration.confirm.content",
+    ],
+  ],
+}
+`;
+
+exports[`general settings > resets the guided tours after confirming 1`] = `
+{
+  "actions": [],
+  "api": [],
+  "locations": [
+    "/",
+  ],
+  "tours": [
+    "resetAllTours",
+  ],
+  "ui": [
+    [
+      "modal.confirm",
+      "settings.tour.reset.title",
+      "settings.tour.reset.content",
+    ],
+    [
+      "toast.success",
+      "settings.tour.reset.success",
+    ],
+  ],
+}
+`;
+
+exports[`general settings > sets a custom proxy and refuses an invalid address > changes 1`] = `
+{
+  "actions": [
+    {
+      "payload": "custom",
+      "type": "settings/setProxyMode",
+    },
+    {
+      "payload": "socks5://127.0.0.1:1080",
+      "type": "settings/setProxyUrl",
+    },
+    {
+      "payload": "localhost,*.lan",
+      "type": "settings/setProxyBypassRules",
+    },
+  ],
+  "api": [],
+  "locations": [
+    "/",
+  ],
+  "ui": [
+    [
+      "toast.error",
+      "message.error.invalid.proxy.url",
+    ],
+  ],
+}
+`;
+
+exports[`general settings > sets a custom proxy and refuses an invalid address > custom fields 1`] = `
+[
+  "settings.general.title common.language",
+  "@testid=selector",
+  "[select value="en-US" options=["zh-CN","en-US"]]",
+  "settings.proxy.mode.title",
+  "@testid=selector",
+  "[select value="custom" options=["system","custom","none"]]",
+  "settings.proxy.address",
+  "[input:url placeholder="socks5://127.0.0.1:6153"]",
+  "settings.proxy.bypass",
+  "[input:text placeholder="localhost,127.0.0.1,::1"]",
+  "settings.hardware_acceleration.title",
+  "[switch off]",
+  "settings.tour.reset.label",
+  "[button "settings.tour.reset.button" .btn-color-default.btn-variant-outlined]",
+  "settings.notification.title settings.notification.ai_task",
+  "[switch on]",
+]
+`;
+
+exports[`general settings > shows the groups 1`] = `
+[
+  "settings.general.title common.language",
+  "@testid=selector",
+  "[select value="en-US" options=["zh-CN","en-US"]]",
+  "settings.proxy.mode.title",
+  "@testid=selector",
+  "[select value="system" options=["system","custom","none"]]",
+  "settings.hardware_acceleration.title",
+  "[switch off]",
+  "settings.tour.reset.label",
+  "[button "settings.tour.reset.button" .btn-color-default.btn-variant-outlined]",
+  "settings.notification.title settings.notification.ai_task",
+  "[switch on]",
+  "settings.notification.ai_task_help settings.launch.title settings.launch.onboot",
+  "[switch off]",
+  "settings.privacyLock.title settings.privacyLock.enable common.disabled",
+  "[switch off disabled]",
+  "settings.privacyLock.loginRequired",
+  "[button "auth.login" .btn-color-link.btn-variant-link]",
+  "settings.privacyLock.password",
+  "[button "settings.privacyLock.setPassword" disabled .btn-color-default.btn-variant-outlined]",
+  "[button]",
+  "(title "privacyLock.reset.newPassword")",
+  "privacyLock.reset.newPassword",
+  "[input:password]",
+  "(title "privacyLock.confirmPassword")",
+  "privacyLock.confirmPassword",
+  "[input:password]",
+  "[button "common.cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "common.confirm" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`general settings > switches task notifications and launch at login 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "aiTask": false,
+        "assistant": false,
+        "references": true,
+      },
+      "type": "settings/setNotificationSettings",
+    },
+    {
+      "payload": true,
+      "type": "settings/setLaunchOnBoot",
+    },
+  ],
+  "api": [
+    [
+      "setLaunchOnBoot",
+      true,
+    ],
+  ],
+  "locations": [
+    "/",
+  ],
+  "ui": [],
+}
+`;
+
+exports[`interface settings > shows the theme choice and switches to dark > chosen 1`] = `
+[
+  "dark",
+]
+`;
+
+exports[`interface settings > shows the theme choice and switches to dark > outline 1`] = `
+[
+  "settings.interface.title settings.theme.title",
+  "[input:radio checked]",
+  "settings.interface.theme.default",
+  "[input:radio unchecked]",
+  "settings.interface.theme.dark",
+]
+`;
+
+exports[`settings shell > lists the sections and marks the open one 1`] = `
+[
+  "settings.nav.kicker settings.title settings.nav.groups.ai",
+  "[link /settings/provider "settings.provider.titlesettings.nav.provider.description"]",
+  "[link /settings/model "settings.modelsettings.nav.model.description"]",
+  "[link /settings/memory "opencodeMemory.settings.titlesettings.nav.memory.description"]",
+  "[link /settings/subagents "subagents.settings.titlesettings.nav.subagents.description"]",
+  "settings.nav.groups.workspace",
+  "[link /settings/general "settings.general.labelsettings.nav.general.description"]",
+  "[link /settings/interface "settings.interface.titlesettings.nav.interface.description"]",
+  "[link /settings/code-editor "settings.code_editor.titlesettings.nav.codeEditor.description"]",
+  "settings.nav.groups.research",
+  "[link /settings/mcp "ModelContextProtocolsettings.mcp.titlesettings.nav.mcp.description"]",
+  "[link /settings/git "settings.git.titlesettings.nav.git.description"]",
+  "[link /settings/tex "settings.tex.titlesettings.nav.tex.description"]",
+  "[link /settings/research-claw "settings.researchClaw.titlesettings.nav.researchClaw.description"]",
+  "[link /settings/archived-sessions "settings.archivedSessions.titlesettings.nav.archivedSessions.description"]",
+  "[link /settings/desktop-pet "settings.desktopPet.titlesettings.nav.desktopPet.description"]",
+  "settings.nav.groups.support",
+  "[link /settings/troubleshooting "settings.troubleshooting.titlesettings.nav.troubleshooting.description"]",
+  "[link /settings/about "settings.about.titlesettings.nav.about.description"]",
+  "settings.interface.title settings.theme.title",
+  "[input:radio checked]",
+  "settings.interface.theme.default",
+  "[input:radio unchecked]",
+  "settings.interface.theme.dark",
+]
+`;
+
+exports[`settings shell > opens the provider settings when no section is given 1`] = `
+[
+  "/settings",
+  "/settings/provider",
+]
+`;

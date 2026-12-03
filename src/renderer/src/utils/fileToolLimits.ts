@@ -1,0 +1,1 @@
+export const FILE_CREATE_APPEND_MAX_LINES = 150

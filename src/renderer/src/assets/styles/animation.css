@@ -1,0 +1,75 @@
+/* Motion classes components put on elements. */
+
+/* Panels that slide up from the bottom edge into place, and back down when they leave. */
+@keyframes animation-move-down-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+    transform-origin: 0 0;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transform-origin: 0 0;
+  }
+}
+
+@keyframes animation-move-down-out {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transform-origin: 0 0;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+    transform-origin: 0 0;
+  }
+}
+
+.animation-move-down-enter,
+.animation-move-down-appear,
+.animation-move-down-leave {
+  animation-duration: 0.25s;
+  animation-fill-mode: both;
+}
+
+.animation-move-down-enter,
+.animation-move-down-appear {
+  animation-name: animation-move-down-in;
+}
+
+.animation-move-down-leave {
+  animation-name: animation-move-down-out;
+}
+
+/* A spinner: one turn every 0.75 s. */
+@keyframes animation-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animation-rotate {
+  transform-origin: center;
+  animation: animation-rotate 0.75s linear infinite;
+}
+
+/* Flashes the accent behind an element that was just scrolled to. */
+@keyframes animation-locate-highlight {
+  0%,
+  100% {
+    background-color: transparent;
+  }
+  10%,
+  70% {
+    background-color: var(--color-primary-mute);
+  }
+}
+
+.animation-locate-highlight {
+  animation: animation-locate-highlight 2.5s ease-in-out;
+}

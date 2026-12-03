@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1, width=device-width" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src blob: *; script-src 'self' 'unsafe-eval' *; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' *; font-src 'self' data: *; img-src 'self' data: file: * blob:; frame-src * file:" />
+    <title>PDF 预览</title>
+    <style>
+      html,
+      body,
+      #root {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: #0f1720;
+        color: #d7dee7;
+        font-family: Inter, 'Microsoft YaHei', sans-serif;
+      }
+
+      .pdf-preview-boot {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        gap: 12px;
+        font-size: 14px;
+      }
+
+      .pdf-preview-boot__spinner {
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        border: 3px solid rgba(255, 255, 255, 0.18);
+        border-top-color: #7dd3fc;
+        animation: pdf-preview-spin 0.9s linear infinite;
+      }
+
+      @keyframes pdf-preview-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="pdf-preview-boot">
+        <div class="pdf-preview-boot__spinner"></div>
+        <div>正在打开 PDF 预览...</div>
+      </div>
+    </div>
+    <script type="module" src="/src/windows/pdfPreview/entryPoint.tsx"></script>
+  </body>
+</html>

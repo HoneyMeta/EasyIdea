@@ -1,0 +1,512 @@
+/*
+ * The rich-text editor (Tiptap, class .tiptap): document typography, the table add-ons (selection
+ * frame, column resizing, add-row/column buttons, row/column action triggers), task lists and code
+ * blocks. Class names come from Tiptap, prosemirror-tables and the editor's own extensions.
+ */
+.tiptap {
+  min-height: 120px;
+  /* 60px on the left for the drag handle and plus button; 55px on the right leaves room for the scrollbar */
+  padding: 12px 55px 12px 60px;
+  outline: none;
+  font-size: var(--editor-font-size, 16px);
+  overflow-wrap: break-word;
+  word-break: break-word;
+
+  &:focus {
+    outline: none;
+  }
+
+  /* blank space after the last block, so it can be scrolled up from the bottom */
+  &::after {
+    content: '';
+    display: block;
+    height: 50px;
+    pointer-events: none;
+  }
+
+  &.resize-cursor {
+    cursor: col-resize;
+  }
+
+  & :first-child {
+    margin-top: 0;
+  }
+
+  /* headings */
+  & h1,
+  & h2,
+  & h3,
+  & h4,
+  & h5,
+  & h6 {
+    margin: 1.5rem 0 1rem 0;
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: pretty;
+  }
+
+  & h1:first-child,
+  & h2:first-child,
+  & h3:first-child,
+  & h4:first-child,
+  & h5:first-child,
+  & h6:first-child {
+    margin-top: 0;
+  }
+
+  & h1 code,
+  & h2 code,
+  & h3 code,
+  & h4 code,
+  & h5 code,
+  & h6 code {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  & h1 {
+    margin-top: 0;
+    font-size: 2rem;
+  }
+
+  & h2 {
+    font-size: 1.5rem;
+  }
+
+  & h3 {
+    font-size: 1.2rem;
+  }
+
+  & h4,
+  & h5,
+  & h6 {
+    font-size: 1rem;
+  }
+
+  /* text */
+  & p {
+    width: 100%;
+    margin: 1.1rem 0 0.5rem 0;
+    line-height: 1.6;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    hyphens: auto;
+  }
+
+  & p:has(+ ul) {
+    margin-bottom: 0;
+  }
+
+  & a {
+    color: var(--color-link);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  & a:hover {
+    text-decoration: underline;
+  }
+
+  & blockquote {
+    margin: 1.5rem 0;
+    padding-left: 1rem;
+    border-left: 4px solid var(--color-primary);
+  }
+
+  & em {
+    font-style: italic;
+  }
+
+  & u {
+    text-decoration: underline;
+  }
+
+  & strong,
+  & strong * {
+    font-weight: 600;
+  }
+
+  & hr {
+    margin: 2rem 0;
+    border: none;
+    border-top: 1px solid var(--color-gray-2);
+  }
+
+  & img {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+  }
+
+  /* code */
+  & code {
+    padding: 0.25em 0.3em;
+    border-radius: 0.4rem;
+    color: var(--color-inline-code-text);
+    background-color: var(--color-inline-code-background);
+    font-family: var(--code-font-family);
+    font-size: 0.85rem;
+  }
+
+  & pre {
+    margin: 1.5rem 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 0.5rem;
+    color: var(--color-text);
+    background: var(--color-code-background);
+    font-family: var(--code-font-family);
+  }
+
+  & pre code {
+    padding: 0;
+    border: none;
+    color: inherit;
+    background: none;
+    font-size: 0.8rem;
+  }
+
+  /* empty-node placeholder text */
+  & .placeholder {
+    position: relative;
+  }
+
+  & .placeholder:before {
+    content: attr(data-placeholder);
+    position: absolute;
+    left: 0;
+    right: 0;
+    color: var(--color-text-secondary);
+    font-style: italic;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  & .placeholder.has-focus:before {
+    opacity: 0.8;
+  }
+
+  /* the drag handle and plus button inside a placeholder still take clicks */
+  & .placeholder .drag-handle,
+  & .placeholder .plus-button {
+    pointer-events: auto;
+  }
+
+  /* lists */
+  & ul,
+  & ol {
+    margin: 1.25rem 1rem 1.25rem 0.4rem;
+    padding: 0 1rem;
+  }
+
+  & ul li p,
+  & ol li p {
+    margin-top: 0.25em;
+    margin-bottom: 0.25em;
+  }
+
+  & ul ul,
+  & ul ol,
+  & ol ul,
+  & ol ol {
+    margin: 0.5rem 0.5rem 0.5rem 0.2rem;
+  }
+
+  & ul {
+    list-style: disc;
+  }
+
+  & ol {
+    list-style: decimal;
+  }
+
+  /* task lists: checkbox and text on one line; checked items are struck through */
+  & ul[data-type='taskList'] {
+    margin-left: 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      display: flex;
+      align-items: center;
+    }
+
+    & li > label {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      margin-right: 0.5rem;
+      user-select: none;
+    }
+
+    & li > div {
+      flex: 1 1 auto;
+    }
+
+    & li > div p {
+      margin: 0;
+    }
+
+    & li[data-checked='true'] > div {
+      color: var(--color-text-2);
+      text-decoration: line-through;
+    }
+
+    & input[type='checkbox'] {
+      cursor: pointer;
+    }
+
+    & input[type='checkbox']:checked {
+      border-color: var(--color-primary);
+      background-color: var(--color-primary);
+      accent-color: var(--color-primary);
+    }
+
+    & ul[data-type='taskList'] {
+      margin: 0;
+    }
+  }
+
+  /* tables */
+  & table {
+    width: 100%;
+    margin: 0;
+    /* visible so the action triggers drawn at the edges may stick out */
+    overflow: visible;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  & td,
+  & th {
+    position: relative;
+    display: table-cell;
+    box-sizing: border-box;
+    overflow: hidden;
+    min-width: 120px;
+    padding: 6px 8px;
+    border: 1px solid var(--color-border-soft);
+    vertical-align: top;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  & td > *,
+  & th > * {
+    overflow: hidden;
+    margin-bottom: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  & th,
+  & th * {
+    background-color: var(--color-gray-3);
+    font-weight: bold;
+    text-align: left;
+  }
+
+  /* selected cells: a frame on the outer edges of the selection */
+  & .selectedCell {
+    position: relative;
+  }
+
+  & .selectedCell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 0 solid var(--color-primary);
+    border-radius: 0;
+    pointer-events: none;
+  }
+
+  & .selectedCell.selection-top::after {
+    border-top-width: 2px;
+  }
+
+  & .selectedCell.selection-bottom::after {
+    border-bottom-width: 2px;
+  }
+
+  & .selectedCell.selection-left::after {
+    border-left-width: 2px;
+  }
+
+  & .selectedCell.selection-right::after {
+    border-right-width: 2px;
+  }
+
+  & .column-resize-handle {
+    position: absolute;
+    top: 0;
+    right: -2px;
+    bottom: -2px;
+    width: 4px;
+    background-color: var(--color-primary);
+    pointer-events: none;
+  }
+
+  /* while cells are selected, text selection is hidden and the resize handle too */
+  & table:has(.selectedCell) {
+    caret-color: transparent !important;
+    user-select: none !important;
+  }
+
+  & table:has(.selectedCell) *::selection {
+    background: transparent !important;
+  }
+
+  & table:has(.selectedCell) .column-resize-handle {
+    display: none;
+  }
+
+  /* first cells of rows and columns anchor the row/column action buttons */
+  & table tbody tr td:first-child,
+  & table tbody tr th:first-child,
+  & table tbody tr:first-child td,
+  & table tbody tr:first-child th {
+    position: relative;
+  }
+
+  /* the table sits in a grid with a column of add-column space and a row of add-row space */
+  & .tableWrapper {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 25px;
+    grid-template-rows: 1fr 25px;
+    grid-template-areas:
+      'table column-btn'
+      'row-btn corner';
+    gap: 5px;
+    margin: 1rem 0;
+
+    & .table-container {
+      grid-area: table;
+      overflow-x: auto;
+      overflow-y: visible;
+    }
+
+    & .table-container::-webkit-scrollbar,
+    & .table-container::-webkit-scrollbar:horizontal,
+    & .table-container::-webkit-scrollbar-thumb,
+    & .table-container::-webkit-scrollbar-track {
+      cursor: default;
+    }
+
+    & .table-container table {
+      width: max-content;
+      min-width: 100%;
+    }
+
+    /* the add buttons show while the pointer is over the table (never when read-only) */
+    & .add-row-button,
+    & .add-column-button {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      color: var(--color-text);
+      background: var(--color-bg-base);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: all 0.2s ease;
+    }
+
+    & .add-row-button:hover,
+    & .add-column-button:hover {
+      border-color: var(--color-primary);
+      color: white;
+      background: var(--color-primary);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    & .add-row-button:active,
+    & .add-column-button:active {
+      transform: scale(0.98);
+    }
+
+    & .add-row-button::before,
+    & .add-column-button::before {
+      content: '+';
+      font-weight: bold;
+    }
+
+    & .add-row-button {
+      grid-area: row-btn;
+    }
+
+    & .add-column-button {
+      grid-area: column-btn;
+    }
+
+    /* row/column action triggers, shown by the table extension when cells are selected */
+    & .row-action-trigger,
+    & .column-action-trigger {
+      position: absolute;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+      height: 20px;
+      border: 1px solid var(--color-primary);
+      border-radius: 8px;
+      color: #fff;
+      background: var(--color-primary);
+      font-size: 12px;
+      line-height: 1;
+      pointer-events: auto;
+    }
+
+    & .row-action-trigger::before,
+    & .column-action-trigger::before {
+      content: '•••';
+    }
+  }
+
+  & .tableWrapper:hover .add-row-button,
+  & .tableWrapper:has(.add-row-button:hover) .add-row-button,
+  & .tableWrapper:has(.add-column-button:hover) .add-row-button,
+  & .tableWrapper:hover .add-column-button,
+  & .tableWrapper:has(.add-row-button:hover) .add-column-button,
+  & .tableWrapper:has(.add-column-button:hover) .add-column-button {
+    display: flex;
+  }
+
+  & .tableWrapper.is-readonly .add-row-button,
+  & .tableWrapper.is-readonly:hover .add-row-button,
+  & .tableWrapper.is-readonly .add-column-button,
+  & .tableWrapper.is-readonly:hover .add-column-button {
+    display: none !important;
+  }
+
+  & .tableWrapper .add-row-button:hover,
+  & .tableWrapper .add-column-button:hover {
+    display: flex !important;
+  }
+}
+
+/* Code blocks: the language picker and copy button appear in the corner on hover. */
+.code-block-wrapper {
+  position: relative;
+
+  & .code-block-header {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  &:hover .code-block-header {
+    opacity: 1;
+  }
+}

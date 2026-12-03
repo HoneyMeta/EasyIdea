@@ -1,0 +1,240 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`API key list popup > checks one key against a model the user picks 1`] = `
+"<li .ant-list-item>
+  <div .ant-flex.css-dev-only-do-not-override-l9pxc0>
+    <span aria-describedby="test-id">
+      "k2"
+    <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+      <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+        <div aria-describedby="test-id">
+          <svg>
+            <path>
+      <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+        <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+          <span .ant-btn-icon>
+            <span>
+              <svg>
+                <g>
+                  <path>
+                  <path>
+        <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+          <span .ant-btn-icon>
+            <svg>
+              <path>
+        <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+          <span .ant-btn-icon>
+            <svg>
+              <path>"
+`;
+
+exports[`API key list popup > marks a failed key and removes failed keys on request > failed key 1`] = `
+"<li .ant-list-item>
+  <div .ant-flex.css-dev-only-do-not-override-l9pxc0>
+    <span aria-describedby="test-id">
+      "k2"
+    <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+      <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+        <div aria-describedby="test-id">
+          <svg>
+            <path>
+      <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+        <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+          <span .ant-btn-icon>
+            <span>
+              <svg>
+                <g>
+                  <path>
+                  <path>
+        <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+          <span .ant-btn-icon>
+            <svg>
+              <path>
+        <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+          <span .ant-btn-icon>
+            <svg>
+              <path>"
+`;
+
+exports[`API key list popup > shows the keys of the provider, masked and without duplicates > masked keys 1`] = `
+[
+  "sk-aaaaa****aaaaaaa1",
+  "sk****b2",
+  "short",
+]
+`;
+
+exports[`API key list popup > shows the keys of the provider, masked and without duplicates 1`] = `
+"<div .ant-modal-content>
+  <button .ant-modal-close type="button" aria-label="Close">
+    <span .ant-modal-close-x aria-label="Close">
+      <span .anticon-close.ant-modal-close-icon role="img" aria-label="close">
+        <svg data-icon="close" aria-hidden="true">
+          <path>
+  <div .ant-modal-header>
+    <div .ant-modal-title id="test-id">
+      "OpenAI keys"
+  <div .ant-modal-body>
+    <div>
+      <div .ant-card.ant-card-bordered.ant-card-small.ant-card-type-inner.css-dev-only-do-not-override-l9pxc0>
+        <div .ant-card-body>
+          <div>
+            <div .ant-list.ant-list-sm.ant-list-split.css-dev-only-do-not-override-l9pxc0>
+              <div .ant-spin-nested-loading.css-dev-only-do-not-override-l9pxc0>
+                <div .ant-spin-container>
+                  <ul .ant-list-items>
+                    <li .ant-list-item>
+                      <div .ant-flex.css-dev-only-do-not-override-l9pxc0>
+                        <span aria-describedby="test-id">
+                          "sk-aaaaa****aaaaaaa1"
+                        <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+                          <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+                            <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+                              <span .ant-btn-icon>
+                                <span>
+                                  <svg>
+                                    <g>
+                                      <path>
+                                      <path>
+                            <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+                              <span .ant-btn-icon>
+                                <svg>
+                                  <path>
+                            <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+                              <span .ant-btn-icon>
+                                <svg>
+                                  <path>
+                    <li .ant-list-item>
+                      <div .ant-flex.css-dev-only-do-not-override-l9pxc0>
+                        <span aria-describedby="test-id">
+                          "sk****b2"
+                        <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+                          <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+                            <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+                              <span .ant-btn-icon>
+                                <span>
+                                  <svg>
+                                    <g>
+                                      <path>
+                                      <path>
+                            <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+                              <span .ant-btn-icon>
+                                <svg>
+                                  <path>
+                            <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+                              <span .ant-btn-icon>
+                                <svg>
+                                  <path>
+                    <li .ant-list-item>
+                      <div .ant-flex.css-dev-only-do-not-override-l9pxc0>
+                        <span aria-describedby="test-id">
+                          "short"
+                        <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+                          <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+                            <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+                              <span .ant-btn-icon>
+                                <span>
+                                  <svg>
+                                    <g>
+                                      <path>
+                                      <path>
+                            <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+                              <span .ant-btn-icon>
+                                <svg>
+                                  <path>
+                            <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+                              <span .ant-btn-icon>
+                                <svg>
+                                  <path>
+      <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center.ant-flex-justify-space-between>
+        <p data-testid="help">
+          "settings.provider.api_key.tip"
+        <div .ant-space.css-dev-only-do-not-override-l9pxc0.ant-space-horizontal.ant-space-align-center.ant-space-gap-row-small.ant-space-gap-col-small>
+          <div .ant-space-item>
+            <div .ant-space.css-dev-only-do-not-override-l9pxc0.ant-space-horizontal.ant-space-align-center.ant-space-gap-row-small.ant-space-gap-col-small>
+              <div .ant-space-item>
+                <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-dangerous.ant-btn-color-dangerous.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+                  <span .ant-btn-icon>
+                    <svg .lucide-custom>
+                      <path>
+              <div .ant-space-item>
+                <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-text.ant-btn-color-default.ant-btn-variant-text.ant-btn-icon-only aria-describedby="test-id" type="button">
+                  <span .ant-btn-icon>
+                    <span>
+                      <svg>
+                        <g>
+                          <path>
+                          <path>
+          <div .ant-space-item>
+            <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-primary.ant-btn-color-primary.ant-btn-variant-solid type="button">
+              <span .ant-btn-icon>
+                <svg>
+                  <path>
+              <span>
+                "common.add""
+`;
+
+exports[`health status indicator > shows a spinner while checking 1`] = `
+"<div>
+  <svg .anticon-spin>
+    <path>"
+`;
+
+exports[`health status indicator > shows success, failure and mixed results, with the latency on request 1`] = `
+[
+  "<div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+  <span .ant-typography.ant-typography-secondary.css-dev-only-do-not-override-l9pxc0>
+    "1.23s"
+  <div aria-describedby="test-id">
+    <svg>
+      <path>",
+  "<div .ant-tooltip-inner id="test-id" role="tooltip">
+  <ul>
+    <li>
+      <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-flex-start>
+        <strong>
+          "settings.models.check.passed"
+        "GPT X"
+      <div>
+        "settings.provider.api.key.check.latency"
+        ":"
+        "1.23s"",
+  "<div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+  <div aria-describedby="test-id">
+    <svg>
+      <path>",
+  "<div .ant-tooltip-inner id="test-id" role="tooltip">
+  <ul>
+    <li>
+      <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-flex-start>
+        <strong>
+          "settings.models.check.failed"
+        "k2"
+      <div>
+        "401"",
+  "<div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-center>
+  <span .ant-typography.ant-typography-secondary.css-dev-only-do-not-override-l9pxc0>
+    "1.23s"
+  <div aria-describedby="test-id">
+    <svg>
+      <path>",
+  "<div .ant-tooltip-inner id="test-id" role="tooltip">
+  <ul>
+    <li>
+      <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-flex-start>
+        <strong>
+          "settings.models.check.passed"
+        "GPT X"
+      <div>
+        "settings.provider.api.key.check.latency"
+        ":"
+        "1.23s"
+    <li>
+      <div .ant-flex.css-dev-only-do-not-override-l9pxc0.ant-flex-align-flex-start>
+        <strong>
+          "settings.models.check.failed"
+        "k2"
+      <div>
+        "401"",
+]
+`;

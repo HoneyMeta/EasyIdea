@@ -1,0 +1,1331 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`commands > addColumnAfter 1`] = `
+{
+  "html": "<table style="min-width: 100px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="2" rowspan="1"><p>wide</p></td><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="2"><p>tall</p></td></tr><tr><td colspan="1" rowspan="1"><p>a</p></td><td colspan="1" rowspan="1"><p>b</p></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table><p></p>",
+  "ran": true,
+  "selection": 31,
+}
+`;
+
+exports[`commands > addColumnBefore 1`] = `
+{
+  "html": "<table style="min-width: 100px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="3" rowspan="1"><p>wide</p></td><td colspan="1" rowspan="2"><p>tall</p></td></tr><tr><td colspan="1" rowspan="1"><p>a</p></td><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p>b</p></td></tr></tbody></table><p></p>",
+  "ran": true,
+  "selection": 31,
+}
+`;
+
+exports[`commands > addRowAfter 1`] = `
+{
+  "html": "<table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="2" rowspan="1"><p>wide</p></td><td colspan="1" rowspan="2"><p>tall</p></td></tr><tr><td colspan="1" rowspan="1"><p>a</p></td><td colspan="1" rowspan="1"><p>b</p></td></tr><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table><p></p>",
+  "ran": true,
+  "selection": 27,
+}
+`;
+
+exports[`commands > addRowBefore 1`] = `
+{
+  "html": "<table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="2" rowspan="1"><p>wide</p></td><td colspan="1" rowspan="3"><p>tall</p></td></tr><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td></tr><tr><td colspan="1" rowspan="1"><p>a</p></td><td colspan="1" rowspan="1"><p>b</p></td></tr></tbody></table><p></p>",
+  "ran": true,
+  "selection": 37,
+}
+`;
+
+exports[`commands > adds a row with Tab in the last cell 1`] = `"<table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p>Name</p></th><th colspan="1" rowspan="1"><p>Year</p></th></tr><tr><td colspan="1" rowspan="1"><p>A</p></td><td colspan="1" rowspan="1"><p>1</p></td></tr><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table><p></p>"`;
+
+exports[`commands > deleteColumn 1`] = `
+{
+  "html": "<table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="1" rowspan="1"><p>wide</p></td><td colspan="1" rowspan="2"><p>tall</p></td></tr><tr><td colspan="1" rowspan="1"><p>a</p></td></tr></tbody></table><p></p>",
+  "ran": true,
+  "selection": 28,
+}
+`;
+
+exports[`commands > deleteRow 1`] = `
+{
+  "html": "<table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="2" rowspan="1"><p>wide</p></td><td colspan="1" rowspan="1"><p>tall</p></td></tr></tbody></table><p></p>",
+  "ran": true,
+  "selection": 21,
+}
+`;
+
+exports[`commands > deleteTable 1`] = `
+{
+  "html": "<p></p>",
+  "ran": true,
+  "selection": 1,
+}
+`;
+
+exports[`commands > fixTables 1`] = `
+{
+  "html": "<table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="2" rowspan="1"><p>wide</p></td><td colspan="1" rowspan="2"><p>tall</p></td></tr><tr><td colspan="1" rowspan="1"><p>a</p></td><td colspan="1" rowspan="1"><p>b</p></td></tr></tbody></table><p></p>",
+  "ran": true,
+  "selection": 27,
+}
+`;
+
+exports[`commands > goToNextCell 1`] = `
+{
+  "html": "<table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="2" rowspan="1"><p>wide</p></td><td colspan="1" rowspan="2"><p>tall</p></td></tr><tr><td colspan="1" rowspan="1"><p>a</p></td><td colspan="1" rowspan="1"><p>b</p></td></tr></tbody></table><p></p>",
+  "ran": false,
+  "selection": 27,
+}
+`;
+
+exports[`commands > goToPreviousCell 1`] = `
+{
+  "html": "<table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="2" rowspan="1"><p>wide</p></td><td colspan="1" rowspan="2"><p>tall</p></td></tr><tr><td colspan="1" rowspan="1"><p>a</p></td><td colspan="1" rowspan="1"><p>b</p></td></tr></tbody></table><p></p>",
+  "ran": true,
+  "selection": 22,
+}
+`;
+
+exports[`commands > inserts a table with a header row at the top level only 1`] = `"<table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p></p></th><th colspan="1" rowspan="1"><p></p></th><th colspan="1" rowspan="1"><p></p></th></tr><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td></tr><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table><p>text</p>"`;
+
+exports[`commands > inserts a table without header row 1`] = `"<table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td></tr><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table><p></p>"`;
+
+exports[`commands > merges a cell selection and splits it again 1`] = `
+{
+  "merged": "<table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p>Name</p></th><th colspan="1" rowspan="1"><p>Year</p></th></tr><tr><td colspan="2" rowspan="1"><p>A</p><p>1</p></td></tr></tbody></table><p></p>",
+  "split": "<table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p>Name</p></th><th colspan="1" rowspan="1"><p>Year</p></th></tr><tr><td colspan="1" rowspan="1"><p>A</p><p>1</p></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table><p></p>",
+}
+`;
+
+exports[`commands > sets a cell attribute 1`] = `"<table style="min-width: 102px;"><colgroup><col style="width: 77px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1" colwidth="77"><p>Name</p></th><th colspan="1" rowspan="1"><p>Year</p></th></tr><tr><td colspan="1" rowspan="1" colwidth="77"><p>A</p></td><td colspan="1" rowspan="1"><p>1</p></td></tr></tbody></table><p></p>"`;
+
+exports[`commands > splitCell 1`] = `
+{
+  "html": "<table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="1" rowspan="1"><p>wide</p></td><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="2"><p>tall</p></td></tr><tr><td colspan="1" rowspan="1"><p>a</p></td><td colspan="1" rowspan="1"><p>b</p></td></tr></tbody></table><p></p>",
+  "ran": true,
+  "selection": 4,
+}
+`;
+
+exports[`commands > toggleHeaderCell 1`] = `
+{
+  "html": "<table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="2" rowspan="1"><p>wide</p></td><td colspan="1" rowspan="2"><p>tall</p></td></tr><tr><td colspan="1" rowspan="1"><p>a</p></td><th colspan="1" rowspan="1"><p>b</p></th></tr></tbody></table><p></p>",
+  "ran": true,
+  "selection": 27,
+}
+`;
+
+exports[`commands > toggleHeaderColumn 1`] = `
+{
+  "html": "<table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="2" rowspan="1"><p>wide</p></th><td colspan="1" rowspan="2"><p>tall</p></td></tr><tr><th colspan="1" rowspan="1"><p>a</p></th><td colspan="1" rowspan="1"><p>b</p></td></tr></tbody></table><p></p>",
+  "ran": true,
+  "selection": 27,
+}
+`;
+
+exports[`commands > toggleHeaderRow 1`] = `
+{
+  "html": "<table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="2" rowspan="1"><p>wide</p></th><th colspan="1" rowspan="2"><p>tall</p></th></tr><tr><td colspan="1" rowspan="1"><p>a</p></td><td colspan="1" rowspan="1"><p>b</p></td></tr></tbody></table><p></p>",
+  "ran": true,
+  "selection": 27,
+}
+`;
+
+exports[`node view > add-column-button appends at the end and keeps the cursor in its cell 1`] = `"<table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p>Name</p></th><th colspan="1" rowspan="1"><p>Year</p></th><th colspan="1" rowspan="1"><p></p></th></tr><tr><td colspan="1" rowspan="1"><p>xyA</p></td><td colspan="1" rowspan="1"><p>1</p></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table><p></p>"`;
+
+exports[`node view > add-row-button appends at the end and keeps the cursor in its cell 1`] = `"<table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p>Name</p></th><th colspan="1" rowspan="1"><p>Year</p></th></tr><tr><td colspan="1" rowspan="1"><p>xyA</p></td><td colspan="1" rowspan="1"><p>1</p></td></tr><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table><p></p>"`;
+
+exports[`node view > marks the edges of a cell selection 1`] = `
+[
+  "selectedCell selection-top selection-left",
+  "selectedCell selection-top selection-right",
+  "",
+  "selectedCell selection-bottom selection-left",
+  "selectedCell selection-bottom selection-right",
+  "",
+]
+`;
+
+exports[`node view > sizes columns without stored widths by the minimum width 1`] = `
+{
+  "cols": [
+    "width: 150px;",
+    "min-width: 25px;",
+  ],
+  "tableStyle": "min-width: 175px;",
+}
+`;
+
+exports[`node view > wraps the table and adds the buttons 1`] = `
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [
+            "colgroup",
+            "tbody",
+          ],
+          "class": undefined,
+          "tag": "table",
+        },
+      ],
+      "class": "table-container",
+      "tag": "div",
+    },
+    {
+      "children": [],
+      "class": "add-column-button",
+      "tag": "button",
+    },
+    {
+      "children": [],
+      "class": "add-row-button",
+      "tag": "button",
+    },
+    {
+      "children": [],
+      "class": "row-action-trigger",
+      "tag": "button",
+    },
+    {
+      "children": [],
+      "class": "column-action-trigger",
+      "tag": "button",
+    },
+  ],
+  "class": "tableWrapper",
+  "tag": "div",
+}
+`;
+
+exports[`node view > wraps the table and adds the buttons 2`] = `
+[
+  {
+    "class": "add-column-button",
+    "contenteditable": "false",
+    "disabled": false,
+    "display": "",
+    "tabIndex": 0,
+    "type": "button",
+  },
+  {
+    "class": "add-row-button",
+    "contenteditable": "false",
+    "disabled": false,
+    "display": "",
+    "tabIndex": 0,
+    "type": "button",
+  },
+  {
+    "class": "row-action-trigger",
+    "contenteditable": "false",
+    "disabled": false,
+    "display": "none",
+    "tabIndex": -1,
+    "type": "button",
+  },
+  {
+    "class": "column-action-trigger",
+    "contenteditable": "false",
+    "disabled": false,
+    "display": "none",
+    "tabIndex": -1,
+    "type": "button",
+  },
+]
+`;
+
+exports[`node view > wraps the table and adds the buttons 3`] = `
+{
+  "cols": [
+    "width: 120px;",
+    "width: 80px;",
+    "width: 100px;",
+  ],
+  "tableStyle": "width: 300px;",
+}
+`;
+
+exports[`saved content > cell attributes we do not keep: HTML loads and saves the same way 1`] = `
+{
+  "html": "<table style="min-width: 25px;"><colgroup><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="1" rowspan="1"><p>z</p></td></tr></tbody></table>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "z",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+    ],
+    "type": "doc",
+  },
+}
+`;
+
+exports[`saved content > column widths: HTML loads and saves the same way 1`] = `
+{
+  "html": "<table style="width: 300px;"><colgroup><col style="width: 120px;"><col style="width: 80px;"><col style="width: 100px;"></colgroup><tbody><tr><td colspan="2" rowspan="1" colwidth="120,80"><p>c</p></td><td colspan="1" rowspan="1" colwidth="100"><p>d</p></td></tr></tbody></table>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 2,
+                  "colwidth": [
+                    120,
+                    80,
+                  ],
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "c",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": [
+                    100,
+                  ],
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "d",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+    ],
+    "type": "doc",
+  },
+}
+`;
+
+exports[`saved content > empty cells: HTML loads and saves the same way 1`] = `
+{
+  "html": "<table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="1" rowspan="1"><p></p></td><th colspan="1" rowspan="1"><p></p></th></tr><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+            ],
+            "type": "tableRow",
+          },
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+    ],
+    "type": "doc",
+  },
+}
+`;
+
+exports[`saved content > header column: HTML loads and saves the same way 1`] = `
+{
+  "html": "<table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p>Rows</p></th><td colspan="1" rowspan="1"><p>x</p></td></tr><tr><th colspan="1" rowspan="1"><p>Cols</p></th><td colspan="1" rowspan="1"><p>y</p></td></tr></tbody></table>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "Rows",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "x",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "Cols",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "y",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+    ],
+    "type": "doc",
+  },
+}
+`;
+
+exports[`saved content > header row: HTML loads and saves the same way 1`] = `
+{
+  "html": "<table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p>Name</p></th><th colspan="1" rowspan="1"><p>Year</p></th></tr><tr><td colspan="1" rowspan="1"><p>A</p></td><td colspan="1" rowspan="1"><p>1</p></td></tr></tbody></table>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "Name",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "Year",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+            ],
+            "type": "tableRow",
+          },
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "A",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "1",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+    ],
+    "type": "doc",
+  },
+}
+`;
+
+exports[`saved content > header with a list and an image: HTML loads and saves the same way 1`] = `
+{
+  "html": "<table style="min-width: 25px;"><colgroup><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p></p></th></tr></tbody></table><ul><li><p>h</p></li></ul><table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p></p></th><td colspan="1" rowspan="1"><img src="https://example.com/b.png"></td></tr></tbody></table>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "content": [
+                  {
+                    "text": "h",
+                    "type": "text",
+                  },
+                ],
+                "type": "paragraph",
+              },
+            ],
+            "type": "listItem",
+          },
+        ],
+        "type": "bulletList",
+      },
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "alt": null,
+                      "height": null,
+                      "src": "https://example.com/b.png",
+                      "title": null,
+                      "width": null,
+                    },
+                    "type": "image",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+    ],
+    "type": "doc",
+  },
+}
+`;
+
+exports[`saved content > keeps colwidth arrays and spans from JSON 1`] = `"<table style="min-width: 155px;"><colgroup><col style="width: 90px;"><col style="min-width: 25px;"><col style="width: 40px;"></colgroup><tbody><tr><th colspan="2" rowspan="1" colwidth="90,"><p></p></th><td colspan="1" rowspan="2" colwidth="40"><p>r</p></td></tr><tr><td colspan="1" rowspan="1"><p></p></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table>"`;
+
+exports[`saved content > merged cells: HTML loads and saves the same way 1`] = `
+{
+  "html": "<table style="min-width: 75px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="2" rowspan="1"><p>wide</p></td><td colspan="1" rowspan="2"><p>tall</p></td></tr><tr><td colspan="1" rowspan="1"><p>a</p></td><td colspan="1" rowspan="1"><p>b</p></td></tr></tbody></table>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 2,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "wide",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 2,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "tall",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "a",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "b",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+    ],
+    "type": "doc",
+  },
+}
+`;
+
+exports[`saved content > nested content: HTML loads and saves the same way 1`] = `
+{
+  "html": "<table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="1" rowspan="1"><p><strong>bold</strong> and <em>em</em></p><p>second</p></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table><ul><li><p>item</p></li></ul><table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="1" rowspan="1"><img src="https://example.com/a.png"></td><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table><pre><code>code()</code></pre><table style="min-width: 25px;"><colgroup><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="1" rowspan="1"><p></p></td></tr></tbody></table><blockquote><p>quote</p></blockquote>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "marks": [
+                          {
+                            "type": "bold",
+                          },
+                        ],
+                        "text": "bold",
+                        "type": "text",
+                      },
+                      {
+                        "text": " and ",
+                        "type": "text",
+                      },
+                      {
+                        "marks": [
+                          {
+                            "type": "italic",
+                          },
+                        ],
+                        "text": "em",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                  {
+                    "content": [
+                      {
+                        "text": "second",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "content": [
+                  {
+                    "text": "item",
+                    "type": "text",
+                  },
+                ],
+                "type": "paragraph",
+              },
+            ],
+            "type": "listItem",
+          },
+        ],
+        "type": "bulletList",
+      },
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "attrs": {
+                      "alt": null,
+                      "height": null,
+                      "src": "https://example.com/a.png",
+                      "title": null,
+                      "width": null,
+                    },
+                    "type": "image",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+      {
+        "attrs": {
+          "language": null,
+        },
+        "content": [
+          {
+            "text": "code()",
+            "type": "text",
+          },
+        ],
+        "type": "codeBlock",
+      },
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "text": "quote",
+                "type": "text",
+              },
+            ],
+            "type": "paragraph",
+          },
+        ],
+        "type": "blockquote",
+      },
+    ],
+    "type": "doc",
+  },
+}
+`;
+
+exports[`saved content > partial widths: HTML loads and saves the same way 1`] = `
+{
+  "html": "<table style="min-width: 175px;"><colgroup><col style="width: 150px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="1" rowspan="1" colwidth="150"><p>a</p></td><td colspan="1" rowspan="1"><p>b</p></td></tr></tbody></table>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": [
+                    150,
+                  ],
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "a",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "b",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+    ],
+    "type": "doc",
+  },
+}
+`;
+
+exports[`saved content > rows without tbody: HTML loads and saves the same way 1`] = `
+{
+  "html": "<table style="min-width: 50px;"><colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="1" rowspan="1"><p>bare text</p></td><td colspan="1" rowspan="1"><p>more</p></td></tr></tbody></table>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "bare text",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "more",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+    ],
+    "type": "doc",
+  },
+}
+`;
+
+exports[`saved content > table in a list: HTML loads and saves the same way 1`] = `
+{
+  "html": "<ul><li><p>before</p><table style="min-width: 25px;"><colgroup><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="1" rowspan="1"><p>in list</p></td></tr></tbody></table></li></ul>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "content": [
+                  {
+                    "text": "before",
+                    "type": "text",
+                  },
+                ],
+                "type": "paragraph",
+              },
+              {
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "attrs": {
+                          "colspan": 1,
+                          "colwidth": null,
+                          "rowspan": 1,
+                        },
+                        "content": [
+                          {
+                            "content": [
+                              {
+                                "text": "in list",
+                                "type": "text",
+                              },
+                            ],
+                            "type": "paragraph",
+                          },
+                        ],
+                        "type": "tableCell",
+                      },
+                    ],
+                    "type": "tableRow",
+                  },
+                ],
+                "type": "table",
+              },
+            ],
+            "type": "listItem",
+          },
+        ],
+        "type": "bulletList",
+      },
+    ],
+    "type": "doc",
+  },
+}
+`;
+
+exports[`saved content > two tables: HTML loads and saves the same way 1`] = `
+{
+  "html": "<table style="min-width: 25px;"><colgroup><col style="min-width: 25px;"></colgroup><tbody><tr><td colspan="1" rowspan="1"><p>1</p></td></tr></tbody></table><p>between</p><table style="min-width: 25px;"><colgroup><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p>2</p></th></tr></tbody></table>",
+  "json": {
+    "content": [
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "1",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+      {
+        "content": [
+          {
+            "text": "between",
+            "type": "text",
+          },
+        ],
+        "type": "paragraph",
+      },
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "colspan": 1,
+                  "colwidth": null,
+                  "rowspan": 1,
+                },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "2",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+                ],
+                "type": "tableHeader",
+              },
+            ],
+            "type": "tableRow",
+          },
+        ],
+        "type": "table",
+      },
+    ],
+    "type": "doc",
+  },
+}
+`;
+
+exports[`schema > defines the same nodes and attributes 1`] = `
+{
+  "table": {
+    "attrs": {},
+    "content": "tableRow+",
+    "group": "block",
+    "isolating": true,
+    "parseTags": [
+      "table",
+    ],
+    "tableRole": "table",
+  },
+  "tableCell": {
+    "attrs": {
+      "colspan": 1,
+      "colwidth": null,
+      "rowspan": 1,
+    },
+    "content": "(paragraph | image)+",
+    "group": undefined,
+    "isolating": true,
+    "parseTags": [
+      "td",
+    ],
+    "tableRole": "cell",
+  },
+  "tableHeader": {
+    "attrs": {
+      "colspan": 1,
+      "colwidth": null,
+      "rowspan": 1,
+    },
+    "content": "paragraph+",
+    "group": undefined,
+    "isolating": true,
+    "parseTags": [
+      "th",
+    ],
+    "tableRole": "header_cell",
+  },
+  "tableRow": {
+    "attrs": {},
+    "content": "(tableCell | tableHeader)*",
+    "group": undefined,
+    "isolating": undefined,
+    "parseTags": [
+      "tr",
+    ],
+    "tableRole": "row",
+  },
+}
+`;

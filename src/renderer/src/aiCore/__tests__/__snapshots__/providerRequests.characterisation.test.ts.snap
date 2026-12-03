@@ -1,0 +1,5556 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`models, embeddings and images (recorded) > generates images 1`] = `
+{
+  "custom": {
+    "images": {
+      "message": "Image generation is not supported for custom",
+      "name": "Error",
+    },
+    "requests": [],
+  },
+  "easyidea": {
+    "images": {
+      "message": "Invalid JSON response",
+      "name": "AI_APICallError",
+      "statusCode": 200,
+    },
+    "requests": [
+      {
+        "body": {
+          "model": "easy-image",
+          "n": 1,
+          "prompt": "a red square",
+          "response_format": "b64_json",
+          "size": "1024x1024",
+        },
+        "headers": {
+          "authorization": "Bearer login-access-token",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai/5.0.117 ai-sdk/provider-utils/3.0.19 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://easyidea.pro/api/easyidea/images/generations",
+      },
+    ],
+  },
+  "openai": {
+    "images": {
+      "message": "Invalid JSON response",
+      "name": "AI_APICallError",
+      "statusCode": 200,
+    },
+    "requests": [
+      {
+        "body": {
+          "model": "gpt-image-1",
+          "n": 1,
+          "prompt": "a red square",
+          "size": "1024x1024",
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai/5.0.117 ai-sdk/provider-utils/3.0.19 runtime/browser",
+          "x-api-key": "sk-test",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.openai.com/v1/images/generations",
+      },
+    ],
+  },
+}
+`;
+
+exports[`models, embeddings and images (recorded) > lists the models of an OpenAI-compatible provider 1`] = `
+{
+  "models": [
+    {
+      "group": "gpt-4o",
+      "id": "gpt-4o",
+      "name": "gpt-4o",
+      "owned_by": "openai",
+      "provider": "custom",
+    },
+    {
+      "group": "text-embedding",
+      "id": "text-embedding-3-small",
+      "name": "text-embedding-3-small",
+      "owned_by": "openai",
+      "provider": "custom",
+    },
+  ],
+  "requests": [
+    {
+      "body": null,
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer sk-custom",
+        "http-referer": "https://officialsite.honeymeta.com",
+        "user-agent": "OpenAI/JS 6.15.0",
+        "x-api-key": "sk-custom",
+        "x-stainless-arch": "x64",
+        "x-stainless-lang": "js",
+        "x-stainless-os": "Windows",
+        "x-stainless-package-version": "6.15.0",
+        "x-stainless-retry-count": "0",
+        "x-stainless-runtime": "node",
+        "x-stainless-runtime-version": "v24.12.0",
+        "x-title": "EasyIdea",
+      },
+      "method": "GET",
+      "url": "https://custom.test/v1/models",
+    },
+  ],
+}
+`;
+
+exports[`models, embeddings and images (recorded) > measures the embedding size 1`] = `
+{
+  "gemini": {
+    "requests": [
+      {
+        "body": {
+          "content": {
+            "parts": [
+              {
+                "text": "hi",
+              },
+            ],
+          },
+          "model": "models/gemini-embedding-001",
+        },
+        "headers": {
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai/5.0.117 ai-sdk/provider-utils/3.0.19 runtime/browser",
+          "x-goog-api-key": "sk-custom",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://gem.test/v1beta/models/gemini-embedding-001:embedContent",
+      },
+    ],
+    "size": {
+      "message": "Invalid JSON response",
+      "name": "AI_APICallError",
+      "statusCode": 200,
+    },
+  },
+  "ollama": {
+    "requests": [
+      {
+        "body": {
+          "input": [
+            "hi",
+          ],
+          "model": "bge-m3",
+        },
+        "headers": {
+          "content-type": "application/json",
+          "user-agent": "ai/5.0.117 ai-sdk/provider-utils/3.0.20 runtime/browser",
+        },
+        "method": "POST",
+        "url": "http://localhost:11434/api/embed",
+      },
+    ],
+    "size": {
+      "message": "Invalid JSON response",
+      "name": "AI_APICallError",
+      "statusCode": 200,
+    },
+  },
+  "openaiCompatible": {
+    "requests": [
+      {
+        "body": {
+          "encoding_format": "float",
+          "input": [
+            "hi",
+          ],
+          "model": "text-embedding-3-small",
+        },
+        "headers": {
+          "authorization": "Bearer sk-custom",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai/5.0.117 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://custom.test/v1/embeddings",
+      },
+    ],
+    "size": 2,
+  },
+}
+`;
+
+exports[`models, embeddings and images (recorded) > refuses image generation for providers without an AI SDK provider 1`] = `
+{
+  "message": "VertexAI is not configured. Please configure project, location and service account credentials.",
+  "name": "Error",
+}
+`;
+
+exports[`requests of the API check (recorded) > AWS Bedrock with an API key 1`] = `
+{
+  "chunks": [
+    {
+      "error": {
+        "message": "",
+        "name": "AI_APICallError",
+        "statusCode": 400,
+      },
+      "type": "error",
+    },
+  ],
+  "requests": [
+    {
+      "body": {
+        "additionalModelResponseFieldPaths": [
+          "/delta/stop_sequence",
+        ],
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "hi",
+              },
+            ],
+            "role": "user",
+          },
+        ],
+        "system": [
+          {
+            "text": "test",
+          },
+        ],
+      },
+      "headers": {
+        "authorization": "Bearer bedrock-api-key",
+        "content-type": "application/json",
+        "http-referer": "https://officialsite.honeymeta.com",
+        "user-agent": "ai-sdk/amazon-bedrock/3.0.76 ai-sdk/provider-utils/3.0.20 runtime/browser ai-sdk/amazon-bedrock/3.0.76 runtime/browser",
+        "x-title": "EasyIdea",
+      },
+      "method": "POST",
+      "url": "https://bedrock-runtime.us-west-2.amazonaws.com/model/anthropic.claude-3-5-sonnet-20241022-v2%3A0/converse-stream",
+    },
+  ],
+  "thrown": {
+    "message": "No output generated. Check the stream for errors.",
+    "name": "AI_NoOutputGeneratedError",
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > EasyIdea models by endpoint type, personal and enterprise 1`] = `
+{
+  "easyidea-enterprise/anthropic": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "easy-model",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer login-access-token",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://easyidea.pro/api/enterprise/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "easyidea-enterprise/gemini": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "easy-model",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer login-access-token",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://easyidea.pro/api/enterprise/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "easyidea-enterprise/openai": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "easy-model",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer login-access-token",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://easyidea.pro/api/enterprise/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "easyidea-enterprise/openai-response": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "easy-model",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer login-access-token",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://easyidea.pro/api/enterprise/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "easyidea/anthropic": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "easy-model",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer login-access-token",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://easyidea.pro/api/easyidea/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "easyidea/gemini": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "easy-model",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer login-access-token",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://easyidea.pro/api/easyidea/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "easyidea/openai": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "easy-model",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer login-access-token",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://easyidea.pro/api/easyidea/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "easyidea/openai-response": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "easy-model",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer login-access-token",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://easyidea.pro/api/easyidea/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > a host that ends in an image endpoint refuses chat 1`] = `
+{
+  "custom": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-image-1",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-custom",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://custom.test/v1/images/generations/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "gateway": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_ProviderSpecificError",
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "includeRawChunks": false,
+          "prompt": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+        },
+        "headers": {
+          "ai-gateway-auth-method": "api-key",
+          "ai-gateway-protocol-version": "0.0.1",
+          "ai-language-model-id": "x/y",
+          "ai-language-model-specification-version": "2",
+          "ai-language-model-streaming": "true",
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/gateway/2.0.24 ai-sdk/provider-utils/3.0.20 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://ai-gateway.test/v1/images/generations/language-model",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > custom providers 1`] = `
+{
+  "anthropic": {
+    "chunks": [
+      {
+        "error": {
+          "message": "",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 4096,
+          "messages": [
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "model": "claude-x",
+          "stream": true,
+          "system": [
+            {
+              "text": "test",
+              "type": "text",
+            },
+          ],
+        },
+        "headers": {
+          "anthropic-version": "2023-06-01",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/anthropic/2.0.59 ai-sdk/provider-utils/3.0.20 runtime/browser",
+          "x-api-key": "sk-custom",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://claude.test/v1/messages",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "azureClaude": {
+    "chunks": [
+      {
+        "error": {
+          "message": "",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 64000,
+          "messages": [
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "model": "claude-sonnet-4-5",
+          "stream": true,
+          "system": [
+            {
+              "text": "test",
+              "type": "text",
+            },
+          ],
+        },
+        "headers": {
+          "anthropic-version": "2023-06-01",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/anthropic/2.0.59 ai-sdk/provider-utils/3.0.20 runtime/browser",
+          "x-api-key": "sk-custom",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://res.services.ai.azure.com/anthropic/v1/messages",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "azureDeployment": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true,
+          },
+        },
+        "headers": {
+          "api-key": "sk-custom",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/azure/2.0.91 ai-sdk/provider-utils/3.0.20 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://res.openai.azure.com/openai/deployments/gpt-4o/chat/completions?api-version=2024-10-21",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "azureV1": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "input": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "input_text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "api-key": "sk-custom",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/azure/2.0.91 ai-sdk/provider-utils/3.0.20 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://res.openai.azure.com/openai/v1/responses?api-version=v1",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "gemini": {
+    "chunks": [
+      {
+        "error": {
+          "message": "",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "hi",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "generationConfig": {},
+          "systemInstruction": {
+            "parts": [
+              {
+                "text": "test",
+              },
+            ],
+          },
+        },
+        "headers": {
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/google/2.0.49 ai-sdk/provider-utils/3.0.19 runtime/browser",
+          "x-goog-api-key": "sk-custom",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://gem.test/v1beta/models/gemini-2.5-pro:streamGenerateContent?alt=sse",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "headers": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-custom",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-team": "blue",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://custom.test/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "noDeveloperRole": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "o3",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-custom",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://custom.test/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "ollama": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "qwen3",
+          "options": {},
+          "stream": true,
+          "think": false,
+        },
+        "headers": {
+          "content-type": "application/json",
+          "user-agent": "ai-sdk/provider-utils/3.0.20 runtime/browser",
+        },
+        "method": "POST",
+        "url": "http://localhost:11434/api/chat",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "openaiCompatible": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-custom",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://custom.test/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "reasoningModel": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "o3",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-custom",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://custom.test/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "responses": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "input": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "input_text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-custom",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai/2.0.85 ai-sdk/provider-utils/3.0.19 runtime/browser",
+          "x-api-key": "sk-custom",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://custom.test/v1/responses",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider 302ai 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.302.ai/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider aihubmix 1`] = `
+{
+  "claude-sonnet-4-5": {
+    "chunks": [
+      {
+        "error": {
+          "message": "",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 64000,
+          "messages": [
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "model": "claude-sonnet-4-5",
+          "stream": true,
+          "system": [
+            {
+              "text": "test",
+              "type": "text",
+            },
+          ],
+        },
+        "headers": {
+          "anthropic-version": "2023-06-01",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/anthropic/2.0.59 ai-sdk/provider-utils/3.0.20 runtime/browser",
+          "x-api-key": "sk-test",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://aihubmix.com/v1/messages",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "gemini-2.5-pro": {
+    "chunks": [
+      {
+        "error": {
+          "message": "",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "hi",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "generationConfig": {},
+          "systemInstruction": {
+            "parts": [
+              {
+                "text": "test",
+              },
+            ],
+          },
+        },
+        "headers": {
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/google/2.0.49 ai-sdk/provider-utils/3.0.19 runtime/browser",
+          "x-goog-api-key": "sk-test",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://aihubmix.com/gemini/v1beta/models/gemini-2.5-pro:streamGenerateContent?alt=sse",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "input": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "input_text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai/2.0.85 ai-sdk/provider-utils/3.0.19 runtime/browser",
+          "x-api-key": "sk-test",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://aihubmix.com/v1/responses",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "o3": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "input": [
+            {
+              "content": "test",
+              "role": "developer",
+            },
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "input_text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "model": "o3",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai/2.0.85 ai-sdk/provider-utils/3.0.19 runtime/browser",
+          "x-api-key": "sk-test",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://aihubmix.com/v1/responses",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider aionly 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.aiionly.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider alayanew 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://deepseek.alayanew.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider anthropic 1`] = `
+{
+  "claude-sonnet-4-5": {
+    "chunks": [
+      {
+        "error": {
+          "message": "",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 64000,
+          "messages": [
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "model": "claude-sonnet-4-5",
+          "stream": true,
+          "system": [
+            {
+              "text": "test",
+              "type": "text",
+            },
+          ],
+        },
+        "headers": {
+          "anthropic-version": "2023-06-01",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/anthropic/2.0.59 ai-sdk/provider-utils/3.0.20 runtime/browser",
+          "x-api-key": "sk-test",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider aws-bedrock 1`] = `
+{
+  "anthropic.claude-3-5-sonnet-20241022-v2:0": {
+    "chunks": [
+      {
+        "error": {
+          "message": "",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "additionalModelResponseFieldPaths": [
+            "/delta/stop_sequence",
+          ],
+          "messages": [
+            {
+              "content": [
+                {
+                  "text": "hi",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "system": [
+            {
+              "text": "test",
+            },
+          ],
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/amazon-bedrock/3.0.76 ai-sdk/provider-utils/3.0.20 runtime/browser ai-sdk/amazon-bedrock/3.0.76 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://bedrock-runtime.us-west-2.amazonaws.com/model/anthropic.claude-3-5-sonnet-20241022-v2%3A0/converse-stream",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider azure-openai 1`] = `
+{
+  "claude-sonnet-4-5": {
+    "chunks": [
+      {
+        "error": {
+          "message": "",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 64000,
+          "messages": [
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "model": "claude-sonnet-4-5",
+          "stream": true,
+          "system": [
+            {
+              "text": "test",
+              "type": "text",
+            },
+          ],
+        },
+        "headers": {
+          "anthropic-version": "2023-06-01",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/anthropic/2.0.59 ai-sdk/provider-utils/3.0.20 runtime/browser",
+          "x-api-key": "sk-test",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "anthropic/v1/messages",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "gemini-2.5-pro": {
+    "chunks": [
+      {
+        "error": {
+          "message": "Invalid URL: /openai/v1/chat/completions",
+          "name": "AI_ProviderSpecificError",
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "Invalid URL: /openai/v1/chat/completions",
+          "name": "AI_ProviderSpecificError",
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "o3": {
+    "chunks": [
+      {
+        "error": {
+          "message": "Invalid URL: /openai/v1/chat/completions",
+          "name": "AI_ProviderSpecificError",
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider baichuan 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.baichuan-ai.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider baidu-cloud 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://qianfan.baidubce.com/v2/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider burncloud 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://ai.burncloud.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider cephalon 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://cephalon.cloud/user-center/v1/model/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider cerebras 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/cerebras/1.0.34 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.cerebras.ai/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider copilot 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer copilot-session-token",
+          "content-type": "application/json",
+          "copilot-integration-id": "vscode-chat",
+          "copilot-vision-request": "true",
+          "editor-plugin-version": "copilot-chat/0.26.7",
+          "editor-version": "vscode/1.104.1",
+          "user-agent": "GitHubCopilotChat/0.26.7 opeoginni/github-copilot-openai-compatible/0.1.0 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-stored-copilot": "kept",
+        },
+        "method": "POST",
+        "url": "https://api.githubcopilot.com/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider dashscope 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider deepseek 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true,
+          },
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/deepseek/1.0.33 ai-sdk/provider-utils/3.0.20 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.deepseek.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider dmxapi 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://www.dmxapi.cn/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider doubao 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider easyidea 1`] = `
+{
+  "claude-sonnet-4-5": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "claude-sonnet-4-5",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer login-access-token",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://easyidea.pro/api/easyidea/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "gemini-2.5-pro": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gemini-2.5-pro",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer login-access-token",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://easyidea.pro/api/easyidea/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer login-access-token",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://easyidea.pro/api/easyidea/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "o3": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "o3",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer login-access-token",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://easyidea.pro/api/easyidea/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider easyidea-enterprise 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer login-access-token",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://easyidea.pro/api/enterprise/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider fireworks 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.fireworks.ai/inference/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider gateway 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_ProviderSpecificError",
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "includeRawChunks": false,
+          "prompt": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+        },
+        "headers": {
+          "ai-gateway-auth-method": "api-key",
+          "ai-gateway-protocol-version": "0.0.1",
+          "ai-language-model-id": "gpt-4o",
+          "ai-language-model-specification-version": "2",
+          "ai-language-model-streaming": "true",
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/gateway/2.0.24 ai-sdk/provider-utils/3.0.20 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://ai-gateway.vercel.sh/v1/ai/language-model",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider gemini 1`] = `
+{
+  "gemini-2.5-pro": {
+    "chunks": [
+      {
+        "error": {
+          "message": "",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "hi",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "generationConfig": {},
+          "systemInstruction": {
+            "parts": [
+              {
+                "text": "test",
+              },
+            ],
+          },
+        },
+        "headers": {
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/google/2.0.49 ai-sdk/provider-utils/3.0.19 runtime/browser",
+          "x-goog-api-key": "sk-test",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:streamGenerateContent?alt=sse",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider github 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://models.github.ai/inference/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider gpustack 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "Invalid URL: /chat/completions",
+          "name": "AI_ProviderSpecificError",
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider grok 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true,
+          },
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/xai/2.0.43 ai-sdk/provider-utils/3.0.20 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.x.ai/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider groq 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider huggingface 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "input": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "input_text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/provider-utils/3.0.17 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://router.huggingface.co/v1/responses",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider hunyuan 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.hunyuan.cloud.tencent.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider hyperbolic 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.hyperbolic.xyz/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider infini 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://cloud.infini-ai.com/maas/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider jina 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.jina.ai/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider lanyun 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://maas-api.lanyun.net/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider lmstudio 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "http://localhost:1234/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider longcat 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.longcat.chat/openai/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider mimo 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.xiaomimimo.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider minimax 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.minimaxi.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider mistral 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/mistral/2.0.27 ai-sdk/provider-utils/3.0.20 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.mistral.ai/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider modelscope 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api-inference.modelscope.cn/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider moonshot 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.moonshot.cn/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider new-api 1`] = `
+{
+  "claude-sonnet-4-5": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "claude-sonnet-4-5",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "http://localhost:3000/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "gemini-2.5-pro": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gemini-2.5-pro",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "http://localhost:3000/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "http://localhost:3000/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "o3": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "o3",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "http://localhost:3000/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider nvidia 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider ocoolai 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.ocoolai.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider ollama 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "options": {},
+          "stream": true,
+          "think": false,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "user-agent": "ai-sdk/provider-utils/3.0.20 runtime/browser",
+        },
+        "method": "POST",
+        "url": "http://localhost:11434/api/chat",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider openai 1`] = `
+{
+  "claude-sonnet-4-5": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "input": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "input_text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "model": "claude-sonnet-4-5",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai/2.0.85 ai-sdk/provider-utils/3.0.19 runtime/browser",
+          "x-api-key": "sk-test",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "gemini-2.5-pro": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "input": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "input_text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "model": "gemini-2.5-pro",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai/2.0.85 ai-sdk/provider-utils/3.0.19 runtime/browser",
+          "x-api-key": "sk-test",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "input": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "input_text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai/2.0.85 ai-sdk/provider-utils/3.0.19 runtime/browser",
+          "x-api-key": "sk-test",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "o3": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "input": [
+            {
+              "content": "test",
+              "role": "developer",
+            },
+            {
+              "content": [
+                {
+                  "text": "hi",
+                  "type": "input_text",
+                },
+              ],
+              "role": "user",
+            },
+          ],
+          "model": "o3",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai/2.0.85 ai-sdk/provider-utils/3.0.19 runtime/browser",
+          "x-api-key": "sk-test",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider openrouter 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openrouter/1.5.4",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider ovms 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "http://localhost:8000/v3/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider perplexity 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/perplexity/2.0.23 ai-sdk/provider-utils/3.0.20 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.perplexity.ai/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider ph8 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://ph8.co/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider poe 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.poe.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider ppio 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.ppinfra.com/v3/openai/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider qiniu 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.qnaigc.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider silicon 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.siliconflow.cn/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider sophnet 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://www.sophnet.com/api/open-apis/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider stepfun 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.stepfun.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider tencent-cloud-ti 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.lkeap.cloud.tencent.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider together 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.together.xyz/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider tokenflux 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openrouter/1.5.4",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.tokenflux.ai/openai/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider voyageai 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.voyageai.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider xirang 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://wishub-x1.ctyun.cn/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider yi 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://api.lingyiwanwu.com/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > system provider zhipu 1`] = `
+{
+  "gpt-4o": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "test",
+              "role": "system",
+            },
+            {
+              "content": "hi",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-test",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`requests of the API check (recorded) > the prompt optimiser and the selection explainer 1`] = `
+{
+  "explainer": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "messages": [
+            {
+              "content": "explain",
+              "role": "system",
+            },
+            {
+              "content": "what is x",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+        },
+        "headers": {
+          "authorization": "Bearer sk-custom",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://custom.test/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+  "optimiser": {
+    "chunks": [
+      {
+        "error": {
+          "message": "recorded",
+          "name": "AI_APICallError",
+          "statusCode": 400,
+        },
+        "type": "error",
+      },
+    ],
+    "requests": [
+      {
+        "body": {
+          "max_tokens": 512,
+          "messages": [
+            {
+              "content": "rewrite",
+              "role": "system",
+            },
+            {
+              "content": "make it short",
+              "role": "user",
+            },
+          ],
+          "model": "gpt-4o",
+          "stream": true,
+          "temperature": 0.2,
+        },
+        "headers": {
+          "authorization": "Bearer sk-custom",
+          "content-type": "application/json",
+          "http-referer": "https://officialsite.honeymeta.com",
+          "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+          "x-title": "EasyIdea",
+        },
+        "method": "POST",
+        "url": "https://custom.test/v1/chat/completions",
+      },
+    ],
+    "thrown": {
+      "message": "No output generated. Check the stream for errors.",
+      "name": "AI_NoOutputGeneratedError",
+    },
+  },
+}
+`;
+
+exports[`streamed answers (recorded) > Anthropic with a thinking block 1`] = `
+{
+  "chunks": [
+    {
+      "type": "thinking.start",
+    },
+    {
+      "text": "Consider.",
+      "type": "thinking.delta",
+    },
+    {
+      "text": "Consider.",
+      "type": "thinking.delta",
+    },
+    {
+      "text": "Consider.",
+      "type": "thinking.complete",
+    },
+    {
+      "type": "text.start",
+    },
+    {
+      "text": "Claude says hi",
+      "type": "text.delta",
+    },
+    {
+      "text": "Claude says hi",
+      "type": "text.complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 6,
+          "time_completion_millsec": 1,
+          "time_first_token_millsec": 0,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 9,
+          "total_tokens": 15,
+        },
+      },
+      "type": "block_complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 6,
+          "time_completion_millsec": 1,
+          "time_first_token_millsec": 0,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 9,
+          "total_tokens": 15,
+        },
+      },
+      "type": "llm_response_complete",
+    },
+  ],
+  "requests": [
+    {
+      "body": {
+        "max_tokens": 64000,
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "hi",
+                "type": "text",
+              },
+            ],
+            "role": "user",
+          },
+        ],
+        "model": "claude-sonnet-4-5",
+        "stream": true,
+        "system": [
+          {
+            "text": "test",
+            "type": "text",
+          },
+        ],
+      },
+      "headers": {
+        "anthropic-version": "2023-06-01",
+        "content-type": "application/json",
+        "http-referer": "https://officialsite.honeymeta.com",
+        "user-agent": "ai-sdk/anthropic/2.0.59 ai-sdk/provider-utils/3.0.20 runtime/browser",
+        "x-api-key": "sk-test",
+        "x-title": "EasyIdea",
+      },
+      "method": "POST",
+      "url": "https://api.anthropic.com/v1/messages",
+    },
+  ],
+  "text": "Claude says hi",
+}
+`;
+
+exports[`streamed answers (recorded) > OpenAI chat with reasoning in think tags 1`] = `
+{
+  "chunks": [
+    {
+      "type": "thinking.start",
+    },
+    {
+      "text": "pondering",
+      "type": "thinking.delta",
+    },
+    {
+      "text": "pondering more",
+      "type": "thinking.delta",
+    },
+    {
+      "text": "pondering more",
+      "type": "thinking.complete",
+    },
+    {
+      "type": "text.start",
+    },
+    {
+      "text": "Hello",
+      "type": "text.delta",
+    },
+    {
+      "text": "Hello world",
+      "type": "text.delta",
+    },
+    {
+      "text": "Hello world",
+      "type": "text.complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 3,
+          "time_completion_millsec": 1,
+          "time_first_token_millsec": 0,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 5,
+          "total_tokens": 8,
+        },
+      },
+      "type": "block_complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 3,
+          "time_completion_millsec": 1,
+          "time_first_token_millsec": 0,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 5,
+          "total_tokens": 8,
+        },
+      },
+      "type": "llm_response_complete",
+    },
+  ],
+  "requests": [
+    {
+      "body": {
+        "messages": [
+          {
+            "content": "test",
+            "role": "system",
+          },
+          {
+            "content": "hi",
+            "role": "user",
+          },
+        ],
+        "model": "gpt-4o",
+        "stream": true,
+      },
+      "headers": {
+        "authorization": "Bearer sk-custom",
+        "content-type": "application/json",
+        "http-referer": "https://officialsite.honeymeta.com",
+        "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+        "x-title": "EasyIdea",
+      },
+      "method": "POST",
+      "url": "https://custom.test/v1/chat/completions",
+    },
+  ],
+  "text": "Hello world",
+}
+`;
+
+exports[`streamed answers (recorded) > a model without incremental text deltas 1`] = `
+{
+  "chunks": [
+    {
+      "type": "text.start",
+    },
+    {
+      "text": "He",
+      "type": "text.delta",
+    },
+    {
+      "text": "llo",
+      "type": "text.delta",
+    },
+    {
+      "text": "llo",
+      "type": "text.complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 3,
+          "time_completion_millsec": 1,
+          "time_first_token_millsec": 0,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 5,
+          "total_tokens": 8,
+        },
+      },
+      "type": "block_complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 3,
+          "time_completion_millsec": 1,
+          "time_first_token_millsec": 0,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 5,
+          "total_tokens": 8,
+        },
+      },
+      "type": "llm_response_complete",
+    },
+  ],
+  "requests": [
+    {
+      "body": {
+        "messages": [
+          {
+            "content": "test",
+            "role": "system",
+          },
+          {
+            "content": "hi",
+            "role": "user",
+          },
+        ],
+        "model": "plain-model",
+        "stream": true,
+      },
+      "headers": {
+        "authorization": "Bearer sk-test",
+        "content-type": "application/json",
+        "http-referer": "https://officialsite.honeymeta.com",
+        "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+        "x-title": "EasyIdea",
+      },
+      "method": "POST",
+      "url": "https://api.siliconflow.cn/v1/chat/completions",
+    },
+  ],
+  "text": "Hello",
+}
+`;
+
+exports[`streamed answers (recorded) > a server error 1`] = `
+{
+  "chunks": [
+    {
+      "error": {
+        "message": "Failed after 3 attempts. Last error: overloaded",
+        "name": "AI_RetryError",
+      },
+      "type": "error",
+    },
+  ],
+  "requests": [
+    {
+      "body": {
+        "messages": [
+          {
+            "content": "test",
+            "role": "system",
+          },
+          {
+            "content": "hi",
+            "role": "user",
+          },
+        ],
+        "model": "gpt-4o",
+        "stream": true,
+      },
+      "headers": {
+        "authorization": "Bearer sk-custom",
+        "content-type": "application/json",
+        "http-referer": "https://officialsite.honeymeta.com",
+        "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+        "x-title": "EasyIdea",
+      },
+      "method": "POST",
+      "url": "https://custom.test/v1/chat/completions",
+    },
+    {
+      "body": {
+        "messages": [
+          {
+            "content": "test",
+            "role": "system",
+          },
+          {
+            "content": "hi",
+            "role": "user",
+          },
+        ],
+        "model": "gpt-4o",
+        "stream": true,
+      },
+      "headers": {
+        "authorization": "Bearer sk-custom",
+        "content-type": "application/json",
+        "http-referer": "https://officialsite.honeymeta.com",
+        "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+        "x-title": "EasyIdea",
+      },
+      "method": "POST",
+      "url": "https://custom.test/v1/chat/completions",
+    },
+    {
+      "body": {
+        "messages": [
+          {
+            "content": "test",
+            "role": "system",
+          },
+          {
+            "content": "hi",
+            "role": "user",
+          },
+        ],
+        "model": "gpt-4o",
+        "stream": true,
+      },
+      "headers": {
+        "authorization": "Bearer sk-custom",
+        "content-type": "application/json",
+        "http-referer": "https://officialsite.honeymeta.com",
+        "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+        "x-title": "EasyIdea",
+      },
+      "method": "POST",
+      "url": "https://custom.test/v1/chat/completions",
+    },
+  ],
+  "thrown": {
+    "message": "No output generated. Check the stream for errors.",
+    "name": "AI_NoOutputGeneratedError",
+  },
+}
+`;
+
+exports[`streamed answers (recorded) > an OpenAI-compatible provider with reasoning_content 1`] = `
+{
+  "chunks": [
+    {
+      "type": "thinking.start",
+    },
+    {
+      "text": "step one",
+      "type": "thinking.delta",
+    },
+    {
+      "text": "step one, step two",
+      "type": "thinking.delta",
+    },
+    {
+      "text": "step one, step two",
+      "type": "thinking.complete",
+    },
+    {
+      "type": "text.start",
+    },
+    {
+      "text": "Answer",
+      "type": "text.delta",
+    },
+    {
+      "text": "Answer",
+      "type": "text.complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 3,
+          "time_completion_millsec": 1,
+          "time_first_token_millsec": 0,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 5,
+          "total_tokens": 8,
+        },
+      },
+      "type": "block_complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 3,
+          "time_completion_millsec": 1,
+          "time_first_token_millsec": 0,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 5,
+          "total_tokens": 8,
+        },
+      },
+      "type": "llm_response_complete",
+    },
+  ],
+  "requests": [
+    {
+      "body": {
+        "messages": [
+          {
+            "content": "test",
+            "role": "system",
+          },
+          {
+            "content": "hi",
+            "role": "user",
+          },
+        ],
+        "model": "deepseek-ai/DeepSeek-R1",
+        "stream": true,
+      },
+      "headers": {
+        "authorization": "Bearer sk-test",
+        "content-type": "application/json",
+        "http-referer": "https://officialsite.honeymeta.com",
+        "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+        "x-title": "EasyIdea",
+      },
+      "method": "POST",
+      "url": "https://api.siliconflow.cn/v1/chat/completions",
+    },
+  ],
+  "text": "Answer",
+}
+`;
+
+exports[`streamed answers (recorded) > an empty answer is asked for once more 1`] = `
+{
+  "chunks": [
+    {
+      "type": "text.start",
+    },
+    {
+      "text": "second try",
+      "type": "text.delta",
+    },
+    {
+      "text": "second try",
+      "type": "text.complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 3,
+          "time_completion_millsec": 1,
+          "time_first_token_millsec": 0,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 5,
+          "total_tokens": 8,
+        },
+      },
+      "type": "block_complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 3,
+          "time_completion_millsec": 1,
+          "time_first_token_millsec": 0,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 5,
+          "total_tokens": 8,
+        },
+      },
+      "type": "llm_response_complete",
+    },
+  ],
+  "requests": [
+    {
+      "body": {
+        "messages": [
+          {
+            "content": "test",
+            "role": "system",
+          },
+          {
+            "content": "hi",
+            "role": "user",
+          },
+        ],
+        "model": "gpt-4o",
+        "stream": true,
+      },
+      "headers": {
+        "authorization": "Bearer sk-custom",
+        "content-type": "application/json",
+        "http-referer": "https://officialsite.honeymeta.com",
+        "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+        "x-title": "EasyIdea",
+      },
+      "method": "POST",
+      "url": "https://custom.test/v1/chat/completions",
+    },
+    {
+      "body": {
+        "messages": [
+          {
+            "content": "test",
+            "role": "system",
+          },
+          {
+            "content": "hi",
+            "role": "user",
+          },
+        ],
+        "model": "gpt-4o",
+        "stream": true,
+      },
+      "headers": {
+        "authorization": "Bearer sk-custom",
+        "content-type": "application/json",
+        "http-referer": "https://officialsite.honeymeta.com",
+        "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+        "x-title": "EasyIdea",
+      },
+      "method": "POST",
+      "url": "https://custom.test/v1/chat/completions",
+    },
+  ],
+  "text": "second try",
+}
+`;
+
+exports[`streamed answers (recorded) > two empty answers are reported as they are 1`] = `
+{
+  "chunks": [
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 3,
+          "time_completion_millsec": 1,
+          "time_first_token_millsec": 0,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 5,
+          "total_tokens": 8,
+        },
+      },
+      "type": "block_complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 3,
+          "time_completion_millsec": 1,
+          "time_first_token_millsec": 0,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 5,
+          "total_tokens": 8,
+        },
+      },
+      "type": "llm_response_complete",
+    },
+  ],
+  "requests": [
+    {
+      "body": {
+        "messages": [
+          {
+            "content": "test",
+            "role": "system",
+          },
+          {
+            "content": "hi",
+            "role": "user",
+          },
+        ],
+        "model": "gpt-4o",
+        "stream": true,
+      },
+      "headers": {
+        "authorization": "Bearer sk-custom",
+        "content-type": "application/json",
+        "http-referer": "https://officialsite.honeymeta.com",
+        "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+        "x-title": "EasyIdea",
+      },
+      "method": "POST",
+      "url": "https://custom.test/v1/chat/completions",
+    },
+    {
+      "body": {
+        "messages": [
+          {
+            "content": "test",
+            "role": "system",
+          },
+          {
+            "content": "hi",
+            "role": "user",
+          },
+        ],
+        "model": "gpt-4o",
+        "stream": true,
+      },
+      "headers": {
+        "authorization": "Bearer sk-custom",
+        "content-type": "application/json",
+        "http-referer": "https://officialsite.honeymeta.com",
+        "user-agent": "ai-sdk/openai-compatible/1.0.28 ai-sdk/provider-utils/3.0.18 runtime/browser",
+        "x-title": "EasyIdea",
+      },
+      "method": "POST",
+      "url": "https://custom.test/v1/chat/completions",
+    },
+  ],
+  "text": "",
+}
+`;

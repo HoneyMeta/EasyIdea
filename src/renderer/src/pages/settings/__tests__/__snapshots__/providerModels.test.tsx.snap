@@ -1,0 +1,693 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`OVMS model download > checks the model id and shows a failed download > failed 1`] = `[]`;
+
+exports[`OVMS model download > checks the model id and shows a failed download > pattern 1`] = `
+[
+  "(title "ovms.download.model_id.label")",
+  "ovms.download.model_id.label",
+  "ovms.download.model_id.model_id_pattern",
+]
+`;
+
+exports[`OVMS model download > offers presets and downloads the chosen model > dialog 1`] = `
+[
+  "[button]",
+  "ovms.download.title",
+  "(title "ovms.download.model_id.label")",
+  "ovms.download.model_id.label",
+  "[input:search role=combobox]",
+  "ovms.download.model_id.placeholder",
+  "(title "ovms.download.model_name.label")",
+  "ovms.download.model_name.label",
+  "[input:text placeholder="ovms.download.model_name.placeholder"]",
+  "(title "ovms.download.model_source")",
+  "ovms.download.model_source",
+  "[input:search role=combobox]",
+  "(title "ModelScope")",
+  "ModelScope",
+  "(title "ovms.download.model_task")",
+  "ovms.download.model_task",
+  "[input:search role=combobox]",
+  "(title "Text Generation")",
+  "Text Generation",
+  "[button "ovms.download.button" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`OVMS model download > offers presets and downloads the chosen model > done 1`] = `
+{
+  "api": [
+    [
+      "ovms.addModel",
+      "Qwen3-8B-int4-ov",
+      "OpenVINO/Qwen3-8B-int4-ov",
+      "https://www.modelscope.cn/models",
+      "text_generation",
+    ],
+  ],
+  "body": [],
+}
+`;
+
+exports[`adding models > adds one model with name, group, endpoint and context window > added 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "model": {
+          "endpoint_type": "openai",
+          "group": "",
+          "id": "my-model",
+          "maxContextTokens": 256000,
+          "name": "Mine",
+          "provider": "custom-1",
+          "supported_text_delta": true,
+        },
+        "providerId": "custom-1",
+      },
+      "type": "llm/addModel",
+    },
+  ],
+  "models": 4,
+}
+`;
+
+exports[`adding models > adds one model with name, group, endpoint and context window > dialog 1`] = `
+[
+  "[button]",
+  "settings.models.add.add_model",
+  "(title "settings.models.add.model_id.label")",
+  "settings.models.add.model_id.label",
+  "[input:text placeholder="settings.models.add.model_id.placeholder"]",
+  "(title "settings.models.add.model_name.label")",
+  "settings.models.add.model_name.label",
+  "[input:text placeholder="settings.models.add.model_name.placeholder"]",
+  "(title "settings.models.add.group_name.label")",
+  "settings.models.add.group_name.label",
+  "[input:text placeholder="settings.models.add.group_name.placeholder"]",
+  "(title "settings.models.add.endpoint_type.label")",
+  "settings.models.add.endpoint_type.label",
+  "[input:search role=combobox]",
+  "(title "endpoint_type.openai")",
+  "endpoint_type.openai",
+  "(title "settings.models.add.context_window.label")",
+  "settings.models.add.context_window.label",
+  "[input:text role=spinbutton value="256000" placeholder="settings.models.add.context_window.placeholder"]",
+  "tokens",
+  "[button "settings.models.add.add_model" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`adding models > adds several ids at once, and refuses an id that is there > several 1`] = `
+[
+  {
+    "payload": {
+      "model": {
+        "endpoint_type": "openai",
+        "group": "a-1",
+        "id": "a-1",
+        "maxContextTokens": 256000,
+        "name": "a-1",
+        "provider": "custom-1",
+        "supported_text_delta": true,
+      },
+      "providerId": "custom-1",
+    },
+    "type": "llm/addModel",
+  },
+  {
+    "payload": {
+      "model": {
+        "endpoint_type": "openai",
+        "group": "b-2",
+        "id": "b-2",
+        "maxContextTokens": 256000,
+        "name": "b-2",
+        "provider": "custom-1",
+        "supported_text_delta": true,
+      },
+      "providerId": "custom-1",
+    },
+    "type": "llm/addModel",
+  },
+]
+`;
+
+exports[`adding models > adds several ids at once, and refuses an id that is there > taken 1`] = `
+{
+  "actions": [],
+  "api": [],
+  "locations": [
+    "/",
+  ],
+  "ui": [
+    [
+      "toast.error",
+      "error.model.exists",
+    ],
+  ],
+}
+`;
+
+exports[`adding models > asks a New API provider for the endpoint type > added 1`] = `
+{
+  "endpoint_type": "openai",
+  "group": "gemini-pro",
+  "id": "gemini-pro",
+  "maxContextTokens": 256000,
+  "name": "gemini-pro",
+  "provider": "new-1",
+  "supported_text_delta": true,
+}
+`;
+
+exports[`adding models > asks a New API provider for the endpoint type > dialog 1`] = `
+[
+  "[button]",
+  "settings.models.add.add_model",
+  "(title "settings.models.add.model_id.label")",
+  "settings.models.add.model_id.label",
+  "[input:text placeholder="settings.models.add.model_id.placeholder"]",
+  "(title "settings.models.add.model_name.label")",
+  "settings.models.add.model_name.label",
+  "[input:text placeholder="settings.models.add.model_name.placeholder"]",
+  "(title "settings.models.add.group_name.label")",
+  "settings.models.add.group_name.label",
+  "[input:text placeholder="settings.models.add.group_name.placeholder"]",
+  "(title "settings.models.add.context_window.label")",
+  "settings.models.add.context_window.label",
+  "[input:text role=spinbutton value="256000" placeholder="settings.models.add.context_window.placeholder"]",
+  "tokens",
+  "(title "settings.models.add.endpoint_type.label")",
+  "settings.models.add.endpoint_type.label",
+  "[input:search role=combobox]",
+  "(title "endpoint_type.openai")",
+  "endpoint_type.openai",
+  "[button "settings.models.add.add_model" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`manage models dialog > adds all listed models after confirmation and removes a whole group > all added 1`] = `
+{
+  "models": [
+    "gpt-4o",
+    "gpt-4o-mini",
+    "text-embedding-3-small",
+    "gpt-5",
+    "o3-mini",
+  ],
+  "ui": [
+    [
+      "modal.confirm",
+      "settings.models.manage.add_listed.label",
+      "settings.models.manage.add_listed.confirm",
+    ],
+  ],
+}
+`;
+
+exports[`manage models dialog > adds all listed models after confirmation and removes a whole group > group removed 1`] = `
+[
+  "text-embedding-3-small",
+  "o3-mini",
+]
+`;
+
+exports[`manage models dialog > asks for the endpoint type when a New API model lacks one > batch added 1`] = `
+[
+  [
+    "claude-x",
+    "anthropic",
+  ],
+  [
+    "claude-y",
+    "anthropic",
+  ],
+  [
+    "gemini-pro",
+    "openai",
+  ],
+]
+`;
+
+exports[`manage models dialog > asks for the endpoint type when a New API model lacks one > batch dialog 1`] = `
+[
+  "settings.models.add.batch_add_models",
+  "(title "settings.models.add.endpoint_type.label")",
+  "settings.models.add.endpoint_type.label",
+  "(title "endpoint_type.openai")",
+  "endpoint_type.openai",
+]
+`;
+
+exports[`manage models dialog > asks for the endpoint type when a New API model lacks one > typed one added 1`] = `
+[
+  [
+    "claude-x",
+    "anthropic",
+  ],
+  [
+    "claude-y",
+    "anthropic",
+  ],
+]
+`;
+
+exports[`manage models dialog > fetches again on demand and reports a failed fetch > failed 1`] = `
+[
+  [
+    "toast.error",
+    "models endpoint down",
+  ],
+]
+`;
+
+exports[`manage models dialog > fetches again on demand and reports a failed fetch > refetched 1`] = `
+{
+  "dialog": true,
+  "fetches": 2,
+}
+`;
+
+exports[`manage models dialog > groups Qwen models of DashScope by family 1`] = `
+[
+  "provider.dashscope common.models",
+  "qwen-text-embedding 4",
+  "text-embedding-v4 models.type.embedding",
+  "text-embedding-v3 models.type.embedding",
+  "text-embedding-v2 models.type.embedding",
+  "text-embedding-v1 models.type.embedding",
+  "deepseek 1",
+  "DEEPSEEK-R1",
+  "qwen-vl 1",
+  "qwen-vl-plus",
+  "qwen-coder 1",
+  "qwen-coder-plus",
+  "qwen-flash 1",
+  "qwen-flash",
+  "qwen-plus 1",
+  "qwen-plus",
+  "qwen-max 2",
+  "qwen-max",
+  "qwen3-max",
+  "qwen-rerank 1",
+  "qwen3-rerank models.type.rerank",
+  "qwen2.5 1",
+  "QWEN2.5-72B-INSTRUCT",
+]
+`;
+
+exports[`manage models dialog > lists fetched and added models by group, searches and adds or removes > added one 1`] = `
+[
+  {
+    "payload": {
+      "model": {
+        "group": "o3",
+        "id": "o3-mini",
+        "name": "O3-MINI",
+        "provider": "custom-1",
+        "supported_text_delta": true,
+      },
+      "providerId": "custom-1",
+    },
+    "type": "llm/addModel",
+  },
+]
+`;
+
+exports[`manage models dialog > lists fetched and added models by group, searches and adds or removes > dialog 1`] = `
+[
+  "[button]",
+  "My Gateway common.models",
+  "[input:text placeholder="settings.provider.search_placeholder"]",
+  "[button]",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "GPT 3",
+  "[button .btn-color-default.btn-variant-text]",
+  "[img /src/renderer/src/assets/images/models/gpt_4.png]",
+  "GPT-4O",
+  "[button .btn-color-default.btn-variant-text]",
+  "[img /src/renderer/src/assets/images/models/gpt-5.png]",
+  "GPT-5 Newest",
+  "[button "common.expand" .btn-color-link.btn-variant-link]",
+  "[button .btn-color-default.btn-variant-text]",
+  "[img /src/renderer/src/assets/images/models/gpt_4.png]",
+  "GPT-4O-MINI",
+  "[button .btn-color-default.btn-variant-text]",
+  "o3 1",
+  "[button .btn-color-default.btn-variant-text]",
+  "[img /src/renderer/src/assets/images/models/gpt_o1.png]",
+  "O3-MINI",
+  "[button .btn-color-default.btn-variant-text]",
+  "Embedding 1",
+  "[button .btn-color-default.btn-variant-text]",
+  "[img /src/renderer/src/assets/images/models/chatgpt.jpeg]",
+  "TEXT-EMBEDDING-3-SMALL models.type.embedding",
+  "[button .btn-color-default.btn-variant-text]",
+]
+`;
+
+exports[`manage models dialog > lists fetched and added models by group, searches and adds or removes > provider models 1`] = `
+[
+  "gpt-4o",
+  "gpt-4o-mini",
+  "text-embedding-3-small",
+  "o3-mini",
+]
+`;
+
+exports[`manage models dialog > lists fetched and added models by group, searches and adds or removes > searched 1`] = `
+[
+  "[button]",
+  "My Gateway common.models",
+  "[input:text value="o3" placeholder="settings.provider.search_placeholder"]",
+  "[button]",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "o3 1",
+  "[button .btn-color-default.btn-variant-text]",
+  "[img /src/renderer/src/assets/images/models/gpt_o1.png]",
+  "O3-MINI",
+  "[button .btn-color-default.btn-variant-text]",
+]
+`;
+
+exports[`model editor > changes capabilities, streaming and prices from the extra settings > after changes 1`] = `
+[
+  "[button]",
+  "models.edit",
+  "(title "settings.models.add.model_id.label")",
+  "settings.models.add.model_id.label",
+  "[input:text value="gpt-4o" placeholder="settings.models.add.model_id.placeholder" disabled]",
+  "(title "settings.models.add.model_name.label")",
+  "settings.models.add.model_name.label",
+  "[input:text value="GPT-4O" placeholder="settings.models.add.model_name.placeholder"]",
+  "(title "settings.models.add.group_name.label")",
+  "settings.models.add.group_name.label",
+  "[input:text value="GPT" placeholder="settings.models.add.group_name.placeholder"]",
+  "(title "settings.models.add.endpoint_type.label")",
+  "settings.models.add.endpoint_type.label",
+  "[input:search role=combobox]",
+  "(title "endpoint_type.openai")",
+  "endpoint_type.openai",
+  "(title "settings.models.add.context_window.label")",
+  "settings.models.add.context_window.label",
+  "[input:text role=spinbutton value="128000" placeholder="settings.models.add.context_window.placeholder"]",
+  "tokens",
+  "[button "settings.moresetting.label" .btn-color-default.btn-variant-filled]",
+  "[button "common.save" .btn-color-primary.btn-variant-solid]",
+  "models.type.select",
+  "[button .btn-color-default.btn-variant-text]",
+  "models.type.vision models.type.websearch models.type.reasoning models.type.function_calling models.type.rerank models.type.embedding",
+  "(title "settings.models.add.supported_text_delta.label")",
+  "settings.models.add.supported_text_delta.label",
+  "[switch on .switch-small]",
+  "(title "models.price.currency")",
+  "models.price.currency",
+  "[input:search role=combobox]",
+  "(title "$")",
+  "$",
+  "(title "models.price.input")",
+  "models.price.input",
+  "[input:text role=spinbutton value="3.00" placeholder="0.00"]",
+  "$ / models.price.million_tokens",
+  "(title "models.price.output")",
+  "models.price.output",
+  "[input:text role=spinbutton value="10.00" placeholder="0.00"]",
+  "$ / models.price.million_tokens",
+]
+`;
+
+exports[`model editor > changes capabilities, streaming and prices from the extra settings > more settings 1`] = `
+[
+  "[button]",
+  "models.edit",
+  "(title "settings.models.add.model_id.label")",
+  "settings.models.add.model_id.label",
+  "[input:text value="gpt-4o" placeholder="settings.models.add.model_id.placeholder" disabled]",
+  "(title "settings.models.add.model_name.label")",
+  "settings.models.add.model_name.label",
+  "[input:text value="GPT-4O" placeholder="settings.models.add.model_name.placeholder"]",
+  "(title "settings.models.add.group_name.label")",
+  "settings.models.add.group_name.label",
+  "[input:text value="GPT" placeholder="settings.models.add.group_name.placeholder"]",
+  "(title "settings.models.add.endpoint_type.label")",
+  "settings.models.add.endpoint_type.label",
+  "[input:search role=combobox]",
+  "(title "endpoint_type.openai")",
+  "endpoint_type.openai",
+  "(title "settings.models.add.context_window.label")",
+  "settings.models.add.context_window.label",
+  "[input:text role=spinbutton value="128000" placeholder="settings.models.add.context_window.placeholder"]",
+  "tokens",
+  "[button "settings.moresetting.label" .btn-color-default.btn-variant-filled]",
+  "[button "common.save" .btn-color-primary.btn-variant-solid]",
+  "models.type.select models.type.vision models.type.websearch models.type.reasoning models.type.function_calling models.type.rerank models.type.embedding",
+  "(title "settings.models.add.supported_text_delta.label")",
+  "settings.models.add.supported_text_delta.label",
+  "[switch off .switch-small]",
+  "(title "models.price.currency")",
+  "models.price.currency",
+  "[input:search role=combobox]",
+  "(title "$")",
+  "$",
+  "(title "models.price.input")",
+  "models.price.input",
+  "[input:text role=spinbutton value="2.50" placeholder="0.00"]",
+  "$ / models.price.million_tokens",
+  "(title "models.price.output")",
+  "models.price.output",
+  "[input:text role=spinbutton value="10.00" placeholder="0.00"]",
+  "$ / models.price.million_tokens",
+]
+`;
+
+exports[`model editor > changes capabilities, streaming and prices from the extra settings > saved 1`] = `
+{
+  "capabilities": [
+    {
+      "isUserSelected": undefined,
+      "type": "web_search",
+    },
+    {
+      "isUserSelected": false,
+      "type": "vision",
+    },
+    {
+      "isUserSelected": false,
+      "type": "function_calling",
+    },
+  ],
+  "pricing": {
+    "currencySymbol": "$",
+    "input_per_million_tokens": 3,
+    "output_per_million_tokens": 10,
+  },
+  "text_delta": true,
+}
+`;
+
+exports[`model editor > shows the model and saves name and group to the provider, assistants and default models > dialog 1`] = `
+[
+  "[button]",
+  "models.edit",
+  "(title "settings.models.add.model_id.label")",
+  "settings.models.add.model_id.label",
+  "[input:text value="gpt-4o" placeholder="settings.models.add.model_id.placeholder" disabled]",
+  "(title "settings.models.add.model_name.label")",
+  "settings.models.add.model_name.label",
+  "[input:text value="GPT-4O" placeholder="settings.models.add.model_name.placeholder"]",
+  "(title "settings.models.add.group_name.label")",
+  "settings.models.add.group_name.label",
+  "[input:text value="GPT" placeholder="settings.models.add.group_name.placeholder"]",
+  "(title "settings.models.add.endpoint_type.label")",
+  "settings.models.add.endpoint_type.label",
+  "[input:search role=combobox]",
+  "(title "endpoint_type.openai")",
+  "endpoint_type.openai",
+  "(title "settings.models.add.context_window.label")",
+  "settings.models.add.context_window.label",
+  "[input:text role=spinbutton value="128000" placeholder="settings.models.add.context_window.placeholder"]",
+  "tokens",
+  "[button "settings.moresetting.label" .btn-color-default.btn-variant-filled]",
+  "[button "common.save" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`model editor > shows the model and saves name and group to the provider, assistants and default models > saved 1`] = `
+[
+  {
+    "payload": {
+      "id": "custom-1",
+      "models": [
+        {
+          "capabilities": [],
+          "endpoint_type": "openai",
+          "group": "OpenAI",
+          "id": "gpt-4o",
+          "maxContextTokens": 128000,
+          "name": "GPT 4o",
+          "pricing": {
+            "currencySymbol": "$",
+            "input_per_million_tokens": 2.5,
+            "output_per_million_tokens": 10,
+          },
+          "provider": "custom-1",
+        },
+        {
+          "group": "GPT",
+          "id": "gpt-4o-mini",
+          "name": "GPT-4O-MINI",
+          "provider": "custom-1",
+        },
+        {
+          "group": "Embedding",
+          "id": "text-embedding-3-small",
+          "name": "TEXT-EMBEDDING-3-SMALL",
+          "provider": "custom-1",
+        },
+      ],
+    },
+    "type": "llm/updateProvider",
+  },
+  {
+    "payload": [
+      {
+        "defaultModel": {
+          "capabilities": [],
+          "endpoint_type": "openai",
+          "group": "OpenAI",
+          "id": "gpt-4o",
+          "maxContextTokens": 128000,
+          "name": "GPT 4o",
+          "pricing": {
+            "currencySymbol": "$",
+            "input_per_million_tokens": 2.5,
+            "output_per_million_tokens": 10,
+          },
+          "provider": "custom-1",
+        },
+        "id": "a1",
+        "model": {
+          "capabilities": [],
+          "endpoint_type": "openai",
+          "group": "OpenAI",
+          "id": "gpt-4o",
+          "maxContextTokens": 128000,
+          "name": "GPT 4o",
+          "pricing": {
+            "currencySymbol": "$",
+            "input_per_million_tokens": 2.5,
+            "output_per_million_tokens": 10,
+          },
+          "provider": "custom-1",
+        },
+        "name": "A",
+        "prompt": "",
+        "topics": [],
+        "type": "assistant",
+      },
+    ],
+    "type": "assistants/updateAssistants",
+  },
+  {
+    "payload": {
+      "model": {
+        "capabilities": [],
+        "endpoint_type": "openai",
+        "group": "OpenAI",
+        "id": "gpt-4o",
+        "maxContextTokens": 128000,
+        "name": "GPT 4o",
+        "pricing": {
+          "currencySymbol": "$",
+          "input_per_million_tokens": 2.5,
+          "output_per_million_tokens": 10,
+        },
+        "provider": "custom-1",
+      },
+    },
+    "type": "llm/setDefaultModel",
+  },
+  {
+    "payload": {
+      "model": {
+        "capabilities": [],
+        "endpoint_type": "openai",
+        "group": "OpenAI",
+        "id": "gpt-4o",
+        "maxContextTokens": 128000,
+        "name": "GPT 4o",
+        "pricing": {
+          "currencySymbol": "$",
+          "input_per_million_tokens": 2.5,
+          "output_per_million_tokens": 10,
+        },
+        "provider": "custom-1",
+      },
+    },
+    "type": "llm/setQuickModel",
+  },
+]
+`;
+
+exports[`model editor > switches to a custom currency symbol 1`] = `
+{
+  "currencySymbol": "CHF",
+  "input_per_million_tokens": 2.5,
+  "output_per_million_tokens": 10,
+}
+`;
+
+exports[`model list > groups the models and links the provider documentation 1`] = `
+[
+  "[button .btn-color-default.btn-variant-text]",
+  "[img /src/renderer/src/assets/images/models/deepseek.png]",
+  "DeepSeek Reasoner",
+  "[button .btn-color-default.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "settings.provider.docs_check",
+  "[link https://platform.deepseek.com/api-docs/ "provider.deepseek common.docs"]",
+  "common.and",
+  "[link https://platform.deepseek.com/api-docs/ "common.models"]",
+  "settings.provider.docs_more_details",
+  "[button "settings.models.actions.manage_all" .btn-color-default.btn-variant-outlined]",
+  "[button "settings.models.actions.add_new" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`model list > removes one model and a whole group 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "model": {
+          "group": "GPT",
+          "id": "gpt-4o-mini",
+          "name": "GPT-4O-MINI",
+          "provider": "custom-1",
+        },
+        "providerId": "custom-1",
+      },
+      "type": "llm/removeModel",
+    },
+    {
+      "payload": {
+        "model": {
+          "group": "Embedding",
+          "id": "text-embedding-3-small",
+          "name": "TEXT-EMBEDDING-3-SMALL",
+          "provider": "custom-1",
+        },
+        "providerId": "custom-1",
+      },
+      "type": "llm/removeModel",
+    },
+  ],
+  "left": [
+    "gpt-4o",
+  ],
+}
+`;

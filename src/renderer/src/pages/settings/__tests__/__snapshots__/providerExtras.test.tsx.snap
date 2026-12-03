@@ -1,0 +1,444 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`EasyIdea provider pages > shows the enterprise provider 1`] = `
+[
+  "[textarea value=" "]",
+  "EasyIdea Enterprise EasyIdea Enterprise enterprise.activation_status.inactive enterprise.provider_hint",
+  "[switch off disabled]",
+  "enterprise.organization -- enterprise.seat_info -- enterprise.expires_at -- enterprise.binding_account -- enterprise.license --",
+  "[button "enterprise.refresh" .btn-color-default.btn-variant-outlined]",
+  "[button "enterprise.activate_now" .btn-color-primary.btn-variant-solid]",
+  "enterprise.managed_models enterprise.managed_models_hint enterprise.no_managed_models",
+]
+`;
+
+exports[`EasyIdea provider pages > shows the personal provider signed out and signed in > signed in 1`] = `
+[
+  "[textarea value=" "]",
+  "EasyIdea",
+  "[switch on]",
+  "settings.easyidea_provider.hero_badge.available settings.easyidea_provider.hero_title settings.easyidea_provider.hero_description settings.easyidea_provider.pill.top_agent settings.easyidea_provider.pill.default_model_enabled settings.easyidea_provider.pill.daily_quota_refresh settings.easyidea_provider.footer.default_model_prefix easyidea-expert-agent settings.easyidea_provider.footer.default_model_suffix billing.usage.eyebrow_today billing.usage.status_inactive ￥0 / ￥0 billing.used_percent {"percent":"0%"} billing.usage.daily_limit ￥0 billing.usage.secondary_label_benefits billing.usage.value_21_days billing.usage.image_quota_label billing.usage.image_per_use billing.usage.image_per_use_hint billing.usage.desc_inactive",
+  "[button "settings.easyidea_provider.subscribe_upgrade" .btn-color-primary.btn-variant-solid]",
+  "settings.easyidea_provider.notice.syncing_title settings.easyidea_provider.notice.syncing_text",
+]
+`;
+
+exports[`EasyIdea provider pages > shows the personal provider signed out and signed in > signed out 1`] = `
+[
+  "[textarea value=" "]",
+  "EasyIdea",
+  "[switch on disabled]",
+  "settings.easyidea_provider.hero_badge.not_logged_in settings.easyidea_provider.hero_title settings.easyidea_provider.hero_description settings.easyidea_provider.pill.free_trial settings.easyidea_provider.pill.ready_after_register settings.easyidea_provider.pill.no_api_key settings.easyidea_provider.footer.not_logged_in",
+  "[button "settings.easyidea_provider.footer.login_register" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`GitHub Copilot sign-in > reports a code that cannot be fetched 1`] = `
+[
+  [
+    "toast.error",
+    "settings.provider.copilot.code_failed",
+  ],
+]
+`;
+
+exports[`GitHub Copilot sign-in > runs the device-code flow and signs out again > code 1`] = `
+[
+  "provider.copilot",
+  "[switch off]",
+  "settings.provider.free_api_key_tip",
+  "[input:search role=combobox]",
+  "(title "settings.provider.api_host")",
+  "settings.provider.api_host",
+  "[button .btn-color-default.btn-variant-text]",
+  "[input:text value="https://api.githubcopilot.com" placeholder="settings.provider.api_host"]",
+  "[button "settings.provider.api.url.reset" .btn-color-dangerous.btn-variant-outlined]",
+  "settings.provider.api_host_preview {"url":"https://api.githubcopilot.com/chat/completions"} settings.provider.copilot.step_get_code settings.provider.copilot.step_get_code_desc 2 settings.provider.copilot.step_copy_code settings.provider.copilot.step_copy_code_desc 3 settings.provider.copilot.step_authorize settings.provider.copilot.step_authorize_desc 4 settings.provider.copilot.step_connect settings.provider.copilot.step_connect_desc 2 settings.provider.copilot.step_copy_code settings.provider.copilot.step_copy_code_detail",
+  "[input:text value="ABCD-1234" readonly]",
+  "[button "common.copy" .btn-color-default.btn-variant-outlined]",
+  "3 settings.provider.copilot.step_authorize settings.provider.copilot.step_authorize_detail",
+  "[button "settings.provider.copilot.open_verification_page" .btn-color-primary.btn-variant-solid]",
+  "https://github.com/login/device common.models 1 OpenAI",
+  "[button .btn-color-default.btn-variant-text]",
+  "[img /src/renderer/src/assets/images/models/gpt_4.png]",
+  "OpenAI GPT-4o-mini",
+  "[button .btn-color-default.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "[button "settings.models.actions.manage_all" .btn-color-default.btn-variant-outlined]",
+  "[button "settings.models.actions.add_new" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`GitHub Copilot sign-in > runs the device-code flow and signs out again > signed in 1`] = `
+{
+  "api": [
+    [
+      "copilot.getAuthMessage",
+      null,
+    ],
+    [
+      "copilot.getCopilotToken",
+      "dev-1",
+      null,
+    ],
+    [
+      "copilot.saveCopilotToken",
+      "gho_x",
+    ],
+    [
+      "copilot.getToken",
+      null,
+    ],
+    [
+      "copilot.getUser",
+      "gho_x",
+    ],
+  ],
+  "apiKey": "tid=copilot",
+  "isAuthed": true,
+  "ui": [
+    [
+      "toast.success",
+      "settings.provider.copilot.code_copied",
+    ],
+    [
+      "window.open",
+      "https://github.com/login/device",
+      "_blank",
+    ],
+    [
+      "toast.success",
+      "settings.provider.copilot.auth_success",
+    ],
+  ],
+  "user": {
+    "avatar": "https://avatars/octo.png",
+    "username": "octo",
+  },
+}
+`;
+
+exports[`GitHub Copilot sign-in > runs the device-code flow and signs out again > signed in outline 1`] = `
+[
+  "provider.copilot",
+  "[switch on]",
+  "settings.provider.free_api_key_tip",
+  "[input:search role=combobox]",
+  "(title "settings.provider.api_host")",
+  "settings.provider.api_host",
+  "[button .btn-color-default.btn-variant-text]",
+  "[input:text value="https://api.githubcopilot.com" placeholder="settings.provider.api_host"]",
+  "[button "settings.provider.api.url.reset" .btn-color-dangerous.btn-variant-outlined]",
+  "settings.provider.api_host_preview {"url":"https://api.githubcopilot.com/chat/completions"}",
+  "<alert-success>",
+  "[img https://avatars/octo.png alt=Avatar]",
+  "octo",
+  "[button "settings.provider.copilot.logout" .btn-color-dangerous.btn-variant-solid]",
+  "settings.provider.copilot.rate_limit 1 common.default 60 common.models 1 OpenAI",
+  "[button .btn-color-default.btn-variant-text]",
+  "[img /src/renderer/src/assets/images/models/gpt_4.png]",
+  "OpenAI GPT-4o-mini",
+  "[button .btn-color-default.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "[button "settings.models.actions.manage_all" .btn-color-default.btn-variant-outlined]",
+  "[button "settings.models.actions.add_new" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`GitHub Copilot sign-in > runs the device-code flow and signs out again > signed out 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "apiHost": "https://api.githubcopilot.com",
+        "apiKey": "",
+        "enabled": true,
+        "id": "copilot",
+        "isAuthed": false,
+        "isSystem": true,
+        "models": [
+          {
+            "group": "OpenAI",
+            "id": "gpt-4o-mini",
+            "name": "OpenAI GPT-4o-mini",
+            "provider": "copilot",
+          },
+        ],
+        "name": "Github Copilot",
+        "type": "openai",
+      },
+      "type": "llm/updateProvider",
+    },
+  ],
+  "api": [
+    [
+      "copilot.logout",
+    ],
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.provider.copilot.logout_success",
+    ],
+  ],
+}
+`;
+
+exports[`GitHub Copilot sign-in > runs the device-code flow and signs out again > start 1`] = `
+[
+  "provider.copilot",
+  "[switch off]",
+  "settings.provider.free_api_key_tip",
+  "[input:search role=combobox]",
+  "(title "settings.provider.api_host")",
+  "settings.provider.api_host",
+  "[button .btn-color-default.btn-variant-text]",
+  "[input:text value="https://api.githubcopilot.com" placeholder="settings.provider.api_host"]",
+  "[button "settings.provider.api.url.reset" .btn-color-dangerous.btn-variant-outlined]",
+  "settings.provider.api_host_preview {"url":"https://api.githubcopilot.com/chat/completions"}",
+  "<alert-info>",
+  "settings.provider.copilot.description settings.provider.copilot.description_detail",
+  "[button "settings.provider.copilot.start_auth" .btn-color-primary.btn-variant-solid]",
+  "common.models 1 OpenAI",
+  "[button .btn-color-default.btn-variant-text]",
+  "[img /src/renderer/src/assets/images/models/gpt_4.png]",
+  "OpenAI GPT-4o-mini",
+  "[button .btn-color-default.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "[button "settings.models.actions.manage_all" .btn-color-default.btn-variant-outlined]",
+  "[button "settings.models.actions.add_new" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`OVMS runtime panel > installs, runs and stops the server, and explains install errors 1`] = `
+{
+  "api": [
+    "ovms.getStatus",
+    "installOvmsBinary",
+    "installOvmsBinary",
+    "ovms.getStatus",
+    "ovms.runOvms",
+    "ovms.getStatus",
+    "ovms.stopOvms",
+  ],
+  "ui": [
+    [
+      "toast.error",
+      "ovms.failed.installovms.failed.install_code_103",
+    ],
+    [
+      "toast.error",
+      "ovms.failed.stopbusy",
+    ],
+  ],
+}
+`;
+
+exports[`OVMS runtime panel > shows the not-installed state 1`] = `
+[
+  "provider.ovms",
+  "[link https://www.intel.com/content/www/us/en/developer/tools/openvino-toolkit/overview.html]",
+  "[switch off]",
+  "settings.provider.free_api_key_tip",
+  "<alert-error>",
+  "ovms.status.not_installed",
+  "[button "ovms.action.install" .btn-color-primary.btn-variant-solid]",
+  "<alert-info>",
+  "Intel OVMS Guide: ovms.description settings.provider.api_key.label",
+  "[button .btn-color-default.btn-variant-text]",
+  "@tour=api-key-input",
+  "[input:password placeholder="settings.provider.api_key.label"]",
+  "@tour=check-api-key-btn",
+  "[button "settings.provider.check" .btn-color-default.btn-variant-outlined]",
+  "settings.provider.api_key.tip",
+  "[input:search role=combobox]",
+  "(title "settings.provider.api_host")",
+  "settings.provider.api_host",
+  "[button .btn-color-default.btn-variant-text]",
+  "[input:text value="http://localhost:8000/v3" placeholder="settings.provider.api_host"]",
+]
+`;
+
+exports[`OVMS runtime panel > shows the not-running state 1`] = `
+[
+  "provider.ovms",
+  "[link https://www.intel.com/content/www/us/en/developer/tools/openvino-toolkit/overview.html]",
+  "[switch off]",
+  "settings.provider.free_api_key_tip",
+  "<alert-warning>",
+  "ovms.status.not_running",
+  "[button "ovms.action.reinstall" .btn-color-primary.btn-variant-solid]",
+  "[button "ovms.action.run" .btn-color-primary.btn-variant-solid]",
+  "<alert-info>",
+  "Intel OVMS Guide: ovms.description settings.provider.api_key.label",
+  "[button .btn-color-default.btn-variant-text]",
+  "@tour=api-key-input",
+  "[input:password placeholder="settings.provider.api_key.label"]",
+  "@tour=check-api-key-btn",
+  "[button "settings.provider.check" .btn-color-default.btn-variant-outlined]",
+  "settings.provider.api_key.tip",
+  "[input:search role=combobox]",
+  "(title "settings.provider.api_host")",
+  "settings.provider.api_host",
+  "[button .btn-color-default.btn-variant-text]",
+]
+`;
+
+exports[`OVMS runtime panel > shows the running state 1`] = `
+[
+  "provider.ovms",
+  "[link https://www.intel.com/content/www/us/en/developer/tools/openvino-toolkit/overview.html]",
+  "[switch off]",
+  "settings.provider.free_api_key_tip",
+  "<alert-success>",
+  "ovms.status.running",
+  "[button "ovms.action.stop" .btn-color-dangerous.btn-variant-solid]",
+  "<alert-info>",
+  "Intel OVMS Guide: ovms.description settings.provider.api_key.label",
+  "[button .btn-color-default.btn-variant-text]",
+  "@tour=api-key-input",
+  "[input:password placeholder="settings.provider.api_key.label"]",
+  "@tour=check-api-key-btn",
+  "[button "settings.provider.check" .btn-color-default.btn-variant-outlined]",
+  "settings.provider.api_key.tip",
+  "[input:search role=combobox]",
+  "(title "settings.provider.api_host")",
+  "settings.provider.api_host",
+  "[button .btn-color-default.btn-variant-text]",
+  "[input:text value="http://localhost:8000/v3" placeholder="settings.provider.api_host"]",
+]
+`;
+
+exports[`cloud credentials panels > stores AWS Bedrock IAM keys or an API key, and the region > api key form 1`] = `
+[
+  "[textarea value=" "]",
+  "provider.aws-bedrock",
+  "[link https://aws.amazon.com/bedrock/]",
+  "[switch off]",
+  "settings.provider.free_api_key_tip settings.provider.aws-bedrock.title",
+  "<alert-info>",
+  "settings.provider.aws-bedrock.description settings.provider.aws-bedrock.auth_type",
+  "[input:radio unchecked]",
+  "settings.provider.aws-bedrock.auth_type_iam",
+  "[input:radio checked]",
+  "settings.provider.aws-bedrock.auth_type_api_key settings.provider.aws-bedrock.auth_type_help settings.provider.aws-bedrock.api_key",
+  "[input:password placeholder="settings.provider.aws-bedrock.api_key"]",
+  "settings.provider.aws-bedrock.api_key_help settings.provider.aws-bedrock.region",
+  "[input:text value="eu-central-1" placeholder="us-east-1"]",
+  "settings.provider.aws-bedrock.region_help common.models settings.provider.docs_check",
+  "[link https://docs.aws.amazon.com/bedrock/ "provider.aws-bedrock common.docs"]",
+  "common.and",
+  "[link https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html "common.models"]",
+  "settings.provider.docs_more_details",
+  "[button "settings.models.actions.manage_all" .btn-color-default.btn-variant-outlined]",
+  "[button "settings.models.actions.add_new" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`cloud credentials panels > stores AWS Bedrock IAM keys or an API key, and the region > stored 1`] = `
+{
+  "accessKeyId": "AKIA1",
+  "apiKey": "bedrock-key",
+  "authType": "apiKey",
+  "region": "eu-central-1",
+  "secretAccessKey": "secret",
+}
+`;
+
+exports[`cloud credentials panels > stores Vertex AI service account, project and location 1`] = `
+{
+  "location": "europe-west4",
+  "projectId": "proj-1",
+  "serviceAccount": {
+    "clientEmail": "sa@proj.iam.gserviceaccount.com",
+    "privateKey": "-----BEGIN KEY-----",
+  },
+}
+`;
+
+exports[`cloud credentials panels > stores the keep-alive time of LM Studio and GPUStack 1`] = `
+{
+  "gpustack": {
+    "keepAliveTime": 30,
+  },
+  "lmstudio": {
+    "keepAliveTime": 12,
+  },
+}
+`;
+
+exports[`cloud credentials panels > switches the DMXAPI platform 1`] = `"https://ssvip.DMXAPI.com"`;
+
+exports[`dialogs used outside the provider page > chooses a model of a provider > chosen 1`] = `
+{
+  "group": "c",
+  "id": "chat-2",
+  "name": "Chat 2",
+  "provider": "p",
+}
+`;
+
+exports[`dialogs used outside the provider page > chooses a model of a provider > dialog 1`] = `
+[
+  "[button]",
+  "message.api.check.model.title {"model":{"id":"chat-1","name":"Chat","provider":"p","group":"c"}}",
+  "@testid=model-selector",
+  "[select value="{\\"id\\":\\"chat-1\\",\\"provider\\":\\"p\\"}" options=["{\\"id\\":\\"chat-1\\",\\"provider\\":\\"p\\"}","{\\"id\\":\\"chat-2\\",\\"provider\\":\\"p\\"}"]]",
+  "[button "Cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "OK" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`dialogs used outside the provider page > edits a provider with its stored logo > dialog 1`] = `
+[
+  "settings.provider.add.edit_title",
+  "[img data:image/png;base64,QUJD]",
+  "settings.provider.add.preview_hint",
+  "(title "settings.provider.add.name.label")",
+  "settings.provider.add.name.label",
+  "[input:text value="Nine" placeholder="settings.provider.add.name.placeholder"]",
+  "settings.provider.add.name_description",
+  "(title "settings.provider.add.type")",
+  "settings.provider.add.type",
+  "[input:search role=combobox]",
+  "(title "settings.provider.add.type_option.gemini")",
+  "settings.provider.add.type_option.gemini settings.provider.add.type_description",
+  "[button "Cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "OK" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`dialogs used outside the provider page > edits a provider with its stored logo > result 1`] = `
+{
+  "logo": "data:image/png;base64,QUJD",
+  "name": "Nine",
+  "type": "anthropic",
+}
+`;
+
+exports[`dialogs used outside the provider page > edits a provider with its stored logo > types 1`] = `
+[
+  "openai-response gemini anthropic",
+  "(title "settings.provider.add.type_option.openai")",
+  "settings.provider.add.type_option.openai",
+  "(title "OpenAI Responses")",
+  "OpenAI Responses",
+  "(title "settings.provider.add.type_option.gemini")",
+  "settings.provider.add.type_option.gemini",
+  "(title "settings.provider.add.type_option.anthropic")",
+  "settings.provider.add.type_option.anthropic",
+  "(title "Azure OpenAI")",
+  "Azure OpenAI",
+  "(title "settings.provider.add.type_option.new_api")",
+  "settings.provider.add.type_option.new_api",
+  "(title "settings.provider.add.type_option.ollama")",
+  "settings.provider.add.type_option.ollama",
+]
+`;
+
+exports[`dialogs used outside the provider page > resolves an empty name when the dialog is cancelled 1`] = `
+{
+  "name": "",
+  "type": "openai",
+}
+`;

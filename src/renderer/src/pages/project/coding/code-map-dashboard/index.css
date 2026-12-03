@@ -1,0 +1,392 @@
+@import "tailwindcss" source(none);
+@source "./EasyIdeaCodeMapDashboard.tsx";
+@source "./components/**/*.{ts,tsx}";
+@source "./contexts/**/*.{ts,tsx}";
+@source "./themes/**/*.{ts,tsx}";
+
+@theme {
+  /* Base */
+  --color-root: #0a0a0a;
+  --color-surface: #111111;
+  --color-elevated: #1a1a1a;
+  --color-panel: #141414;
+
+  /* Accent */
+  --color-accent: #d4a574;
+  --color-accent-dim: #c9a96e;
+  --color-accent-bright: #e8c49a;
+
+  /* Text */
+  --color-text-primary: #f5f0eb;
+  --color-text-secondary: #a39787;
+  --color-text-muted: #6b5f53;
+
+  /* Borders */
+  --color-border-subtle: rgba(212, 165, 116, 0.12);
+  --color-border-medium: rgba(212, 165, 116, 0.25);
+
+  /* Node types */
+  --color-node-file: #4a7c9b;
+  --color-node-function: #5a9e6f;
+  --color-node-class: #8b6fb0;
+  --color-node-module: #c9a06c;
+  --color-node-concept: #b07a8a;
+  --color-node-config: #5eead4;
+  --color-node-document: #7dd3fc;
+  --color-node-service: #a78bfa;
+  --color-node-table: #6ee7b7;
+  --color-node-endpoint: #fdba74;
+  --color-node-pipeline: #fda4af;
+  --color-node-schema: #fcd34d;
+  --color-node-resource: #a5b4fc;
+
+  /* Knowledge node types */
+  --color-node-article: #d4a574;
+  --color-node-entity: #7ba4c9;
+  --color-node-topic: #c9b06c;
+  --color-node-claim: #6fb07a;
+  --color-node-source: #8a8a8a;
+
+  /* Diff */
+  --color-diff-changed: #e05252;
+  --color-diff-affected: #d4a030;
+  --color-diff-changed-dim: rgba(224, 82, 82, 0.25);
+  --color-diff-affected-dim: rgba(212, 160, 48, 0.25);
+
+  /* Glass */
+  --glass-bg: rgba(20, 20, 20, 0.8);
+  --glass-bg-heavy: rgba(20, 20, 20, 0.95);
+  --glass-border: rgba(212, 165, 116, 0.1);
+  --glass-border-heavy: rgba(212, 165, 116, 0.15);
+
+  /* Scrollbar */
+  --scrollbar-thumb: rgba(212, 165, 116, 0.2);
+  --scrollbar-thumb-hover: rgba(212, 165, 116, 0.35);
+
+  /* Glow */
+  --glow-accent: rgba(212, 165, 116, 0.15);
+  --glow-accent-strong: rgba(212, 165, 116, 0.4);
+  --glow-accent-pulse: rgba(212, 165, 116, 0.6);
+
+  /* Edges */
+  --color-edge: rgba(212, 165, 116, 0.3);
+  --color-edge-dim: rgba(212, 165, 116, 0.08);
+  --color-edge-dot: rgba(212, 165, 116, 0.15);
+
+  /* Accent overlays */
+  --color-accent-overlay-bg: rgba(212, 165, 116, 0.05);
+  --color-accent-overlay-border: rgba(212, 165, 116, 0.25);
+
+  /* Kbd */
+  --kbd-bg: rgba(212, 165, 116, 0.1);
+
+  /* Typography */
+  --font-serif: 'DM Serif Display', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-heading: var(--font-serif);
+}
+
+.easyidea-code-map-dashboard .font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Base styles */
+.easyidea-code-map-dashboard {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+  font-family: var(--font-sans);
+  background-color: var(--color-root);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle noise texture overlay */
+.easyidea-code-map-dashboard.noise-overlay {
+  position: relative;
+}
+
+.easyidea-code-map-dashboard .noise-overlay {
+  position: relative;
+}
+
+.easyidea-code-map-dashboard.noise-overlay::before,
+.easyidea-code-map-dashboard .noise-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Glass utility */
+.easyidea-code-map-dashboard .glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.easyidea-code-map-dashboard .glass-heavy {
+  background: var(--glass-bg-heavy);
+  border: 1px solid var(--glass-border-heavy);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Keyboard shortcut key styling */
+.easyidea-code-map-dashboard .kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--kbd-bg);
+  border: 1px solid var(--color-border-medium);
+  border-radius: 0.25rem;
+  box-shadow: 0 1px 0 var(--scrollbar-thumb);
+}
+
+.easyidea-code-map-dashboard .code-map-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.easyidea-code-map-dashboard .code-map-tooltip-bubble {
+  position: absolute;
+  left: 50%;
+  z-index: 80;
+  width: max-content;
+  max-width: 280px;
+  padding: 9px 11px;
+  border: 1px solid var(--color-border-medium);
+  border-radius: 8px;
+  background: var(--glass-bg-heavy);
+  color: var(--color-text-primary);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.24);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+  opacity: 0;
+  pointer-events: none;
+  text-align: left;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+  white-space: normal;
+}
+
+.easyidea-code-map-dashboard .code-map-tooltip--top .code-map-tooltip-bubble {
+  bottom: calc(100% + 10px);
+}
+
+.easyidea-code-map-dashboard .code-map-tooltip--bottom .code-map-tooltip-bubble {
+  top: calc(100% + 10px);
+  transform: translate(-50%, -4px);
+}
+
+.easyidea-code-map-dashboard .code-map-tooltip--right .code-map-tooltip-bubble {
+  top: 50%;
+  left: calc(100% + 12px);
+  transform: translate(-4px, -50%);
+}
+
+.easyidea-code-map-dashboard .code-map-tooltip-bubble::after {
+  position: absolute;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--glass-bg-heavy);
+  content: '';
+}
+
+.easyidea-code-map-dashboard .code-map-tooltip--top .code-map-tooltip-bubble::after {
+  bottom: -5px;
+  border-right: 1px solid var(--color-border-medium);
+  border-bottom: 1px solid var(--color-border-medium);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.easyidea-code-map-dashboard .code-map-tooltip--bottom .code-map-tooltip-bubble::after {
+  top: -5px;
+  border-left: 1px solid var(--color-border-medium);
+  border-top: 1px solid var(--color-border-medium);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.easyidea-code-map-dashboard .code-map-tooltip--right .code-map-tooltip-bubble::after {
+  top: 50%;
+  left: -5px;
+  border-bottom: 1px solid var(--color-border-medium);
+  border-left: 1px solid var(--color-border-medium);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.easyidea-code-map-dashboard .code-map-tooltip:hover .code-map-tooltip-bubble,
+.easyidea-code-map-dashboard .code-map-tooltip:focus-within .code-map-tooltip-bubble {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.easyidea-code-map-dashboard .code-map-tooltip--right:hover .code-map-tooltip-bubble,
+.easyidea-code-map-dashboard .code-map-tooltip--right:focus-within .code-map-tooltip-bubble {
+  transform: translate(0, -50%);
+}
+
+.easyidea-code-map-dashboard .code-map-tooltip[data-tooltip-hidden='true'] .code-map-tooltip-bubble,
+.easyidea-code-map-dashboard .code-map-tooltip[data-tooltip-hidden='true']:hover .code-map-tooltip-bubble,
+.easyidea-code-map-dashboard .code-map-tooltip[data-tooltip-hidden='true']:focus-within .code-map-tooltip-bubble {
+  opacity: 0;
+  transform: translate(-50%, 4px);
+}
+
+.easyidea-code-map-dashboard .code-map-tooltip--bottom[data-tooltip-hidden='true'] .code-map-tooltip-bubble,
+.easyidea-code-map-dashboard .code-map-tooltip--bottom[data-tooltip-hidden='true']:hover .code-map-tooltip-bubble,
+.easyidea-code-map-dashboard
+  .code-map-tooltip--bottom[data-tooltip-hidden='true']:focus-within
+  .code-map-tooltip-bubble {
+  opacity: 0;
+  transform: translate(-50%, -4px);
+}
+
+.easyidea-code-map-dashboard .code-map-tooltip--right[data-tooltip-hidden='true'] .code-map-tooltip-bubble,
+.easyidea-code-map-dashboard .code-map-tooltip--right[data-tooltip-hidden='true']:hover .code-map-tooltip-bubble,
+.easyidea-code-map-dashboard
+  .code-map-tooltip--right[data-tooltip-hidden='true']:focus-within
+  .code-map-tooltip-bubble {
+  opacity: 0;
+  transform: translate(-4px, -50%);
+}
+
+/* Animation keyframes */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes accentPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 8px var(--glow-accent-strong);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--glow-accent-pulse);
+  }
+}
+
+/* Animation utilities */
+.easyidea-code-map-dashboard .animate-fade-slide-in {
+  animation: fadeSlideIn 0.3s ease-out forwards;
+}
+
+.easyidea-code-map-dashboard .animate-slide-up {
+  animation: slideUp 0.3s ease-out forwards;
+}
+
+.easyidea-code-map-dashboard .animate-accent-pulse {
+  animation: accentPulse 2s ease-in-out infinite;
+}
+
+/* Node selection glow */
+.easyidea-code-map-dashboard .node-glow {
+  box-shadow: 0 0 20px var(--glow-accent);
+}
+
+/* Diff overlay glow effects */
+.easyidea-code-map-dashboard .diff-changed-glow {
+  box-shadow: 0 0 16px rgba(224, 82, 82, 0.25);
+}
+
+.easyidea-code-map-dashboard .diff-affected-glow {
+  box-shadow: 0 0 12px rgba(212, 160, 48, 0.2);
+}
+
+/* Diff fade for unrelated nodes */
+.easyidea-code-map-dashboard .diff-faded {
+  opacity: 0.25;
+  filter: saturate(0.3);
+  transition:
+    opacity 0.3s ease,
+    filter 0.3s ease;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.easyidea-code-map-dashboard .scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.easyidea-code-map-dashboard .scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar for dark luxury theme */
+.easyidea-code-map-dashboard ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.easyidea-code-map-dashboard ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.easyidea-code-map-dashboard ::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+.easyidea-code-map-dashboard ::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Override React Flow dark theme */
+.easyidea-code-map-dashboard .react-flow__background {
+  background-color: var(--color-root) !important;
+}
+
+/* Light theme overrides */
+.easyidea-code-map-dashboard[data-theme='light'] {
+  color-scheme: light;
+}
+
+.easyidea-code-map-dashboard[data-theme='light'] .diff-faded {
+  opacity: 0.35;
+}
+
+.easyidea-code-map-dashboard[data-theme='light'] ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.easyidea-code-map-dashboard[data-theme='light'] .warning-banner {
+  background: rgba(180, 130, 30, 0.1);
+  border-color: rgba(180, 130, 30, 0.3);
+  color: #92600a;
+}
+
+.easyidea-code-map-dashboard[data-theme='dark'] {
+  color-scheme: dark;
+}

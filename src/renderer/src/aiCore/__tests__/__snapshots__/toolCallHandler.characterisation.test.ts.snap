@@ -1,0 +1,303 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ToolCallChunkHandler (recorded) > a failing call 1`] = `
+[
+  {
+    "responses": [
+      {
+        "arguments": {
+          "cmd": "x",
+        },
+        "id": "call-err",
+        "status": "pending",
+        "tool": {
+          "description": "bash",
+          "id": "call-err",
+          "name": "bash",
+          "type": "provider",
+        },
+        "toolCallId": "call-err",
+      },
+    ],
+    "type": "mcp_tool_pending",
+  },
+  {
+    "responses": [
+      {
+        "arguments": {
+          "cmd": "x",
+        },
+        "id": "call-err",
+        "response": "exit 1",
+        "status": "error",
+        "tool": {
+          "description": "bash",
+          "id": "call-err",
+          "name": "bash",
+          "type": "provider",
+        },
+        "toolCallId": "call-err",
+      },
+    ],
+    "type": "mcp_tool_complete",
+  },
+]
+`;
+
+exports[`ToolCallChunkHandler (recorded) > a provider-executed call and its result 1`] = `
+[
+  {
+    "responses": [
+      {
+        "arguments": {
+          "path": "a.md",
+        },
+        "id": "call-1",
+        "status": "pending",
+        "tool": {
+          "description": "read_file",
+          "id": "call-1",
+          "name": "read_file",
+          "type": "provider",
+        },
+        "toolCallId": "call-1",
+      },
+    ],
+    "type": "mcp_tool_pending",
+  },
+  {
+    "responses": [
+      {
+        "arguments": {
+          "path": "a.md",
+        },
+        "id": "call-1",
+        "response": {
+          "text": "contents",
+        },
+        "status": "done",
+        "tool": {
+          "description": "read_file",
+          "id": "call-1",
+          "name": "read_file",
+          "type": "provider",
+        },
+        "toolCallId": "call-1",
+      },
+    ],
+    "type": "mcp_tool_complete",
+  },
+]
+`;
+
+exports[`ToolCallChunkHandler (recorded) > a result with images in MCP content 1`] = `
+[
+  {
+    "responses": [
+      {
+        "arguments": {},
+        "id": "call-img",
+        "status": "pending",
+        "tool": {
+          "description": "screenshot",
+          "id": "call-img",
+          "name": "screenshot",
+          "type": "provider",
+        },
+        "toolCallId": "call-img",
+      },
+    ],
+    "type": "mcp_tool_pending",
+  },
+  {
+    "responses": [
+      {
+        "arguments": {},
+        "id": "call-img",
+        "response": {
+          "content": [
+            {
+              "text": "here",
+              "type": "text",
+            },
+            {
+              "data": "QUJD",
+              "mimeType": "image/jpeg",
+              "type": "image",
+            },
+            {
+              "data": "REVG",
+              "type": "image",
+            },
+          ],
+        },
+        "status": "done",
+        "tool": {
+          "description": "screenshot",
+          "id": "call-img",
+          "name": "screenshot",
+          "type": "provider",
+        },
+        "toolCallId": "call-img",
+      },
+    ],
+    "type": "mcp_tool_complete",
+  },
+]
+`;
+
+exports[`ToolCallChunkHandler (recorded) > builtin, MCP and unknown tools when the client runs them 1`] = `
+[
+  {
+    "responses": [
+      {
+        "arguments": 1,
+        "id": "b1",
+        "status": "pending",
+        "tool": {
+          "description": "builtin_web",
+          "id": "b1",
+          "name": "builtin_web",
+          "type": "builtin",
+        },
+        "toolCallId": "b1",
+      },
+    ],
+    "type": "mcp_tool_pending",
+  },
+  {
+    "responses": [
+      {
+        "arguments": 2,
+        "id": "m1",
+        "status": "pending",
+        "tool": {
+          "id": "srv__search",
+          "name": "search",
+          "serverId": "srv",
+          "serverName": "Server",
+          "type": "mcp",
+        },
+        "toolCallId": "m1",
+      },
+    ],
+    "type": "mcp_tool_pending",
+  },
+  {
+    "responses": [
+      {
+        "arguments": 3,
+        "id": "u1",
+        "status": "pending",
+        "tool": {
+          "description": "other",
+          "id": "u1",
+          "name": "other",
+          "type": "provider",
+        },
+        "toolCallId": "u1",
+      },
+    ],
+    "type": "mcp_tool_pending",
+  },
+  {
+    "responses": [
+      {
+        "arguments": 2,
+        "id": "m1",
+        "response": "ok",
+        "status": "done",
+        "tool": {
+          "id": "srv__search",
+          "name": "search",
+          "serverId": "srv",
+          "serverName": "Server",
+          "type": "mcp",
+        },
+        "toolCallId": "m1",
+      },
+    ],
+    "type": "mcp_tool_complete",
+  },
+  {
+    "responses": [
+      {
+        "arguments": 1,
+        "id": "b1",
+        "response": "ok",
+        "status": "done",
+        "tool": {
+          "description": "builtin_web",
+          "id": "b1",
+          "name": "builtin_web",
+          "type": "builtin",
+        },
+        "toolCallId": "b1",
+      },
+    ],
+    "type": "mcp_tool_complete",
+  },
+  {
+    "responses": [
+      {
+        "arguments": 3,
+        "id": "u1",
+        "response": "ok",
+        "status": "done",
+        "tool": {
+          "description": "other",
+          "id": "u1",
+          "name": "other",
+          "type": "provider",
+        },
+        "toolCallId": "u1",
+      },
+    ],
+    "type": "mcp_tool_complete",
+  },
+]
+`;
+
+exports[`ToolCallChunkHandler (recorded) > calls are shared between handlers until they finish 1`] = `
+{
+  "first": [
+    {
+      "responses": [
+        {
+          "arguments": {},
+          "id": "shared-1",
+          "status": "pending",
+          "tool": {
+            "description": "grep",
+            "id": "shared-1",
+            "name": "grep",
+            "type": "provider",
+          },
+          "toolCallId": "shared-1",
+        },
+      ],
+      "type": "mcp_tool_pending",
+    },
+  ],
+  "second": [
+    {
+      "responses": [
+        {
+          "arguments": {},
+          "id": "shared-1",
+          "response": "found",
+          "status": "done",
+          "tool": {
+            "description": "grep",
+            "id": "shared-1",
+            "name": "grep",
+            "type": "provider",
+          },
+          "toolCallId": "shared-1",
+        },
+      ],
+      "type": "mcp_tool_complete",
+    },
+  ],
+}
+`;

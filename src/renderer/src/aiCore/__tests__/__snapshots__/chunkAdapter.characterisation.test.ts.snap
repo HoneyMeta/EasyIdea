@@ -1,0 +1,815 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AiSdkToChunkAdapter (recorded) > a finish without usage, and usage with zero elapsed time 1`] = `
+{
+  "instant": {
+    "chunks": [
+      {
+        "type": "text.start",
+      },
+      {
+        "text": "x",
+        "type": "text.delta",
+      },
+      {
+        "response": {
+          "metrics": {
+            "completion_tokens": 7,
+            "time_completion_millsec": 1,
+            "time_first_token_millsec": 0,
+          },
+          "reasoning_content": "",
+          "text": "x",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 11,
+            "total_tokens": 18,
+          },
+        },
+        "type": "block_complete",
+      },
+      {
+        "response": {
+          "metrics": {
+            "completion_tokens": 7,
+            "time_completion_millsec": 1,
+            "time_first_token_millsec": 0,
+          },
+          "reasoning_content": "",
+          "text": "x",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 11,
+            "total_tokens": 18,
+          },
+        },
+        "type": "llm_response_complete",
+      },
+    ],
+    "endedWithoutVisibleOutput": false,
+    "text": "final text",
+  },
+  "noUsage": {
+    "chunks": [
+      {
+        "type": "text.start",
+      },
+      {
+        "text": "x",
+        "type": "text.delta",
+      },
+      {
+        "response": {
+          "reasoning_content": "",
+          "text": "x",
+          "usage": {
+            "completion_tokens": 0,
+            "prompt_tokens": 0,
+            "total_tokens": 0,
+          },
+        },
+        "type": "block_complete",
+      },
+      {
+        "response": {
+          "reasoning_content": "",
+          "text": "x",
+          "usage": {
+            "completion_tokens": 0,
+            "prompt_tokens": 0,
+            "total_tokens": 0,
+          },
+        },
+        "type": "llm_response_complete",
+      },
+    ],
+    "endedWithoutVisibleOutput": false,
+    "text": "final text",
+  },
+  "zeroOutput": {
+    "chunks": [
+      {
+        "type": "text.start",
+      },
+      {
+        "text": "x",
+        "type": "text.delta",
+      },
+      {
+        "response": {
+          "metrics": {
+            "completion_tokens": 0,
+            "time_completion_millsec": 0,
+            "time_first_token_millsec": 0,
+          },
+          "reasoning_content": "",
+          "text": "x",
+          "usage": {
+            "completion_tokens": 0,
+            "prompt_tokens": 3,
+            "total_tokens": 3,
+          },
+        },
+        "type": "block_complete",
+      },
+      {
+        "response": {
+          "metrics": {
+            "completion_tokens": 0,
+            "time_completion_millsec": 0,
+            "time_first_token_millsec": 0,
+          },
+          "reasoning_content": "",
+          "text": "x",
+          "usage": {
+            "completion_tokens": 0,
+            "prompt_tokens": 3,
+            "total_tokens": 3,
+          },
+        },
+        "type": "llm_response_complete",
+      },
+    ],
+    "endedWithoutVisibleOutput": false,
+    "text": "final text",
+  },
+}
+`;
+
+exports[`AiSdkToChunkAdapter (recorded) > a generated image file 1`] = `
+{
+  "chunks": [
+    {
+      "image": {
+        "images": [
+          "data:image/png;base64,iVBORw0KGgo=",
+        ],
+        "type": "base64",
+      },
+      "type": "image.complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 200,
+          "time_first_token_millsec": 0,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "block_complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 200,
+          "time_first_token_millsec": 0,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "llm_response_complete",
+    },
+  ],
+  "endedWithoutVisibleOutput": false,
+  "text": "final text",
+}
+`;
+
+exports[`AiSdkToChunkAdapter (recorded) > an aborted request 1`] = `
+{
+  "chunks": [
+    {
+      "type": "text.start",
+    },
+    {
+      "text": "cut",
+      "type": "text.delta",
+    },
+    {
+      "error": {
+        "class": "DOMException",
+        "message": "Request was aborted",
+        "name": "AbortError",
+      },
+      "type": "error",
+    },
+  ],
+  "endedWithoutVisibleOutput": false,
+  "text": "final text",
+}
+`;
+
+exports[`AiSdkToChunkAdapter (recorded) > an empty answer, with and without holding back the finish 1`] = `
+{
+  "heldBack": {
+    "chunks": [],
+    "endedWithoutVisibleOutput": true,
+    "text": "final text",
+  },
+  "reported": {
+    "chunks": [
+      {
+        "response": {
+          "metrics": {
+            "completion_tokens": 7,
+            "time_completion_millsec": 300,
+            "time_first_token_millsec": 0,
+          },
+          "reasoning_content": "",
+          "text": "",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 11,
+            "total_tokens": 18,
+          },
+        },
+        "type": "block_complete",
+      },
+      {
+        "response": {
+          "metrics": {
+            "completion_tokens": 7,
+            "time_completion_millsec": 300,
+            "time_first_token_millsec": 0,
+          },
+          "reasoning_content": "",
+          "text": "",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 11,
+            "total_tokens": 18,
+          },
+        },
+        "type": "llm_response_complete",
+      },
+    ],
+    "endedWithoutVisibleOutput": true,
+    "text": "final text",
+  },
+}
+`;
+
+exports[`AiSdkToChunkAdapter (recorded) > errors from the API, from elsewhere and as plain values 1`] = `
+{
+  "chunks": [
+    {
+      "error": {
+        "class": "APICallError",
+        "message": "Bad Request",
+        "name": "AI_APICallError",
+        "statusCode": 400,
+      },
+      "type": "error",
+    },
+    {
+      "error": {
+        "cause": {
+          "class": "Error",
+          "message": "socket hang up",
+          "name": "Error",
+        },
+        "class": "ProviderSpecificError",
+        "message": "socket hang up",
+        "name": "AI_ProviderSpecificError",
+        "provider": "unknown",
+      },
+      "type": "error",
+    },
+    {
+      "error": {
+        "cause": "plain words",
+        "class": "ProviderSpecificError",
+        "message": "Error Details:
+  "plain words"",
+        "name": "AI_ProviderSpecificError",
+        "provider": "unknown",
+      },
+      "type": "error",
+    },
+    {
+      "error": {
+        "cause": {
+          "message": "object with a message",
+        },
+        "class": "ProviderSpecificError",
+        "message": "object with a message",
+        "name": "AI_ProviderSpecificError",
+        "provider": "unknown",
+      },
+      "type": "error",
+    },
+  ],
+  "endedWithoutVisibleOutput": false,
+  "text": "final text",
+}
+`;
+
+exports[`AiSdkToChunkAdapter (recorded) > reasoning alone is not a visible answer 1`] = `
+{
+  "chunks": [
+    {
+      "type": "thinking.start",
+    },
+    {
+      "text": "hmm",
+      "type": "thinking.delta",
+    },
+    {
+      "text": "hmm",
+      "type": "thinking.complete",
+    },
+  ],
+  "endedWithoutVisibleOutput": true,
+  "text": "final text",
+}
+`;
+
+exports[`AiSdkToChunkAdapter (recorded) > reasoning before the answer 1`] = `
+{
+  "chunks": [
+    {
+      "type": "thinking.start",
+    },
+    {
+      "text": "First ",
+      "type": "thinking.delta",
+    },
+    {
+      "text": "First ",
+      "type": "thinking.delta",
+    },
+    {
+      "text": "First think.",
+      "type": "thinking.delta",
+    },
+    {
+      "text": "First think.",
+      "type": "thinking.complete",
+    },
+    {
+      "type": "text.start",
+    },
+    {
+      "text": "Answer",
+      "type": "text.delta",
+    },
+    {
+      "text": "Answer",
+      "type": "text.complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 800,
+          "time_first_token_millsec": 200,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "block_complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 800,
+          "time_first_token_millsec": 200,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "llm_response_complete",
+    },
+  ],
+  "endedWithoutVisibleOutput": false,
+  "text": "final text",
+}
+`;
+
+exports[`AiSdkToChunkAdapter (recorded) > reasoning that never ends before the text starts 1`] = `
+{
+  "chunks": [
+    {
+      "type": "thinking.start",
+    },
+    {
+      "text": "still thinking",
+      "type": "thinking.delta",
+    },
+    {
+      "text": "still thinking",
+      "type": "thinking.complete",
+    },
+    {
+      "type": "text.start",
+    },
+    {
+      "text": "Done",
+      "type": "text.delta",
+    },
+    {
+      "text": "Done",
+      "type": "text.complete",
+    },
+    {
+      "type": "thinking.start",
+    },
+    {
+      "text": "after",
+      "type": "thinking.delta",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 600,
+          "time_first_token_millsec": 200,
+        },
+        "reasoning_content": "after",
+        "text": "",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "block_complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 600,
+          "time_first_token_millsec": 200,
+        },
+        "reasoning_content": "after",
+        "text": "",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "llm_response_complete",
+    },
+  ],
+  "endedWithoutVisibleOutput": false,
+  "text": "final text",
+}
+`;
+
+exports[`AiSdkToChunkAdapter (recorded) > sources become a web search result at the end of the step 1`] = `
+{
+  "chunks": [
+    {
+      "type": "text.start",
+    },
+    {
+      "text": "cited",
+      "type": "text.delta",
+    },
+    {
+      "llm_web_search": {
+        "results": [
+          {
+            "id": "s1",
+            "title": "A",
+            "type": "source",
+            "url": "https://a.test",
+          },
+          {
+            "id": "s3",
+            "type": "source",
+            "url": "https://b.test",
+          },
+        ],
+        "source": "ai-sdk",
+      },
+      "type": "llm_websearch_complete",
+    },
+    {
+      "llm_web_search": {
+        "results": [
+          {
+            "id": "s4",
+            "type": "source",
+            "url": "https://c.test",
+          },
+        ],
+        "source": "openai-response",
+      },
+      "type": "llm_websearch_complete",
+    },
+    {
+      "llm_web_search": {
+        "results": {
+          "webSearchQueries": [
+            "q",
+          ],
+        },
+        "source": "gemini",
+      },
+      "type": "llm_websearch_complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 800,
+          "time_first_token_millsec": 200,
+        },
+        "reasoning_content": "",
+        "text": "cited",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "block_complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 800,
+          "time_first_token_millsec": 200,
+        },
+        "reasoning_content": "",
+        "text": "cited",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "llm_response_complete",
+    },
+  ],
+  "endedWithoutVisibleOutput": false,
+  "text": "final text",
+}
+`;
+
+exports[`AiSdkToChunkAdapter (recorded) > text, accumulated for models that resend the whole text 1`] = `
+{
+  "chunks": [
+    {
+      "type": "text.start",
+    },
+    {
+      "text": "Hel",
+      "type": "text.delta",
+    },
+    {
+      "text": "Hello, ",
+      "type": "text.delta",
+    },
+    {
+      "text": "Hello, 世界",
+      "type": "text.delta",
+    },
+    {
+      "text": "Hello, 世界",
+      "type": "text.complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 600,
+          "time_first_token_millsec": 400,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "block_complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 600,
+          "time_first_token_millsec": 400,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "llm_response_complete",
+    },
+  ],
+  "endedWithoutVisibleOutput": false,
+  "text": "final text",
+}
+`;
+
+exports[`AiSdkToChunkAdapter (recorded) > text, delta by delta 1`] = `
+{
+  "chunks": [
+    {
+      "type": "text.start",
+    },
+    {
+      "text": "Hel",
+      "type": "text.delta",
+    },
+    {
+      "text": "lo, ",
+      "type": "text.delta",
+    },
+    {
+      "text": "世界",
+      "type": "text.delta",
+    },
+    {
+      "text": "世界",
+      "type": "text.complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 600,
+          "time_first_token_millsec": 400,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "block_complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 600,
+          "time_first_token_millsec": 400,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "llm_response_complete",
+    },
+  ],
+  "endedWithoutVisibleOutput": false,
+  "text": "final text",
+}
+`;
+
+exports[`AiSdkToChunkAdapter (recorded) > text-end that carries the full text in its metadata 1`] = `
+{
+  "chunks": [
+    {
+      "type": "text.start",
+    },
+    {
+      "text": "partial",
+      "type": "text.delta",
+    },
+    {
+      "text": "the complete text",
+      "type": "text.complete",
+    },
+    {
+      "type": "text.start",
+    },
+    {
+      "text": "",
+      "type": "text.complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 400,
+          "time_first_token_millsec": 200,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "block_complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 400,
+          "time_first_token_millsec": 200,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "llm_response_complete",
+    },
+  ],
+  "endedWithoutVisibleOutput": false,
+  "text": "final text",
+}
+`;
+
+exports[`AiSdkToChunkAdapter (recorded) > unknown and step-start parts are ignored 1`] = `
+{
+  "chunks": [
+    {
+      "type": "text.start",
+    },
+    {
+      "text": "ok",
+      "type": "text.delta",
+    },
+    {
+      "text": "ok",
+      "type": "text.complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 200,
+          "time_first_token_millsec": 500,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "block_complete",
+    },
+    {
+      "response": {
+        "metrics": {
+          "completion_tokens": 7,
+          "time_completion_millsec": 200,
+          "time_first_token_millsec": 500,
+        },
+        "reasoning_content": "",
+        "text": "",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 11,
+          "total_tokens": 18,
+        },
+      },
+      "type": "llm_response_complete",
+    },
+  ],
+  "endedWithoutVisibleOutput": false,
+  "text": "final text",
+}
+`;

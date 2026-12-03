@@ -1,0 +1,241 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`settings tabs > shows archived sessions 1`] = `
+{
+  "api": [
+    "openCodeConversation.listSessions",
+  ],
+  "outline": [
+    "[textarea value=" "]",
+    "settings.archivedSessions.title",
+    "[button "common.refresh" .btn-color-default.btn-variant-outlined]",
+    "settings.archivedSessions.hint settings.archivedSessions.empty settings.archivedSessions.emptyHint",
+  ],
+}
+`;
+
+exports[`settings tabs > shows code editor 1`] = `
+{
+  "api": [],
+  "outline": [
+    "[textarea value=" "]",
+    "settings.code_editor.title settings.code_editor.font_size",
+    "[input:text role=spinbutton value="13"]",
+    "px settings.code_editor.minimap",
+    "[switch on]",
+    "settings.code_editor.line_numbers",
+    "[switch on]",
+    "settings.code_editor.word_wrap",
+    "[switch on]",
+    "settings.code_editor.behavior.title settings.code_editor.highlight_active_line",
+    "[switch off]",
+    "settings.code_editor.fold_gutter",
+    "[switch off]",
+    "settings.code_editor.autocompletion",
+    "[switch on]",
+    "settings.code_editor.preview.title",
+    "@testid=text-editor",
+    "[textarea value="import { createRoot } from 'react-dom/client'\\n\\ntype RunnerOptions = {\\n  minimap: boolean\\n  fontSize: number\\n}\\n\\nexport function runPreview(options: RunnerOptions) {\\n  const status = options.minimap ? 'ready' : 'hidden'\\n  return \`Code editor is \${status} at \${options.fontSize}px\`\\n}"]",
+    "settings.code_editor.preview.hint",
+  ],
+}
+`;
+
+exports[`settings tabs > shows desktop pet 1`] = `
+{
+  "api": [
+    "desktopPet.getConfig",
+    "desktopPet.listSkins",
+  ],
+  "outline": [
+    "[textarea value=" "]",
+    "settings.desktopPet.title",
+    "[switch on]",
+    "settings.desktopPet.hint settings.desktopPet.skins",
+    "<alert-info>",
+    "settings.desktopPet.noSkin settings.desktopPet.noSkinHint",
+    "[button "settings.desktopPet.import" .btn-color-default.btn-variant-outlined]",
+    "[button "settings.desktopPet.openFolder" .btn-color-default.btn-variant-outlined]",
+    "settings.desktopPet.size 96 128 168 208 256 288 settings.desktopPet.platforms settings.desktopPet.platformsHint Petdex settings.desktopPet.platformList.petdex awesome-codex-pets settings.desktopPet.platformList.awesomeCodexPets settings.desktopPet.platformList.hatchPetName settings.desktopPet.platformList.hatchPet",
+  ],
+}
+`;
+
+exports[`settings tabs > shows git 1`] = `
+{
+  "api": [
+    "system.getGitPathInfo",
+    "config.get",
+  ],
+  "outline": [
+    "[textarea value=" "]",
+    "settings.git.title settings.git.general settings.git.enable",
+    "[switch on]",
+    "settings.git.show_in_sidebar",
+    "[switch on]",
+    "settings.git.integration settings.git.status",
+    "<tag-green>",
+    "settings.git.status_found settings.git.source settings.git.source_none settings.git.path",
+    "[input:text value="C:/Program Files/Git/bin/git.exe" placeholder="settings.git.path_placeholder" readonly]",
+    "[button "settings.git.select_path" .btn-color-default.btn-variant-outlined]",
+    "[button "settings.git.recheck" .btn-color-default.btn-variant-outlined]",
+    "settings.git.integration_description settings.git.help_linux settings.git.gitignore_template settings.git.gitignore_template_description",
+    "[textarea placeholder="settings.git.gitignore_template_placeholder"]",
+    "[button "settings.git.gitignore_template_save" disabled .btn-color-primary.btn-variant-solid]",
+    "[button "settings.git.gitignore_template_reset_button" disabled .btn-color-default.btn-variant-outlined]",
+  ],
+}
+`;
+
+exports[`settings tabs > shows global memory 1`] = `
+{
+  "api": [
+    "openCodeMemory.health",
+  ],
+  "outline": [
+    "[textarea value=" "]",
+    "opencodeMemory.settings.title",
+    "[button "common.refresh" .btn-color-default.btn-variant-outlined]",
+    "opencodeMemory.settings.general opencodeMemory.settings.enable",
+    "[switch off]",
+    "opencodeMemory.settings.autoLearnProfile",
+    "[switch off disabled]",
+    "opencodeMemory.settings.autoCaptureDefault",
+    "[switch off]",
+    "opencodeMemory.settings.generalHelp opencodeMemory.settings.health opencodeMemory.settings.status",
+    "<tag-default>",
+    "opencodeMemory.health.unchecked opencodeMemory.settings.storagePath opencodeMemory.settings.manager",
+    "[button "opencodeMemory.settings.export" .btn-color-default.btn-variant-outlined]",
+    "[button "opencodeMemory.settings.clearAll" .btn-color-dangerous.btn-variant-outlined]",
+    "opencodeMemory.settings.disabledManager",
+  ],
+}
+`;
+
+exports[`settings tabs > shows research claw 1`] = `
+{
+  "api": [
+    "researchClaw.getChannelConfig",
+  ],
+  "outline": [
+    "[textarea value=" "]",
+    "settings.researchclaw.title settings.researchclaw.hero_title settings.researchclaw.hero_description",
+    "[button "settings.researchclaw.open_dialog {\\"shortcut\\":\\"Alt+O\\"}" .btn-color-primary.btn-variant-solid]",
+    "[button "settings.researchclaw.show_bubble" .btn-color-default.btn-variant-outlined]",
+    "settings.researchclaw.show_bubble_row",
+    "[switch on]",
+    "settings.researchclaw.bubble_help {"shortcut":"Alt+O"} settings.researchclaw.dingtalk_help settings.researchclaw.remote_channel",
+    "[img /src/renderer/src/assets/images/apps/dingding.png alt=settings.researchclaw.dingtalk_logo_alt]",
+    "settings.researchclaw.channel.dingtalk_title",
+    "[button "settings.researchclaw.dingtalk_quick_guide" .btn-color-link.btn-variant-link]",
+    "settings.researchclaw.channel.dingtalk_description_stream",
+    "[switch off]",
+    "<tag-default>",
+    "unknown",
+    "<tag-default>",
+    "settings.researchclaw.unbound settings.researchclaw.integration_mode",
+    "[input:search role=combobox]",
+    "(title "settings.researchclaw.dingtalk_mode.stream_label")",
+    "settings.researchclaw.dingtalk_mode.stream_label Client ID",
+    "[input:text placeholder="settings.researchclaw.field.dingtalk_client_id"]",
+    "Client Secret",
+    "[input:password placeholder="settings.researchclaw.field.dingtalk_client_secret"]",
+    "Robot Code",
+    "[input:text placeholder="settings.researchclaw.field.dingtalk_robot_code"]",
+    "[button "settings.researchclaw.save_apply" .btn-color-primary.btn-variant-solid]",
+    "[button "settings.researchclaw.validate_config" .btn-color-default.btn-variant-outlined]",
+    "[button "settings.researchclaw.test_connection" .btn-color-default.btn-variant-outlined]",
+    "[button "settings.researchclaw.open_docs" .btn-color-default.btn-variant-outlined]",
+    "settings.researchclaw.advanced_settings settings.researchclaw.full_access",
+    "[switch on]",
+    "settings.researchclaw.full_access_help",
+  ],
+}
+`;
+
+exports[`settings tabs > shows sub-agents 1`] = `
+{
+  "api": [
+    "openCodeAgents.getSubagentLimit",
+    "openCodeAgents.list",
+  ],
+  "outline": [
+    "subagents.settings.title",
+    "[button "common.refresh" .btn-color-default.btn-variant-outlined]",
+    "subagents.settings.hint",
+    "@testid=subagent-limit-setting",
+    "subagents.limit.label subagents.limit.explain",
+    "[input:text role=spinbutton value="4"]",
+    "subagents.settings.builtinTitle subagents.settings.customTitle",
+    "[button "subagents.settings.add" .btn-color-primary.btn-variant-solid]",
+    "subagents.settings.emptyCustom",
+    "[button]",
+    "subagents.settings.form.viewTitle",
+    "(title "subagents.settings.form.id")",
+    "subagents.settings.form.id",
+    "[input:text placeholder="subagents.settings.form.idPlaceholder" disabled]",
+    "(title "subagents.settings.form.name")",
+    "subagents.settings.form.name",
+    "[input:text placeholder="subagents.settings.form.namePlaceholder"]",
+    "(title "subagents.settings.form.description")",
+    "subagents.settings.form.description",
+    "[textarea]",
+    "subagents.settings.form.descriptionHelp",
+    "(title "subagents.settings.form.system")",
+    "subagents.settings.form.system",
+    "[textarea placeholder="subagents.settings.form.systemPlaceholder"]",
+    "[switch off .switch-small]",
+    "subagents.settings.form.readOnly subagents.settings.form.readOnlyHelp",
+    "[button "common.cancel" .btn-color-default.btn-variant-outlined]",
+    "[button "common.save" .btn-color-primary.btn-variant-solid]",
+    "[textarea value=" "]",
+  ],
+}
+`;
+
+exports[`settings tabs > shows tex 1`] = `
+{
+  "api": [
+    "config.get",
+    "latex.detect",
+    "config.get",
+  ],
+  "outline": [
+    "[textarea value=" "]",
+    "settings.tex.title settings.tex.status",
+    "<tag-green>",
+    "settings.tex.detected settings.tex.dist settings.tex.path settings.tex.pdflatexPath",
+    "[input:text placeholder="settings.tex.pathPlaceholder"]",
+    "[button "settings.tex.selectPath" .btn-color-default.btn-variant-outlined]",
+    "[button "settings.tex.recheck" .btn-color-default.btn-variant-outlined]",
+    "settings.tex.help.afterInstall",
+  ],
+}
+`;
+
+exports[`settings tabs > shows troubleshooting 1`] = `
+{
+  "api": [
+    "getAppInfo",
+  ],
+  "outline": [
+    "[textarea value=" "]",
+    "settings.troubleshooting.title settings.troubleshooting.support_subtitle settings.troubleshooting.join_community",
+    "<tag-green>",
+    "settings.troubleshooting.qq_group {"group":"1074069203"} settings.troubleshooting.support_lead settings.troubleshooting.benefit_newbie settings.troubleshooting.benefit_feedback settings.troubleshooting.benefit_version",
+    "[button "settings.troubleshooting.copy_group" .btn-color-primary.btn-variant-solid]",
+    "[button "settings.troubleshooting.preview_image" .btn-color-default.btn-variant-outlined]",
+    "[button "settings.troubleshooting.save_qr" .btn-color-default.btn-variant-outlined]",
+    "settings.troubleshooting.community_help",
+    "[button "settings.troubleshooting.scan_to_joinsettings.troubleshooting.click_preview"]",
+    "settings.troubleshooting.repair_subtitle",
+    "<alert-warning>",
+    "settings.troubleshooting.repair_alert settings.troubleshooting.reset_row_title",
+    "[button "settings.troubleshooting.reset_button" .btn-color-dangerous.btn-variant-outlined]",
+    "settings.troubleshooting.reset_help settings.troubleshooting.diagnostics_subtitle settings.troubleshooting.diagnostics_row_title",
+    "[button "settings.troubleshooting.open_logs" .btn-color-default.btn-variant-outlined]",
+    "[button "settings.troubleshooting.open_diagnostics" .btn-color-default.btn-variant-outlined]",
+    "settings.troubleshooting.diagnostics_help {"file":"startup-diagnostics.log"}",
+  ],
+}
+`;

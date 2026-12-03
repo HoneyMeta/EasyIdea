@@ -1,0 +1,5 @@
+export { getAccent, getPreset, PRESETS } from './presets'
+export { applyTheme } from './theme-engine'
+export { ThemeProvider, useTheme } from './ThemeContext'
+export type { AccentSwatch, HeadingFont, PresetId, ThemeConfig, ThemePreset } from './types'
+export { DEFAULT_THEME_CONFIG } from './types'

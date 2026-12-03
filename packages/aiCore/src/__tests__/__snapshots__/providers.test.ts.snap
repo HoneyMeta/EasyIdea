@@ -1,0 +1,85 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`base providers > creates anthropic with the expected language model 1`] = `
+{
+  "modelId": "some-model",
+  "provider": "anthropic.messages",
+}
+`;
+
+exports[`base providers > creates azure with the expected language model 1`] = `
+{
+  "modelId": "some-model",
+  "provider": "azure.chat",
+}
+`;
+
+exports[`base providers > creates azure-responses with the expected language model 1`] = `
+{
+  "modelId": "some-model",
+  "provider": "azure.responses",
+}
+`;
+
+exports[`base providers > creates deepseek with the expected language model 1`] = `
+{
+  "modelId": "some-model",
+  "provider": "deepseek.chat",
+}
+`;
+
+exports[`base providers > creates easyidea with the expected language model 1`] = `
+{
+  "modelId": "some-model",
+  "provider": "easyidea.openai",
+}
+`;
+
+exports[`base providers > creates easyidea-chat with the expected language model 1`] = `
+{
+  "modelId": "some-model",
+  "provider": "easyidea.openai-chat",
+}
+`;
+
+exports[`base providers > creates google with the expected language model 1`] = `
+{
+  "modelId": "some-model",
+  "provider": "google.generative-ai",
+}
+`;
+
+exports[`base providers > creates openai with the expected language model 1`] = `
+{
+  "modelId": "some-model",
+  "provider": "openai.responses",
+}
+`;
+
+exports[`base providers > creates openai-chat with the expected language model 1`] = `
+{
+  "modelId": "some-model",
+  "provider": "openai.chat",
+}
+`;
+
+exports[`base providers > creates openai-compatible with the expected language model 1`] = `
+{
+  "modelId": "some-model",
+  "provider": "compat.chat",
+}
+`;
+
+exports[`base providers > creates openrouter with the expected language model 1`] = `
+{
+  "modelId": "some-model",
+  "provider": "openrouter",
+}
+`;
+
+exports[`base providers > creates xai with the expected language model 1`] = `
+{
+  "modelId": "some-model",
+  "provider": "xai.chat",
+}
+`;

@@ -1,0 +1,219 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CustomTag > shows its icon and text in its colour 1`] = `
+"<div>
+  <i data-icon="true">
+  "label""
+`;
+
+exports[`FreeTrialModelTag > says who powers the free model and links to its settings > compact 1`] = `
+"<div>
+  <div>
+    "provider.easyidea"
+    <svg>
+      <path>"
+`;
+
+exports[`FreeTrialModelTag > says who powers the free model and links to its settings > with label 1`] = `
+"<div>
+  <div>
+  <span>
+    "common.powered_by"
+  <a>
+    "provider.easyidea""
+`;
+
+exports[`ModelIdWithTags > shows the name, the id in a tooltip and the tags 1`] = `
+"<div>
+  <span aria-describedby="test-id">
+    "GPT-4O"
+  <div>
+    <div aria-describedby="test-id">
+      <svg>
+        <path>
+    <div aria-describedby="test-id">
+      <svg>
+        <path>
+    <div aria-describedby="test-id">
+      <svg>
+        <path>"
+`;
+
+exports[`ModelSelector > groups the models by provider, sorted by name 1`] = `
+[
+  "[OpenAI]",
+  "AA-MODEL | OpenAI",
+  "GPT-4O | OpenAI",
+  "TEXT-EMBEDDING-3-SMALL | OpenAI",
+  "[My Proxy]",
+  "GPT-4O | My Proxy",
+  "O3-MINI | My Proxy",
+]
+`;
+
+exports[`ModelSelector > lists them flat, filtered, without avatars or suffixes 1`] = `
+[
+  "A-MODEL",
+  "GPT-4O",
+  "GPT-4O",
+  "O3-MINI",
+]
+`;
+
+exports[`ModelSelector > names an unknown value as an invalid model 1`] = `
+"<span .ant-select-selection-item>
+  <div>
+    <span .ant-avatar.ant-avatar-circle.css-dev-only-do-not-override-l9pxc0>
+      <span .ant-avatar-string>
+    <span>
+      "knowledge.error.model_invalid""
+`;
+
+exports[`ModelTagsWithLabel > adds the labels once the row is wide enough 1`] = `
+{
+  "narrow": "   ",
+  "narrowAgain": "   ",
+  "wide": " models.type.vision models.type.websearch models.type.function_calling",
+}
+`;
+
+exports[`ModelTagsWithLabel > shows a tag for each capability of the model 1`] = `
+{
+  "embedding": "<div>
+  <div>
+    "models.type.embedding"",
+  "free": "<div>
+  <div aria-describedby="test-id">
+    <svg .lucide.lucide-lightbulb aria-hidden="true">
+      <path>
+      <path>
+      <path>
+  <div aria-describedby="test-id">
+    <svg>
+      <path>
+  <div>
+    "models.type.free"",
+  "freeHidden": "<div>
+  <div aria-describedby="test-id">
+    <svg .lucide.lucide-lightbulb aria-hidden="true">
+      <path>
+      <path>
+      <path>
+  <div aria-describedby="test-id">
+    <svg>
+      <path>",
+  "reasoning": "<div>
+  <div aria-describedby="test-id">
+    <svg>
+      <path>
+  <div aria-describedby="test-id">
+    <svg .lucide.lucide-lightbulb aria-hidden="true">
+      <path>
+      <path>
+      <path>
+  <div aria-describedby="test-id">
+    <svg>
+      <path>",
+  "reasoningHidden": "<div>
+  <div aria-describedby="test-id">
+    <svg>
+      <path>",
+  "rerank": "<div>
+  <div>
+    "models.type.rerank"",
+  "vision": "<div>
+  <div aria-describedby="test-id">
+    <svg>
+      <path>
+  <div aria-describedby="test-id">
+    <svg>
+      <path>
+  <div aria-describedby="test-id">
+    <svg>
+      <path>",
+}
+`;
+
+exports[`avatars > ModelAvatar shows the model logo or its first letter 1`] = `
+"<span .ant-avatar.ant-avatar-circle.x.css-dev-only-do-not-override-l9pxc0>
+  <span .ant-avatar-string>
+    "U""
+`;
+
+exports[`avatars > ProviderAvatar uses the built-in logo, a custom logo, the Poe icon or the initial 1`] = `
+[
+  "<span .ant-avatar.ant-avatar-square.ant-avatar-image.css-dev-only-do-not-override-l9pxc0>
+  <img src="/src/renderer/src/assets/images/providers/openai.png">",
+  "<span .ant-avatar.ant-avatar-square.ant-avatar-image.css-dev-only-do-not-override-l9pxc0>
+  <img src="data:image/png;base64,AA">",
+  "<div>
+  <svg>
+    <title>
+      "Poe"
+    <path>
+    <path>
+    <path>
+    <path>
+    <defs>
+      <lineargradient id="lobe-icons-poe-fill-0">
+        <stop>
+        <stop>
+      <lineargradient id="lobe-icons-poe-fill-1">
+        <stop>
+        <stop>",
+  "<span .ant-avatar.ant-avatar-square.css-dev-only-do-not-override-l9pxc0>
+  <span .ant-avatar-string>
+    "z"",
+  "<span .ant-avatar.ant-avatar-square.css-dev-only-do-not-override-l9pxc0>
+  <span .ant-avatar-string>",
+]
+`;
+
+exports[`model capability tags > render their kind, label and tooltip 1`] = `
+{
+  "EmbeddingTag": "<div>
+  "models.type.embedding"
+<div>
+  "models.type.embedding"",
+  "FreeTag": "<div>
+  "models.type.free"
+<div aria-describedby="test-id">
+  "models.type.free"",
+  "ReasoningTag": "<div>
+  <svg .lucide.lucide-lightbulb aria-hidden="true">
+    <path>
+    <path>
+    <path>
+<div aria-describedby="test-id">
+  <svg .lucide.lucide-lightbulb aria-hidden="true">
+    <path>
+    <path>
+    <path>
+  "models.type.reasoning"",
+  "RerankerTag": "<div>
+  "models.type.rerank"
+<div>
+  "models.type.rerank"",
+  "ToolsCallingTag": "<div>
+  <svg>
+    <path>
+<div aria-describedby="test-id">
+  <svg>
+    <path>
+  "models.type.function_calling"",
+  "VisionTag": "<div>
+  <svg>
+    <path>
+<div aria-describedby="test-id">
+  <svg>
+    <path>
+  "models.type.vision"",
+  "WebSearchTag": "<div>
+  <svg>
+    <path>
+<div aria-describedby="test-id">
+  <svg>
+    <path>
+  "models.type.websearch"",
+}
+`;

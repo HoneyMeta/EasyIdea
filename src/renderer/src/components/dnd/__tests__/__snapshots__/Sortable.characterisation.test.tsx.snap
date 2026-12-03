@@ -1,0 +1,29 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Sortable > renders the items in a horizontal list 1`] = `
+"<div .tabs-sortable data-layout="list" data-direction="horizontal">
+  <div data-index="0">
+    <div role="button" aria-disabled="false" aria-roledescription="sortable" aria-describedby="DndDescribedBy-0">
+      <div>
+        "Item A"
+        <span .close-button data-no-dnd="true">
+          "x"
+  <div data-index="1">
+    <div role="button" aria-disabled="false" aria-roledescription="sortable" aria-describedby="DndDescribedBy-0">
+      <div>
+        "Item B"
+        <span .close-button data-no-dnd="true">
+          "x"
+  <div data-index="2">
+    <div role="button" aria-disabled="false" aria-roledescription="sortable" aria-describedby="DndDescribedBy-0">
+      <div>
+        "Item C"
+        <span .close-button data-no-dnd="true">
+          "x"
+  <div data-index="3">
+    <div role="button" aria-disabled="false" aria-roledescription="sortable" aria-describedby="DndDescribedBy-0">
+      <div>
+        "Item D"
+        <span .close-button data-no-dnd="true">
+          "x""
+`;

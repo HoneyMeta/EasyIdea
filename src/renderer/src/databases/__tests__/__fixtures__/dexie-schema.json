@@ -1,0 +1,468 @@
+{
+  "name": "EasyIdea",
+  "options": {
+    "chromeTransactionDurability": "strict"
+  },
+  "versions": [
+    {
+      "version": 1,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 2,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id, messages",
+        "settings": "&id, value"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 3,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id, messages",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 4,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id, messages",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 5,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id, messages",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 6,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id, messages",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "quick_phrases": "id"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 7,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 8,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 9,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "translate_languages": "&id, langCode",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 10,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "translate_languages": "&id, langCode",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 11,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "translate_languages": "&id, langCode",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id",
+        "projects": "&id, name, createdAt, updatedAt",
+        "idea_maps": "&id, projectId, title",
+        "idea_annotations": "&id, mapId, nodeId",
+        "idea_snapshots": "&id, mapId, createdAt",
+        "writing_items": "&id, projectId, itemType, orderIndex",
+        "writing_snapshots": "&id, itemId, createdAt",
+        "report_items": "&id, projectId, itemType",
+        "report_releases": "&id, itemId, createdAt",
+        "datahub_items": "&id, projectId, type, createdAt",
+        "references": "&id, projectId, createdAt",
+        "authors": "&id, projectId, orderIndex"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 12,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "translate_languages": "&id, langCode",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id",
+        "projects": "&id, name, createdAt, updatedAt",
+        "idea_maps": "&id, projectId, title",
+        "idea_annotations": "&id, mapId, nodeId",
+        "idea_snapshots": "&id, mapId, createdAt",
+        "writing_items": "&id, projectId, itemType, orderIndex",
+        "writing_snapshots": "&id, itemId, createdAt",
+        "report_items": "&id, projectId, itemType",
+        "report_releases": "&id, itemId, createdAt",
+        "datahub_items": "&id, projectId, type, createdAt",
+        "references": "&id, projectId, createdAt",
+        "authors": "&id, projectId, orderIndex",
+        "module_chat_sessions": "&id, [projectId+moduleType], updatedAt"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 13,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "translate_languages": "&id, langCode",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id",
+        "projects": "&id, name, createdAt, updatedAt",
+        "idea_maps": "&id, projectId, title",
+        "idea_annotations": "&id, mapId, nodeId",
+        "idea_snapshots": "&id, mapId, createdAt",
+        "writing_items": "&id, projectId, itemType, orderIndex",
+        "writing_snapshots": "&id, itemId, createdAt",
+        "report_items": "&id, projectId, itemType",
+        "report_releases": "&id, itemId, createdAt",
+        "datahub_items": "&id, projectId, type, name, createdAt",
+        "references": "&id, projectId, createdAt",
+        "authors": "&id, projectId, orderIndex",
+        "module_chat_sessions": "&id, [projectId+moduleType], updatedAt"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 14,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "translate_languages": "&id, langCode",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id",
+        "projects": "&id, name, createdAt, updatedAt",
+        "idea_maps": "&id, projectId, title",
+        "idea_annotations": "&id, mapId, nodeId",
+        "idea_snapshots": "&id, mapId, createdAt",
+        "writing_items": "&id, projectId, itemType, orderIndex",
+        "writing_snapshots": "&id, itemId, createdAt",
+        "report_items": "&id, projectId, itemType",
+        "report_releases": "&id, itemId, createdAt",
+        "datahub_items": "&id, projectId, type, name, createdAt",
+        "references": "&id, projectId, createdAt",
+        "authors": "&id, projectId, orderIndex",
+        "module_chat_sessions": "&id, [projectId+moduleType], updatedAt",
+        "skill_bindings": "&id, scope, projectId, filename, provider, enabled, *moduleKeys, [scope+filename], [scope+projectId]"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 15,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "translate_languages": "&id, langCode",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id",
+        "projects": "&id, name, createdAt, updatedAt",
+        "idea_maps": "&id, projectId, title",
+        "idea_annotations": "&id, mapId, nodeId",
+        "idea_snapshots": "&id, mapId, createdAt",
+        "writing_items": "&id, projectId, itemType, orderIndex",
+        "writing_snapshots": "&id, itemId, createdAt",
+        "report_items": "&id, projectId, itemType",
+        "report_releases": "&id, itemId, createdAt",
+        "datahub_items": "&id, projectId, type, name, createdAt",
+        "references": "&id, projectId, createdAt",
+        "authors": "&id, projectId, orderIndex",
+        "module_chat_sessions": "&id, [projectId+moduleType], updatedAt",
+        "journal_submission_sessions": "&id, projectId, journalId, status, phase, updatedAt",
+        "skill_bindings": "&id, scope, projectId, filename, provider, enabled, *moduleKeys, [scope+filename], [scope+projectId]"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 16,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "translate_languages": "&id, langCode",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id",
+        "projects": "&id, name, createdAt, updatedAt",
+        "idea_maps": "&id, projectId, title",
+        "idea_annotations": "&id, mapId, nodeId",
+        "idea_snapshots": "&id, mapId, createdAt",
+        "writing_items": "&id, projectId, itemType, orderIndex",
+        "writing_snapshots": "&id, itemId, createdAt",
+        "report_items": "&id, projectId, itemType",
+        "report_releases": "&id, itemId, createdAt",
+        "datahub_items": "&id, projectId, type, name, createdAt",
+        "references": "&id, projectId, createdAt",
+        "authors": "&id, projectId, orderIndex",
+        "module_chat_sessions": "&id, [projectId+moduleType], updatedAt",
+        "journal_submission_sessions": "&id, projectId, journalId, status, phase, updatedAt",
+        "skill_bindings": "&id, scope, projectId, filename, provider, enabled, *moduleKeys, [scope+filename], [scope+projectId]"
+      },
+      "upgrade": true
+    },
+    {
+      "version": 17,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "translate_languages": "&id, langCode",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id",
+        "projects": "&id, name, createdAt, updatedAt",
+        "idea_maps": "&id, projectId, title",
+        "idea_annotations": "&id, mapId, nodeId",
+        "idea_snapshots": "&id, mapId, createdAt",
+        "writing_items": "&id, projectId, itemType, orderIndex",
+        "writing_snapshots": "&id, itemId, createdAt",
+        "report_items": "&id, projectId, itemType",
+        "report_releases": "&id, itemId, createdAt",
+        "datahub_items": "&id, projectId, type, name, createdAt",
+        "references": "&id, projectId, createdAt",
+        "authors": "&id, projectId, orderIndex",
+        "research_workflow_runs": "&id, projectId, status, currentStageId, updatedAt, createdAt",
+        "module_chat_sessions": "&id, [projectId+moduleType], updatedAt",
+        "journal_submission_sessions": "&id, projectId, journalId, status, phase, updatedAt",
+        "skill_bindings": "&id, scope, projectId, filename, provider, enabled, *moduleKeys, [scope+filename], [scope+projectId]"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 19,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "translate_languages": "&id, langCode",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id",
+        "projects": "&id, name, createdAt, updatedAt",
+        "idea_maps": "&id, projectId, title",
+        "idea_annotations": "&id, mapId, nodeId",
+        "idea_snapshots": "&id, mapId, createdAt",
+        "writing_items": "&id, projectId, itemType, orderIndex",
+        "writing_snapshots": "&id, itemId, createdAt",
+        "report_items": "&id, projectId, itemType",
+        "report_releases": "&id, itemId, createdAt",
+        "datahub_items": "&id, projectId, type, name, createdAt",
+        "references": "&id, projectId, createdAt",
+        "authors": "&id, projectId, orderIndex",
+        "research_workflow_runs": "&id, projectId, status, currentStageId, updatedAt, createdAt",
+        "module_chat_sessions": "&id, [projectId+moduleType], updatedAt",
+        "journal_submission_sessions": "&id, projectId, journalId, status, phase, updatedAt",
+        "skill_bindings": "&id, scope, projectId, filename, provider, enabled, *moduleKeys, [scope+filename], [scope+projectId]",
+        "coding_workspace_profiles": "&id, projectId, kind, updatedAt, lastUsedAt",
+        "coding_workspace_state": "&id, projectId, activeKind, activeProfileId, updatedAt"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 20,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "translate_languages": "&id, langCode",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id",
+        "projects": "&id, name, createdAt, updatedAt",
+        "idea_maps": "&id, projectId, title",
+        "idea_annotations": "&id, mapId, nodeId",
+        "idea_snapshots": "&id, mapId, createdAt",
+        "writing_items": "&id, projectId, itemType, orderIndex",
+        "writing_snapshots": "&id, itemId, createdAt",
+        "report_items": "&id, projectId, itemType",
+        "report_releases": "&id, itemId, createdAt",
+        "datahub_items": "&id, projectId, type, name, createdAt",
+        "references": "&id, projectId, createdAt",
+        "authors": "&id, projectId, orderIndex",
+        "research_workflow_runs": "&id, projectId, status, currentStageId, updatedAt, createdAt",
+        "module_chat_sessions": "&id, [projectId+moduleType], updatedAt",
+        "journal_submission_sessions": "&id, projectId, journalId, status, phase, updatedAt",
+        "skill_bindings": "&id, scope, projectId, filename, provider, enabled, *moduleKeys, [scope+filename], [scope+projectId]",
+        "coding_workspace_profiles": "&id, projectId, kind, updatedAt, lastUsedAt",
+        "coding_workspace_state": "&id, projectId, activeKind, activeProfileId, updatedAt"
+      },
+      "upgrade": true
+    },
+    {
+      "version": 21,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "translate_languages": "&id, langCode",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id",
+        "projects": "&id, name, createdAt, updatedAt",
+        "idea_maps": "&id, projectId, title",
+        "idea_annotations": "&id, mapId, nodeId",
+        "idea_snapshots": "&id, mapId, createdAt",
+        "writing_items": "&id, projectId, itemType, orderIndex",
+        "writing_snapshots": "&id, itemId, createdAt",
+        "report_items": "&id, projectId, itemType",
+        "report_releases": "&id, itemId, createdAt",
+        "datahub_items": "&id, projectId, type, name, createdAt",
+        "references": "&id, projectId, createdAt",
+        "authors": "&id, projectId, orderIndex",
+        "research_workflow_runs": "&id, projectId, status, currentStageId, updatedAt, createdAt",
+        "module_chat_sessions": "&id, [projectId+moduleType], updatedAt",
+        "journal_submission_sessions": "&id, projectId, journalId, status, phase, updatedAt",
+        "skill_bindings": "&id, scope, projectId, filename, provider, enabled, *moduleKeys, [scope+filename], [scope+projectId]",
+        "coding_workspace_profiles": "&id, projectId, kind, updatedAt, lastUsedAt",
+        "coding_workspace_state": "&id, projectId, activeKind, activeProfileId, updatedAt"
+      },
+      "upgrade": true
+    },
+    {
+      "version": 22,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "translate_languages": "&id, langCode",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id",
+        "projects": "&id, name, createdAt, updatedAt",
+        "idea_maps": "&id, projectId, title",
+        "idea_annotations": "&id, mapId, nodeId",
+        "idea_snapshots": "&id, mapId, createdAt",
+        "writing_items": "&id, projectId, itemType, orderIndex",
+        "writing_snapshots": "&id, itemId, createdAt",
+        "report_items": "&id, projectId, itemType",
+        "report_releases": "&id, itemId, createdAt",
+        "datahub_items": "&id, projectId, type, name, createdAt",
+        "references": "&id, projectId, createdAt",
+        "authors": "&id, projectId, orderIndex",
+        "research_workflow_runs": "&id, projectId, status, currentStageId, updatedAt, createdAt",
+        "module_chat_sessions": "&id, [projectId+moduleType], updatedAt",
+        "journal_submission_sessions": "&id, projectId, journalId, status, phase, updatedAt",
+        "skill_bindings": "&id, scope, projectId, filename, provider, enabled, *moduleKeys, [scope+filename], [scope+projectId]",
+        "coding_workspace_profiles": "&id, projectId, kind, updatedAt, lastUsedAt",
+        "coding_workspace_state": "&id, projectId, activeKind, activeProfileId, updatedAt",
+        "reading_notes": "&id, scope, projectId, referenceId, source, createdAt, updatedAt, deletedAt, [scope+projectId], [referenceId+updatedAt]"
+      },
+      "upgrade": false
+    },
+    {
+      "version": 23,
+      "stores": {
+        "files": "id, name, origin_name, path, size, ext, type, created_at, count",
+        "topics": "&id",
+        "settings": "&id, value",
+        "knowledge_notes": "&id, baseId, type, content, created_at, updated_at",
+        "translate_history": "&id, sourceText, targetText, sourceLanguage, targetLanguage, createdAt",
+        "translate_languages": "&id, langCode",
+        "quick_phrases": "id",
+        "message_blocks": "id, messageId, file.id",
+        "projects": "&id, name, createdAt, updatedAt",
+        "idea_maps": "&id, projectId, title",
+        "idea_annotations": "&id, mapId, nodeId",
+        "idea_snapshots": "&id, mapId, createdAt",
+        "writing_items": "&id, projectId, itemType, orderIndex",
+        "writing_snapshots": "&id, itemId, createdAt",
+        "report_items": "&id, projectId, itemType",
+        "report_releases": "&id, itemId, createdAt",
+        "datahub_items": "&id, projectId, type, name, createdAt",
+        "references": "&id, projectId, createdAt",
+        "authors": "&id, projectId, orderIndex",
+        "research_workflow_runs": "&id, projectId, status, currentStageId, updatedAt, createdAt",
+        "module_chat_sessions": "&id, [projectId+moduleType], updatedAt",
+        "journal_submission_sessions": "&id, projectId, journalId, status, phase, updatedAt",
+        "skill_bindings": "&id, scope, projectId, filename, provider, enabled, *moduleKeys, [scope+filename], [scope+projectId]",
+        "coding_workspace_profiles": "&id, projectId, kind, updatedAt, lastUsedAt",
+        "coding_workspace_state": "&id, projectId, activeKind, activeProfileId, updatedAt",
+        "reading_notes": "&id, scope, projectId, referenceId, source, createdAt, updatedAt, deletedAt, [scope+projectId], [referenceId+updatedAt]"
+      },
+      "upgrade": true
+    }
+  ]
+}

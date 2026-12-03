@@ -1,0 +1,192 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`update dialog > offers a downloaded update for install, with the manual fallback 1`] = `
+"<div .ant-modal-content>
+  <button .ant-modal-close type="button" aria-label="Close">
+    <span .ant-modal-close-x aria-label="Close">
+      <span .anticon-close.ant-modal-close-icon role="img" aria-label="close">
+        <svg data-icon="close" aria-hidden="true">
+          <path>
+  <div .ant-modal-header>
+    <div .ant-modal-title id="test-id">
+      <div>
+        <h3>
+          "update.title"
+        <p>
+          "update.message"
+  <div .ant-modal-body>
+    <div>
+      <div>
+        <div>
+          <div>
+            <span .anticon-reload role="img" aria-label="reload">
+              <svg data-icon="reload" aria-hidden="true">
+                <path>
+            <span>
+              "update.manualInstallHintTitle"
+          <div>
+            "update.manualInstallHintContent"
+        <div>
+          "update.featuresTitle"
+        <div>
+          <div>
+            <span>
+            <span>
+              "This release mostly improves stability."
+  <div .ant-modal-footer>
+    <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined type="button">
+      <span>
+        "update.later"
+    <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined type="button">
+      <span>
+        "update.manualInstall"
+    <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-primary.ant-btn-color-primary.ant-btn-variant-solid type="button">
+      <span>
+        "update.install""
+`;
+
+exports[`update dialog > offers a found update for download 1`] = `
+"<div .ant-modal-content>
+  <button .ant-modal-close type="button" aria-label="Close">
+    <span .ant-modal-close-x aria-label="Close">
+      <span .anticon-close.ant-modal-close-icon role="img" aria-label="close">
+        <svg data-icon="close" aria-hidden="true">
+          <path>
+  <div .ant-modal-header>
+    <div .ant-modal-title id="test-id">
+      <div>
+        <h3>
+          "update.title"
+        <p>
+          "update.message"
+  <div .ant-modal-body>
+    <div>
+      <div>
+        <div>
+          "update.featuresTitle"
+        <div>
+          <div>
+            <span>
+            <span>
+              "Faster search in references"
+          <div>
+            <span>
+            <span>
+              "A darker dark theme"
+          <div>
+            <span>
+            <span>
+              "Crash on start"
+  <div .ant-modal-footer>
+    <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined type="button">
+      <span>
+        "update.later"
+    <button .ant-btn.css-dev-only-do-not-override-l9pxc0.ant-btn-primary.ant-btn-color-primary.ant-btn-variant-solid type="button">
+      <span>
+        "button.download""
+`;
+
+exports[`update dialog > offers only the manual install after a failed install 1`] = `
+"<div .ant-modal-header>
+  <div .ant-modal-title id="test-id">
+    <div>
+      <h3>
+        "update.installFailedTitle"
+      <p>
+        "update.installFailedMessage""
+`;
+
+exports[`update dialog > reveals the installer after confirmation 1`] = `
+{
+  "cancelText": "common.cancel",
+  "centered": true,
+  "content": "update.manualInstallContent",
+  "okText": "update.manualInstall",
+  "title": "update.manualInstallTitle",
+}
+`;
+
+exports[`update dialog > saves, shows the installing state and hands over to the installer 1`] = `
+"<div .ant-modal-content>
+  <div .ant-modal-header>
+    <div .ant-modal-title id="test-id">
+      <div>
+        <h3>
+          "update.installingTitle"
+        <p>
+          "update.installingMessage"
+  <div .ant-modal-body>
+    <div>
+      <div>
+        <div>
+          <div>
+            <span .anticon-sync.anticon-spin role="img" aria-label="sync">
+              <svg data-icon="sync" aria-hidden="true">
+                <path>
+            <span>
+              "update.installingBadge"
+          <div>
+            <div .ant-spin.ant-spin-lg.ant-spin-spinning.css-dev-only-do-not-override-l9pxc0 aria-live="polite" aria-busy="true">
+              <span .ant-spin-dot-holder>
+                <span .ant-spin-dot.ant-spin-dot-spin>
+                  <i .ant-spin-dot-item>
+                  <i .ant-spin-dot-item>
+                  <i .ant-spin-dot-item>
+                  <i .ant-spin-dot-item>
+            <div>
+              <span .anticon-reload role="img" aria-label="reload">
+                <svg data-icon="reload" aria-hidden="true">
+                  <path>
+          <div>
+            <span .anticon-check-circle role="img" aria-label="check-circle">
+              <svg data-icon="check-circle" aria-hidden="true">
+                <path>
+            <span>
+              "update.installingPackageReady"
+          <div>
+            "update.installingHeadline"
+          <p>
+            "update.installingWindowsDescription"
+          <div>
+            <div>
+        <div>
+          <div>
+            <div>
+              <span .anticon-safety-certificate role="img" aria-label="safety-certificate">
+                <svg data-icon="safety-certificate" aria-hidden="true">
+                  <path>
+            <div>
+              <strong>
+                "update.installingStepReadyTitle"
+              <span>
+                "update.installingStepReady"
+          <div>
+            <div>
+              <span .anticon-reload role="img" aria-label="reload">
+                <svg data-icon="reload" aria-hidden="true">
+                  <path>
+            <div>
+              <strong>
+                "update.installingStepInstallTitleWindows"
+              <span>
+                "update.installingStepWindows"
+          <div>
+            <div>
+              <span .anticon-check-circle role="img" aria-label="check-circle">
+                <svg data-icon="check-circle" aria-hidden="true">
+                  <path>
+            <div>
+              <strong>
+                "update.installingStepRestartTitle"
+              <span>
+                "update.installingStepRestart"
+        <div>
+          <div>
+            <span .anticon-safety-certificate role="img" aria-label="safety-certificate">
+              <svg data-icon="safety-certificate" aria-hidden="true">
+                <path>
+            <span>
+              "update.installingNoticeTitle"
+          <div>
+            "update.installingNoticeWindows""
+`;

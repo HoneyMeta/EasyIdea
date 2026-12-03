@@ -1,0 +1,888 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`keys > Ctrl+S saves and Ctrl+F searches: keys off 1`] = `
+{
+  "findHandled": false,
+  "saveHandled": false,
+  "saved": [],
+  "searchPanel": false,
+}
+`;
+
+exports[`keys > Ctrl+S saves and Ctrl+F searches: keys off from the caller 1`] = `
+{
+  "findHandled": false,
+  "saveHandled": false,
+  "saved": [],
+  "searchPanel": false,
+}
+`;
+
+exports[`keys > Ctrl+S saves and Ctrl+F searches: keys on from the caller 1`] = `
+{
+  "findHandled": true,
+  "saveHandled": true,
+  "saved": [
+    [
+      "body",
+    ],
+  ],
+  "searchPanel": false,
+}
+`;
+
+exports[`keys > Ctrl+S saves and Ctrl+F searches: keys on in the settings 1`] = `
+{
+  "findHandled": true,
+  "saveHandled": true,
+  "saved": [
+    [
+      "body",
+    ],
+  ],
+  "searchPanel": false,
+}
+`;
+
+exports[`languages and linting > asks for a language by file extension 1`] = `
+[
+  [
+    "python",
+    [
+      "py",
+    ],
+    "py",
+  ],
+  [
+    "JavaScript",
+    [
+      "js",
+    ],
+    "js",
+  ],
+  [
+    "js",
+    [
+      "js",
+    ],
+    "js",
+  ],
+  [
+    ".cpp",
+    [
+      ".cpp",
+    ],
+    ".cpp",
+  ],
+  [
+    "c#",
+    [
+      "cs",
+    ],
+    "cs",
+  ],
+  [
+    "c++",
+    [
+      "cpp",
+    ],
+    "cpp",
+  ],
+  [
+    "svg",
+    [
+      "xml",
+    ],
+    "xml",
+  ],
+  [
+    "graphviz",
+    [],
+    "dot (viz-js)",
+  ],
+  [
+    "dot",
+    [],
+    "dot (viz-js)",
+  ],
+  [
+    "mermaid",
+    [],
+    "mermaid (codemirror-lang-mermaid)",
+  ],
+  [
+    "vab",
+    [
+      "vb",
+    ],
+    "vb",
+  ],
+  [
+    "latex",
+    [
+      "tex",
+    ],
+    "tex",
+  ],
+  [
+    " json ",
+    [
+      "json",
+    ],
+    "json",
+  ],
+  [
+    "nolanguage",
+    [
+      "nolanguage",
+    ],
+    null,
+  ],
+  [
+    "",
+    [],
+    null,
+  ],
+]
+`;
+
+exports[`languages and linting > lints JSON only, and only when asked 1`] = `
+[
+  [
+    "json",
+    true,
+    1,
+  ],
+  [
+    "json",
+    false,
+    0,
+  ],
+  [
+    "JSON",
+    true,
+    1,
+  ],
+  [
+    "python",
+    true,
+    0,
+  ],
+]
+`;
+
+exports[`the handle > captures and restores the selection and scroll position, kept inside the text 1`] = `
+{
+  "captured": {
+    "scrollLeft": 5,
+    "scrollTop": 33,
+    "selection": {
+      "anchor": 4,
+      "head": 7,
+    },
+  },
+  "clamped": {
+    "anchor": 18,
+    "head": 0,
+  },
+  "headFromAnchor": {
+    "anchor": 3,
+    "head": 3,
+  },
+  "restored": {
+    "left": 5,
+    "selection": {
+      "anchor": 4,
+      "head": 7,
+    },
+    "top": 33,
+  },
+  "top": 33,
+}
+`;
+
+exports[`the handle > lists its methods 1`] = `
+[
+  "captureViewState",
+  "focus",
+  "getSelection",
+  "getValue",
+  "openSearch",
+  "restoreViewState",
+  "save",
+  "scrollToLine",
+]
+`;
+
+exports[`the handle > opens and closes the search panel 1`] = `
+{
+  "closed": false,
+  "opened": {
+    "focused": null,
+    "panel": true,
+  },
+}
+`;
+
+exports[`the handle > returns the selection with its lines, or null without one 1`] = `
+{
+  "backward": {
+    "from": 5,
+    "fromLine": 2,
+    "selectedText": "wo
+th",
+    "to": 10,
+    "toLine": 3,
+  },
+  "forward": {
+    "from": 2,
+    "fromLine": 1,
+    "selectedText": "e
+two
+th",
+    "to": 10,
+    "toLine": 3,
+  },
+  "none": null,
+}
+`;
+
+exports[`the handle > saves and reads the current text 1`] = `
+{
+  "saved": [
+    [
+      "0
+one
+two
+three
+four",
+    ],
+  ],
+  "value": "0
+one
+two
+three
+four",
+}
+`;
+
+exports[`the handle > scrolls to a line and can flash it 1`] = `
+{
+  "afterAnimation": false,
+  "all": [
+    [
+      "three",
+      {
+        "behavior": "smooth",
+        "block": "center",
+        "inline": "nearest",
+      },
+    ],
+    [
+      "four",
+      {
+        "behavior": "smooth",
+        "block": "center",
+        "inline": "nearest",
+      },
+    ],
+    [
+      "one",
+      {
+        "behavior": "smooth",
+        "block": "center",
+        "inline": "nearest",
+      },
+    ],
+  ],
+  "flashed": [
+    "four",
+  ],
+  "now": [
+    "one",
+  ],
+  "plain": [
+    [
+      "three",
+      {
+        "behavior": "smooth",
+        "block": "center",
+        "inline": "nearest",
+      },
+    ],
+  ],
+}
+`;
+
+exports[`value updates > a streamed block grows in place, without trailing whitespace and without onChange 1`] = `
+{
+  "docs": [
+    "def f():",
+    "def f():
+  return 1",
+    "def f():
+  return 2",
+    "x",
+  ],
+  "onChange": [],
+  "sameView": true,
+}
+`;
+
+exports[`value updates > outside streaming a new value replaces the text without onChange 1`] = `
+{
+  "doc": "b\\n\\n",
+  "onChange": [],
+}
+`;
+
+exports[`value updates > reports the height when created and when the text or the height changes 1`] = `
+{
+  "all": [
+    [
+      40,
+    ],
+    [
+      80,
+    ],
+  ],
+  "created": [
+    [
+      40,
+    ],
+  ],
+}
+`;
+
+exports[`what it renders (recorded) > a code block 1`] = `
+{
+  "content": {
+    "activeLine": false,
+    "editable": "true",
+    "lines": [
+      "print(1)",
+    ],
+    "placeholder": null,
+    "readonly": null,
+    "wrapping": true,
+  },
+  "editorClasses": [],
+  "editorShell": null,
+  "gutters": [
+    [
+      "cm-lineNumbers",
+    ],
+  ],
+  "language": "py",
+  "minimap": null,
+  "size": {
+    "height": "",
+    "maxHeight": "",
+    "minHeight": "",
+  },
+  "wrapper": {
+    "class": "cm-theme-light code-editor",
+    "style": "font-size: 13px; margin-top: 0px; border-radius: inherit;",
+    "tag": "div",
+  },
+}
+`;
+
+exports[`what it renders (recorded) > class, style and font size 1`] = `
+{
+  "content": {
+    "activeLine": false,
+    "editable": "true",
+    "lines": [
+      "x",
+    ],
+    "placeholder": null,
+    "readonly": null,
+    "wrapping": true,
+  },
+  "editorClasses": [],
+  "editorShell": null,
+  "gutters": [
+    [
+      "cm-lineNumbers",
+    ],
+  ],
+  "language": "tex",
+  "minimap": null,
+  "size": {
+    "height": "",
+    "maxHeight": "",
+    "minHeight": "",
+  },
+  "wrapper": {
+    "class": "cm-theme-light code-editor source-view",
+    "style": "font-size: 18px; margin-top: 0px; border-radius: inherit; height: 100%;",
+    "tag": "div",
+  },
+}
+`;
+
+exports[`what it renders (recorded) > collapsed with a height 1`] = `
+{
+  "content": {
+    "activeLine": false,
+    "editable": "true",
+    "lines": [
+      "a",
+      "b",
+    ],
+    "placeholder": null,
+    "readonly": null,
+    "wrapping": true,
+  },
+  "editorClasses": [],
+  "editorShell": null,
+  "gutters": [
+    [
+      "cm-lineNumbers",
+    ],
+  ],
+  "language": "js",
+  "minimap": null,
+  "size": {
+    "height": "220px",
+    "maxHeight": "350px",
+    "minHeight": "",
+  },
+  "wrapper": {
+    "class": "cm-theme-light code-editor",
+    "style": "font-size: 13px; margin-top: 0px; border-radius: inherit;",
+    "tag": "div",
+  },
+}
+`;
+
+exports[`what it renders (recorded) > fold gutter and active line in the settings 1`] = `
+{
+  "content": {
+    "activeLine": true,
+    "editable": "true",
+    "lines": [
+      "x",
+    ],
+    "placeholder": null,
+    "readonly": null,
+    "wrapping": true,
+  },
+  "editorClasses": [],
+  "editorShell": null,
+  "gutters": [
+    [
+      "cm-lineNumbers",
+    ],
+    [
+      "cm-foldGutter",
+    ],
+  ],
+  "language": "ts",
+  "minimap": null,
+  "size": {
+    "height": "",
+    "maxHeight": "",
+    "minHeight": "",
+  },
+  "wrapper": {
+    "class": "cm-theme-light code-editor",
+    "style": "font-size: 13px; margin-top: 0px; border-radius: inherit;",
+    "tag": "div",
+  },
+}
+`;
+
+exports[`what it renders (recorded) > minimap, collapsed 1`] = `
+{
+  "content": {
+    "activeLine": false,
+    "editable": "true",
+    "lines": [
+      "one",
+      "two",
+    ],
+    "placeholder": null,
+    "readonly": null,
+    "wrapping": true,
+  },
+  "editorClasses": [],
+  "editorShell": "cm-theme-light code-editor",
+  "gutters": [
+    [
+      "cm-lineNumbers",
+    ],
+  ],
+  "language": "ts",
+  "minimap": {
+    "hasView": "true",
+    "value": "one
+two",
+  },
+  "size": {
+    "height": "100%",
+    "maxHeight": "",
+    "minHeight": "",
+  },
+  "wrapper": {
+    "class": "code-editor-with-minimap",
+    "style": "display: flex; width: 100%; height: 100%; overflow: hidden; border-radius: inherit;",
+    "tag": "div",
+  },
+}
+`;
+
+exports[`what it renders (recorded) > minimap, expanded, round corners 1`] = `
+{
+  "content": {
+    "activeLine": false,
+    "editable": "true",
+    "lines": [
+      "one",
+    ],
+    "placeholder": null,
+    "readonly": null,
+    "wrapping": true,
+  },
+  "editorClasses": [],
+  "editorShell": "cm-theme-light code-editor",
+  "gutters": [
+    [
+      "cm-lineNumbers",
+    ],
+  ],
+  "language": "ts",
+  "minimap": {
+    "hasView": "true",
+    "value": "one",
+  },
+  "size": {
+    "height": "",
+    "maxHeight": "",
+    "minHeight": "",
+  },
+  "wrapper": {
+    "class": "code-editor-with-minimap",
+    "style": "display: flex; width: 100%; height: 100%; overflow: hidden; border-radius: 4px;",
+    "tag": "div",
+  },
+}
+`;
+
+exports[`what it renders (recorded) > no line numbers in the settings 1`] = `
+{
+  "content": {
+    "activeLine": false,
+    "editable": "true",
+    "lines": [
+      "x",
+    ],
+    "placeholder": null,
+    "readonly": null,
+    "wrapping": true,
+  },
+  "editorClasses": [],
+  "editorShell": null,
+  "gutters": [],
+  "language": "ts",
+  "minimap": null,
+  "size": {
+    "height": "",
+    "maxHeight": "",
+    "minHeight": "",
+  },
+  "wrapper": {
+    "class": "cm-theme-light code-editor",
+    "style": "font-size: 13px; margin-top: 0px; border-radius: inherit;",
+    "tag": "div",
+  },
+}
+`;
+
+exports[`what it renders (recorded) > not editable 1`] = `
+{
+  "content": {
+    "activeLine": false,
+    "editable": "false",
+    "lines": [
+      "k",
+    ],
+    "placeholder": null,
+    "readonly": null,
+    "wrapping": true,
+  },
+  "editorClasses": [],
+  "editorShell": null,
+  "gutters": [
+    [
+      "cm-lineNumbers",
+    ],
+  ],
+  "language": "json",
+  "minimap": null,
+  "size": {
+    "height": "",
+    "maxHeight": "",
+    "minHeight": "",
+  },
+  "wrapper": {
+    "class": "cm-theme-light code-editor",
+    "style": "font-size: 13px; margin-top: 0px; border-radius: inherit;",
+    "tag": "div",
+  },
+}
+`;
+
+exports[`what it renders (recorded) > placeholder 1`] = `
+{
+  "content": {
+    "activeLine": false,
+    "editable": "true",
+    "lines": [
+      "{
+  "Header-Name": "Header-Value"
+}",
+    ],
+    "placeholder": "{
+  "Header-Name": "Header-Value"
+}",
+    "readonly": null,
+    "wrapping": true,
+  },
+  "editorClasses": [],
+  "editorShell": null,
+  "gutters": [
+    [
+      "cm-lineNumbers",
+    ],
+  ],
+  "language": "json",
+  "minimap": null,
+  "size": {
+    "height": "",
+    "maxHeight": "",
+    "minHeight": "",
+  },
+  "wrapper": {
+    "class": "cm-theme-light code-editor",
+    "style": "font-size: 13px; margin-top: 0px; border-radius: inherit;",
+    "tag": "div",
+  },
+}
+`;
+
+exports[`what it renders (recorded) > read only with keys 1`] = `
+{
+  "content": {
+    "activeLine": false,
+    "editable": "true",
+    "lines": [
+      "k",
+    ],
+    "placeholder": null,
+    "readonly": "true",
+    "wrapping": true,
+  },
+  "editorClasses": [],
+  "editorShell": null,
+  "gutters": [
+    [
+      "cm-lineNumbers",
+    ],
+  ],
+  "language": "json",
+  "minimap": null,
+  "size": {
+    "height": "",
+    "maxHeight": "",
+    "minHeight": "",
+  },
+  "wrapper": {
+    "class": "cm-theme-light code-editor",
+    "style": "font-size: 13px; margin-top: 0px; border-radius: inherit;",
+    "tag": "div",
+  },
+}
+`;
+
+exports[`what it renders (recorded) > settings without font size 1`] = `
+{
+  "content": {
+    "activeLine": false,
+    "editable": "true",
+    "lines": [
+      "x",
+    ],
+    "placeholder": null,
+    "readonly": null,
+    "wrapping": true,
+  },
+  "editorClasses": [],
+  "editorShell": null,
+  "gutters": [
+    [
+      "cm-lineNumbers",
+    ],
+  ],
+  "language": "ts",
+  "minimap": null,
+  "size": {
+    "height": "",
+    "maxHeight": "",
+    "minHeight": "",
+  },
+  "wrapper": {
+    "class": "cm-theme-light code-editor",
+    "style": "font-size: 15px; margin-top: 0px; border-radius: inherit;",
+    "tag": "div",
+  },
+}
+`;
+
+exports[`what it renders (recorded) > settings without line numbers value 1`] = `
+{
+  "content": {
+    "activeLine": false,
+    "editable": "true",
+    "lines": [
+      "x",
+    ],
+    "placeholder": null,
+    "readonly": null,
+    "wrapping": true,
+  },
+  "editorClasses": [],
+  "editorShell": null,
+  "gutters": [
+    [
+      "cm-lineNumbers",
+    ],
+  ],
+  "language": "ts",
+  "minimap": null,
+  "size": {
+    "height": "",
+    "maxHeight": "",
+    "minHeight": "",
+  },
+  "wrapper": {
+    "class": "cm-theme-light code-editor",
+    "style": "font-size: 13px; margin-top: 0px; border-radius: inherit;",
+    "tag": "div",
+  },
+}
+`;
+
+exports[`what it renders (recorded) > settings without wrap 1`] = `
+{
+  "content": {
+    "activeLine": false,
+    "editable": "true",
+    "lines": [
+      "x",
+    ],
+    "placeholder": null,
+    "readonly": null,
+    "wrapping": false,
+  },
+  "editorClasses": [],
+  "editorShell": null,
+  "gutters": [
+    [
+      "cm-lineNumbers",
+    ],
+  ],
+  "language": "ts",
+  "minimap": null,
+  "size": {
+    "height": "",
+    "maxHeight": "",
+    "minHeight": "",
+  },
+  "wrapper": {
+    "class": "cm-theme-light code-editor",
+    "style": "font-size: 13px; margin-top: 0px; border-radius: inherit;",
+    "tag": "div",
+  },
+}
+`;
+
+exports[`what it renders (recorded) > the CodeMirror theme dark 1`] = `null`;
+
+exports[`what it renders (recorded) > the CodeMirror theme none 1`] = `null`;
+
+exports[`what it renders (recorded) > the CodeMirror theme null 1`] = `null`;
+
+exports[`what it renders (recorded) > the CodeMirror theme undefined 1`] = `null`;
+
+exports[`what it renders (recorded) > the caller turns setup options on 1`] = `
+{
+  "content": {
+    "activeLine": true,
+    "editable": "true",
+    "lines": [
+      "x",
+    ],
+    "placeholder": null,
+    "readonly": null,
+    "wrapping": true,
+  },
+  "editorClasses": [],
+  "editorShell": null,
+  "gutters": [
+    [
+      "cm-lineNumbers",
+    ],
+    [
+      "cm-foldGutter",
+    ],
+  ],
+  "language": "json",
+  "minimap": null,
+  "size": {
+    "height": "",
+    "maxHeight": "",
+    "minHeight": "",
+  },
+  "wrapper": {
+    "class": "cm-theme-light code-editor",
+    "style": "font-size: 13px; margin-top: 0px; border-radius: inherit;",
+    "tag": "div",
+  },
+}
+`;
+
+exports[`what it renders (recorded) > unwrapped 1`] = `
+{
+  "content": {
+    "activeLine": false,
+    "editable": "true",
+    "lines": [
+      "x",
+    ],
+    "placeholder": null,
+    "readonly": null,
+    "wrapping": false,
+  },
+  "editorClasses": [],
+  "editorShell": null,
+  "gutters": [
+    [
+      "cm-lineNumbers",
+    ],
+  ],
+  "language": "ts",
+  "minimap": null,
+  "size": {
+    "height": "",
+    "maxHeight": "",
+    "minHeight": "",
+  },
+  "wrapper": {
+    "class": "cm-theme-light code-editor",
+    "style": "font-size: 13px; margin-top: 0px; border-radius: inherit;",
+    "tag": "div",
+  },
+}
+`;

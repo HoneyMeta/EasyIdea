@@ -1,0 +1,1464 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`OpenCode tools by name > marks failed calls and truncates long output > header 1`] = `
+"div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+  div.ant-collapse-expand-icon
+    span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+      svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+        path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+  span.ant-collapse-header-text
+    div
+      div.min-w-0
+        div
+          div.ant-flex.ant-flex-align-center
+            span.tool-icon
+              i data-icon="Terminal" data-size="14"
+            span.name
+              "message.tools.labels.bash"
+          span
+            "x"
+      div
+        span
+          "耗时 1.3s"
+        span
+          "message.tools.error"
+          i.lucide-custom data-icon="Warning" data-size="13""
+`;
+
+exports[`OpenCode tools by name > marks failed calls and truncates long output > truncated 1`] = `
+[
+  "                "message.tools.truncated{"size":"93 KB"}"",
+]
+`;
+
+exports[`OpenCode tools by name > renders ApplyPatch 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i.h-4.w-4 data-icon="Wrench"
+                span.name
+                  "ApplyPatch"
+              span
+                "message.tools.labels.tool"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div.space-y-1
+          div
+            div
+              "message.tools.sections.input"
+            table
+              tbody
+                tr
+                  td
+                    "patch"
+                  td
+                    "*** Begin Patch"
+          div
+            div
+              "message.tools.sections.output"
+            table
+              tbody
+                tr
+                  td
+                    "ok"
+                  td
+                    "true"
+                tr
+                  td
+                    "files"
+                  td
+                    "["a"]""
+`;
+
+exports[`OpenCode tools by name > renders ArrayInput 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i.h-4.w-4 data-icon="Wrench"
+                span.name
+                  "Custom"
+              span
+                "message.tools.labels.tool"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div.space-y-1
+          div
+            div
+              "message.tools.sections.input"
+            table
+              tbody
+                tr
+                  td
+                    "arguments"
+                  td
+                    "[1,2,{"a":null}]""
+`;
+
+exports[`OpenCode tools by name > renders Bash 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="Terminal" data-size="14"
+                span.name
+                  "message.tools.labels.bash"
+              span
+                "List files"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div.flex.flex-col.gap-3
+          div
+            div.mb-1.font-medium.text-muted-foreground.text-xs
+              "message.tools.sections.command"
+            div.max-h-40.overflow-y-auto.rounded-md.bg-muted/50.p-2
+              code.whitespace-pre-wrap.break-all.font-mono.text-xs
+                "ls -la second line"
+          div
+            div.mb-1.font-medium.text-muted-foreground.text-xs
+              "message.tools.sections.output"
+            div.max-h-60.overflow-y-auto.rounded-md.bg-muted/30.p-2
+              pre.whitespace-pre-wrap.font-mono.text-xs
+                "total 0 file""
+`;
+
+exports[`OpenCode tools by name > renders BashEmptyOutput 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="Terminal" data-size="14"
+                span.name
+                  "message.tools.labels.bash"
+              span
+                "true"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div.flex.flex-col.gap-3
+          div
+            div.mb-1.font-medium.text-muted-foreground.text-xs
+              "message.tools.sections.command"
+            div.max-h-40.overflow-y-auto.rounded-md.bg-muted/50.p-2
+              code.whitespace-pre-wrap.break-all.font-mono.text-xs
+                "true""
+`;
+
+exports[`OpenCode tools by name > renders BashNoDescription 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="Terminal" data-size="14"
+                span.name
+                  "message.tools.labels.bash"
+              span
+                "echo xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div.flex.flex-col.gap-3
+          div
+            div.mb-1.font-medium.text-muted-foreground.text-xs
+              "message.tools.sections.command"
+            div.max-h-40.overflow-y-auto.rounded-md.bg-muted/50.p-2
+              code.whitespace-pre-wrap.break-all.font-mono.text-xs
+                "echo xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx next"
+          div
+            div.mb-1.font-medium.text-muted-foreground.text-xs
+              "message.tools.sections.output"
+            div.max-h-60.overflow-y-auto.rounded-md.bg-muted/30.p-2
+              pre.whitespace-pre-wrap.font-mono.text-xs
+                "out""
+`;
+
+exports[`OpenCode tools by name > renders Edit 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="NotePencil" data-size="14"
+                span.name
+                  "message.tools.labels.edit"
+              span
+                "/repo/a.ts"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        pre.whitespace-pre-wrap.font-mono.text-xs.text-danger-600.dark:text-danger-400
+          div.flex.hover:bg-default-100/50.dark:hover:bg-default-900/50
+            span.mr-3.min-w-[2rem].select-none.text-right.opacity-50
+              "-"
+              "1"
+            span.flex-1.line-through
+              "old"
+          div.flex.hover:bg-default-100/50.dark:hover:bg-default-900/50
+            span.mr-3.min-w-[2rem].select-none.text-right.opacity-50
+              "-"
+              "2"
+            span.flex-1.line-through
+              "line"
+        pre.whitespace-pre-wrap.font-mono.text-xs.text-success-600.dark:text-success-400
+          div.flex.hover:bg-default-100/50.dark:hover:bg-default-900/50
+            span.mr-3.min-w-[2rem].select-none.text-right.opacity-50
+              "+"
+              "1"
+            span.flex-1.false
+              "new"
+          div.flex.hover:bg-default-100/50.dark:hover:bg-default-900/50
+            span.mr-3.min-w-[2rem].select-none.text-right.opacity-50
+              "+"
+              "2"
+            span.flex-1.false
+          div.flex.hover:bg-default-100/50.dark:hover:bg-default-900/50
+            span.mr-3.min-w-[2rem].select-none.text-right.opacity-50
+              "+"
+              "3"
+            span.flex-1.false
+              "line"
+        "Edited""
+`;
+
+exports[`OpenCode tools by name > renders Glob 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="Folder" data-size="14"
+                span.name
+                  "message.tools.labels.glob"
+              span
+                "**/*.ts"
+              span
+                "message.tools.units.file{"count":3}"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div
+          div
+            "a.ts b.ts c.ts""
+`;
+
+exports[`OpenCode tools by name > renders Grep 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="FileMagnifyingGlass" data-size="14"
+                span.name
+                  "message.tools.labels.grep"
+              span
+                "TODO"
+                span.ml-1
+                  "("
+                  "content"
+                  ")"
+              span
+                "message.tools.units.line{"count":2}"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div
+          div
+            "a.ts:1: TODO b.ts:2: TODO""
+`;
+
+exports[`OpenCode tools by name > renders McpPrefixed 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i.h-4.w-4 data-icon="Wrench"
+                span.name
+                  "server:do:thing"
+              span
+                "message.tools.labels.mcpServerTool"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div.space-y-1
+          div
+            div
+              "message.tools.sections.input"
+            table
+              tbody
+                tr
+                  td
+                    "value"
+                  td
+                    "raw string input"
+          div
+            div
+              "message.tools.sections.output"
+            table
+              tbody
+                tr
+                  td
+                    "value"
+                  td
+                    "42""
+`;
+
+exports[`OpenCode tools by name > renders MultiEdit 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="FileText" data-size="14"
+                span.name
+                  "message.tools.labels.multiEdit"
+              span
+                "/repo/b.ts"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div
+          div
+            pre.whitespace-pre-wrap.font-mono.text-xs.text-danger-600.dark:text-danger-400
+              div.flex.hover:bg-default-100/50.dark:hover:bg-default-900/50
+                span.mr-3.min-w-[2rem].select-none.text-right.opacity-50
+                  "-"
+                  "1"
+                span.flex-1.line-through
+                  "a"
+            pre.whitespace-pre-wrap.font-mono.text-xs.text-success-600.dark:text-success-400
+              div.flex.hover:bg-default-100/50.dark:hover:bg-default-900/50
+                span.mr-3.min-w-[2rem].select-none.text-right.opacity-50
+                  "+"
+                  "1"
+                span.flex-1.false
+                  "b"
+          div
+            pre.whitespace-pre-wrap.font-mono.text-xs.text-danger-600.dark:text-danger-400
+              div.flex.hover:bg-default-100/50.dark:hover:bg-default-900/50
+                span.mr-3.min-w-[2rem].select-none.text-right.opacity-50
+                  "-"
+                  "1"
+                span.flex-1.line-through
+            pre.whitespace-pre-wrap.font-mono.text-xs.text-success-600.dark:text-success-400
+              div.flex.hover:bg-default-100/50.dark:hover:bg-default-900/50
+                span.mr-3.min-w-[2rem].select-none.text-right.opacity-50
+                  "+"
+                  "1"
+                span.flex-1.false
+                  "c""
+`;
+
+exports[`OpenCode tools by name > renders MultiEditNoEdits 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="FileText" data-size="14"
+                span.name
+                  "message.tools.labels.multiEdit"
+              span
+                "/repo/c.ts"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div"
+`;
+
+exports[`OpenCode tools by name > renders NoData 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i.h-4.w-4 data-icon="Wrench"
+                span.name
+                  "List"
+              span
+                "message.tools.labels.tool"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div.space-y-1
+          div.p-3.text-foreground-500.text-xs
+            "message.tools.noData""
+`;
+
+exports[`OpenCode tools by name > renders Read 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="FileText" data-size="14"
+                span.name
+                  "message.tools.labels.readFile"
+              span
+                "index.ts"
+              span
+                "message.tools.units.line{"count":3}, 0.02 KB"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div
+          p
+            "line 1 line 2"
+          h1
+            "heading""
+`;
+
+exports[`OpenCode tools by name > renders ReadArray 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="FileText" data-size="14"
+                span.name
+                  "message.tools.labels.readFile"
+              span
+                "notes.md"
+              span
+                "message.tools.units.line{"count":1}, 0.02 KB"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div
+          p
+            "part one part two""
+`;
+
+exports[`OpenCode tools by name > renders ResearchClaw 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i.h-4.w-4 data-icon="Wrench"
+                span.name
+                  "researchClawTools.researchclaw_open_project.label"
+              span
+                "researchClawTools.researchclaw_open_project.description"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div.space-y-1
+          div
+            div
+              "message.tools.sections.input"
+            table
+              tbody
+                tr
+                  td
+                    "projectId"
+                  td
+                    "p1"
+          div
+            div
+              "message.tools.sections.output"
+            table
+              tbody
+                tr
+                  td
+                    "value"
+                  td
+                    "opened""
+`;
+
+exports[`OpenCode tools by name > renders Skill 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="PencilSimple" data-size="14"
+                span.name
+                  "message.tools.labels.skill"
+              span
+                "pdf"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div.flex.flex-col.gap-3
+          div
+            div.mb-1.font-medium.text-muted-foreground.text-xs
+              "message.tools.sections.args"
+            div.max-h-40.overflow-y-auto.rounded-md.bg-muted/50.p-2
+              code.whitespace-pre-wrap.break-all.font-mono.text-xs
+                "--fast"
+          div
+            div.mb-1.font-medium.text-muted-foreground.text-xs
+              "message.tools.sections.output"
+            div.max-h-60.overflow-y-auto.rounded-md.bg-muted/30.p-2
+              pre.whitespace-pre-wrap.font-mono.text-xs
+                "Skill loaded""
+`;
+
+exports[`OpenCode tools by name > renders SkillNoArgs 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="PencilSimple" data-size="14"
+                span.name
+                  "message.tools.labels.skill"
+              span
+                "docx"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div.flex.flex-col.gap-3"
+`;
+
+exports[`OpenCode tools by name > renders Task 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="Robot" data-size="14"
+                span.name
+                  "message.tools.labels.task"
+              span
+                "Explore code"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div.flex.flex-col.gap-3
+          div
+            div.mb-1.font-medium.text-muted-foreground.text-xs
+              "message.tools.sections.prompt"
+            div.max-h-40.overflow-y-auto.rounded-md.bg-muted/50.p-2.text-sm
+              p
+                "Look"
+                strong
+                  "around"
+          div
+            div.mb-1.font-medium.text-muted-foreground.text-xs
+              "message.tools.sections.output"
+            div.rounded-md.bg-muted/30.p-2
+              p
+                "Found"
+                strong
+                  "things"
+              p
+                "More""
+`;
+
+exports[`OpenCode tools by name > renders TaskNoOutput 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="Robot" data-size="14"
+                span.name
+                  "message.tools.labels.task"
+              span
+                "Waiting"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div.flex.flex-col.gap-3
+          div
+            div.mb-1.font-medium.text-muted-foreground.text-xs
+              "message.tools.sections.prompt"
+            div.max-h-40.overflow-y-auto.rounded-md.bg-muted/50.p-2.text-sm
+              p
+                "p""
+`;
+
+exports[`OpenCode tools by name > renders WebFetch 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="Globe" data-size="14"
+                span.name
+                  "message.tools.labels.webFetch"
+              span
+                "https://example.com/page"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div
+          div
+            "Page text""
+`;
+
+exports[`OpenCode tools by name > renders WebSearch 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="Globe" data-size="14"
+                span.name
+                  "message.tools.labels.webSearch"
+              span
+                "vitest snapshots"
+              span
+                "message.tools.units.result{"count":2}"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div
+          div
+            "r1 r2""
+`;
+
+exports[`OpenCode tools by name > renders Write 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="FileText" data-size="14"
+                span.name
+                  "message.tools.labels.write"
+              span
+                "/repo/new.py"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div data-expanded="false" data-language="Python" data-max-height="240" data-options="{"lineNumbers":true}" data-stand-in="code-viewer"
+          "print(1)""
+`;
+
+exports[`OpenCode tools by name > renders streaming arguments with skeletons and no output > nothing parsed yet 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="FileText" data-size="14"
+                span.name
+                  "message.tools.labels.readFile"
+              span
+                div.ant-skeleton.ant-skeleton-element.ant-skeleton-active
+                  span.ant-skeleton-input.ant-skeleton-input-sm
+          div
+            span
+              "已耗时 4.0s"
+            span
+              "message.tools.invoking"
+              i data-icon="LoadingIcon"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div.ant-skeleton.ant-skeleton-element.ant-skeleton-active
+          span.ant-skeleton-input.ant-skeleton-input-sm"
+`;
+
+exports[`OpenCode tools by name > renders streaming arguments with skeletons and no output > unparsable 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="FileText" data-size="14"
+                span.name
+                  "message.tools.labels.write"
+              span
+                div.ant-skeleton.ant-skeleton-element.ant-skeleton-active
+                  span.ant-skeleton-input.ant-skeleton-input-sm
+          div
+            span
+              "已耗时 4.1s"
+            span
+              "message.tools.streaming"
+              i data-icon="LoadingIcon"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div data-expanded="false" data-language="text" data-max-height="240" data-options="{"lineNumbers":true}" data-stand-in="code-viewer""
+`;
+
+exports[`OpenCode tools by name > renders streaming arguments with skeletons and no output 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item.ant-collapse-item-active
+    div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="expanded" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i data-icon="Terminal" data-size="14"
+                span.name
+                  "message.tools.labels.bash"
+              span
+                "npm te"
+          div
+            span
+              "已耗时 4.0s"
+            span
+              "message.tools.streaming"
+              i data-icon="LoadingIcon"
+    div.ant-collapse-content.ant-collapse-content-active
+      div.ant-collapse-content-box.bg-foreground-50.p-2.text-foreground-900.dark:bg-foreground-100.max-h-96.min-w-0.overflow-auto
+        div.flex.flex-col.gap-3
+          div
+            div.mb-1.font-medium.text-muted-foreground.text-xs
+              "message.tools.sections.command"
+            div.max-h-40.overflow-y-auto.rounded-md.bg-muted/50.p-2
+              code.whitespace-pre-wrap.break-all.font-mono.text-xs
+                "npm te"
+          div.ant-skeleton.ant-skeleton-element.ant-skeleton-active
+            span.ant-skeleton-input.ant-skeleton-input-sm"
+`;
+
+exports[`OpenCode tools by name > shows every status in the header, with the elapsed time > cancelled 1`] = `
+"div.ant-collapse-header aria-disabled="false" aria-expanded="false" role="button" tabindex="0"
+  div.ant-collapse-expand-icon
+    span.anticon.anticon-right.ant-collapse-arrow aria-label="collapsed" role="img"
+      svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+        path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+  span.ant-collapse-header-text
+    div
+      div.min-w-0
+        div
+          div.ant-flex.ant-flex-align-center
+            span.tool-icon
+              i data-icon="Folder" data-size="14"
+            span.name
+              "message.tools.labels.glob"
+          span
+            "*.md"
+          span
+            "message.tools.units.file{"count":1}"
+      div
+        span
+          "耗时 1.3s"
+        span
+          "message.tools.cancelled"
+          i.lucide-custom data-icon="X" data-size="13""
+`;
+
+exports[`OpenCode tools by name > shows every status in the header, with the elapsed time > done 1`] = `
+"div.ant-collapse-header aria-disabled="false" aria-expanded="false" role="button" tabindex="0"
+  div.ant-collapse-expand-icon
+    span.anticon.anticon-right.ant-collapse-arrow aria-label="collapsed" role="img"
+      svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+        path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+  span.ant-collapse-header-text
+    div
+      div.min-w-0
+        div
+          div.ant-flex.ant-flex-align-center
+            span.tool-icon
+              i data-icon="Folder" data-size="14"
+            span.name
+              "message.tools.labels.glob"
+          span
+            "*.md"
+          span
+            "message.tools.units.file{"count":1}"
+      div
+        span
+          "耗时 1.3s"
+        span
+          "message.tools.completed"
+          i.lucide-custom data-icon="Check" data-size="13""
+`;
+
+exports[`OpenCode tools by name > shows every status in the header, with the elapsed time > error 1`] = `
+"div.ant-collapse-header aria-disabled="false" aria-expanded="false" role="button" tabindex="0"
+  div.ant-collapse-expand-icon
+    span.anticon.anticon-right.ant-collapse-arrow aria-label="collapsed" role="img"
+      svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+        path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+  span.ant-collapse-header-text
+    div
+      div.min-w-0
+        div
+          div.ant-flex.ant-flex-align-center
+            span.tool-icon
+              i data-icon="Folder" data-size="14"
+            span.name
+              "message.tools.labels.glob"
+          span
+            "*.md"
+          span
+            "message.tools.units.file{"count":1}"
+      div
+        span
+          "耗时 1.3s"
+        span
+          "message.tools.error"
+          i.lucide-custom data-icon="Warning" data-size="13""
+`;
+
+exports[`OpenCode tools by name > shows every status in the header, with the elapsed time > invoking 1`] = `
+"div.ant-collapse-header aria-disabled="false" aria-expanded="false" role="button" tabindex="0"
+  div.ant-collapse-expand-icon
+    span.anticon.anticon-right.ant-collapse-arrow aria-label="collapsed" role="img"
+      svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+        path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+  span.ant-collapse-header-text
+    div
+      div.min-w-0
+        div
+          div.ant-flex.ant-flex-align-center
+            span.tool-icon
+              i data-icon="Folder" data-size="14"
+            span.name
+              "message.tools.labels.glob"
+          span
+            "*.md"
+      div
+        span
+          "已耗时 4.0s"
+        span
+          "message.tools.invoking"
+          i data-icon="LoadingIcon""
+`;
+
+exports[`OpenCode tools by name > shows every status in the header, with the elapsed time > pending 1`] = `
+"div.ant-collapse-header aria-disabled="false" aria-expanded="false" role="button" tabindex="0"
+  div.ant-collapse-expand-icon
+    span.anticon.anticon-right.ant-collapse-arrow aria-label="collapsed" role="img"
+      svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+        path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+  span.ant-collapse-header-text
+    div
+      div.min-w-0
+        div
+          div.ant-flex.ant-flex-align-center
+            span.tool-icon
+              i data-icon="Folder" data-size="14"
+            span.name
+              "message.tools.labels.glob"
+          span
+            "*.md"
+      div
+        span
+          "已耗时 4.0s"
+        span
+          "message.tools.invoking"
+          i data-icon="LoadingIcon""
+`;
+
+exports[`OpenCode tools by name > shows every status in the header, with the elapsed time > streaming 1`] = `
+"div.ant-collapse-header aria-disabled="false" aria-expanded="false" role="button" tabindex="0"
+  div.ant-collapse-expand-icon
+    span.anticon.anticon-right.ant-collapse-arrow aria-label="collapsed" role="img"
+      svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+        path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+  span.ant-collapse-header-text
+    div
+      div.min-w-0
+        div
+          div.ant-flex.ant-flex-align-center
+            span.tool-icon
+              i data-icon="Folder" data-size="14"
+            span.name
+              "message.tools.labels.glob"
+          span
+            "*.md"
+      div
+        span
+          "已耗时 4.0s"
+        span
+          "message.tools.streaming"
+          i data-icon="LoadingIcon""
+`;
+
+exports[`OpenCode tools by name > shows every status in the header, with the elapsed time > undefined 1`] = `
+"div.ant-collapse-header aria-disabled="false" aria-expanded="false" role="button" tabindex="0"
+  div.ant-collapse-expand-icon
+    span.anticon.anticon-right.ant-collapse-arrow aria-label="collapsed" role="img"
+      svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+        path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+  span.ant-collapse-header-text
+    div
+      div.min-w-0
+        div
+          div.ant-flex.ant-flex-align-center
+            span.tool-icon
+              i data-icon="Folder" data-size="14"
+            span.name
+              "message.tools.labels.glob"
+          span
+            "*.md"
+          span
+            "message.tools.units.file{"count":1}"
+      div
+        span
+          "已耗时 4.0s"
+        span
+          "message.tools.invoking"
+          i data-icon="LoadingIcon""
+`;
+
+exports[`builtin and MCP tools > expands while streaming arguments, collapses when done, and shows the parsed partial arguments > streaming 1`] = `
+"div.ant-collapse-content-box
+  div
+    div
+      div
+        div
+          "Arguments"
+        table
+          tbody
+            tr
+              td
+                "url"
+              td
+                "https://ex"
+            tr
+              td
+                div.ant-skeleton.ant-skeleton-element.ant-skeleton-active
+                  span.ant-skeleton-input.ant-skeleton-input-sm
+              td
+                div.ant-skeleton.ant-skeleton-element.ant-skeleton-active
+                  span.ant-skeleton-input.ant-skeleton-input-sm"
+`;
+
+exports[`builtin and MCP tools > renders an MCP call: server and tool name, status, copy button, arguments and highlighted response 1`] = `
+"div
+  div
+    div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-ghost.ant-collapse-small.message-tools-container
+      div.ant-collapse-item.ant-collapse-item-active
+        div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+          div.ant-collapse-expand-icon
+            i.ant-collapse-arrow data-color="var(--color-text-3)" data-icon="CaretRight" data-size="18"
+          span.ant-collapse-header-text
+            div
+              div
+                div.ant-flex.ant-flex-align-center
+                  "Web Server"
+                  ":"
+                  "fetch"
+              div
+                span
+                  "耗时 1.3s"
+                span
+                  "message.tools.completed"
+                  i.lucide-custom data-icon="Check" data-size="13"
+                button.message-action-button aria-describedby="test-id" aria-label="common.copy"
+                  i data-icon="CopyIcon" data-size="14"
+        div.ant-collapse-content.ant-collapse-content-active
+          div.ant-collapse-content-box
+            div
+              div
+                div
+                  div
+                    "Arguments"
+                  table
+                    tbody
+                      tr
+                        td
+                          "url"
+                        td
+                          "https://example.com"
+                      tr
+                        td
+                          "depth"
+                        td
+                          "2"
+                      tr
+                        td
+                          "flags"
+                        td
+                          "["a"]"
+                      tr
+                        td
+                          "nothing"
+                        td
+                          "null"
+                div
+                  div
+                    "Response"
+                  div.markdown
+                    pre data-language="json"
+                      code
+                        "{ "title": "Example", "n": 1 } plain <b>text</b> [Image: image/jpeg] [Resource: file:///r.txt]""
+`;
+
+exports[`builtin and MCP tools > renders the removed builtin web search as a searching line, then a result count; provider searches show nothing > done 1`] = `
+"span.ant-typography.ant-typography-secondary
+  i data-icon="MagnifyingGlass" data-size="16"
+  "message.websearch.fetch_complete{"count":3}""
+`;
+
+exports[`builtin and MCP tools > renders the removed builtin web search as a searching line, then a result count; provider searches show nothing > other builtin 1`] = `
+"div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-small.w-full.min-w-0.max-w-full
+  div.ant-collapse-item
+    div.ant-collapse-header aria-disabled="false" aria-expanded="false" role="button" tabindex="0"
+      div.ant-collapse-expand-icon
+        span.anticon.anticon-right.ant-collapse-arrow aria-label="collapsed" role="img"
+          svg aria-hidden="true" data-icon="right" height="1em" viewBox="64 64 896 896" width="1em"
+            path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+      span.ant-collapse-header-text
+        div
+          div.min-w-0
+            div
+              div.ant-flex.ant-flex-align-center
+                span.tool-icon
+                  i.h-4.w-4 data-icon="Wrench"
+                span.name
+                  "builtin_knowledge_search"
+              span
+                "message.tools.labels.tool"
+          div
+            span
+              "耗时 1.3s"
+            span
+              "message.tools.completed"
+              i.lucide-custom data-icon="Check" data-size="13""
+`;
+
+exports[`builtin and MCP tools > renders the removed builtin web search as a searching line, then a result count; provider searches show nothing > searching 1`] = `
+"div
+  i data-icon="MagnifyingGlass" data-size="16"
+  span
+    span
+      "message.searching"
+      span
+        "query words""
+`;
+
+exports[`builtin and MCP tools > shows MCP responses that are not tool results as JSON, errors and truncation > error 1`] = `
+"div
+  div
+    div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-ghost.ant-collapse-small.message-tools-container
+      div.ant-collapse-item.ant-collapse-item-active
+        div.ant-collapse-header aria-disabled="false" aria-expanded="true" role="button" tabindex="0"
+          div.ant-collapse-expand-icon
+            i.ant-collapse-arrow data-color="var(--color-text-3)" data-icon="CaretRight" data-size="18"
+          span.ant-collapse-header-text
+            div
+              div
+                div.ant-flex.ant-flex-align-center
+                  "Web Server"
+                  ":"
+                  "fetch"
+                  i data-color="var(--status-color-success)" data-icon="ShieldCheck" data-size="14"
+              div
+                span
+                  "耗时 1.3s"
+                span
+                  "message.tools.error"
+                  i.lucide-custom data-icon="Warning" data-size="13"
+                button.message-action-button aria-describedby="test-id" aria-label="common.copy"
+                  i data-icon="CopyIcon" data-size="14"
+        div.ant-collapse-content.ant-collapse-content-active
+          div.ant-collapse-content-box
+            div
+              div
+                div
+                  div
+                    "Arguments"
+                  table
+                    tbody
+                      tr
+                        td
+                          "arguments"
+                        td
+                          "[1,2]"
+                div
+                  div
+                    "Response"
+                  div.markdown
+                    pre data-language="json"
+                      code"
+`;
+
+exports[`builtin and MCP tools > shows MCP responses that are not tool results as JSON, errors and truncation > truncated 1`] = `
+[
+  "                      "message.tools.truncated{"size":"59 KB"}"",
+]
+`;
+
+exports[`builtin and MCP tools > shows a pending MCP call as invoking 1`] = `
+"div
+  div
+    div.ant-collapse.ant-collapse-icon-position-end.ant-collapse-ghost.ant-collapse-small.message-tools-container
+      div.ant-collapse-item
+        div.ant-collapse-header aria-disabled="false" aria-expanded="false" role="button" tabindex="0"
+          div.ant-collapse-expand-icon
+            i.ant-collapse-arrow data-color="var(--color-text-3)" data-icon="CaretRight" data-size="18"
+          span.ant-collapse-header-text
+            div
+              div
+                div.ant-flex.ant-flex-align-center
+                  "Web Server"
+                  ":"
+                  "fetch"
+                  i data-color="var(--status-color-success)" data-icon="ShieldCheck" data-size="14"
+              div
+                span
+                  "已耗时 4.0s"
+                span
+                  "message.tools.invoking"
+                  i data-icon="LoadingIcon""
+`;
+
+exports[`builtin and MCP tools > shows the auto-approve shield for tools of a server that auto-approves them 1`] = `
+"div.ant-collapse-header aria-disabled="false" aria-expanded="false" role="button" tabindex="0"
+  div.ant-collapse-expand-icon
+    i.ant-collapse-arrow data-color="var(--color-text-3)" data-icon="CaretRight" data-size="18"
+  span.ant-collapse-header-text
+    div
+      div
+        div.ant-flex.ant-flex-align-center
+          "Web Server"
+          ":"
+          "fetch"
+          i data-color="var(--status-color-success)" data-icon="ShieldCheck" data-size="14"
+      div
+        span
+          "耗时 1.3s"
+        span
+          "message.tools.completed"
+          i.lucide-custom data-icon="Check" data-size="13"
+        button.message-action-button aria-describedby="test-id" aria-label="common.copy"
+          i data-icon="CopyIcon" data-size="14""
+`;
+
+exports[`notices reused by the OpenCode tool parts > lists the files a tool changed, with long diffs cut 1`] = `
+"div.mb-2.rounded-md.border.border-border.bg-background.px-3.py-2 data-testid="tool-file-changes"
+  div.mb-2.font-medium.text-foreground.text-xs
+    "home.tool_file_changes.title"
+  div.space-y-2
+    div.rounded-sm.bg-foreground-50.px-2.py-1.dark:bg-foreground-100
+      div.font-medium.text-foreground.text-xs
+        "已修改 /repo/x.ts"
+      div.break-all.text-foreground-700.text-xs.dark:text-foreground-500
+        "/repo/x.ts""
+`;
+
+exports[`notices reused by the OpenCode tool parts > shows a saved large output and opens it or its folder 1`] = `
+"div.mb-3.flex.flex-col.gap-2.rounded-md.border.border-default-200.bg-background.p-3
+  div.text-xs.font-medium.text-foreground
+    "message.tools.savedOutput.title"
+  code.break-all.rounded.bg-default-100.px-2.py-1.text-[11px].text-foreground.dark:bg-default-200/10
+    "C:/out/big.txt"
+  div.flex.flex-wrap.gap-2
+    button.ant-btn.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-sm type="button"
+      span
+        "message.tools.savedOutput.open"
+    button.ant-btn.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-sm type="button"
+      span
+        "message.tools.savedOutput.reveal"
+  div.text-xs.font-medium.text-foreground
+    "message.tools.savedOutput.preview"
+  pre.max-h-60.overflow-auto.whitespace-pre-wrap.rounded.bg-default-50.p-2.font-mono.text-[11px].text-foreground.dark:bg-default-100/10
+    "first lines""
+`;

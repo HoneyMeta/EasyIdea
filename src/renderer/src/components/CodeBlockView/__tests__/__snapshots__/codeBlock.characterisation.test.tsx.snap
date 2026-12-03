@@ -1,0 +1,1296 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`copy > copies the preview image from a preview 1`] = `
+{
+  "calls": [
+    "svg.copy()",
+  ],
+  "clipboard": [],
+  "toolbar": [
+    "preview.copy.image | Check | color=var(--color-status-success) | icon.tool-icon",
+    "code_block.split.label | Columns | icon.tool-icon",
+    "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+    "preview.source | CodeBlock | icon.tool-icon",
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "(no label) | Download | icon.tool-icon | opens-menu",
+  ],
+}
+`;
+
+exports[`copy > copies the source without trailing whitespace and flashes a check for two seconds 1`] = `
+{
+  "after": [
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+  "clipboard": [
+    [
+      "import math
+print(math.pi)",
+    ],
+  ],
+  "flashed": [
+    "code_block.copy.source | Check | color=var(--color-status-success) | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+  "stillFlashed": [
+    "code_block.copy.source | Check | color=var(--color-status-success) | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+  "toasts": [
+    [
+      "code_block.copy.success",
+    ],
+  ],
+}
+`;
+
+exports[`copy > offers no image copy in the source view 1`] = `
+[
+  "code_block.split.label | Columns | icon.tool-icon",
+  "preview.label | Eye | icon.tool-icon",
+  "code_block.copy.source | CopyIcon | icon.tool-icon",
+  "code_block.download.source | Download | icon.tool-icon",
+]
+`;
+
+exports[`download > a preview language offers source, SVG and PNG in a menu 1`] = `
+{
+  "bar": [
+    "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+    "preview.source | CodeBlock | icon.tool-icon",
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "(no label) | Download | icon.tool-icon | opens-menu",
+  ],
+  "calls": [
+    "mermaid.download(svg)",
+    "mermaid.download(png)",
+  ],
+  "items": [
+    "code_block.download.source | FileCode | size=1rem | ant-dropdown-menu-item-icon",
+    "code_block.download.svg | FileSvgIcon | size=1rem | lucide ant-dropdown-menu-item-icon",
+    "code_block.download.png | FilePngIcon | size=1rem | lucide ant-dropdown-menu-item-icon",
+  ],
+  "saved": [
+    [
+      "202601020304.mmd",
+      "graph TD
+  A-->B",
+    ],
+  ],
+}
+`;
+
+exports[`download > saves c++ source under a name from the title or the time 1`] = `
+[
+  [
+    "202611280905.cpp",
+    "int main() {}",
+  ],
+]
+`;
+
+exports[`download > saves html source under a name from the title or the time 1`] = `
+[
+  [
+    "My-Page.html",
+    "<html><head><title>My Page!</title></head><body><p>hi</p></body></html>",
+  ],
+]
+`;
+
+exports[`download > saves html source under a name from the title or the time 2`] = `
+[
+  [
+    "202611280905.html",
+    "<html><body>untitled</body></html>",
+  ],
+]
+`;
+
+exports[`download > saves html source under a name from the title or the time 3`] = `
+[
+  [
+    "Spaced-Title.html",
+    "<title>  Spaced   Title </title><p>x</p>",
+  ],
+]
+`;
+
+exports[`download > saves javascript source under a name from the title or the time 1`] = `
+[
+  [
+    "202611280905.js",
+    "const answer = 42
+console.log(answer)",
+  ],
+]
+`;
+
+exports[`download > saves python source under a name from the title or the time 1`] = `
+[
+  [
+    "202611280905.py",
+    "import math
+print(math.pi)
+
+",
+  ],
+]
+`;
+
+exports[`download > saves rust source under a name from the title or the time 1`] = `
+[
+  [
+    "202611280905.rs",
+    "fn main() {}",
+  ],
+]
+`;
+
+exports[`download > saves text source under a name from the title or the time 1`] = `
+[
+  [
+    "202611280905.txt",
+    "just some text",
+  ],
+]
+`;
+
+exports[`download > saves unknownlang source under a name from the title or the time 1`] = `
+[
+  [
+    "202611280905.unknownlang",
+    "zzz",
+  ],
+]
+`;
+
+exports[`fold and wrap > a settings change resets what the user toggled 1`] = `
+{
+  "settingsOff": {
+    "toolbar": [
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"javascript","expanded":"true","wrapped":"false","max-height":"350px","request-expand":"no"}",
+    ],
+  },
+  "settingsOn": {
+    "toolbar": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"javascript","expanded":"false","wrapped":"true","max-height":"350px","request-expand":"yes"}",
+    ],
+  },
+  "toggled": [
+    "code-viewer.source-view {"language":"javascript","expanded":"true","wrapped":"false","max-height":"350px","request-expand":"yes"}",
+  ],
+}
+`;
+
+exports[`fold and wrap > the viewer can ask to unfold 1`] = `
+{
+  "toolbar": [
+    "code_block.collapse | CaretDoubleDown | icon.tool-icon",
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+  "views": [
+    "code-viewer.source-view {"language":"javascript","expanded":"true","wrapped":"false","max-height":"350px","request-expand":"yes"}",
+  ],
+}
+`;
+
+exports[`fold and wrap > turns wrapping off and on 1`] = `
+{
+  "off": {
+    "toolbar": [
+      "code_block.wrap.on | TextAlignJustify | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"javascript","expanded":"true","wrapped":"false","max-height":"350px","request-expand":"no"}",
+    ],
+  },
+  "on": [
+    "code-viewer.source-view {"language":"javascript","expanded":"true","wrapped":"true","max-height":"350px","request-expand":"no"}",
+  ],
+  "start": {
+    "toolbar": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"javascript","expanded":"true","wrapped":"true","max-height":"350px","request-expand":"no"}",
+    ],
+  },
+}
+`;
+
+exports[`fold and wrap > unfolds and folds a long block 1`] = `
+{
+  "folded": {
+    "toolbar": [
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"javascript","expanded":"false","wrapped":"false","max-height":"350px","request-expand":"yes"}",
+    ],
+  },
+  "foldedAgain": [
+    "code-viewer.source-view {"language":"javascript","expanded":"false","wrapped":"false","max-height":"350px","request-expand":"yes"}",
+  ],
+  "unfolded": {
+    "toolbar": [
+      "code_block.collapse | CaretDoubleDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"javascript","expanded":"true","wrapped":"false","max-height":"350px","request-expand":"yes"}",
+    ],
+  },
+}
+`;
+
+exports[`layout (recorded) > mermaid preview 1`] = `
+"div
+  div.code-block
+    div
+    div
+      div.code-toolbar
+        div aria-describedby="test-id" aria-expanded="false" aria-label="code_block.more" role="button" tabindex="0"
+          i.tool-icon data-icon="DotsThreeVertical"
+        div aria-describedby="test-id" aria-label="preview.source" role="button" tabindex="0"
+          i.tool-icon data-icon="CodeBlock"
+        div aria-describedby="test-id" aria-label="code_block.copy.source" role="button" tabindex="0"
+          i.tool-icon data-icon="CopyIcon"
+        div.ant-dropdown-trigger aria-describedby="test-id" role="button" tabindex="0"
+          i.tool-icon data-icon="Download"
+    div.split-view-wrapper
+      div data-enable-toolbar="false" data-kind="mermaid" data-stub="preview"
+        "graph TD A-->B""
+`;
+
+exports[`layout (recorded) > python source 1`] = `
+"div
+  div.code-block
+    div
+      "<PYTHON>"
+    div
+      div.code-toolbar
+        div aria-describedby="test-id" aria-label="code_block.copy.source" role="button" tabindex="0"
+          i.tool-icon data-icon="CopyIcon"
+        div aria-describedby="test-id" aria-label="code_block.download.source" role="button" tabindex="0"
+          i.tool-icon data-icon="Download"
+    div.split-view-wrapper
+      div.source-view data-expanded="true" data-language="python" data-max-height="350px" data-request-expand="no" data-stub="code-viewer" data-wrapped="false"
+        "import math print(math.pi)""
+`;
+
+exports[`layout (recorded) > svg with the editor on 1`] = `
+"div
+  div.code-block
+    div
+    div
+      div.code-toolbar
+        div aria-describedby="test-id" aria-expanded="false" aria-label="code_block.more" role="button" tabindex="0"
+          i.tool-icon data-icon="DotsThreeVertical"
+        div aria-describedby="test-id" aria-label="preview.source" role="button" tabindex="0"
+          i.tool-icon data-icon="CodeBlock"
+        div aria-describedby="test-id" aria-label="code_block.copy.source" role="button" tabindex="0"
+          i.tool-icon data-icon="CopyIcon"
+        div.ant-dropdown-trigger aria-describedby="test-id" role="button" tabindex="0"
+          i.tool-icon data-icon="Download"
+    div.split-view-wrapper
+      div data-enable-toolbar="true" data-kind="svg" data-stub="preview"
+        "<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10"/></svg>""
+`;
+
+exports[`quick tools > a tool button answers Enter and Space like a click 1`] = `
+[
+  "code_block.copy.source | Check | color=var(--color-status-success) | icon.tool-icon",
+  "code_block.download.source | Download | icon.tool-icon",
+]
+`;
+
+exports[`quick tools > several quick tools hide behind the "more" button 1`] = `
+{
+  "folded": [
+    "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+  "foldedAgain": [
+    "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+  "unfolded": [
+    "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+    "code_block.run | PlayCircle | icon.tool-icon",
+    "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+}
+`;
+
+exports[`quick tools > the "more" button also answers Enter and Space 1`] = `
+{
+  "afterEnter": [
+    "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+    "code_block.run | PlayCircle | icon.tool-icon",
+    "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+  "afterOtherKey": [
+    "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+  "afterSpace": [
+    "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+}
+`;
+
+exports[`run > a new run clears the last output and output hides when running is switched off 1`] = `
+{
+  "first": "first",
+  "second": "second",
+  "switchedOff": null,
+  "toolbar": [
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+  "whileRunning": null,
+}
+`;
+
+exports[`run > only python runs 1`] = `
+[
+  [
+    "python",
+    [
+      "code_block.run | PlayCircle | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  ],
+  [
+    "Python",
+    [
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  ],
+  [
+    "py",
+    [
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  ],
+  [
+    "javascript",
+    [
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  ],
+]
+`;
+
+exports[`run > runs python with the timeout from the settings and shows text and plot 1`] = `
+{
+  "after": [
+    "code_block.run | PlayCircle | icon.tool-icon",
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+  "before": [
+    "code_block.run | PlayCircle | icon.tool-icon",
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+  "output": "div.ant-flex
+  "pi is 3.14"
+  img alt="Matplotlib plot" data-stub="image-viewer" src="data:image/png;base64,QUJD" style="cursor: pointer;"",
+  "running": [
+    "code_block.run | LoadingIcon | icon.tool-icon",
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+  "runs": [
+    [
+      "import math
+print(math.pi)
+
+",
+      {},
+      180000,
+    ],
+  ],
+}
+`;
+
+exports[`run > shows an unexpected failure (an error without message) 1`] = `
+"div.ant-flex
+  "Unexpected error: Unknown error""
+`;
+
+exports[`run > shows an unexpected failure (an error) 1`] = `
+"div.ant-flex
+  "Unexpected error: boom""
+`;
+
+exports[`run > shows an unexpected failure (something else) 1`] = `
+"div.ant-flex
+  "Unexpected error: Unknown error""
+`;
+
+exports[`toolbar per language and settings (recorded) > a long block can be unfolded only when folding is on 1`] = `
+{
+  "views": [
+    "code-viewer.source-view {"language":"python","expanded":"false","wrapped":"false","max-height":"350px","request-expand":"yes"}",
+  ],
+  "withFolding": [
+    "code_block.expand | CaretUpDown | icon.tool-icon",
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+  "withoutFolding": [
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+}
+`;
+
+exports[`toolbar per language and settings (recorded) > a short block offers no fold button even when folding is on 1`] = `
+[
+  "code_block.copy.source | CopyIcon | icon.tool-icon",
+  "code_block.download.source | Download | icon.tool-icon",
+]
+`;
+
+exports[`toolbar per language and settings (recorded) > defaults 1`] = `
+{
+  "dot": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"graphviz","enable-toolbar":"false"}",
+    ],
+    "withMore": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+  },
+  "graphviz": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"graphviz","enable-toolbar":"false"}",
+    ],
+    "withMore": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+  },
+  "html": {
+    "header": "<HTML>",
+    "toolbar": [
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"html","expanded":"true","wrapped":"false","max-height":"350px","request-expand":"no"}",
+    ],
+    "withMore": [
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  },
+  "javascript": {
+    "header": "<JAVASCRIPT>",
+    "toolbar": [
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"javascript","expanded":"true","wrapped":"false","max-height":"350px","request-expand":"no"}",
+    ],
+    "withMore": [
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  },
+  "mermaid": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"mermaid","enable-toolbar":"false"}",
+    ],
+    "withMore": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+  },
+  "plantuml": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"plantuml","enable-toolbar":"false"}",
+    ],
+    "withMore": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+  },
+  "python": {
+    "header": "<PYTHON>",
+    "toolbar": [
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"python","expanded":"true","wrapped":"false","max-height":"350px","request-expand":"no"}",
+    ],
+    "withMore": [
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  },
+  "svg": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"svg","enable-toolbar":"false"}",
+    ],
+    "withMore": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+  },
+  "text": {
+    "header": "<TEXT>",
+    "toolbar": [
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"text","expanded":"true","wrapped":"false","max-height":"350px","request-expand":"no"}",
+    ],
+    "withMore": [
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  },
+}
+`;
+
+exports[`toolbar per language and settings (recorded) > everything on 1`] = `
+{
+  "dot": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"graphviz","enable-toolbar":"true"}",
+    ],
+    "withMore": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+  },
+  "graphviz": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"graphviz","enable-toolbar":"true"}",
+    ],
+    "withMore": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+  },
+  "html": {
+    "header": "<HTML>",
+    "toolbar": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-editor.source-view {"language":"html","expanded":"false","wrapped":"true","max-height":"350px","options":"{\\"stream\\":true}","on-save":"no"}",
+    ],
+    "withMore": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  },
+  "javascript": {
+    "header": "<JAVASCRIPT>",
+    "toolbar": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-editor.source-view {"language":"javascript","expanded":"false","wrapped":"true","max-height":"350px","options":"{\\"stream\\":true}","on-save":"no"}",
+    ],
+    "withMore": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  },
+  "mermaid": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"mermaid","enable-toolbar":"true"}",
+    ],
+    "withMore": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+  },
+  "plantuml": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"plantuml","enable-toolbar":"true"}",
+    ],
+    "withMore": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+  },
+  "python": {
+    "header": "<PYTHON>",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-editor.source-view {"language":"python","expanded":"false","wrapped":"true","max-height":"350px","options":"{\\"stream\\":true}","on-save":"no"}",
+    ],
+    "withMore": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.run | PlayCircle | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  },
+  "svg": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"svg","enable-toolbar":"true"}",
+    ],
+    "withMore": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+  },
+  "text": {
+    "header": "<TEXT>",
+    "toolbar": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-editor.source-view {"language":"text","expanded":"false","wrapped":"true","max-height":"350px","options":"{\\"stream\\":true}","on-save":"no"}",
+    ],
+    "withMore": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  },
+}
+`;
+
+exports[`toolbar per language and settings (recorded) > viewer, run, fold, wrap 1`] = `
+{
+  "dot": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"graphviz","enable-toolbar":"false"}",
+    ],
+    "withMore": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+  },
+  "graphviz": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"graphviz","enable-toolbar":"false"}",
+    ],
+    "withMore": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+  },
+  "html": {
+    "header": "<HTML>",
+    "toolbar": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"html","expanded":"false","wrapped":"true","max-height":"350px","request-expand":"yes"}",
+    ],
+    "withMore": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  },
+  "javascript": {
+    "header": "<JAVASCRIPT>",
+    "toolbar": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"javascript","expanded":"false","wrapped":"true","max-height":"350px","request-expand":"yes"}",
+    ],
+    "withMore": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  },
+  "mermaid": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"mermaid","enable-toolbar":"false"}",
+    ],
+    "withMore": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+  },
+  "plantuml": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"plantuml","enable-toolbar":"false"}",
+    ],
+    "withMore": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+  },
+  "python": {
+    "header": "<PYTHON>",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"python","expanded":"false","wrapped":"true","max-height":"350px","request-expand":"yes"}",
+    ],
+    "withMore": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.run | PlayCircle | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  },
+  "svg": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"svg","enable-toolbar":"false"}",
+    ],
+    "withMore": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+  },
+  "text": {
+    "header": "<TEXT>",
+    "toolbar": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"text","expanded":"false","wrapped":"true","max-height":"350px","request-expand":"yes"}",
+    ],
+    "withMore": [
+      "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+      "code_block.expand | CaretUpDown | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+  },
+}
+`;
+
+exports[`view modes > folding and wrapping are offered in the source view of a preview language only 1`] = `
+{
+  "source": [
+    "code_block.wrap.off | TextAlignLeft | icon.tool-icon",
+    "code_block.split.label | Columns | icon.tool-icon",
+    "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+    "code_block.expand | CaretUpDown | icon.tool-icon",
+    "preview.label | Eye | icon.tool-icon",
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "code_block.download.source | Download | icon.tool-icon",
+  ],
+  "special": [
+    "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+    "preview.source | CodeBlock | icon.tool-icon",
+    "code_block.copy.source | CopyIcon | icon.tool-icon",
+    "(no label) | Download | icon.tool-icon | opens-menu",
+  ],
+}
+`;
+
+exports[`view modes > special -> source -> split -> restore -> special (editor) 1`] = `
+{
+  "1 start": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"mermaid","enable-toolbar":"false"}",
+    ],
+  },
+  "2 source": {
+    "header": "<MERMAID>",
+    "toolbar": [
+      "code_block.split.label | Columns | icon.tool-icon",
+      "preview.label | Eye | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-editor.source-view {"language":"mermaid","expanded":"true","wrapped":"false","max-height":"350px","options":"{\\"stream\\":true}","on-save":"no"}",
+    ],
+  },
+  "3 split": {
+    "header": "<MERMAID>",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"mermaid","enable-toolbar":"false"}",
+      "code-editor.source-view {"language":"mermaid","expanded":"true","wrapped":"false","max-height":"350px","options":"{\\"stream\\":true}","on-save":"no"}",
+    ],
+  },
+  "4 restored": {
+    "header": "<MERMAID>",
+    "toolbar": [
+      "code_block.split.label | Columns | icon.tool-icon",
+      "preview.label | Eye | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-editor.source-view {"language":"mermaid","expanded":"true","wrapped":"false","max-height":"350px","options":"{\\"stream\\":true}","on-save":"no"}",
+    ],
+  },
+  "5 special again": {
+    "header": "",
+    "toolbar": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"mermaid","enable-toolbar":"false"}",
+    ],
+  },
+  "6 split from special": {
+    "header": "<MERMAID>",
+    "toolbar": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.restore | Square | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"mermaid","enable-toolbar":"false"}",
+      "code-editor.source-view {"language":"mermaid","expanded":"true","wrapped":"false","max-height":"350px","options":"{\\"stream\\":true}","on-save":"no"}",
+    ],
+  },
+  "7 restored to special": {
+    "header": "",
+    "toolbar": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"mermaid","enable-toolbar":"false"}",
+    ],
+  },
+}
+`;
+
+exports[`view modes > special -> source -> split -> restore -> special (viewer) 1`] = `
+{
+  "1 start": {
+    "header": "",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"mermaid","enable-toolbar":"false"}",
+    ],
+  },
+  "2 source": {
+    "header": "<MERMAID>",
+    "toolbar": [
+      "code_block.split.label | Columns | icon.tool-icon",
+      "preview.label | Eye | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"mermaid","expanded":"true","wrapped":"false","max-height":"350px","request-expand":"no"}",
+    ],
+  },
+  "3 split": {
+    "header": "<MERMAID>",
+    "toolbar": [
+      "code_block.more | DotsThreeVertical | icon.tool-icon | aria-expanded=false",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"mermaid","enable-toolbar":"false"}",
+      "code-viewer.source-view {"language":"mermaid","expanded":"true","wrapped":"false","max-height":"350px","request-expand":"no"}",
+    ],
+  },
+  "4 restored": {
+    "header": "<MERMAID>",
+    "toolbar": [
+      "code_block.split.label | Columns | icon.tool-icon",
+      "preview.label | Eye | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "code_block.download.source | Download | icon.tool-icon",
+    ],
+    "views": [
+      "code-viewer.source-view {"language":"mermaid","expanded":"true","wrapped":"false","max-height":"350px","request-expand":"no"}",
+    ],
+  },
+  "5 special again": {
+    "header": "",
+    "toolbar": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"mermaid","enable-toolbar":"false"}",
+    ],
+  },
+  "6 split from special": {
+    "header": "<MERMAID>",
+    "toolbar": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.restore | Square | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"mermaid","enable-toolbar":"false"}",
+      "code-viewer.source-view {"language":"mermaid","expanded":"true","wrapped":"false","max-height":"350px","request-expand":"no"}",
+    ],
+  },
+  "7 restored to special": {
+    "header": "",
+    "toolbar": [
+      "preview.copy.image | Image | icon.tool-icon",
+      "code_block.split.label | Columns | icon.tool-icon",
+      "code_block.more | DotsThreeVertical | icon.tool-icon | active | aria-expanded=true",
+      "preview.source | CodeBlock | icon.tool-icon",
+      "code_block.copy.source | CopyIcon | icon.tool-icon",
+      "(no label) | Download | icon.tool-icon | opens-menu",
+    ],
+    "views": [
+      "preview {"kind":"mermaid","enable-toolbar":"false"}",
+    ],
+  },
+}
+`;
+
+exports[`what the preview gets > mermaid source: a bare mind map root 1`] = `
+"mindmap
+root((Main topic x y))
+  child
+    leaf"
+`;
+
+exports[`what the preview gets > mermaid source: a flowchart 1`] = `
+"graph TD
+  A-->B"
+`;
+
+exports[`what the preview gets > mermaid source: a mind map with the type 1`] = `
+"mindmap
+  root((A b))"
+`;
+
+exports[`what the preview gets > mermaid source: a root inside a flowchart 1`] = `
+"flowchart LR
+  root((a b))"
+`;
+
+exports[`what the preview gets > mermaid source: a sequence diagram 1`] = `
+"sequenceDiagram
+  Alice->>Bob: Hi"
+`;
+
+exports[`what the preview gets > mermaid source: only spaces 1`] = `""`;
+
+exports[`what the preview gets > mermaid source: two roots 1`] = `
+"mindmap
+root((a))
+root((b c)))"
+`;
+
+exports[`what the preview gets > mermaid source: unknown first line 1`] = `
+"hello
+root((x))"
+`;
+
+exports[`what the preview gets > mermaid source: upper-case type 1`] = `
+"GANTT
+  title x"
+`;
+
+exports[`what the preview gets > mermaid source: xychart 1`] = `
+"xychart-beta
+  x-axis [a, b]"
+`;
+
+exports[`what the preview gets > turns the image tools on from the settings or the caller 1`] = `
+[
+  [
+    "setting=false force=false",
+    "preview {"kind":"svg","enable-toolbar":"false"}",
+  ],
+  [
+    "setting=false force=true",
+    "preview {"kind":"svg","enable-toolbar":"true"}",
+  ],
+  [
+    "setting=false force=undefined",
+    "preview {"kind":"svg","enable-toolbar":"false"}",
+  ],
+  [
+    "setting=true force=false",
+    "preview {"kind":"svg","enable-toolbar":"true"}",
+  ],
+  [
+    "setting=true force=true",
+    "preview {"kind":"svg","enable-toolbar":"true"}",
+  ],
+  [
+    "setting=true force=undefined",
+    "preview {"kind":"svg","enable-toolbar":"true"}",
+  ],
+]
+`;

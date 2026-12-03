@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy</title>
+    <style>
+        :root {
+            --text: #333;
+            --heading: #1f1f1f;
+            --muted: #666;
+            --link: #0066cc;
+            --rule: #e0e0e0;
+            --thumb: rgba(0, 0, 0, 0.2);
+            --track: rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark {
+            --text: rgba(255, 255, 255, 0.8);
+            --heading: rgba(255, 255, 255, 0.92);
+            --muted: rgba(255, 255, 255, 0.5);
+            --link: #4da6ff;
+            --rule: rgba(255, 255, 255, 0.1);
+            --thumb: rgba(255, 255, 255, 0.2);
+            --track: rgba(255, 255, 255, 0.05);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            margin: 0 auto;
+            background: transparent;
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        h1 { margin-bottom: 20px; color: var(--heading); font-size: 24px; font-weight: 600; }
+        h2 { margin: 24px 0 12px; color: var(--heading); font-size: 18px; font-weight: 600; }
+        p { margin: 12px 0; }
+        ul { margin: 12px 0; padding-left: 24px; }
+        li { margin: 6px 0; }
+        a { color: var(--link); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { font-size: 0.92em; }
+
+        .content-wrapper { max-height: calc(100vh - 40px); overflow-y: auto; padding-right: 10px; }
+        .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--track); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: var(--thumb); border-radius: 4px; }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (new URLSearchParams(window.location.search).get('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.body.classList.add('dark');
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div class="content-wrapper">
+        <h1>Privacy Policy</h1>
+
+        <p>
+            EasyIdea is a desktop application for research work. It keeps your work on your computer and sends data
+            elsewhere only when a feature you use needs it. This policy lists what is stored where, what leaves your
+            computer and when, and what EasyIdea does not do.
+        </p>
+
+        <h2>1. What stays on your computer</h2>
+        <ul>
+            <li><strong>Your projects</strong>: references, PDFs, notes, manuscripts, code, figures, reports and their
+                Git history stay in the project folders you chose.</li>
+            <li><strong>App data</strong>: settings, conversations, files you add to chats, the API keys you enter
+                for model services, and your EasyIdea sign-in session are kept in EasyIdea's
+                data folder on your computer (the operating system's application-data folder, or the folder you set in
+                Settings).</li>
+            <li><strong>AI engine data</strong>: the AI engine's sessions and its long-term memory, and the tools
+                EasyIdea installs for it (such as uv, bun and Git), are kept in the <code>.easyidea</code> folder in
+                your home folder.</li>
+            <li><strong>Logs and crash reports</strong>: written to the <code>logs</code> folder in the data folder.
+                Crash reports are not uploaded, and EasyIdea never sends logs anywhere by itself; you can attach them
+                to a support request if you want to.</li>
+        </ul>
+
+        <h2>2. Your EasyIdea account</h2>
+        <p>An account is needed for EasyIdea's hosted models and cloud features. When you sign in or use them, the
+            EasyIdea server receives and keeps:</p>
+        <ul>
+            <li>your phone number or email address (used for the verification code), your user name and avatar;</li>
+            <li>information about the device you sign in from: an ID that EasyIdea generates when it is first started,
+                the computer's name, the operating system, the CPU type and CPU model, so that you can recognise your
+                signed-in devices;</li>
+            <li>your plan and quota, and usage records (which features and models were used and how much), for billing
+                and quota management.</li>
+        </ul>
+
+        <h2>3. Requests to AI models</h2>
+        <ul>
+            <li>When you use a cloud model, the conversation is sent to that model's service: your messages, the
+                content of files and pages the AI reads to do the task, and tool results.</li>
+            <li>With a provider you configure yourself (with your own API key), EasyIdea sends this directly to that
+                provider.</li>
+            <li>With EasyIdea's hosted models, it goes through the EasyIdea server, which forwards it to the upstream
+                model provider.</li>
+            <li>Models that run on your own computer (for example through Ollama or OpenVINO Model Server) receive it
+                locally; it does not leave your computer.</li>
+        </ul>
+
+        <h2>4. Other features that send data</h2>
+        <ul>
+            <li><strong>Cloud PDF parsing</strong>: the PDF is uploaded to the EasyIdea server, recognised with
+                PaddleOCR, and the result is returned. EasyIdea asks before the first upload.</li>
+            <li><strong>Literature search and downloads</strong>: search terms, titles and DOIs go to public academic
+                services (such as Semantic Scholar, Crossref, OpenAlex, arXiv, Europe PMC, DBLP and Unpaywall) and to
+                publishers' websites.</li>
+            <li><strong>AI image generation</strong>: the prompt, and for edits the source image, go through the
+                EasyIdea server to the image model.</li>
+            <li><strong>Remote workspaces</strong>: files and commands go over SSH to the servers you add.</li>
+            <li><strong>Chat integrations</strong>: if you connect Research Claw to DingTalk or Feishu, messages are
+                exchanged with those services through the bot you set up.</li>
+        </ul>
+
+        <h2>5. What the AI does, MCP servers and tools</h2>
+        <p>
+            To do a task, the AI reads and writes files in your project and runs commands as it needs to. These run
+            with your user permissions, and in most cases the AI does not ask you to approve each one. Use these
+            features only in project folders you trust, and archive your project regularly (its built-in Git history)
+            so that changes can be undone.
+        </p>
+        <p>
+            MCP servers (built in or added by you) give the AI extra tools. Servers that run on your computer run with
+            your user permissions and can read files and use the network as their function requires; remote MCP
+            servers receive the inputs of the tools they provide. Each server handles that data under its own terms.
+        </p>
+
+        <h2>6. Updates</h2>
+        <p>
+            EasyIdea checks for new versions at <code>officialsite.honeymeta.com</code> and downloads them from
+            <code>releases.honeymeta.com</code>. These requests carry the EasyIdea version, the operating system and
+            CPU type, and the device ID mentioned in section 2.
+        </p>
+
+        <h2>7. What EasyIdea does not do</h2>
+        <ul>
+            <li>It does not collect usage statistics, analytics or crash reports.</li>
+            <li>It does not upload your projects or conversations except as described in sections 3 and 4.</li>
+            <li>It does not send the API keys you enter anywhere except to the service they belong to.</li>
+            <li>It has no cloud backup or sync service; your data stays where it is stored. Back up the data folder and
+                your project folders yourself.</li>
+            <li>We do not sell personal information or conversation content.</li>
+        </ul>
+
+        <h2>8. Third-party services</h2>
+        <p>
+            Model providers, academic databases, publishers, MCP servers and chat platforms process
+            what they receive under their own terms and privacy policies. For sensitive or unpublished research data,
+            you can use a local model and turn off cloud PDF parsing.
+        </p>
+
+        <h2>9. Your choices</h2>
+        <ul>
+            <li>You can see, change and delete the data on your computer at any time, and turn individual features off.
+            </li>
+            <li>You can lock the app with the privacy lock in Settings when you step away.</li>
+            <li>To have your account data on the EasyIdea server deleted, contact us (section 11).</li>
+        </ul>
+
+        <h2>10. Children</h2>
+        <p>EasyIdea is not intended for children under 18. Minors should use it with a guardian's guidance.</p>
+
+        <h2>11. Changes and contact</h2>
+        <p>
+            We will update this policy when the law or EasyIdea's features change, and show the new version in the app
+            before it takes effect. If you do not agree with it, you can stop using EasyIdea.
+        </p>
+        <ul>
+            <li>Website: <a href="https://officialsite.honeymeta.com" target="_blank"
+                    rel="noopener noreferrer">https://officialsite.honeymeta.com</a></li>
+            <li>Email: dev@honeymeta.com</li>
+        </ul>
+
+        <div class="footer">Last updated: 1 December 2026</div>
+    </div>
+</body>
+
+</html>

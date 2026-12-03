@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-template-id="minimal-dark" data-template-name="极简黑">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=960">
+  <title>EasyIdea Report</title>
+  <style>
+  .slide { background: #18181b; border-radius: 0; padding: 48px 56px; margin-bottom: 16px; width: 960px; height: 540px; position: relative; font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; color: #e4e4e7; box-sizing: border-box; overflow: hidden; }
+  .slide::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #f59e0b, #f59e0b 40%, transparent); pointer-events: none; }
+  .title-slide { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(ellipse at 50% 40%, #27272a 0%, #09090b 70%); }
+  .title-slide::before { display: none; }
+  .title-slide::after { content: ''; position: absolute; top: 50%; left: 50%; width: 300px; height: 300px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(245,158,11,0.06) 0%, transparent 70%); pointer-events: none; }
+  .title-slide .slide-title { color: #fafafa; font-size: 40px; font-weight: 300; letter-spacing: 2px; margin-bottom: 16px; line-height: 1.3; }
+  .title-slide .slide-subtitle { color: #a1a1aa; font-size: 18px; font-weight: 300; margin-bottom: 32px; }
+  .title-slide .slide-author { color: #71717a; font-size: 15px; }
+  .title-slide .slide-date { color: #52525b; font-size: 13px; margin-top: 4px; }
+  .content-slide { background: #18181b url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%2327272a'/%3E%3C/svg%3E") repeat; }
+  .content-slide .slide-heading { font-size: 28px; font-weight: 300; color: #fafafa; margin-bottom: 28px; letter-spacing: 1px; position: relative; padding-left: 16px; }
+  .content-slide .slide-heading::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; background: #f59e0b; border-radius: 2px; }
+  .content-slide .slide-list { padding-left: 0; list-style: none; font-size: 16px; line-height: 2.4; color: #a1a1aa; overflow: hidden; max-height: calc(100% - 80px); }
+  .content-slide .slide-list li { padding-left: 24px; position: relative; border-bottom: 1px solid #27272a; padding-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .content-slide .slide-list li::before { content: '—'; position: absolute; left: 0; color: #f59e0b; }
+  .thanks-slide { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(ellipse at 50% 40%, #27272a 0%, #09090b 70%); }
+  .thanks-slide::before { display: none; }
+  .thanks-slide .slide-title { color: #fafafa; font-size: 40px; font-weight: 300; letter-spacing: 2px; line-height: 1.3; }
+  .thanks-slide .slide-subtitle { color: #a1a1aa; font-size: 20px; margin-top: 16px; font-weight: 300; }
+  .thanks-slide .slide-acknowledgments { color: #71717a; font-size: 14px; margin-top: 16px; max-width: 600px; }
+  .thanks-slide .slide-contact { color: #52525b; font-size: 14px; margin-top: 24px; }
+  .data-ref { font-size: 12px; color: #71717a; padding: 8px 12px; margin-top: 20px; background: #27272a; border-radius: 4px; border-left: 3px solid #f59e0b; }
+  .slide-number { position: absolute; bottom: 14px; right: 20px; font-size: 12px; color: #3f3f46; z-index: 2; }
+  /* 目录页 */
+  .toc-slide { background: #18181b; }
+  .toc-slide .slide-heading { font-size: 28px; font-weight: 300; color: #fafafa; margin-bottom: 32px; text-align: center; letter-spacing: 2px; line-height: 1.3; }
+  .toc-slide .slide-toc { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; max-width: 600px; margin: 0 auto; }
+  .toc-slide .slide-toc li { font-size: 16px; color: #a1a1aa; padding: 14px 20px; background: #27272a; border-radius: 4px; border-left: 3px solid #f59e0b; display: flex; justify-content: space-between; }
+  .toc-slide .slide-toc li .toc-page { color: #52525b; }
+  /* 图表页 */
+  .figure-slide { background: #18181b; }
+  .figure-slide .slide-heading { font-size: 24px; font-weight: 300; color: #fafafa; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid #27272a; letter-spacing: 1px; }
+  .figure-slide .figure-area, .figure-slide .table-area, .figure-slide .mixed-area { display: flex; gap: 20px; margin-bottom: 16px; }
+  .figure-slide .figure-area.single, .figure-slide .table-area.single { justify-content: center; }
+  .figure-slide .figure-area.double, .figure-slide .table-area.double { justify-content: space-around; }
+  .figure-slide .figure-container, .figure-slide .table-container { flex: 1; max-width: 48%; text-align: center; }
+  .figure-slide .figure-area.single .figure-container, .figure-slide .table-area.single .table-container { max-width: 70%; }
+  .figure-slide .figure-content { background: #27272a; border-radius: 4px; padding: 16px; min-height: 140px; display: flex; align-items: center; justify-content: center; }
+  .figure-slide .figure-content svg { max-width: 100%; max-height: 280px; }
+  .figure-slide .figure-content img { max-width: 100%; max-height: 280px; border-radius: 4px; }
+  .figure-slide .figure-content canvas { max-width: 100%; max-height: 280px; }
+  .figure-slide .figure-image { max-width: 100%; max-height: 200px; border-radius: 4px; }
+  .figure-slide .figure-caption, .figure-slide .table-caption { font-size: 13px; color: #71717a; margin-top: 8px; }
+  .figure-slide .figure-placeholder, .figure-slide .table-placeholder { background: #27272a; border: 1px dashed #3f3f46; border-radius: 4px; padding: 40px 20px; text-align: center; color: #71717a; font-size: 14px; min-height: 120px; display: flex; align-items: center; justify-content: center; flex: 1; }
+  .figure-slide .table-container table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .figure-slide .table-container th { background: #f59e0b; color: #18181b; padding: 10px 12px; text-align: left; font-weight: 600; }
+  .figure-slide .table-container td { padding: 8px 12px; border-bottom: 1px solid #27272a; color: #a1a1aa; }
+  .figure-slide .table-container tr:nth-child(even) { background: #1f1f23; }
+  .figure-slide .slide-findings { padding-left: 0; list-style: none; font-size: 14px; line-height: 1.8; color: #a1a1aa; margin-top: 12px; }
+  .figure-slide .slide-findings li { padding-left: 24px; position: relative; margin-bottom: 6px; }
+  .figure-slide .slide-findings li::before { content: '→'; position: absolute; left: 0; color: #f59e0b; }
+  /* 对比页 */
+  .comparison-slide { background: #18181b; }
+  .comparison-slide .slide-heading { font-size: 24px; font-weight: 300; color: #fafafa; margin-bottom: 24px; text-align: center; letter-spacing: 1px; }
+  .comparison-slide .comparison-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .comparison-slide .comparison-item { flex: 1; min-width: 180px; max-width: 280px; padding: 20px; background: #27272a; border-radius: 8px; border: 1px solid #3f3f46; }
+  .comparison-slide .comparison-item h4 { font-size: 15px; font-weight: 500; color: #fafafa; margin-bottom: 12px; text-align: center; padding-bottom: 8px; border-bottom: 1px solid #3f3f46; }
+  .comparison-slide .comparison-item .pros { color: #4ade80; font-size: 13px; margin-bottom: 6px; }
+  .comparison-slide .comparison-item .cons { color: #f87171; font-size: 13px; margin-bottom: 6px; }
+  .comparison-slide .comparison-item .point { color: #a1a1aa; font-size: 13px; margin-bottom: 4px; }
+  /* 结论页 */
+  .conclusion-slide { background: radial-gradient(ellipse at 50% 100%, #27272a 0%, #18181b 70%); }
+  .conclusion-slide .slide-heading { font-size: 26px; font-weight: 300; color: #fafafa; margin-bottom: 20px; text-align: center; letter-spacing: 1px; }
+  .conclusion-slide .conclusion-section, .conclusion-slide .contribution-section, .conclusion-slide .future-section { margin-bottom: 14px; }
+  .conclusion-slide h4 { font-size: 12px; font-weight: 500; color: #f59e0b; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 2px; }
+  .conclusion-slide ul { padding-left: 20px; font-size: 14px; line-height: 1.7; color: #a1a1aa; margin: 0; }
+  .conclusion-slide .future-section p { font-size: 14px; color: #71717a; font-style: italic; margin: 0; }
+  /* 补充说明 */
+  .slide-note { font-size: 13px; color: #a1a1aa; margin-top: 12px; padding: 10px 14px; background: #27272a; border-radius: 4px; border-left: 3px solid #f59e0b; }
+  </style>
+</head>
+<body>
+<div class="presentation" data-slide-count="0">
+
+<!-- ====== 页面模板区（AI生成时以此为基准复制填充） ====== -->
+
+<!-- TEMPLATE:title
+<div class="slide title-slide" data-slide-type="title" data-slide-id="slide-{N}">
+  <h1 class="slide-title" data-el="title">{报告标题}</h1>
+  <h2 class="slide-subtitle" data-el="subtitle">{副标题}</h2>
+  <p class="slide-author" data-el="author">{作者}</p>
+  <p class="slide-date" data-el="affiliation">{单位}</p>
+  <span class="slide-number">{N} / {TOTAL}</span>
+</div>
+END:title -->
+
+<!-- TEMPLATE:toc
+<div class="slide toc-slide" data-slide-type="toc" data-slide-id="slide-{N}">
+  <h2 class="slide-heading" data-el="heading">{目录标题}</h2>
+  <ul class="slide-toc" data-el="toc">
+    <li data-el="toc-0"><span class="toc-title">{章节1}</span><span class="toc-page">{页码}</span></li>
+    <li data-el="toc-1"><span class="toc-title">{章节2}</span><span class="toc-page">{页码}</span></li>
+  </ul>
+  <span class="slide-number">{N} / {TOTAL}</span>
+</div>
+END:toc -->
+
+<!-- TEMPLATE:content
+<div class="slide content-slide" data-slide-type="content" data-slide-id="slide-{N}">
+  <h2 class="slide-heading" data-el="heading">{页面标题}</h2>
+  <ul class="slide-list" data-el="list">
+    <li data-el="point-0">{要点1，可以是完整句子}</li>
+    <li data-el="point-1">{要点2}</li>
+    <li data-el="point-2">{要点3}</li>
+    <li data-el="point-3">{要点4}</li>
+    <li data-el="point-4">{要点5}</li>
+  </ul>
+  <span class="slide-number">{N} / {TOTAL}</span>
+</div>
+END:content -->
+
+<!-- TEMPLATE:single_figure
+<div class="slide figure-slide single-figure-slide" data-slide-type="single_figure" data-slide-id="slide-{N}">
+  <h2 class="slide-heading" data-el="heading">{页面标题}</h2>
+  <div class="figure-area single">
+    <div class="figure-container" data-el="figure-0" data-datahub-id="">
+      <div class="figure-content">{图表HTML：SVG/Chart.js/img标签}</div>
+      <p class="figure-caption">{Figure N: 图表标题}</p>
+    </div>
+  </div>
+  <ul class="slide-findings" data-el="findings">
+    <li data-el="finding-0">{发现/结论1}</li>
+    <li data-el="finding-1">{发现/结论2}</li>
+  </ul>
+  <span class="slide-number">{N} / {TOTAL}</span>
+</div>
+END:single_figure -->
+
+<!-- TEMPLATE:double_figure
+<div class="slide figure-slide double-figure-slide" data-slide-type="double_figure" data-slide-id="slide-{N}">
+  <h2 class="slide-heading" data-el="heading">{页面标题}</h2>
+  <div class="figure-area double">
+    <div class="figure-container" data-el="figure-0" data-datahub-id="">
+      <div class="figure-content">{图表1 HTML}</div>
+      <p class="figure-caption">{Figure Na: 图表1标题}</p>
+    </div>
+    <div class="figure-container" data-el="figure-1" data-datahub-id="">
+      <div class="figure-content">{图表2 HTML}</div>
+      <p class="figure-caption">{Figure Nb: 图表2标题}</p>
+    </div>
+  </div>
+  <ul class="slide-findings" data-el="findings">
+    <li data-el="finding-0">{发现/结论1}</li>
+    <li data-el="finding-1">{发现/结论2}</li>
+  </ul>
+  <span class="slide-number">{N} / {TOTAL}</span>
+</div>
+END:double_figure -->
+
+<!-- TEMPLATE:single_table
+<div class="slide figure-slide single-table-slide" data-slide-type="single_table" data-slide-id="slide-{N}">
+  <h2 class="slide-heading" data-el="heading">{页面标题}</h2>
+  <div class="table-area single">
+    <div class="table-container" data-el="table-0" data-datahub-id="">
+      <table><thead><tr><th>{列1}</th><th>{列2}</th><th>{列3}</th></tr></thead><tbody><tr><td>{数据}</td><td>{数据}</td><td>{数据}</td></tr></tbody></table>
+      <p class="table-caption">{Table N: 表格标题}</p>
+    </div>
+  </div>
+  <ul class="slide-findings" data-el="findings">
+    <li data-el="finding-0">{发现/结论1}</li>
+  </ul>
+  <span class="slide-number">{N} / {TOTAL}</span>
+</div>
+END:single_table -->
+
+<!-- TEMPLATE:double_table
+<div class="slide figure-slide double-table-slide" data-slide-type="double_table" data-slide-id="slide-{N}">
+  <h2 class="slide-heading" data-el="heading">{页面标题}</h2>
+  <div class="table-area double">
+    <div class="table-container" data-el="table-0" data-datahub-id="">
+      <table><thead><tr><th>{列1}</th><th>{列2}</th></tr></thead><tbody><tr><td>{数据}</td><td>{数据}</td></tr></tbody></table>
+      <p class="table-caption">{Table Na: 表格1标题}</p>
+    </div>
+    <div class="table-container" data-el="table-1" data-datahub-id="">
+      <table><thead><tr><th>{列1}</th><th>{列2}</th></tr></thead><tbody><tr><td>{数据}</td><td>{数据}</td></tr></tbody></table>
+      <p class="table-caption">{Table Nb: 表格2标题}</p>
+    </div>
+  </div>
+  <ul class="slide-findings" data-el="findings">
+    <li data-el="finding-0">{发现/结论1}</li>
+  </ul>
+  <span class="slide-number">{N} / {TOTAL}</span>
+</div>
+END:double_table -->
+
+<!-- TEMPLATE:figure_table
+<div class="slide figure-slide figure-table-slide" data-slide-type="figure_table" data-slide-id="slide-{N}">
+  <h2 class="slide-heading" data-el="heading">{页面标题}</h2>
+  <div class="mixed-area">
+    <div class="figure-container" data-el="figure-0" data-datahub-id="">
+      <div class="figure-content">{图表HTML}</div>
+      <p class="figure-caption">{Figure N: 图表标题}</p>
+    </div>
+    <div class="table-container" data-el="table-0" data-datahub-id="">
+      <table><thead><tr><th>{列1}</th><th>{列2}</th></tr></thead><tbody><tr><td>{数据}</td><td>{数据}</td></tr></tbody></table>
+      <p class="table-caption">{Table N: 表格标题}</p>
+    </div>
+  </div>
+  <ul class="slide-findings" data-el="findings">
+    <li data-el="finding-0">{发现/结论1}</li>
+  </ul>
+  <span class="slide-number">{N} / {TOTAL}</span>
+</div>
+END:figure_table -->
+
+<!-- TEMPLATE:comparison
+<div class="slide comparison-slide" data-slide-type="comparison" data-slide-id="slide-{N}">
+  <h2 class="slide-heading" data-el="heading">{对比标题}</h2>
+  <div class="comparison-grid">
+    <div class="comparison-item" data-el="comparison-0">
+      <h4>{对比项1名称}</h4>
+      <div class="pros">✓ {优点1}</div>
+      <div class="cons">✗ {缺点1}</div>
+      <div class="point">• {特点1}</div>
+    </div>
+    <div class="comparison-item" data-el="comparison-1">
+      <h4>{对比项2名称}</h4>
+      <div class="pros">✓ {优点1}</div>
+      <div class="cons">✗ {缺点1}</div>
+      <div class="point">• {特点1}</div>
+    </div>
+  </div>
+  <span class="slide-number">{N} / {TOTAL}</span>
+</div>
+END:comparison -->
+
+<!-- TEMPLATE:conclusion
+<div class="slide conclusion-slide" data-slide-type="conclusion" data-slide-id="slide-{N}">
+  <h2 class="slide-heading" data-el="heading">{结论标题}</h2>
+  <div class="conclusion-section">
+    <h4>主要结论</h4>
+    <ul>
+      <li data-el="conclusion-0">{结论1}</li>
+      <li data-el="conclusion-1">{结论2}</li>
+    </ul>
+  </div>
+  <div class="contribution-section">
+    <h4>主要贡献</h4>
+    <ul>
+      <li data-el="contribution-0">{贡献1}</li>
+    </ul>
+  </div>
+  <div class="future-section">
+    <h4>未来工作</h4>
+    <p data-el="futureWork">{未来工作方向}</p>
+  </div>
+  <span class="slide-number">{N} / {TOTAL}</span>
+</div>
+END:conclusion -->
+
+<!-- TEMPLATE:thanks
+<div class="slide thanks-slide" data-slide-type="thanks" data-slide-id="slide-{N}">
+  <h1 class="slide-title" data-el="title">{感谢标题}</h1>
+  <h2 class="slide-subtitle" data-el="subtitle">Q &amp; A</h2>
+  <p class="slide-acknowledgments" data-el="acknowledgments">{致谢内容}</p>
+  <p class="slide-contact" data-el="contact">{联系方式}</p>
+  <span class="slide-number">{N} / {TOTAL}</span>
+</div>
+END:thanks -->
+
+<!-- ====== 生成的幻灯片区 ====== -->
+<!-- SLIDES:START -->
+<!-- SLIDES:END -->
+
+</div>
+</body>
+</html>

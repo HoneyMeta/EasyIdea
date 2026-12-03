@@ -1,0 +1,15 @@
+// Solution file: type checking runs per project (tsconfig.node.json for main/preload/scripts,
+// tsconfig.web.json for the renderer). It has no files of its own.
+{
+  "files": [],
+  "references": [{ "path": "./tsconfig.node.json" }, { "path": "./tsconfig.web.json" }],
+  // esbuild (through electron-vite and vitest) reads the nearest file named tsconfig.json when it
+  // compiles TypeScript, so the decorator and class-field settings must also be here.
+  "compilerOptions": {
+    "baseUrl": ".",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "useDefineForClassFields": true,
+    "paths": { "@renderer/*": ["src/renderer/src/*"] }
+  }
+}

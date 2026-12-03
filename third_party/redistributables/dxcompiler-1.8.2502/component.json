@@ -1,0 +1,6 @@
+{
+  "name": "DirectX Shader Compiler (dxcompiler.dll, shipped inside onnxruntime-node)",
+  "version": "1.8.2502.8",
+  "license": "NCSA (LLVM Release License) and MIT; LICENSE-MS.txt as published with the release",
+  "source": "https://github.com/microsoft/DirectXShaderCompiler/releases/tag/v1.8.2502"
+}

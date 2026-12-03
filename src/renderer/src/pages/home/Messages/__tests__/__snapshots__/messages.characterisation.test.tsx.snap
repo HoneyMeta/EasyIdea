@@ -1,0 +1,268 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`OpenCode review block > renders nothing without diffs and an inline variant without the hint 1`] = `
+"div data-testid="open-code-review-block"
+  button aria-expanded="false" type="button"
+    span
+      span
+        i data-icon="FileCode" data-size="15"
+      span
+        strong
+          "home.opencode_review.files_changed{"num":3}"
+    span
+      span
+        "+"
+        "5"
+      span
+        "-"
+        "2"
+      i data-icon="CaretDown" data-size="14""
+`;
+
+exports[`OpenCode review block > summarises the changes and lists the files with their patches > collapsed 1`] = `
+"div data-testid="open-code-review-block"
+  button aria-expanded="false" type="button"
+    span
+      span
+        i data-icon="FileCode" data-size="15"
+      span
+        strong
+          "全部文件更改 · home.opencode_review.files_changed{"num":3}"
+        span
+          "home.opencode_review.round_summary"
+    span
+      span
+        "+"
+        "5"
+      span
+        "-"
+        "2"
+      i data-icon="CaretDown" data-size="14""
+`;
+
+exports[`OpenCode review block > summarises the changes and lists the files with their patches > expanded 1`] = `
+"div data-testid="open-code-review-block"
+  button aria-expanded="true" type="button"
+    span
+      span
+        i data-icon="FileCode" data-size="15"
+      span
+        strong
+          "全部文件更改 · home.opencode_review.files_changed{"num":3}"
+        span
+          "home.opencode_review.round_summary"
+    span
+      span
+        "+"
+        "5"
+      span
+        "-"
+        "2"
+      i data-icon="CaretDown" data-size="14"
+  div
+    div
+      div
+        button aria-expanded="true" type="button"
+          span
+            i data-icon="CaretDown" data-size="13"
+            span title="src/a.ts"
+              "src/a.ts"
+          span
+            span
+              "home.opencode_review.status.modified"
+            span
+              "+"
+              "2"
+            span
+              "-"
+              "1"
+        button aria-label="home.opencode_review.open_file" data-slot="session-review-view-button" title="home.opencode_review.open_file" type="button"
+          i data-icon="ArrowSquareOut" data-size="14"
+      pre
+        div
+          "diff --git a/x b/x"
+        div
+          "--- a/x"
+        div
+          "+++ b/x"
+        div
+          "@@ -3,2 +3,3 @@"
+        div
+          "ctx"
+        div
+          "-old"
+        div
+          "+new"
+        div
+          "+more"
+    div
+      div
+        button aria-expanded="true" type="button"
+          span
+            i data-icon="CaretDown" data-size="13"
+            span title="src/new.ts"
+              "src/new.ts"
+          span
+            span
+              "home.opencode_review.status.added"
+            span
+              "+"
+              "3"
+            span
+              "-"
+              "0"
+        button aria-label="home.opencode_review.open_file" data-slot="session-review-view-button" title="home.opencode_review.open_file" type="button"
+          i data-icon="ArrowSquareOut" data-size="14"
+      pre
+        div
+          "Index: src/new.ts"
+        div
+          "==================================================================="
+        div
+          "--- src/new.ts"
+        div
+          "+++ src/new.ts"
+        div
+          "@@ -0,0 +1,3 @@"
+        div
+          "+one"
+        div
+          "+two"
+        div
+          "+three"
+        div
+    div
+      div
+        button aria-expanded="true" type="button"
+          span
+            i data-icon="CaretDown" data-size="13"
+            span title="src/gone.ts"
+              "src/gone.ts"
+          span
+            span
+              "home.opencode_review.status.deleted"
+            span
+              "+"
+              "0"
+            span
+              "-"
+              "1"
+        button aria-label="home.opencode_review.open_file" data-slot="session-review-view-button" title="home.opencode_review.open_file" type="button"
+          i data-icon="ArrowSquareOut" data-size="14"
+      pre
+        div
+          "home.opencode_review.no_diff""
+`;
+
+exports[`OpenCode review block > summarises the changes and lists the files with their patches > viewed files 1`] = `
+[
+  [
+    {
+      "additions": 2,
+      "deletions": 1,
+      "file": "src/a.ts",
+      "patch": "diff --git a/x b/x
+--- a/x
++++ b/x
+@@ -3,2 +3,3 @@
+ ctx
+-old
++new
++more",
+      "status": "modified",
+    },
+    3,
+  ],
+  [
+    {
+      "additions": 3,
+      "after": "one
+two
+three
+",
+      "before": "",
+      "deletions": 0,
+      "file": "src/new.ts",
+      "status": "added",
+    },
+    undefined,
+  ],
+  [
+    {
+      "additions": 0,
+      "deletions": 1,
+      "file": "src/gone.ts",
+      "status": "deleted",
+    },
+    undefined,
+  ],
+]
+`;
+
+exports[`message body > adds the synthetic thinking block and the review blocks 1`] = `
+"div data-block="syn" data-force-collapse="true" data-stand-in="thinking"
+div data-content="" data-parts="p1" data-stand-in="opencode-parts"
+div data-testid="open-code-review-block"
+  button aria-expanded="false" type="button"
+    span
+      span
+        i data-icon="FileCode" data-size="15"
+      span
+        strong
+          "home.opencode_review.files_changed{"num":1}"
+    span
+      span
+        "+"
+        "1"
+      span
+        "-"
+        "0"
+      i data-icon="CaretDown" data-size="14"
+div data-testid="open-code-review-block"
+  button aria-expanded="false" type="button"
+    span
+      span
+        i data-icon="FileCode" data-size="15"
+      span
+        strong
+          "全部文件更改 · home.opencode_review.files_changed{"num":1}"
+        span
+          "home.opencode_review.round_summary"
+    span
+      span
+        "+"
+        "1"
+      span
+        "-"
+        "0"
+      i data-icon="CaretDown" data-size="14""
+`;
+
+exports[`message body > renders the blocks with mentions, or the OpenCode parts of an assistant reply > blocks 1`] = `
+"div.ant-flex.ant-flex-wrap-wrap
+  span
+    "@Model A"
+  span
+    "@Model B"
+div data-blocks="b1,b2" data-message="m1" data-stand-in="blocks""
+`;
+
+exports[`message body > renders the blocks with mentions, or the OpenCode parts of an assistant reply > parts 1`] = `"div data-content="" data-parts="p1,p2" data-stand-in="opencode-parts""`;
+
+exports[`message body > renders the blocks with mentions, or the OpenCode parts of an assistant reply > user ignores parts 1`] = `"div data-blocks="b1,b2" data-message="m1" data-stand-in="blocks""`;
+
+exports[`message error boundary > shows the render error with a retry that renders the content again 1`] = `
+"div.ant-alert.ant-alert-error.ant-alert-with-description data-show="true" role="alert"
+  span.anticon.anticon-close-circle.ant-alert-icon aria-label="close-circle" role="img"
+    svg aria-hidden="true" data-icon="close-circle" height="1em" viewBox="64 64 896 896" width="1em"
+      path d="M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z"
+  div.ant-alert-content
+    div.ant-alert-message
+      "error.render.title"
+    div.ant-alert-description
+      "error.render.description: kaput"
+  div.ant-alert-action
+    button.ant-btn.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-sm type="button"
+      span
+        "error.render.retry""
+`;

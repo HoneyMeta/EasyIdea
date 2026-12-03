@@ -1,0 +1,207 @@
+/*
+ * Adjustments to antd components: overlays never act as window drag areas, borders are hairlines in
+ * the theme's border colour, menus and popovers scroll instead of growing past the window, and
+ * modals use the app's compact padding.
+ */
+
+/* Overlays and their controls must stay clickable inside draggable window areas. */
+.ant-modal-close,
+.ant-drawer-header,
+.ant-drawer-content,
+.ant-dropdown,
+.ant-dropdown-menu,
+.ant-popover-content,
+.ant-tooltip-content,
+.ant-popconfirm,
+.ant-image-preview-switch-left {
+  -webkit-app-region: no-drag;
+}
+
+#inputbar {
+  resize: none;
+}
+
+/* Keyboard focus is shown by antd's own styles, not an outline. */
+.ant-btn:not(:disabled):focus-visible,
+.ant-tabs-tabpane:focus-visible {
+  outline: none;
+}
+
+.ant-tabs-tab-btn {
+  outline: none !important;
+}
+
+/* Lucide icons centred in buttons and in menu item extras / submenu arrows. */
+.ant-btn .ant-btn-icon,
+.ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-submenu-expand-icon,
+.ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item-extra {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ant-segmented-group {
+  gap: 4px;
+}
+
+.message-attachments .ant-upload-list-item:hover {
+  background-color: initial !important;
+}
+
+/* Dropdown menus: rounded, scrolling, hairline border (none under an arrow). */
+.ant-dropdown,
+.ant-dropdown-menu-submenu {
+  overflow: hidden;
+  border-radius: var(--ant-border-radius-lg);
+  background-color: var(--ant-color-bg-elevated);
+}
+
+.ant-dropdown {
+  user-select: none;
+
+  & .ant-dropdown-menu {
+    overflow-y: auto;
+    max-height: 80vh;
+    border: 0.5px solid var(--color-border);
+  }
+
+  & .ant-dropdown-arrow + .ant-dropdown-menu {
+    border: none;
+  }
+}
+
+.ant-dropdown-menu .ant-dropdown-menu-sub {
+  overflow-x: hidden;
+  overflow-y: auto;
+  width: max-content;
+  max-height: 80vh;
+  border: 0.5px solid var(--color-border);
+}
+
+.ant-dropdown-menu-submenu .ant-dropdown-menu-submenu-title {
+  align-items: center;
+}
+
+.ant-select-dropdown {
+  border: 0.5px solid var(--color-border);
+}
+
+/* Popovers likewise. */
+.ant-popover {
+  & .ant-popover-inner {
+    border: 0.5px solid var(--color-border);
+  }
+
+  & .ant-popover-inner .ant-popover-inner-content {
+    overflow-y: auto;
+    max-height: 70vh;
+  }
+
+  & .ant-popover-arrow + .ant-popover-content .ant-popover-inner {
+    border: none;
+  }
+}
+
+/* Modals (except confirm dialogs): rounded frame, 16px gutters, a body that scrolls within 80vh. */
+.ant-modal:not(.ant-modal-confirm) {
+  & .ant-modal-confirm-body-has-title {
+    padding: 16px 0 0 0;
+  }
+
+  & .ant-modal-content {
+    padding: 0 0 8px 0;
+    border: 0.5px solid var(--color-border);
+    border-radius: 10px;
+
+    & .ant-modal-close {
+      margin-right: 2px;
+    }
+
+    & .ant-modal-header {
+      padding: 16px 16px 0 16px;
+      border-radius: 10px;
+    }
+
+    & .ant-modal-body {
+      overflow-y: auto;
+      max-height: 80vh;
+      padding: 0 16px 0 16px;
+    }
+
+    & .ant-modal-footer {
+      padding: 0 16px 8px 16px;
+    }
+
+    & .ant-modal-confirm-btns {
+      margin-bottom: 8px;
+    }
+  }
+}
+
+.ant-modal.ant-modal-confirm.ant-modal-confirm-confirm .ant-modal-content {
+  padding: 16px;
+}
+
+/* Collapse panels: a border unless ghost, none inside the colour picker. */
+.ant-collapse:not(.ant-collapse-ghost) {
+  border: 1px solid var(--color-border);
+
+  & .ant-collapse-content {
+    border-top: 0.5px solid var(--color-border) !important;
+  }
+}
+
+.ant-color-picker .ant-collapse:not(.ant-collapse-ghost) {
+  border: none;
+
+  & .ant-collapse-content {
+    border-top: none !important;
+  }
+}
+
+.ant-collapse-header-text {
+  overflow-x: hidden;
+}
+
+.ant-slider .ant-slider-handle::after {
+  box-shadow: 0 1px 4px 0px rgb(128 128 128 / 50%) !important;
+}
+
+/* Splitters fill their parent; panels shrink, and the bar thickens in the accent while dragged. */
+.ant-splitter {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  & .ant-splitter-panel {
+    overflow: hidden;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  & .ant-splitter-panel > * {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+  }
+}
+
+.ant-splitter-bar .ant-splitter-bar-dragger::before {
+  background-color: var(--color-border) !important;
+  transition:
+    background-color 0.15s ease,
+    width 0.15s ease;
+}
+
+.ant-splitter-bar .ant-splitter-bar-dragger:hover::before {
+  width: 4px !important;
+  background-color: var(--color-primary) !important;
+  transition-delay: 0.15s;
+}
+
+.ant-splitter-bar .ant-splitter-bar-dragger-active::before {
+  width: 4px !important;
+  background-color: var(--color-primary) !important;
+}

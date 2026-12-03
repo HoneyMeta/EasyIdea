@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1, width=device-width" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src blob: *; script-src 'self' 'unsafe-eval' 'unsafe-inline' *; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' *; font-src 'self' data: *; img-src 'self' data: file: * blob:; media-src 'self' file:; frame-src * file:" />
+    <title>EasyIdea</title>
+
+    <script>
+      ;(() => {
+        const resolveStartupTheme = () => {
+          try {
+            const persistedRoot = localStorage.getItem('persist:easyidea')
+            if (persistedRoot) {
+              const rootState = JSON.parse(persistedRoot)
+              const settingsState =
+                typeof rootState?.settings === 'string' ? JSON.parse(rootState.settings) : rootState?.settings
+              const configuredTheme = settingsState?.theme
+              if (configuredTheme === 'light' || configuredTheme === 'dark') {
+                return configuredTheme
+              }
+            }
+          } catch {}
+
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+
+        document.documentElement.setAttribute('data-startup-theme', resolveStartupTheme())
+      })()
+    </script>
+
+    <style>
+      html,
+      body {
+        margin: 0;
+      }
+
+      #spinner {
+        position: fixed;
+        width: 100vw;
+        height: 100vh;
+        flex-direction: column;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background:
+          radial-gradient(circle at 50% 38%, rgba(52, 201, 123, 0.14), transparent 18%),
+          radial-gradient(circle at 50% 50%, rgba(47, 124, 246, 0.08), transparent 26%),
+          linear-gradient(180deg, #f6fbf9 0%, #eff6f3 100%);
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      #spinner .brand-visual {
+        width: 360px;
+        height: 360px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      #spinner .brand-visual img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      html[data-startup-theme='light'] #spinner #loading-image {
+        opacity: 1;
+        filter:
+          url(#light-loading-cutout)
+          drop-shadow(0 14px 24px rgba(15, 23, 42, 0.08));
+      }
+
+      html[data-startup-theme='dark'] #spinner {
+        background:
+          radial-gradient(circle at 50% 42%, rgba(35, 175, 105, 0.12), transparent 18%),
+          radial-gradient(circle at 54% 46%, rgba(99, 102, 241, 0.1), transparent 22%),
+          linear-gradient(180deg, #181a1d 0%, #1b1d21 100%);
+      }
+
+      html[data-startup-theme='dark'] #spinner .brand-visual {
+        width: 308px;
+        height: 232px;
+        background: radial-gradient(circle at 50% 48%, rgba(52, 211, 153, 0.1), transparent 58%);
+      }
+
+      #spinner #loading-image {
+        filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.12));
+        transform: translateY(-4%);
+      }
+
+      html[data-startup-theme='dark'] #spinner #loading-image {
+        width: 164%;
+        height: auto;
+        max-width: none;
+        transform: translateY(-9%);
+        mix-blend-mode: screen;
+        opacity: 0.98;
+        filter:
+          invert(1)
+          hue-rotate(170deg)
+          saturate(1.1)
+          brightness(1.08)
+          contrast(1.1)
+          drop-shadow(0 16px 32px rgba(16, 185, 129, 0.14));
+      }
+
+      html[data-startup-theme='dark'] #spinner #app-name {
+        background: linear-gradient(135deg, #34d399 0%, #60a5fa 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      #spinner #app-name {
+        margin: 0;
+        margin-top: -14px;
+        font-size: 36px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #00b96b 0%, #2f7cf6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        letter-spacing: 1px;
+      }
+
+      html[data-startup-theme='dark'] #spinner #app-subtitle {
+        color: rgba(226, 232, 240, 0.68);
+      }
+
+      #spinner #app-subtitle {
+        margin: 0;
+        margin-top: 8px;
+        font-size: 14px;
+        font-weight: 400;
+        color: #5f6b76;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        letter-spacing: 0.5px;
+      }
+
+      @media (max-width: 640px) {
+        #spinner .brand-visual {
+          width: min(300px, calc(100vw - 40px));
+          height: min(300px, calc(100vw - 40px));
+        }
+
+        #spinner #app-name {
+          font-size: 34px;
+        }
+
+        #spinner #app-subtitle {
+          font-size: 13px;
+        }
+
+        html[data-startup-theme='dark'] #spinner .brand-visual {
+          width: min(284px, calc(100vw - 44px));
+          height: min(220px, calc(100vw - 96px));
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
+      <filter id="light-loading-cutout" color-interpolation-filters="sRGB">
+        <feColorMatrix
+          in="SourceGraphic"
+          type="matrix"
+          values="
+            0 0 0 0 0
+            0 0 0 0 0
+            0 0 0 0 0
+            -1.15 -1.15 -1.15 0 2.65
+          "
+          result="light-loading-mask" />
+        <feComposite in="SourceGraphic" in2="light-loading-mask" operator="in" />
+      </filter>
+    </svg>
+    <div id="spinner">
+      <div class="brand-visual">
+        <img id="loading-image" src="/src/assets/images/loading.gif" alt="EasyIdea logo" />
+      </div>
+      <h1 id="app-name">EasyIdea</h1>
+      <p id="app-subtitle">从灵感到成果，一站式完成学术研究</p>
+    </div>
+    <script>
+      console.time('init')
+      // 防递归自嵌守卫：drawio 等静态资源缺失时，dev 服务器的 SPA 回退会把应用自身的
+      // index.html 喂给 iframe，导致 iframe 里再启动一个完整应用实例（双 OpenCode 桥、
+      // 双 IPC 工具响应），资源占用暴涨拖垮整机。同源 top 说明是自嵌，直接终止启动。
+      ;(function () {
+        try {
+          if (window.self !== window.top && window.top && window.top.location.origin === window.location.origin) {
+            window.__EASYIDEA_EMBEDDED_DUPLICATE__ = true
+            document.addEventListener('DOMContentLoaded', function () {
+              document.body.innerHTML =
+                '<div style="padding:24px;font-family:sans-serif;line-height:1.7">' +
+                '<b>EasyIdea 页面被错误地嵌入到应用自身。</b><br/>' +
+                '通常原因：draw.io 静态资源缺失导致开发服务器 SPA 回退。' +
+                '请在项目根目录运行 <code>pnpm drawio:prepare</code>（检查网络）后重启应用。' +
+                '</div>'
+            })
+          }
+        } catch (e) {
+          /* top 跨域访问抛错 = 被外部站点嵌入，不是自嵌，忽略 */
+        }
+      })()
+    </script>
+    <script type="module" src="/src/init.ts"></script>
+    <script type="module" src="/src/entryPoint.tsx"></script>
+  </body>
+</html>

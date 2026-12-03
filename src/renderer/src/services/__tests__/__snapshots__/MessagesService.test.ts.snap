@@ -1,0 +1,179 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`files, rate limits and navigation > limits sending by the provider rate limit 1`] = `
+[
+  {
+    "warning": "message.warning.rate.limit{"seconds":8}",
+  },
+]
+`;
+
+exports[`new messages > builds a user message with text, image and file blocks 1`] = `
+{
+  "blocks": [
+    {
+      "content": "Look",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "error": undefined,
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "error": undefined,
+      "file": {
+        "count": 1,
+        "ext": ".x",
+        "id": "pic",
+        "name": "pic",
+        "origin_name": "pic",
+        "path": "/pic",
+        "size": 1,
+        "type": "image",
+      },
+      "id": "id-3",
+      "messageId": "id-1",
+      "metadata": undefined,
+      "status": "success",
+      "type": "image",
+      "url": undefined,
+    },
+    {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "error": undefined,
+      "file": {
+        "count": 1,
+        "ext": ".x",
+        "id": "doc",
+        "name": "doc",
+        "origin_name": "doc",
+        "path": "/doc",
+        "size": 1,
+        "type": "document",
+      },
+      "id": "id-4",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "file",
+    },
+  ],
+  "message": {
+    "assistantId": "a1",
+    "blocks": [
+      "id-2",
+      "id-3",
+      "id-4",
+    ],
+    "createdAt": "2026-01-02T03:04:05.000Z",
+    "id": "id-1",
+    "mentions": [
+      {
+        "id": "m2",
+      },
+    ],
+    "model": {
+      "id": "m1",
+      "name": "M1",
+      "provider": "p",
+    },
+    "modelId": "m1",
+    "role": "user",
+    "selectedSkills": [
+      {
+        "filename": "s.md",
+        "name": "S",
+      },
+    ],
+    "status": "success",
+    "topicId": "t1",
+    "type": "text",
+    "usage": {
+      "completion_tokens": 2,
+      "prompt_tokens": 1,
+      "total_tokens": 3,
+    },
+  },
+}
+`;
+
+exports[`new messages > builds an assistant message stub with the model 1`] = `
+{
+  "assistantId": "a1",
+  "blocks": [],
+  "createdAt": "2026-01-02T03:04:05.000Z",
+  "id": "id-1",
+  "model": {
+    "id": "default-model",
+    "name": "Default",
+    "provider": "p",
+  },
+  "modelId": "default-model",
+  "role": "assistant",
+  "status": "pending",
+  "topicId": "t1",
+}
+`;
+
+exports[`new messages > creates an empty text block for empty content, none without content, and uses the default model > empty 1`] = `
+{
+  "blocks": [
+    {
+      "content": "",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "error": undefined,
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "main_text",
+    },
+  ],
+  "message": {
+    "assistantId": "a1",
+    "blocks": [
+      "id-2",
+    ],
+    "createdAt": "2026-01-02T03:04:05.000Z",
+    "id": "id-1",
+    "mentions": undefined,
+    "model": {
+      "id": "default-model",
+      "name": "Default",
+      "provider": "p",
+    },
+    "modelId": "default-model",
+    "role": "user",
+    "selectedSkills": undefined,
+    "status": "success",
+    "topicId": "t1",
+    "type": undefined,
+    "usage": undefined,
+  },
+}
+`;
+
+exports[`new messages > creates an empty text block for empty content, none without content, and uses the default model > none 1`] = `
+{
+  "blocks": [],
+  "message": {
+    "assistantId": "a1",
+    "blocks": [],
+    "createdAt": "2026-01-02T03:04:05.000Z",
+    "id": "id-3",
+    "mentions": undefined,
+    "model": {
+      "id": "default-model",
+      "name": "Default",
+      "provider": "p",
+    },
+    "modelId": "default-model",
+    "role": "user",
+    "selectedSkills": undefined,
+    "status": "success",
+    "topicId": "t1",
+    "type": undefined,
+    "usage": undefined,
+  },
+}
+`;

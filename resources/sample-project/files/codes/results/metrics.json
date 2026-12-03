@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "samples": 200,
+  "image_shape": [
+    64,
+    64
+  ],
+  "train_samples": 140,
+  "test_samples": 60,
+  "train_class_counts": [
+    70,
+    70
+  ],
+  "test_class_counts": [
+    30,
+    30
+  ],
+  "accuracy": 0.9833333333333333,
+  "roc_auc": 1.0,
+  "confusion_matrix": [
+    [
+      30,
+      0
+    ],
+    [
+      1,
+      29
+    ]
+  ]
+}

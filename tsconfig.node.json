@@ -1,0 +1,32 @@
+// Node side: main process, preload, build scripts, shared packages and the Vite config.
+{
+  "extends": "@electron-toolkit/tsconfig/tsconfig.node.json",
+  "compilerOptions": {
+    "composite": true,
+    "tsBuildInfoFile": ".tsbuildinfo/tsconfig.node.tsbuildinfo",
+    "moduleResolution": "bundler",
+    "types": ["electron-vite/node", "vitest/globals"],
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    // the source aliases of electron.vite.config.ts (main)
+    "paths": {
+      "@main/*": ["./src/main/*"],
+      "@shared/*": ["./packages/shared/*"],
+      "@types": ["./src/renderer/src/types/index.ts"],
+      "@logger": ["./src/main/services/LoggerService"],
+      "@easyidea/code-intelligence": ["./packages/code-intelligence/src/index.ts"],
+      // the SDK's export map hides these subpaths from moduleResolution "bundler"
+      "@modelcontextprotocol/sdk/*": ["./node_modules/@modelcontextprotocol/sdk/dist/esm/*"]
+    }
+  },
+  "include": [
+    "electron.vite.config.*",
+    "scripts",
+    "src/main/**/*",
+    "src/main/env.d.ts",
+    "src/preload/**/*",
+    "src/renderer/src/types/*",
+    "packages/code-intelligence/**/*",
+    "packages/shared/**/*"
+  ]
+}

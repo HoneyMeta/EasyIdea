@@ -1,0 +1,26 @@
+EasyIdea built-in skill: PDF
+Copyright (c) 2026 HoneyMeta (EasyIdea)
+SPDX-License-Identifier: AGPL-3.0-only
+
+Everything in this folder (SKILL.md, the guides and scripts/) was written by the EasyIdea team
+for the EasyIdea desktop application.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License, version 3 only, as published by the Free Software Foundation.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+Affero General Public License for more details.
+
+The full licence text is in the LICENSE file at the root of the EasyIdea source repository and at
+<https://www.gnu.org/licenses/agpl-3.0.html>.
+
+The folder contains no third-party code or text. It was written from the public documentation
+of the libraries named below and from the ECMA-376 / ISO/IEC 29500 Office Open XML and
+ISO 32000 PDF specifications.
+
+At run time the scripts may call libraries or programs that are installed separately on the
+user's computer and are not distributed with this folder:
+pypdf (BSD-3-Clause), pdfplumber (MIT), reportlab (BSD-3-Clause), pypdfium2 (Apache-2.0 or
+BSD-3-Clause), Pillow (MIT-CMU); optional external tools poppler-utils (GPL) and an already
+installed PyMuPDF (AGPL) are only used when the user already has them.

@@ -1,0 +1,3289 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MCP DXT import > needs a file, then installs the package with its manifest > dialog 1`] = `
+[
+  "[button]",
+  "settings.mcp.addServer.importFrom.dxt",
+  "(title "settings.mcp.addServer.importFrom.dxtFile")",
+  "settings.mcp.addServer.importFrom.dxtFile",
+  "[input:file]",
+  "[button "settings.mcp.addServer.importFrom.selectDxtFile" .btn-color-default.btn-variant-outlined]",
+  "settings.mcp.addServer.importFrom.dxtHelp",
+  "[button "Cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "OK" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`MCP DXT import > needs a file, then installs the package with its manifest > file chosen 1`] = `
+[
+  "[button]",
+  "settings.mcp.addServer.importFrom.dxt",
+  "(title "settings.mcp.addServer.importFrom.dxtFile")",
+  "settings.mcp.addServer.importFrom.dxtFile",
+  "[input:file]",
+  "[button "settings.mcp.addServer.importFrom.selectDxtFile" .btn-color-default.btn-variant-outlined]",
+  "(title "weather.dxt")",
+  "weather.dxt",
+  "[button .btn-color-default.btn-variant-text]",
+  "settings.mcp.addServer.importFrom.dxtHelp",
+  "[button "Cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "OK" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`MCP DXT import > needs a file, then installs the package with its manifest > installed 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "args": [
+          "C:/ext/weather/server.js",
+          "--units",
+          "metric",
+        ],
+        "baseUrl": "",
+        "command": "node",
+        "description": "Forecasts",
+        "dxtPath": "C:/ext/weather",
+        "dxtVersion": "0.1",
+        "env": {
+          "MODE": "prod",
+        },
+        "id": "nano21-1",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": false,
+        "isTrusted": true,
+        "logoUrl": "C:/ext/weather/icon.png",
+        "name": "Weather",
+        "provider": "Sky",
+        "providerUrl": "https://sky.example",
+        "tags": [
+          "weather",
+        ],
+        "trustedAt": 1700000000000,
+        "type": "stdio",
+      },
+      "type": "mcp/addMCPServer",
+    },
+    {
+      "payload": {
+        "id": "nano21-1",
+        "isActive": false,
+      },
+      "type": "mcp/setMCPServerActive",
+    },
+  ],
+  "api": [
+    [
+      "mcp.uploadDxt",
+      {
+        "file": "weather.dxt",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.checkMcpConnectivity",
+      {
+        "args": [
+          "C:/ext/weather/server.js",
+          "--units",
+          "metric",
+        ],
+        "baseUrl": "",
+        "command": "node",
+        "description": "Forecasts",
+        "dxtPath": "C:/ext/weather",
+        "dxtVersion": "0.1",
+        "env": {
+          "MODE": "prod",
+        },
+        "id": "nano21-1",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": false,
+        "isTrusted": true,
+        "logoUrl": "C:/ext/weather/icon.png",
+        "name": "Weather",
+        "provider": "Sky",
+        "providerUrl": "https://sky.example",
+        "tags": [
+          "weather",
+        ],
+        "trustedAt": 1700000000000,
+        "type": "stdio",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.addSuccess",
+    ],
+  ],
+}
+`;
+
+exports[`MCP DXT import > needs a file, then installs the package with its manifest > no file 1`] = `
+{
+  "actions": [],
+  "api": [],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [
+    [
+      "toast.error",
+      "settings.mcp.addServer.importFrom.noDxtFile",
+    ],
+  ],
+}
+`;
+
+exports[`MCP DXT import > refuses a package whose name is taken and reports a failed upload > name taken 1`] = `
+{
+  "actions": [],
+  "api": [
+    [
+      "mcp.uploadDxt",
+      {
+        "file": "files.dxt",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [
+    [
+      "toast.error",
+      "settings.mcp.addServer.importFrom.nameExists {"name":"files"}",
+    ],
+  ],
+}
+`;
+
+exports[`MCP DXT import > refuses a package whose name is taken and reports a failed upload > upload failed 1`] = `
+{
+  "actions": [],
+  "api": [
+    [
+      "mcp.uploadDxt",
+      {
+        "file": "files.dxt",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [
+    [
+      "toast.error",
+      "bad archive",
+    ],
+  ],
+}
+`;
+
+exports[`MCP JSON import > imports a stdio server with env and checks it in the background 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "args": [
+          "-y",
+          "fetcher",
+        ],
+        "baseUrl": "",
+        "command": "npx",
+        "env": {
+          "TOKEN": "abc",
+        },
+        "id": "nano21-1",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": false,
+        "isTrusted": true,
+        "name": "fetcher",
+        "trustedAt": 1700000000000,
+        "type": "stdio",
+      },
+      "type": "mcp/addMCPServer",
+    },
+    {
+      "payload": {
+        "id": "nano21-1",
+        "isActive": true,
+      },
+      "type": "mcp/setMCPServerActive",
+    },
+  ],
+  "api": [
+    [
+      "mcp.checkMcpConnectivity",
+      {
+        "args": [
+          "-y",
+          "fetcher",
+        ],
+        "baseUrl": "",
+        "command": "npx",
+        "env": {
+          "TOKEN": "abc",
+        },
+        "id": "nano21-1",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": false,
+        "isTrusted": true,
+        "name": "fetcher",
+        "trustedAt": 1700000000000,
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "fetcher",
+        ],
+        "baseUrl": "",
+        "command": "npx",
+        "env": {
+          "TOKEN": "abc",
+        },
+        "id": "nano21-1",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": true,
+        "isTrusted": true,
+        "name": "fetcher",
+        "trustedAt": 1700000000000,
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.addSuccess",
+    ],
+  ],
+}
+`;
+
+exports[`MCP JSON import > imports a streamable HTTP server with headers, and a url without type as streamable HTTP > typed 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "baseUrl": "http://localhost:3001",
+        "headers": {
+          "Authorization": "Bearer t",
+        },
+        "id": "nano21-1",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": false,
+        "isTrusted": true,
+        "name": "web",
+        "trustedAt": 1700000000000,
+        "type": "streamableHttp",
+        "url": "http://localhost:3001",
+      },
+      "type": "mcp/addMCPServer",
+    },
+    {
+      "payload": {
+        "id": "nano21-1",
+        "isActive": true,
+      },
+      "type": "mcp/setMCPServerActive",
+    },
+  ],
+  "api": [
+    [
+      "mcp.checkMcpConnectivity",
+      {
+        "baseUrl": "http://localhost:3001",
+        "headers": {
+          "Authorization": "Bearer t",
+        },
+        "id": "nano21-1",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": false,
+        "isTrusted": true,
+        "name": "web",
+        "trustedAt": 1700000000000,
+        "type": "streamableHttp",
+        "url": "http://localhost:3001",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "baseUrl": "http://localhost:3001",
+        "headers": {
+          "Authorization": "Bearer t",
+        },
+        "id": "nano21-1",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": true,
+        "isTrusted": true,
+        "name": "web",
+        "trustedAt": 1700000000000,
+        "type": "streamableHttp",
+        "url": "http://localhost:3001",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.addSuccess",
+    ],
+  ],
+}
+`;
+
+exports[`MCP JSON import > imports a streamable HTTP server with headers, and a url without type as streamable HTTP > untyped 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "baseUrl": "https://x.example/mcp",
+        "id": "nano21-2",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": false,
+        "isTrusted": true,
+        "name": "bare",
+        "trustedAt": 1700000000000,
+        "type": "streamableHttp",
+        "url": "https://x.example/mcp",
+      },
+      "type": "mcp/addMCPServer",
+    },
+    {
+      "payload": {
+        "id": "nano21-2",
+        "isActive": true,
+      },
+      "type": "mcp/setMCPServerActive",
+    },
+  ],
+  "api": [
+    [
+      "mcp.checkMcpConnectivity",
+      {
+        "baseUrl": "https://x.example/mcp",
+        "id": "nano21-2",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": false,
+        "isTrusted": true,
+        "name": "bare",
+        "trustedAt": 1700000000000,
+        "type": "streamableHttp",
+        "url": "https://x.example/mcp",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "baseUrl": "https://x.example/mcp",
+        "id": "nano21-2",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": true,
+        "isTrusted": true,
+        "name": "bare",
+        "trustedAt": 1700000000000,
+        "type": "streamableHttp",
+        "url": "https://x.example/mcp",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.addSuccess",
+    ],
+  ],
+}
+`;
+
+exports[`MCP JSON import > imports an SSE server given by url 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "baseUrl": "http://localhost:9000/sse",
+        "id": "nano21-1",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": false,
+        "isTrusted": true,
+        "name": "Stream",
+        "trustedAt": 1700000000000,
+        "type": "sse",
+        "url": "http://localhost:9000/sse",
+      },
+      "type": "mcp/addMCPServer",
+    },
+    {
+      "payload": {
+        "id": "nano21-1",
+        "isActive": true,
+      },
+      "type": "mcp/setMCPServerActive",
+    },
+  ],
+  "api": [
+    [
+      "mcp.checkMcpConnectivity",
+      {
+        "baseUrl": "http://localhost:9000/sse",
+        "id": "nano21-1",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": false,
+        "isTrusted": true,
+        "name": "Stream",
+        "trustedAt": 1700000000000,
+        "type": "sse",
+        "url": "http://localhost:9000/sse",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "baseUrl": "http://localhost:9000/sse",
+        "id": "nano21-1",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": true,
+        "isTrusted": true,
+        "name": "Stream",
+        "trustedAt": 1700000000000,
+        "type": "sse",
+        "url": "http://localhost:9000/sse",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.addSuccess",
+    ],
+  ],
+}
+`;
+
+exports[`MCP JSON import > rejects text that is not JSON, several servers at once and a name in use > empty list 1`] = `
+[
+  "[button]",
+  "settings.mcp.addServer.importFrom.json",
+  "(title "settings.mcp.addServer.importFrom.tooltip")",
+  "settings.mcp.addServer.importFrom.tooltip",
+  "@testid=text-editor",
+  "[textarea value="{\\"mcpServers\\":{}}" placeholder="// Example JSON (stdio):\\n// {\\n//   \\"mcpServers\\": {\\n//     \\"stdio-server-example\\": {\\n//       \\"command\\": \\"npx\\",\\n//       \\"args\\": [\\"-y\\", \\"mcp-server-example\\"]\\n//     }\\n//   }\\n// }\\n\\n// Example JSON (sse):\\n// {\\n//   \\"mcpServers\\": {\\n//     \\"sse-server-example\\": {\\n//       \\"type\\": \\"sse\\",\\n//       \\"url\\": \\"http://localhost:3000\\"\\n//     }\\n//   }\\n// }\\n\\n// Example JSON (streamableHttp):\\n// {\\n//   \\"mcpServers\\": {\\n//     \\"streamable-http-example\\": {\\n//       \\"type\\": \\"streamableHttp\\",\\n//       \\"url\\": \\"http://localhost:3001\\",\\n//       \\"headers\\": {\\n//         \\"Content-Type\\": \\"application/json\\",\\n//         \\"Authorization\\": \\"Bearer your-token\\"\\n//       }\\n//     }\\n//   }\\n// }\\n"]",
+  "settings.mcp.addServer.importFrom.invalid",
+  "[button "Cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "OK" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`MCP JSON import > rejects text that is not JSON, several servers at once and a name in use > name in use 1`] = `
+[
+  "[button]",
+  "settings.mcp.addServer.importFrom.json",
+  "(title "settings.mcp.addServer.importFrom.tooltip")",
+  "settings.mcp.addServer.importFrom.tooltip",
+  "@testid=text-editor",
+  "[textarea value="{\\"mcpServers\\":{\\"files\\":{\\"command\\":\\"npx\\"}}}" placeholder="// Example JSON (stdio):\\n// {\\n//   \\"mcpServers\\": {\\n//     \\"stdio-server-example\\": {\\n//       \\"command\\": \\"npx\\",\\n//       \\"args\\": [\\"-y\\", \\"mcp-server-example\\"]\\n//     }\\n//   }\\n// }\\n\\n// Example JSON (sse):\\n// {\\n//   \\"mcpServers\\": {\\n//     \\"sse-server-example\\": {\\n//       \\"type\\": \\"sse\\",\\n//       \\"url\\": \\"http://localhost:3000\\"\\n//     }\\n//   }\\n// }\\n\\n// Example JSON (streamableHttp):\\n// {\\n//   \\"mcpServers\\": {\\n//     \\"streamable-http-example\\": {\\n//       \\"type\\": \\"streamableHttp\\",\\n//       \\"url\\": \\"http://localhost:3001\\",\\n//       \\"headers\\": {\\n//         \\"Content-Type\\": \\"application/json\\",\\n//         \\"Authorization\\": \\"Bearer your-token\\"\\n//       }\\n//     }\\n//   }\\n// }\\n"]",
+  "settings.mcp.addServer.importFrom.nameExists {"name":"files"}",
+  "[button "Cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "OK" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`MCP JSON import > rejects text that is not JSON, several servers at once and a name in use > not json 1`] = `
+[
+  "[button]",
+  "settings.mcp.addServer.importFrom.json",
+  "(title "settings.mcp.addServer.importFrom.tooltip")",
+  "settings.mcp.addServer.importFrom.tooltip",
+  "@testid=text-editor",
+  "[textarea value="{ not json" placeholder="// Example JSON (stdio):\\n// {\\n//   \\"mcpServers\\": {\\n//     \\"stdio-server-example\\": {\\n//       \\"command\\": \\"npx\\",\\n//       \\"args\\": [\\"-y\\", \\"mcp-server-example\\"]\\n//     }\\n//   }\\n// }\\n\\n// Example JSON (sse):\\n// {\\n//   \\"mcpServers\\": {\\n//     \\"sse-server-example\\": {\\n//       \\"type\\": \\"sse\\",\\n//       \\"url\\": \\"http://localhost:3000\\"\\n//     }\\n//   }\\n// }\\n\\n// Example JSON (streamableHttp):\\n// {\\n//   \\"mcpServers\\": {\\n//     \\"streamable-http-example\\": {\\n//       \\"type\\": \\"streamableHttp\\",\\n//       \\"url\\": \\"http://localhost:3001\\",\\n//       \\"headers\\": {\\n//         \\"Content-Type\\": \\"application/json\\",\\n//         \\"Authorization\\": \\"Bearer your-token\\"\\n//       }\\n//     }\\n//   }\\n// }\\n"]",
+  "settings.mcp.addServer.importFrom.invalid",
+  "[button "Cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "OK" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`MCP JSON import > rejects text that is not JSON, several servers at once and a name in use > several 1`] = `
+[
+  "[button]",
+  "settings.mcp.addServer.importFrom.json",
+  "(title "settings.mcp.addServer.importFrom.tooltip")",
+  "settings.mcp.addServer.importFrom.tooltip",
+  "@testid=text-editor",
+  "[textarea value="{\\"mcpServers\\":{\\"a\\":{\\"command\\":\\"x\\"},\\"b\\":{\\"command\\":\\"y\\"}}}" placeholder="// Example JSON (stdio):\\n// {\\n//   \\"mcpServers\\": {\\n//     \\"stdio-server-example\\": {\\n//       \\"command\\": \\"npx\\",\\n//       \\"args\\": [\\"-y\\", \\"mcp-server-example\\"]\\n//     }\\n//   }\\n// }\\n\\n// Example JSON (sse):\\n// {\\n//   \\"mcpServers\\": {\\n//     \\"sse-server-example\\": {\\n//       \\"type\\": \\"sse\\",\\n//       \\"url\\": \\"http://localhost:3000\\"\\n//     }\\n//   }\\n// }\\n\\n// Example JSON (streamableHttp):\\n// {\\n//   \\"mcpServers\\": {\\n//     \\"streamable-http-example\\": {\\n//       \\"type\\": \\"streamableHttp\\",\\n//       \\"url\\": \\"http://localhost:3001\\",\\n//       \\"headers\\": {\\n//         \\"Content-Type\\": \\"application/json\\",\\n//         \\"Authorization\\": \\"Bearer your-token\\"\\n//       }\\n//     }\\n//   }\\n// }\\n"]",
+  "settings.mcp.addServer.importFrom.error.multipleServers",
+  "[button "Cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "OK" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`MCP JSON import > reports a failed background check 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "baseUrl": "",
+        "command": "x",
+        "id": "nano21-1",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": false,
+        "isTrusted": true,
+        "name": "down",
+        "trustedAt": 1700000000000,
+        "type": "stdio",
+      },
+      "type": "mcp/addMCPServer",
+    },
+  ],
+  "api": [
+    [
+      "mcp.checkMcpConnectivity",
+      {
+        "baseUrl": "",
+        "command": "x",
+        "id": "nano21-1",
+        "installSource": "manual",
+        "installedAt": 1700000000000,
+        "isActive": false,
+        "isTrusted": true,
+        "name": "down",
+        "trustedAt": 1700000000000,
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.addSuccess",
+    ],
+    [
+      "toast.error",
+      "downsettings.mcp.addServer.importFrom.connectionFailed",
+    ],
+  ],
+}
+`;
+
+exports[`MCP JSON import > shows the dialog with the example as placeholder 1`] = `
+[
+  "[button]",
+  "settings.mcp.addServer.importFrom.json",
+  "(title "settings.mcp.addServer.importFrom.tooltip")",
+  "settings.mcp.addServer.importFrom.tooltip",
+  "@testid=text-editor",
+  "[textarea placeholder="// Example JSON (stdio):\\n// {\\n//   \\"mcpServers\\": {\\n//     \\"stdio-server-example\\": {\\n//       \\"command\\": \\"npx\\",\\n//       \\"args\\": [\\"-y\\", \\"mcp-server-example\\"]\\n//     }\\n//   }\\n// }\\n\\n// Example JSON (sse):\\n// {\\n//   \\"mcpServers\\": {\\n//     \\"sse-server-example\\": {\\n//       \\"type\\": \\"sse\\",\\n//       \\"url\\": \\"http://localhost:3000\\"\\n//     }\\n//   }\\n// }\\n\\n// Example JSON (streamableHttp):\\n// {\\n//   \\"mcpServers\\": {\\n//     \\"streamable-http-example\\": {\\n//       \\"type\\": \\"streamableHttp\\",\\n//       \\"url\\": \\"http://localhost:3001\\",\\n//       \\"headers\\": {\\n//         \\"Content-Type\\": \\"application/json\\",\\n//         \\"Authorization\\": \\"Bearer your-token\\"\\n//       }\\n//     }\\n//   }\\n// }\\n"]",
+  "[button "Cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "OK" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`MCP list JSON editor > clears the list on empty text and reports invalid text > emptied 1`] = `
+{
+  "actions": [
+    {
+      "payload": [],
+      "type": "mcp/setMCPServers",
+    },
+  ],
+  "api": [
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.jsonSaveSuccess",
+    ],
+  ],
+}
+`;
+
+exports[`MCP list JSON editor > clears the list on empty text and reports invalid text > invalid outline 1`] = `
+[
+  "[button]",
+  "settings.mcp.editJson settings.mcp.addServer.importFrom.invalid: mcpServers.x.command: Invalid input: expected string, received number",
+  "@testid=text-editor",
+  "[textarea value="{\\"mcpServers\\": {\\"x\\": {\\"command\\": 5}}}"]",
+  "settings.mcp.jsonModeHint",
+  "[button "Cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "OK" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`MCP list JSON editor > clears the list on empty text and reports invalid text > invalid records 1`] = `
+{
+  "actions": [],
+  "api": [],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [
+    [
+      "toast.error",
+      "settings.mcp.jsonSaveError",
+    ],
+  ],
+}
+`;
+
+exports[`MCP list JSON editor > shows every user server keyed by id and saves an edited list > editor 1`] = `
+[
+  "[button]",
+  "settings.mcp.editJson",
+  "@testid=text-editor",
+  "[textarea value="{\\n  \\"mcpServers\\": {\\n    \\"srv-stdio\\": {\\n      \\"name\\": \\"files\\",\\n      \\"description\\": \\"Reads local files\\",\\n      \\"type\\": \\"stdio\\",\\n      \\"command\\": \\"npx\\",\\n      \\"args\\": [\\n        \\"-y\\",\\n        \\"@scope/files\\"\\n      ],\\n      \\"env\\": {\\n        \\"ROOT\\": \\"/tmp\\"\\n      },\\n      \\"isActive\\": true,\\n      \\"provider\\": \\"Acme\\",\\n      \\"providerUrl\\": \\"https://acme.dev\\",\\n      \\"logoUrl\\": \\"https://acme.dev/logo.png\\",\\n      \\"tags\\": [\\n        \\"fs\\",\\n        \\"local\\"\\n      ],\\n      \\"installSource\\": \\"manual\\"\\n    },\\n    \\"srv-sse\\": {\\n      \\"name\\": \\"events\\",\\n      \\"description\\": \\"Server-sent events\\",\\n      \\"type\\": \\"sse\\",\\n      \\"baseUrl\\": \\"http://localhost:3000/sse\\",\\n      \\"headers\\": {\\n        \\"Authorization\\": \\"Bearer x\\"\\n      },\\n      \\"isActive\\": false\\n    },\\n    \\"srv-http\\": {\\n      \\"name\\": \\"remote\\",\\n      \\"type\\": \\"streamableHttp\\",\\n      \\"baseUrl\\": \\"https://mcp.example.com/mcp\\",\\n      \\"isActive\\": false,\\n      \\"installSource\\": \\"registry\\",\\n      \\"tags\\": [\\n        \\"registry\\"\\n      ]\\n    },\\n    \\"srv-proto\\": {\\n      \\"name\\": \\"from-link\\",\\n      \\"type\\": \\"stdio\\",\\n      \\"command\\": \\"uvx\\",\\n      \\"args\\": [\\n        \\"tool\\",\\n        \\"--flag\\"\\n      ],\\n      \\"isActive\\": false,\\n      \\"installSource\\": \\"protocol\\",\\n      \\"isTrusted\\": false\\n    }\\n  }\\n}"]",
+  "settings.mcp.jsonModeHint",
+  "[button "Cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "OK" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`MCP list JSON editor > shows every user server keyed by id and saves an edited list > saved 1`] = `
+{
+  "actions": [
+    {
+      "payload": [
+        {
+          "args": [
+            "a",
+          ],
+          "command": "npx",
+          "id": "kept",
+          "installSource": "unknown",
+          "isActive": false,
+          "name": "kept",
+          "type": "stdio",
+        },
+        {
+          "id": "web",
+          "installSource": "unknown",
+          "isActive": false,
+          "name": "web",
+          "type": "streamableHttp",
+          "url": "http://h/mcp",
+        },
+      ],
+      "type": "mcp/setMCPServers",
+    },
+  ],
+  "api": [
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.jsonSaveSuccess",
+    ],
+  ],
+}
+`;
+
+exports[`MCP server list > asks before starting a server added from an install link > confirmed 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "args": [
+          "tool",
+          "--flag",
+        ],
+        "command": "uvx",
+        "id": "srv-proto",
+        "installSource": "protocol",
+        "isActive": false,
+        "isTrusted": true,
+        "name": "from-link",
+        "trustedAt": 1700000000000,
+        "type": "stdio",
+      },
+      "type": "mcp/updateMCPServer",
+    },
+    {
+      "payload": {
+        "args": [
+          "tool",
+          "--flag",
+        ],
+        "command": "uvx",
+        "id": "srv-proto",
+        "installSource": "protocol",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "from-link",
+        "trustedAt": 1700000000000,
+        "type": "stdio",
+      },
+      "type": "mcp/updateMCPServer",
+    },
+  ],
+  "api": [
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "tool",
+          "--flag",
+        ],
+        "command": "uvx",
+        "id": "srv-proto",
+        "installSource": "protocol",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "from-link",
+        "trustedAt": 1700000000000,
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "tool",
+          "--flag",
+        ],
+        "command": "uvx",
+        "id": "srv-proto",
+        "installSource": "protocol",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "from-link",
+        "trustedAt": 1700000000000,
+        "type": "stdio",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [
+    [
+      "modal.confirm",
+      "settings.mcp.protocolInstallWarning.title",
+      "object",
+    ],
+  ],
+}
+`;
+
+exports[`MCP server list > asks before starting a server added from an install link > declined 1`] = `
+{
+  "actions": [],
+  "api": [],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [
+    [
+      "modal.confirm",
+      "settings.mcp.protocolInstallWarning.title",
+      "object",
+    ],
+  ],
+}
+`;
+
+exports[`MCP server list > creates an empty stdio server and opens it 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "args": [],
+        "command": "",
+        "env": {},
+        "id": "nano21-1",
+        "installSource": "manual",
+        "isActive": false,
+        "name": "new-mcp-nano6-1",
+        "timeout": 60,
+        "type": "stdio",
+      },
+      "type": "mcp/addMCPServer",
+    },
+  ],
+  "api": [
+    [
+      "mcp.onServerLog",
+      null,
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+    "/settings/mcp/settings/nano21-1",
+  ],
+  "ui": [],
+}
+`;
+
+exports[`MCP server list > deletes a user server after confirmation 1`] = `
+{
+  "actions": [
+    {
+      "payload": "srv-sse",
+      "type": "mcp/deleteMCPServer",
+    },
+  ],
+  "api": [
+    [
+      "mcp.removeServer",
+      {
+        "baseUrl": "http://localhost:3000/sse",
+        "description": "Server-sent events",
+        "headers": {
+          "Authorization": "Bearer x",
+        },
+        "id": "srv-sse",
+        "isActive": false,
+        "name": "events",
+        "type": "sse",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [
+    [
+      "modal.confirm",
+      "settings.mcp.deleteServer",
+      "settings.mcp.deleteServerConfirm",
+    ],
+    [
+      "toast.success",
+      "settings.mcp.deleteSuccess",
+    ],
+  ],
+}
+`;
+
+exports[`MCP server list > filters on name, description and tags, every keyword has to match > no match 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router settings.mcp.newServer",
+  "[input:text value="nothing-here" placeholder="settings.mcp.search.placeholder"]",
+  "[button]",
+  "[button .btn-color-dangerous.btn-variant-filled]",
+  "[button "common.edit" .btn-color-default.btn-variant-outlined]",
+  "[button "common.add" .btn-color-default.btn-variant-outlined]",
+  "common.no_results",
+]
+`;
+
+exports[`MCP server list > filters on name, description and tags, every keyword has to match > one match 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router settings.mcp.newServer",
+  "[input:text value="FS local" placeholder="settings.mcp.search.placeholder"]",
+  "[button]",
+  "[button .btn-color-dangerous.btn-variant-filled]",
+  "[button "common.edit" .btn-color-default.btn-variant-outlined]",
+  "[button "common.add" .btn-color-default.btn-variant-outlined]",
+  "settings.mcp.section.user",
+  "[img https://acme.dev/logo.png alt=files logo]",
+  "files",
+  "[button .btn-color-default.btn-variant-text]",
+  "[switch on .switch-small]",
+  "[button .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "Reads local files files-1.0",
+  "<tag-processing>",
+  "settings.mcp.types.stdio",
+  "<tag-success>",
+  "Acme",
+  "<tag-default>",
+  "fs",
+  "<tag-default>",
+  "local",
+]
+`;
+
+exports[`MCP server list > lists built-in, user and workspace sections with their cards > outline 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router settings.mcp.newServer",
+  "[input:text placeholder="settings.mcp.search.placeholder"]",
+  "[button]",
+  "[button .btn-color-dangerous.btn-variant-filled]",
+  "[button "common.edit" .btn-color-default.btn-variant-outlined]",
+  "[button "common.add" .btn-color-default.btn-variant-outlined]",
+  "settings.mcp.section.builtin @easyidea/mcp-auto-install",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/memory",
+  "[switch on .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "@easyidea/memory-1.0",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/sequentialthinking",
+  "[switch on .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "@easyidea/sequentialthinking-1.0",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/brave-search",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/fetch",
+  "[switch on .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "@easyidea/fetch-1.0",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/academic-search",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/citation-qa",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/filesystem",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/dify-knowledge",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/python",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/didi-mcp",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/browser",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/playwright",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/latex-installer",
+  "[switch on .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "@easyidea/latex-installer-1.0",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/research-index-inspector",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/nowledge-mem",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "Nowledge @easyidea/remote-workspace",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea settings.mcp.section.user",
+  "[img https://acme.dev/logo.png alt=files logo]",
+  "files",
+  "[button .btn-color-default.btn-variant-text]",
+  "[switch on .switch-small]",
+  "[button .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "Reads local files files-1.0",
+  "<tag-processing>",
+  "settings.mcp.types.stdio",
+  "<tag-success>",
+  "Acme",
+  "<tag-default>",
+  "fs",
+  "<tag-default>",
+  "local events",
+  "[switch off .switch-small]",
+  "[button .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "Server-sent events",
+  "<tag-processing>",
+  "settings.mcp.types.sse remote",
+  "[switch off .switch-small]",
+  "[button .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.streamableHttp",
+  "<tag-geekblue>",
+  "settings.mcp.badges.registry",
+  "<tag-default>",
+  "registry from-link",
+  "[switch off .switch-small]",
+  "[button .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.stdio To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel.",
+]
+`;
+
+exports[`MCP server list > lists built-in, user and workspace sections with their cards > records 1`] = `
+{
+  "actions": [
+    {
+      "payload": true,
+      "type": "mcp/setIsUvInstalled",
+    },
+    {
+      "payload": false,
+      "type": "mcp/setIsBunInstalled",
+    },
+  ],
+  "api": [
+    [
+      "isBinaryExist",
+      "uv",
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "isBinaryExist",
+      "bun",
+    ],
+    [
+      "mcp.getInstallInfo",
+    ],
+    [
+      "pythonRuntime.getInfo",
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [],
+}
+`;
+
+exports[`MCP server list > opens the editor of a server from its card and its provider page from the link button 1`] = `
+{
+  "actions": [],
+  "api": [
+    [
+      "mcp.onServerLog",
+      null,
+    ],
+    [
+      "mcp.listTools",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.listPrompts",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.listResources",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerLogs",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+    "/settings/mcp/settings/srv-stdio",
+  ],
+  "ui": [
+    [
+      "window.open",
+      "https://acme.dev",
+      "_blank",
+    ],
+  ],
+}
+`;
+
+exports[`MCP server list > shows the start error and keeps the old flag when a server cannot start 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "baseUrl": "https://mcp.example.com/mcp",
+        "id": "srv-http",
+        "installSource": "registry",
+        "isActive": true,
+        "name": "remote",
+        "tags": [
+          "registry",
+        ],
+        "type": "streamableHttp",
+      },
+      "type": "mcp/updateMCPServer",
+    },
+  ],
+  "api": [
+    [
+      "mcp.getServerVersion",
+      {
+        "baseUrl": "https://mcp.example.com/mcp",
+        "id": "srv-http",
+        "installSource": "registry",
+        "isActive": true,
+        "name": "remote",
+        "tags": [
+          "registry",
+        ],
+        "type": "streamableHttp",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "baseUrl": "https://mcp.example.com/mcp",
+        "id": "srv-http",
+        "installSource": "registry",
+        "isActive": true,
+        "name": "remote",
+        "tags": [
+          "registry",
+        ],
+        "type": "streamableHttp",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [],
+}
+`;
+
+exports[`MCP server list > shows workspace servers read-only under their config path > opens its page 1`] = `
+[
+  "/settings/mcp/servers",
+  "/settings/mcp/settings/ws-tool",
+]
+`;
+
+exports[`MCP server list > shows workspace servers read-only under their config path > section 1`] = `
+[
+  "[switch off .switch-small]",
+  "[button .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.stdio To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. settings.mcp.section.workspace D:/proj/.mcp.json ws-tool",
+  "[switch on disabled .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "ws-tool-1.0",
+  "<tag-processing>",
+  "settings.mcp.types.stdio",
+  "<tag-purple>",
+  "settings.mcp.badges.workspace",
+  "<tag-default>",
+  "common.readonly files",
+  "[switch off disabled .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.stdio",
+  "<tag-purple>",
+  "settings.mcp.badges.workspace",
+  "<tag-default>",
+  "common.readonly",
+]
+`;
+
+exports[`MCP server list > switches a server off: stops it and forgets its version > card without version 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router settings.mcp.newServer",
+  "[input:text placeholder="settings.mcp.search.placeholder"]",
+  "[button]",
+  "[button .btn-color-dangerous.btn-variant-filled]",
+  "[button "common.edit" .btn-color-default.btn-variant-outlined]",
+  "[button "common.add" .btn-color-default.btn-variant-outlined]",
+  "settings.mcp.section.builtin @easyidea/mcp-auto-install",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/memory",
+  "[switch on .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "@easyidea/memory-1.0",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/sequentialthinking",
+  "[switch on .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "@easyidea/sequentialthinking-1.0",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/brave-search",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/fetch",
+  "[switch on .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "@easyidea/fetch-1.0",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/academic-search",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/citation-qa",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/filesystem",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/dify-knowledge",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/python",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/didi-mcp",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/browser",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/playwright",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/latex-installer",
+  "[switch on .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "@easyidea/latex-installer-1.0",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/research-index-inspector",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea @easyidea/nowledge-mem",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "Nowledge @easyidea/remote-workspace",
+  "[switch off .switch-small]",
+  "[button disabled .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-gold>",
+  "settings.mcp.badges.builtin",
+  "<tag-success>",
+  "EasyIdea settings.mcp.section.user",
+  "[img https://acme.dev/logo.png alt=files logo]",
+  "files",
+  "[button .btn-color-default.btn-variant-text]",
+  "[switch off .switch-small]",
+  "[button .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "Reads local files",
+  "<tag-processing>",
+  "settings.mcp.types.stdio",
+  "<tag-success>",
+  "Acme",
+  "<tag-default>",
+  "fs",
+  "<tag-default>",
+  "local events",
+  "[switch off .switch-small]",
+  "[button .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "Server-sent events",
+  "<tag-processing>",
+  "settings.mcp.types.sse remote",
+  "[switch off .switch-small]",
+  "[button .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.streamableHttp",
+  "<tag-geekblue>",
+  "settings.mcp.badges.registry",
+  "<tag-default>",
+  "registry from-link",
+  "[switch off .switch-small]",
+  "[button .btn-color-dangerous.btn-variant-text]",
+  "[button .btn-color-default.btn-variant-text]",
+  "<tag-processing>",
+  "settings.mcp.types.stdio To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel.",
+]
+`;
+
+exports[`MCP server list > switches a server off: stops it and forgets its version 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": false,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+      "type": "mcp/updateMCPServer",
+    },
+  ],
+  "api": [
+    [
+      "mcp.stopServer",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [],
+}
+`;
+
+exports[`MCP server list > switches a server on: version check first, then the stored flag 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "baseUrl": "http://localhost:3000/sse",
+        "description": "Server-sent events",
+        "headers": {
+          "Authorization": "Bearer x",
+        },
+        "id": "srv-sse",
+        "isActive": true,
+        "name": "events",
+        "type": "sse",
+      },
+      "type": "mcp/updateMCPServer",
+    },
+  ],
+  "api": [
+    [
+      "mcp.getServerVersion",
+      {
+        "baseUrl": "http://localhost:3000/sse",
+        "description": "Server-sent events",
+        "headers": {
+          "Authorization": "Bearer x",
+        },
+        "id": "srv-sse",
+        "isActive": true,
+        "name": "events",
+        "type": "sse",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "env": {
+          "MEMORY_FILE_PATH": "YOUR_MEMORY_FILE_PATH",
+        },
+        "id": "builtin:@easyidea/memory",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/memory",
+        "provider": "EasyIdea",
+        "reference": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+        "shouldConfig": true,
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/sequentialthinking",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/sequentialthinking",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/fetch",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/fetch",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "id": "builtin:@easyidea/latex-installer",
+        "installSource": "builtin",
+        "isActive": true,
+        "isTrusted": true,
+        "name": "@easyidea/latex-installer",
+        "provider": "EasyIdea",
+        "type": "inMemory",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "args": [
+          "-y",
+          "@scope/files",
+        ],
+        "command": "npx",
+        "description": "Reads local files",
+        "env": {
+          "ROOT": "/tmp",
+        },
+        "id": "srv-stdio",
+        "installSource": "manual",
+        "isActive": true,
+        "logoUrl": "https://acme.dev/logo.png",
+        "name": "files",
+        "provider": "Acme",
+        "providerUrl": "https://acme.dev",
+        "tags": [
+          "fs",
+          "local",
+        ],
+        "type": "stdio",
+      },
+    ],
+    [
+      "mcp.getServerVersion",
+      {
+        "baseUrl": "http://localhost:3000/sse",
+        "description": "Server-sent events",
+        "headers": {
+          "Authorization": "Bearer x",
+        },
+        "id": "srv-sse",
+        "isActive": true,
+        "name": "events",
+        "type": "sse",
+      },
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/servers",
+  ],
+  "ui": [],
+}
+`;

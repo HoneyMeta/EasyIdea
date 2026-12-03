@@ -1,0 +1,36 @@
+// Renderer side: the React app, the packages it bundles, the preload type declarations and the test mocks.
+{
+  "extends": "@electron-toolkit/tsconfig/tsconfig.web.json",
+  "compilerOptions": {
+    "composite": true,
+    "tsBuildInfoFile": ".tsbuildinfo/tsconfig.web.tsbuildinfo",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    // the source aliases of electron.vite.config.ts (renderer)
+    "paths": {
+      "@renderer/*": ["./src/renderer/src/*"],
+      "@shared/*": ["./packages/shared/*"],
+      "@types": ["./src/renderer/src/types/index.ts"],
+      "@logger": ["./src/renderer/src/services/LoggerService"],
+      "@easyidea/ai-core": ["./packages/aiCore/src/index.ts"],
+      "@easyidea/ai-core/*": ["./packages/aiCore/src/*"],
+      "@easyidea/ai-core/provider": ["./packages/aiCore/src/core/providers/index.ts"],
+      "@easyidea/ai-sdk-provider": ["./packages/ai-sdk-provider/src/index.ts"],
+      "@understand-anything/core/schema": ["./src/renderer/src/pages/project/coding/code-map-dashboard/core/schema.ts"],
+      "@understand-anything/core/search": ["./src/renderer/src/pages/project/coding/code-map-dashboard/core/search.ts"],
+      "@understand-anything/core/types": ["./src/renderer/src/pages/project/coding/code-map-dashboard/core/types.ts"]
+    }
+  },
+  "include": [
+    "src/renderer/src/**/*",
+    "local/src/renderer/**/*",
+    "src/main/integration/easyidea/index.js",
+    "src/preload/*.d.ts",
+    "packages/shared/**/*",
+    "packages/aiCore/src/**/*",
+    "packages/ai-sdk-provider/**/*",
+    "tests/__mocks__/**/*"
+  ]
+}

@@ -1,0 +1,92 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AntdProvider > passes the same component and token settings as before 1`] = `
+{
+  "components": {
+    "Button": {
+      "boxShadow": "none",
+      "boxShadowSecondary": "none",
+      "controlHeight": 30,
+      "dangerShadow": "none",
+      "defaultShadow": "none",
+      "paddingInline": 10,
+      "primaryShadow": "none",
+    },
+    "Collapse": {
+      "headerBg": "transparent",
+    },
+    "ColorPicker": {
+      "fontFamily": "var(--code-font-family)",
+    },
+    "Divider": {
+      "colorSplit": "rgba(128,128,128,0.15)",
+    },
+    "Dropdown": {
+      "borderRadiusLG": 10,
+      "borderRadiusSM": 8,
+      "controlPaddingHorizontal": 8,
+      "paddingXS": 4,
+    },
+    "Input": {
+      "colorBorder": "var(--color-border)",
+      "controlHeight": 30,
+    },
+    "InputNumber": {
+      "colorBorder": "var(--color-border)",
+      "controlHeight": 30,
+    },
+    "Menu": {
+      "activeBarBorderWidth": 0,
+      "darkItemBg": "transparent",
+    },
+    "Modal": {
+      "colorBgElevated": "var(--modal-background)",
+    },
+    "Popover": {
+      "borderRadiusLG": 10,
+    },
+    "Segmented": {
+      "itemActiveBg": "var(--color-background-soft)",
+      "itemHoverBg": "var(--color-background-soft)",
+      "trackBg": "rgba(153,153,153,0.15)",
+    },
+    "Select": {
+      "colorBorder": "var(--color-border)",
+      "controlHeight": 30,
+    },
+    "Slider": {
+      "colorBgElevated": "#ffffff",
+      "dotSize": 7,
+      "handleLineWidth": 1.5,
+      "handleSize": 15,
+      "handleSizeHover": 15,
+      "railSize": 5,
+    },
+    "Splitter": {
+      "splitBarDraggableSize": 0,
+      "splitBarSize": 0.5,
+      "splitTriggerSize": 10,
+    },
+    "Switch": {
+      "colorTextQuaternary": "rgba(153,153,153,0.20)",
+      "handleSize": 19,
+      "handleSizeSM": 14,
+      "trackHeightSM": 17,
+      "trackMinWidth": 40,
+      "trackMinWidthSM": 28,
+      "trackPadding": 1.5,
+    },
+    "Tooltip": {
+      "fontSize": 13,
+    },
+  },
+  "cssVar": true,
+  "hashed": false,
+  "token": {
+    "colorBgMask": "rgba(255,255,255,0.8)",
+    "colorPrimary": "#00b96b",
+    "fontFamily": "var(--font-family)",
+    "motionDurationMid": "100ms",
+  },
+}
+`;

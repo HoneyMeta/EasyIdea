@@ -1,0 +1,74 @@
+{
+  "lastUpdated": "2026-04-03T13:40:34.0175484Z",
+  "versions": {
+    "2.0.19": {
+      "metadata": {
+        "segmentId": "current-v2",
+        "segmentType": "latest"
+      },
+      "minCompatibleVersion": "1.7.0",
+      "description": "Adds dark mode, remote server coding, smarter Research Claw page awareness, AI PDF annotations with synced TeX viewing, stronger coding and writing skills, and multiple bug fixes.",
+      "channels": {
+        "latest": {
+          "version": "2.0.19",
+          "feedUrls": {
+            "github": "https://releases.honeymeta.com",
+            "gitcode": "https://releases.honeymeta.com"
+          }
+        },
+        "rc": null,
+        "beta": null
+      }
+    },
+    "2.0.0": {
+      "metadata": {
+        "segmentId": "gateway-v2",
+        "segmentType": "breaking"
+      },
+      "minCompatibleVersion": "1.7.0",
+      "description": "Major release v2.0 - required intermediate version for v2.x upgrades",
+      "channels": {
+        "latest": {
+          "version": "2.0.0",
+          "feedUrls": {
+            "github": "https://releases.honeymeta.com",
+            "gitcode": "https://releases.honeymeta.com"
+          }
+        },
+        "rc": null,
+        "beta": null
+      }
+    },
+    "1.6.7": {
+      "metadata": {
+        "segmentId": "legacy-v1",
+        "segmentType": "legacy"
+      },
+      "minCompatibleVersion": "1.0.0",
+      "description": "Last stable v1.7.x release - required intermediate version for users below v1.7",
+      "channels": {
+        "latest": {
+          "version": "1.6.7",
+          "feedUrls": {
+            "github": "https://github.com/HoneyMeta/honeymeta-clf/releases/download/easyidea-v1.6.7",
+            "gitcode": "https://github.com/HoneyMeta/honeymeta-clf/releases/download/easyidea-v1.6.7"
+          }
+        },
+        "rc": {
+          "version": "1.6.0-rc.5",
+          "feedUrls": {
+            "github": "https://github.com/HoneyMeta/honeymeta-clf/releases/download/v1.6.0-rc.5",
+            "gitcode": "https://github.com/HoneyMeta/honeymeta-clf/releases/download/v1.6.0-rc.5"
+          }
+        },
+        "beta": {
+          "version": "1.7.0-beta.3",
+          "feedUrls": {
+            "github": "https://github.com/HoneyMeta/honeymeta-clf/releases/download/v1.7.0-beta.3",
+            "gitcode": "https://github.com/HoneyMeta/honeymeta-clf/releases/download/v1.7.0-beta.3"
+          }
+        }
+      }
+    }
+  }
+}

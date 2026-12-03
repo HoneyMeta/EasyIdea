@@ -1,0 +1,69 @@
+/*
+ * Thin scrollbars everywhere. The thumb colour follows the theme, and inside a Shiki code block it
+ * follows that block's own theme instead.
+ */
+:root {
+  --scrollbar-width: 6px;
+  --scrollbar-height: 6px;
+  --scrollbar-thumb-radius: 10px;
+  --color-scrollbar-thumb-dark: rgba(255, 255, 255, 0.15);
+  --color-scrollbar-thumb-dark-hover: rgba(255, 255, 255, 0.2);
+  --color-scrollbar-thumb-light: rgba(0, 0, 0, 0.15);
+  --color-scrollbar-thumb-light-hover: rgba(0, 0, 0, 0.2);
+}
+
+:root,
+.shiki-dark {
+  --color-scrollbar-thumb: var(--color-scrollbar-thumb-dark);
+  --color-scrollbar-thumb-hover: var(--color-scrollbar-thumb-dark-hover);
+}
+
+body[theme-mode='light'],
+.shiki-light {
+  --color-scrollbar-thumb: var(--color-scrollbar-thumb-light);
+  --color-scrollbar-thumb-hover: var(--color-scrollbar-thumb-light-hover);
+}
+
+::-webkit-scrollbar {
+  width: var(--scrollbar-width);
+  height: var(--scrollbar-height);
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* (Nesting cannot hang off a pseudo-element, so the hover rules are spelled out.) */
+::-webkit-scrollbar-thumb {
+  border-radius: var(--scrollbar-thumb-radius);
+  background: var(--color-scrollbar-thumb);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-scrollbar-thumb-hover);
+}
+
+/* Plain <pre> blocks (not Shiki) get a square, faint thumb. */
+pre:not(.shiki)::-webkit-scrollbar-thumb {
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+pre:not(.shiki)::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+/* antd's virtual lists draw their own scrollbar; make it look like the others. */
+.rc-virtual-list-scrollbar {
+  width: var(--scrollbar-width) !important;
+}
+
+.rc-virtual-list-scrollbar-thumb {
+  border-radius: var(--scrollbar-thumb-radius) !important;
+  background: var(--color-scrollbar-thumb) !important;
+
+  &:hover {
+    background: var(--color-scrollbar-thumb-hover) !important;
+  }
+}

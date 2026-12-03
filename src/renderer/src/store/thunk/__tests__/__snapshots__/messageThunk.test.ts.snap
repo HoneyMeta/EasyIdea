@@ -1,0 +1,7225 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`editing and deleting > adds a translation block and streams its text > log 1`] = `
+[
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "content": "",
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "id-3",
+      "messageId": "id-1",
+      "sourceBlockId": "src-block",
+      "sourceLanguage": "en",
+      "status": "streaming",
+      "targetLanguage": "fr",
+      "type": "translation",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-2",
+          "id-3",
+        ],
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "Bonjour",
+        "status": "streaming",
+      },
+      "id": "id-3",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "Bonjour à tous",
+        "status": "success",
+      },
+      "id": "id-3",
+    },
+  },
+]
+`;
+
+exports[`editing and deleting > adds a translation block and streams its text > state 1`] = `
+{
+  "blocks": [
+    {
+      "content": "Hello",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1-text",
+      "messageId": "u1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Hi there",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Bonjour à tous",
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "id-3",
+      "messageId": "id-1",
+      "sourceBlockId": "src-block",
+      "sourceLanguage": "en",
+      "status": "success",
+      "targetLanguage": "fr",
+      "type": "translation",
+    },
+  ],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-2",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Bonjour à tous",
+        "createdAt": "2026-01-02T03:04:06.000Z",
+        "id": "id-3",
+        "messageId": "id-1",
+        "sourceBlockId": "src-block",
+        "sourceLanguage": "en",
+        "status": "success",
+        "targetLanguage": "fr",
+        "type": "translation",
+      },
+    ],
+    "files": [],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u1-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "u1",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-2",
+              "id-3",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "id-1",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m1",
+              "name": "M1",
+              "provider": "openai",
+            },
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "topic-1": [
+      "u1",
+      "id-1",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-2",
+        "id-3",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+  ],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`editing and deleting > clears a topic > log 1`] = `
+[
+  {
+    "action": "newMessages/clearTopicMessages",
+    "payload": "topic-1",
+  },
+  {
+    "action": "messageBlocks/removeManyBlocks",
+    "payload": [
+      "u1-text",
+      "id-2",
+      "file-block",
+    ],
+  },
+  {
+    "deleteFile": "f1",
+    "force": false,
+  },
+  {
+    "deleteFile": "f1",
+    "force": false,
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`editing and deleting > clears a topic > state 1`] = `
+{
+  "blocks": [],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [],
+    "files": [
+      {
+        "count": 2,
+        "id": "f1",
+      },
+    ],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": false,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {},
+  "messages": [],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`editing and deleting > clones messages up to a branch point into a new topic > log 1`] = `
+[
+  {
+    "action": "newMessages/messagesReceived",
+    "payload": {
+      "messages": [
+        {
+          "assistantId": "asst",
+          "blocks": [
+            "id-8",
+          ],
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-5",
+          "role": "user",
+          "status": "success",
+          "topicId": "topic-2",
+        },
+        {
+          "askId": "id-5",
+          "assistantId": "asst",
+          "blocks": [
+            "id-9",
+            "id-10",
+          ],
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-6",
+          "metrics": {
+            "completion_tokens": 5,
+          },
+          "model": {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "openai",
+          },
+          "providerMetadata": {
+            "easyidea": {
+              "openCodeParts": [],
+            },
+          },
+          "role": "assistant",
+          "status": "success",
+          "topicId": "topic-2",
+          "usage": {
+            "completion_tokens": 5,
+            "prompt_tokens": 10,
+            "total_tokens": 15,
+          },
+        },
+        {
+          "assistantId": "asst",
+          "blocks": [
+            "id-11",
+          ],
+          "createdAt": "2026-01-02T03:04:06.000Z",
+          "id": "id-7",
+          "role": "user",
+          "status": "success",
+          "topicId": "topic-2",
+        },
+      ],
+      "topicId": "topic-2",
+    },
+  },
+  {
+    "action": "messageBlocks/upsertManyBlocks",
+    "payload": [
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-8",
+        "messageId": "id-5",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-9",
+        "messageId": "id-6",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "createdAt": "2026-01-02T03:04:06.000Z",
+        "file": {
+          "count": 2,
+          "ext": ".txt",
+          "id": "f1",
+          "name": "f1.txt",
+          "origin_name": "f1.txt",
+          "path": "/f1.txt",
+          "size": 1,
+          "type": "text",
+        },
+        "id": "id-10",
+        "messageId": "id-6",
+        "status": "success",
+        "type": "file",
+      },
+      {
+        "content": "Second",
+        "createdAt": "2026-01-02T03:04:06.000Z",
+        "id": "id-11",
+        "messageId": "id-7",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+  },
+]
+`;
+
+exports[`editing and deleting > clones messages up to a branch point into a new topic > state 1`] = `
+{
+  "blocks": [
+    {
+      "content": "Hello",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1-text",
+      "messageId": "u1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Hi there",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "file": {
+        "count": 2,
+        "ext": ".txt",
+        "id": "f1",
+        "name": "f1.txt",
+        "origin_name": "f1.txt",
+        "path": "/f1.txt",
+        "size": 1,
+        "type": "text",
+      },
+      "id": "file-block",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "file",
+    },
+    {
+      "content": "Second",
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "u2-text",
+      "messageId": "u2",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Hi there",
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "id-4",
+      "messageId": "id-3",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Hello",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-8",
+      "messageId": "id-5",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Hi there",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-9",
+      "messageId": "id-6",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "file": {
+        "count": 2,
+        "ext": ".txt",
+        "id": "f1",
+        "name": "f1.txt",
+        "origin_name": "f1.txt",
+        "path": "/f1.txt",
+        "size": 1,
+        "type": "text",
+      },
+      "id": "id-10",
+      "messageId": "id-6",
+      "status": "success",
+      "type": "file",
+    },
+    {
+      "content": "Second",
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "id-11",
+      "messageId": "id-7",
+      "status": "success",
+      "type": "main_text",
+    },
+  ],
+  "currentTopicId": "topic-2",
+  "db": {
+    "blocks": [
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-2",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "createdAt": "2026-01-02T03:04:06.000Z",
+        "file": {
+          "count": 2,
+          "ext": ".txt",
+          "id": "f1",
+          "name": "f1.txt",
+          "origin_name": "f1.txt",
+          "path": "/f1.txt",
+          "size": 1,
+          "type": "text",
+        },
+        "id": "file-block",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "file",
+      },
+      {
+        "content": "Second",
+        "createdAt": "2026-01-02T03:04:06.000Z",
+        "id": "u2-text",
+        "messageId": "u2",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:06.000Z",
+        "id": "id-4",
+        "messageId": "id-3",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-8",
+        "messageId": "id-5",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-9",
+        "messageId": "id-6",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "createdAt": "2026-01-02T03:04:06.000Z",
+        "file": {
+          "count": 2,
+          "ext": ".txt",
+          "id": "f1",
+          "name": "f1.txt",
+          "origin_name": "f1.txt",
+          "path": "/f1.txt",
+          "size": 1,
+          "type": "text",
+        },
+        "id": "id-10",
+        "messageId": "id-6",
+        "status": "success",
+        "type": "file",
+      },
+      {
+        "content": "Second",
+        "createdAt": "2026-01-02T03:04:06.000Z",
+        "id": "id-11",
+        "messageId": "id-7",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+    "files": [
+      {
+        "count": 3,
+        "id": "f1",
+      },
+    ],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u1-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "u1",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-2",
+              "file-block",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "id-1",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m1",
+              "name": "M1",
+              "provider": "openai",
+            },
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u2-text",
+            ],
+            "createdAt": "2026-01-02T03:04:06.000Z",
+            "id": "u2",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+          {
+            "askId": "u2",
+            "assistantId": "asst",
+            "blocks": [
+              "id-4",
+            ],
+            "createdAt": "2026-01-02T03:04:06.000Z",
+            "id": "id-3",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m1",
+              "name": "M1",
+              "provider": "openai",
+            },
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+        ],
+      },
+      {
+        "id": "topic-2",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "id-8",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "id-5",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-2",
+          },
+          {
+            "askId": "id-5",
+            "assistantId": "asst",
+            "blocks": [
+              "id-9",
+              "id-10",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "id-6",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m1",
+              "name": "M1",
+              "provider": "openai",
+            },
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-2",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "id-11",
+            ],
+            "createdAt": "2026-01-02T03:04:06.000Z",
+            "id": "id-7",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-2",
+          },
+        ],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "topic-1": [
+      "u1",
+      "id-1",
+      "u2",
+      "id-3",
+    ],
+    "topic-2": [
+      "id-5",
+      "id-6",
+      "id-7",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-2",
+        "file-block",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u2-text",
+      ],
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "u2",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u2",
+      "assistantId": "asst",
+      "blocks": [
+        "id-4",
+      ],
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "id-3",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "id-8",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-5",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-2",
+    },
+    {
+      "askId": "id-5",
+      "assistantId": "asst",
+      "blocks": [
+        "id-9",
+        "id-10",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-6",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-2",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "id-11",
+      ],
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "id-7",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-2",
+    },
+  ],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`editing and deleting > deletes one message with its blocks and files > log 1`] = `
+[
+  {
+    "action": "newMessages/removeMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/removeManyBlocks",
+    "payload": [
+      "id-2",
+      "file-block",
+    ],
+  },
+  {
+    "deleteFile": "f1",
+    "force": false,
+  },
+  {
+    "deleteFile": "f1",
+    "force": false,
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`editing and deleting > deletes one message with its blocks and files > state 1`] = `
+{
+  "blocks": [
+    {
+      "content": "Hello",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1-text",
+      "messageId": "u1",
+      "status": "success",
+      "type": "main_text",
+    },
+  ],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+    "files": [
+      {
+        "count": 2,
+        "id": "f1",
+      },
+    ],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u1-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "u1",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+        ],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "topic-1": [
+      "u1",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  ],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`editing and deleting > deletes the replies of one question > log 1`] = `
+[
+  {
+    "action": "newMessages/removeMessagesByAskId",
+    "payload": {
+      "askId": "u1",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/removeManyBlocks",
+    "payload": [
+      "id-2",
+      "file-block",
+    ],
+  },
+  {
+    "deleteFile": "f1",
+    "force": false,
+  },
+  {
+    "deleteFile": "f1",
+    "force": false,
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`editing and deleting > deletes the replies of one question > state 1`] = `
+{
+  "blocks": [
+    {
+      "content": "Hello",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1-text",
+      "messageId": "u1",
+      "status": "success",
+      "type": "main_text",
+    },
+  ],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+    "files": [
+      {
+        "count": 2,
+        "id": "f1",
+      },
+    ],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u1-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "u1",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+        ],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "topic-1": [
+      "u1",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  ],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`editing and deleting > removes chosen blocks and their files > log 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blocks": [
+          "id-2",
+        ],
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/removeManyBlocks",
+    "payload": [
+      "file-block",
+    ],
+  },
+  {
+    "deleteFile": "f1",
+    "force": false,
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`editing and deleting > removes chosen blocks and their files > state 1`] = `
+{
+  "blocks": [
+    {
+      "content": "Hello",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1-text",
+      "messageId": "u1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Hi there",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "main_text",
+    },
+  ],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-2",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+    "files": [
+      {
+        "count": 2,
+        "id": "f1",
+      },
+    ],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u1-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "u1",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-2",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "id-1",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m1",
+              "name": "M1",
+              "provider": "openai",
+            },
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "topic-1": [
+      "u1",
+      "id-1",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-2",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+  ],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`editing and deleting > updates message fields and blocks in Redux and Dexie > log 1`] = `
+[
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "useful": true,
+      },
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`editing and deleting > updates message fields and blocks in Redux and Dexie > state 1`] = `
+{
+  "blocks": [
+    {
+      "content": "Hello",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1-text",
+      "messageId": "u1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Hi there",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "file": {
+        "count": 2,
+        "ext": ".txt",
+        "id": "f1",
+        "name": "f1.txt",
+        "origin_name": "f1.txt",
+        "path": "/f1.txt",
+        "size": 1,
+        "type": "text",
+      },
+      "id": "file-block",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "file",
+    },
+  ],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-2",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "createdAt": "2026-01-02T03:04:06.000Z",
+        "file": {
+          "count": 2,
+          "ext": ".txt",
+          "id": "f1",
+          "name": "f1.txt",
+          "origin_name": "f1.txt",
+          "path": "/f1.txt",
+          "size": 1,
+          "type": "text",
+        },
+        "id": "file-block",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "file",
+      },
+    ],
+    "files": [
+      {
+        "count": 2,
+        "id": "f1",
+      },
+    ],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u1-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "u1",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-2",
+              "file-block",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "id-1",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m1",
+              "name": "M1",
+              "provider": "openai",
+            },
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+            "useful": true,
+          },
+        ],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "topic-1": [
+      "u1",
+      "id-1",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-2",
+        "file-block",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+      "useful": true,
+    },
+  ],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`loading and persistence helpers > cancels and cleans up throttled block updates 1`] = `
+[
+  {
+    "action": "messageBlocks/removeManyBlocks",
+    "payload": [
+      "img",
+      "blk",
+    ],
+  },
+  {
+    "deleteFile": "pic",
+    "force": false,
+  },
+]
+`;
+
+exports[`loading and persistence helpers > loads a topic from Dexie once, reloads on request and never replaces messages with nothing > log 1`] = `
+[
+  {
+    "action": "newMessages/setCurrentTopicId",
+    "payload": "topic-1",
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/upsertManyBlocks",
+    "payload": [
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-2",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+  },
+  {
+    "action": "newMessages/messagesReceived",
+    "payload": {
+      "messages": [
+        {
+          "assistantId": "asst",
+          "blocks": [
+            "u1-text",
+          ],
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "u1",
+          "role": "user",
+          "status": "success",
+          "topicId": "topic-1",
+        },
+        {
+          "askId": "u1",
+          "assistantId": "asst",
+          "blocks": [
+            "id-2",
+          ],
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "metrics": {
+            "completion_tokens": 5,
+          },
+          "model": {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "openai",
+          },
+          "providerMetadata": {
+            "easyidea": {
+              "openCodeParts": [],
+            },
+          },
+          "role": "assistant",
+          "status": "success",
+          "topicId": "topic-1",
+          "usage": {
+            "completion_tokens": 5,
+            "prompt_tokens": 10,
+            "total_tokens": 15,
+          },
+        },
+      ],
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setCurrentTopicId",
+    "payload": "topic-1",
+  },
+  {
+    "action": "newMessages/setCurrentTopicId",
+    "payload": "topic-1",
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/upsertManyBlocks",
+    "payload": [
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-2",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+  },
+  {
+    "action": "newMessages/messagesReceived",
+    "payload": {
+      "messages": [
+        {
+          "assistantId": "asst",
+          "blocks": [
+            "u1-text",
+          ],
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "u1",
+          "role": "user",
+          "status": "success",
+          "topicId": "topic-1",
+        },
+        {
+          "askId": "u1",
+          "assistantId": "asst",
+          "blocks": [
+            "id-2",
+          ],
+          "createdAt": "2026-01-02T03:04:05.000Z",
+          "id": "id-1",
+          "metrics": {
+            "completion_tokens": 5,
+          },
+          "model": {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "openai",
+          },
+          "providerMetadata": {
+            "easyidea": {
+              "openCodeParts": [],
+            },
+          },
+          "role": "assistant",
+          "status": "success",
+          "topicId": "topic-1",
+          "usage": {
+            "completion_tokens": 5,
+            "prompt_tokens": 10,
+            "total_tokens": 15,
+          },
+        },
+      ],
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setCurrentTopicId",
+    "payload": "topic-1",
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setCurrentTopicId",
+    "payload": "fresh-topic",
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": true,
+      "topicId": "fresh-topic",
+    },
+  },
+  {
+    "action": "newMessages/messagesReceived",
+    "payload": {
+      "messages": [],
+      "topicId": "fresh-topic",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "fresh-topic",
+    },
+  },
+]
+`;
+
+exports[`loading and persistence helpers > loads a topic from Dexie once, reloads on request and never replaces messages with nothing > state 1`] = `
+{
+  "blocks": [
+    {
+      "content": "Hello",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1-text",
+      "messageId": "u1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Hi there",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "main_text",
+    },
+  ],
+  "currentTopicId": "fresh-topic",
+  "db": {
+    "blocks": [
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-2",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+    "files": [],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [],
+      },
+      {
+        "id": "fresh-topic",
+        "messages": [],
+      },
+    ],
+  },
+  "fulfilled": {},
+  "loading": {
+    "fresh-topic": false,
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "fresh-topic": [],
+    "topic-1": [
+      "u1",
+      "id-1",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-2",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+  ],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`loading and persistence helpers > stores messages at an index, syncs block ids and wraps the other DB calls > log 1`] = `
+[
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "new-topic",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "deleteFile": "f",
+    "force": false,
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "new-topic",
+    },
+  },
+]
+`;
+
+exports[`loading and persistence helpers > stores messages at an index, syncs block ids and wraps the other DB calls > state 1`] = `
+{
+  "blocks": [],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [
+      {
+        "content": "C",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "c-text",
+        "messageId": "c",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "B",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "copy",
+        "messageId": "b",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+    "files": [],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "c-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "c",
+            "role": "user",
+            "status": "error",
+            "topicId": "topic-1",
+          },
+        ],
+      },
+      {
+        "id": "new-topic",
+        "messages": [],
+      },
+    ],
+  },
+  "fulfilled": {},
+  "loading": {},
+  "messageIdsByTopic": {},
+  "messages": [],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`regenerating > appends a reply from another model right after the chosen one > log 1`] = `
+[
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/insertMessageAtIndex",
+    "payload": {
+      "index": 2,
+      "message": {
+        "askId": "u1",
+        "assistantId": "asst",
+        "blocks": [],
+        "createdAt": "2026-01-02T03:04:07.000Z",
+        "id": "id-5",
+        "model": {
+          "group": "g",
+          "id": "m7",
+          "name": "M7",
+          "provider": "openai",
+        },
+        "modelId": "m7",
+        "role": "assistant",
+        "status": "pending",
+        "topicId": "topic-1",
+      },
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "foldSelected": false,
+      },
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-5",
+      "topicId": "topic-1",
+      "updates": {
+        "foldSelected": true,
+      },
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "request": {
+      "assistant": {
+        "model": "m7",
+        "prompt": "Be brief.
+Topic rule.",
+      },
+      "assistantMsgId": "id-5",
+      "chatMode": undefined,
+      "hasSignal": true,
+      "messages": [
+        "u1",
+      ],
+      "projectId": undefined,
+      "sessionId": undefined,
+      "surface": undefined,
+      "surfaceSessionKey": undefined,
+      "timeout": 30000,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-5",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-6",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:07.000Z",
+      "id": "id-6",
+      "messageId": "id-5",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-6",
+      "blockType": "unknown",
+      "messageId": "id-5",
+      "status": "processing",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-6",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "From m7",
+        "status": "success",
+      },
+      "id": "id-6",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-5",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeParts": [],
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-6",
+    },
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-5",
+      "topicId": "topic-1",
+      "updates": {
+        "metrics": {
+          "completion_tokens": 5,
+        },
+        "status": "success",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 10,
+          "total_tokens": 15,
+        },
+      },
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "id-5",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`regenerating > appends a reply from another model right after the chosen one > order 1`] = `
+[
+  [
+    "user",
+    undefined,
+    undefined,
+  ],
+  [
+    "assistant",
+    "m1",
+    false,
+  ],
+  [
+    "user",
+    undefined,
+    undefined,
+  ],
+  [
+    "assistant",
+    "m1",
+    undefined,
+  ],
+  [
+    "assistant",
+    "m7",
+    true,
+  ],
+]
+`;
+
+exports[`regenerating > appends a reply from another model right after the chosen one > state 1`] = `
+{
+  "blocks": [
+    {
+      "content": "Hello",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1-text",
+      "messageId": "u1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Hi there",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "More",
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "u2-text",
+      "messageId": "u2",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Hi there",
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "id-4",
+      "messageId": "id-3",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "From m7",
+      "createdAt": "2026-01-02T03:04:07.000Z",
+      "id": "id-6",
+      "messageId": "id-5",
+      "status": "success",
+      "type": "main_text",
+    },
+  ],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-2",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "More",
+        "createdAt": "2026-01-02T03:04:06.000Z",
+        "id": "u2-text",
+        "messageId": "u2",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:06.000Z",
+        "id": "id-4",
+        "messageId": "id-3",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "From m7",
+        "createdAt": "2026-01-02T03:04:07.000Z",
+        "id": "id-6",
+        "messageId": "id-5",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+    "files": [],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u1-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "u1",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-2",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "foldSelected": false,
+            "id": "id-1",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m1",
+              "name": "M1",
+              "provider": "openai",
+            },
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-6",
+            ],
+            "createdAt": "2026-01-02T03:04:07.000Z",
+            "foldSelected": true,
+            "id": "id-5",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m7",
+              "name": "M7",
+              "provider": "openai",
+            },
+            "modelId": "m7",
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u2-text",
+            ],
+            "createdAt": "2026-01-02T03:04:06.000Z",
+            "id": "u2",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+          {
+            "askId": "u2",
+            "assistantId": "asst",
+            "blocks": [
+              "id-4",
+            ],
+            "createdAt": "2026-01-02T03:04:06.000Z",
+            "id": "id-3",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m1",
+              "name": "M1",
+              "provider": "openai",
+            },
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "topic-1": [
+      "u1",
+      "id-1",
+      "id-5",
+      "u2",
+      "id-3",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-2",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "foldSelected": false,
+      "id": "id-1",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u2-text",
+      ],
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "u2",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u2",
+      "assistantId": "asst",
+      "blocks": [
+        "id-4",
+      ],
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "id-3",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-6",
+      ],
+      "createdAt": "2026-01-02T03:04:07.000Z",
+      "foldSelected": true,
+      "id": "id-5",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m7",
+        "name": "M7",
+        "provider": "openai",
+      },
+      "modelId": "m7",
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+  ],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`regenerating > does not append to a missing, non-assistant or orphaned message 1`] = `
+[
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {},
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "askId": "x",
+      },
+    },
+  },
+  {
+    "toast": "error.missing_user_message",
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`regenerating > refuses to regenerate without a user question 1`] = `
+[
+  {
+    "action": "newMessages/removeMessage",
+    "payload": {
+      "messageId": "u1",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "toast": "error.missing_user_message",
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "toast": "error.missing_user_message",
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`regenerating > regenerates one reply with the current model, or the mentioned one for grouped replies > log 1`] = `
+[
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "askId": "u1",
+        "assistantId": "asst",
+        "blocks": [],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-1",
+        "model": {
+          "group": "g",
+          "id": "m5",
+          "name": "M5",
+          "provider": "openai",
+        },
+        "role": "assistant",
+        "status": "pending",
+        "topicId": "topic-1",
+        "updatedAt": "2026-01-02T03:04:06.000Z",
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/removeManyBlocks",
+    "payload": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "request": {
+      "assistant": {
+        "model": "m5",
+        "prompt": "Be brief.
+Topic rule.",
+      },
+      "assistantMsgId": "id-1",
+      "chatMode": undefined,
+      "hasSignal": true,
+      "messages": [
+        "u1",
+      ],
+      "projectId": undefined,
+      "sessionId": undefined,
+      "surface": undefined,
+      "surfaceSessionKey": undefined,
+      "timeout": 30000,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-3",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "id-3",
+      "messageId": "id-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-3",
+      "blockType": "unknown",
+      "messageId": "id-1",
+      "status": "processing",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-3",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "Again",
+        "status": "success",
+      },
+      "id": "id-3",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeParts": [],
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-3",
+    },
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "metrics": {
+          "completion_tokens": 5,
+        },
+        "status": "success",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 10,
+          "total_tokens": 15,
+        },
+      },
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "id-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "askId": "u1",
+        "assistantId": "asst",
+        "blocks": [],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-1",
+        "model": {
+          "group": "g",
+          "id": "m5",
+          "name": "M5",
+          "provider": "openai",
+        },
+        "role": "assistant",
+        "status": "pending",
+        "topicId": "topic-1",
+        "updatedAt": "2026-01-02T03:04:07.000Z",
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/removeManyBlocks",
+    "payload": [
+      "id-3",
+    ],
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "request": {
+      "assistant": {
+        "model": "m5",
+        "prompt": "Be brief.
+Topic rule.",
+      },
+      "assistantMsgId": "id-1",
+      "chatMode": undefined,
+      "hasSignal": true,
+      "messages": [
+        "u1",
+      ],
+      "projectId": undefined,
+      "sessionId": undefined,
+      "surface": undefined,
+      "surfaceSessionKey": undefined,
+      "timeout": 30000,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-4",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:07.000Z",
+      "id": "id-4",
+      "messageId": "id-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-4",
+      "blockType": "unknown",
+      "messageId": "id-1",
+      "status": "processing",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-4",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "Again",
+        "status": "success",
+      },
+      "id": "id-4",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeParts": [],
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-4",
+    },
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "metrics": {
+          "completion_tokens": 5,
+        },
+        "status": "success",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 10,
+          "total_tokens": 15,
+        },
+      },
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "id-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`regenerating > regenerates one reply with the current model, or the mentioned one for grouped replies > state 1`] = `
+{
+  "blocks": [
+    {
+      "content": "Hello",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1-text",
+      "messageId": "u1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Again",
+      "createdAt": "2026-01-02T03:04:07.000Z",
+      "id": "id-4",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "main_text",
+    },
+  ],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Again",
+        "createdAt": "2026-01-02T03:04:07.000Z",
+        "id": "id-4",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+    "files": [],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u1-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "u1",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-4",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "id-1",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m5",
+              "name": "M5",
+              "provider": "openai",
+            },
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "updatedAt": "2026-01-02T03:04:07.000Z",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "topic-1": [
+      "u1",
+      "id-1",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-4",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m5",
+        "name": "M5",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "updatedAt": "2026-01-02T03:04:07.000Z",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+  ],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`regenerating > resends a user message: resets its replies, drops old blocks, answers again > log 1`] = `
+[
+  {
+    "keyvRemove": "web-search-u1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "askId": "u1",
+        "assistantId": "asst",
+        "blocks": [],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-1",
+        "model": {
+          "group": "g",
+          "id": "m1",
+          "name": "M1",
+          "provider": "openai",
+        },
+        "role": "assistant",
+        "status": "pending",
+        "topicId": "topic-1",
+        "updatedAt": "2026-01-02T03:04:06.000Z",
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/removeManyBlocks",
+    "payload": [
+      "id-2",
+    ],
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "request": {
+      "assistant": {
+        "model": "m1",
+        "prompt": "Be brief.
+Topic rule.",
+      },
+      "assistantMsgId": "id-1",
+      "chatMode": undefined,
+      "hasSignal": true,
+      "messages": [
+        "u1",
+      ],
+      "projectId": undefined,
+      "sessionId": undefined,
+      "surface": undefined,
+      "surfaceSessionKey": undefined,
+      "timeout": 30000,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-3",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "id-3",
+      "messageId": "id-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-3",
+      "blockType": "unknown",
+      "messageId": "id-1",
+      "status": "processing",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-3",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "Second try",
+        "status": "success",
+      },
+      "id": "id-3",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeParts": [],
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-3",
+    },
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "metrics": {
+          "completion_tokens": 5,
+        },
+        "status": "success",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 10,
+          "total_tokens": 15,
+        },
+      },
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "id-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`regenerating > resends a user message: resets its replies, drops old blocks, answers again > state 1`] = `
+{
+  "blocks": [
+    {
+      "content": "Hello",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1-text",
+      "messageId": "u1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Second try",
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "id-3",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "main_text",
+    },
+  ],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Second try",
+        "createdAt": "2026-01-02T03:04:06.000Z",
+        "id": "id-3",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+    "files": [],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u1-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "u1",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-3",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "id-1",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m1",
+              "name": "M1",
+              "provider": "openai",
+            },
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "updatedAt": "2026-01-02T03:04:06.000Z",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "topic-1": [
+      "u1",
+      "id-1",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-3",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "updatedAt": "2026-01-02T03:04:06.000Z",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+  ],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`regenerating > resends with no reply yet, and adds replies for newly mentioned models 1`] = `
+{
+  "blocks": [
+    {
+      "content": "Hi there",
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "id-4",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Hi there",
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "id-5",
+      "messageId": "id-3",
+      "status": "success",
+      "type": "main_text",
+    },
+  ],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [
+      {
+        "content": "orphan",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:06.000Z",
+        "id": "id-4",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:06.000Z",
+        "id": "id-5",
+        "messageId": "id-3",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+    "files": [],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u1-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "u1",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-4",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "id-1",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m1",
+              "name": "M1",
+              "provider": "openai",
+            },
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "updatedAt": "2026-01-02T03:04:06.000Z",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-5",
+            ],
+            "createdAt": "2026-01-02T03:04:06.000Z",
+            "id": "id-3",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m9",
+              "name": "M9",
+              "provider": "openai",
+            },
+            "modelId": "m9",
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "topic-1": [
+      "u1",
+      "id-1",
+      "id-3",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-4",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "updatedAt": "2026-01-02T03:04:06.000Z",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-5",
+      ],
+      "createdAt": "2026-01-02T03:04:06.000Z",
+      "id": "id-3",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m9",
+        "name": "M9",
+        "provider": "openai",
+      },
+      "modelId": "m9",
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+  ],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`sending > aborts at once when the caller signal is already aborted, and reports a failing request 1`] = `
+[
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/addMessage",
+    "payload": {
+      "message": {
+        "assistantId": "asst",
+        "blocks": [
+          "u1-text",
+        ],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1",
+        "role": "user",
+        "status": "success",
+        "topicId": "topic-1",
+      },
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/upsertManyBlocks",
+    "payload": [
+      {
+        "content": "x",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/addMessage",
+    "payload": {
+      "message": {
+        "askId": "u1",
+        "assistantId": "asst",
+        "blocks": [],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-1",
+        "model": {
+          "group": "g",
+          "id": "m1",
+          "name": "M1",
+          "provider": "openai",
+        },
+        "role": "assistant",
+        "status": "pending",
+        "topicId": "topic-1",
+      },
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "request": {
+      "assistant": {
+        "model": "m1",
+        "prompt": "Be brief.
+Topic rule.",
+      },
+      "assistantMsgId": "id-1",
+      "chatMode": undefined,
+      "hasSignal": true,
+      "messages": [
+        "u1",
+      ],
+      "projectId": undefined,
+      "sessionId": undefined,
+      "surface": undefined,
+      "surfaceSessionKey": undefined,
+      "timeout": 30000,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "abortedAtStart": true,
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeParts": [],
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "error": {
+        "cause": ""[undefined]"",
+        "message": "request failed",
+        "name": "Error",
+        "stack": "<stack>",
+      },
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "error",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "error",
+      "messageId": "id-1",
+      "status": "success",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "error",
+      },
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "error": "request failed",
+      "id": "id-1",
+      "status": "error",
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`sending > answers with every mentioned model, one after another > log 1`] = `
+[
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/addMessage",
+    "payload": {
+      "message": {
+        "assistantId": "asst",
+        "blocks": [
+          "u1-text",
+        ],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1",
+        "mentions": [
+          {
+            "group": "g",
+            "id": "m2",
+            "name": "M2",
+            "provider": "openai",
+          },
+          {
+            "group": "g",
+            "id": "m3",
+            "name": "M3",
+            "provider": "openai",
+          },
+        ],
+        "role": "user",
+        "status": "success",
+        "topicId": "topic-1",
+      },
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/upsertManyBlocks",
+    "payload": [
+      {
+        "content": "Compare",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/addMessage",
+    "payload": {
+      "message": {
+        "askId": "u1",
+        "assistantId": "asst",
+        "blocks": [],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-1",
+        "model": {
+          "group": "g",
+          "id": "m2",
+          "name": "M2",
+          "provider": "openai",
+        },
+        "modelId": "m2",
+        "role": "assistant",
+        "status": "pending",
+        "topicId": "topic-1",
+      },
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/addMessage",
+    "payload": {
+      "message": {
+        "askId": "u1",
+        "assistantId": "asst",
+        "blocks": [],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-2",
+        "model": {
+          "group": "g",
+          "id": "m3",
+          "name": "M3",
+          "provider": "openai",
+        },
+        "modelId": "m3",
+        "role": "assistant",
+        "status": "pending",
+        "topicId": "topic-1",
+      },
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "request": {
+      "assistant": {
+        "model": "m2",
+        "prompt": "Be brief.
+Topic rule.",
+      },
+      "assistantMsgId": "id-1",
+      "chatMode": undefined,
+      "hasSignal": true,
+      "messages": [
+        "u1",
+      ],
+      "projectId": undefined,
+      "sessionId": undefined,
+      "surface": undefined,
+      "surfaceSessionKey": undefined,
+      "timeout": 30000,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-3",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-3",
+      "messageId": "id-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-3",
+      "blockType": "unknown",
+      "messageId": "id-1",
+      "status": "processing",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "request": {
+      "assistant": {
+        "model": "m3",
+        "prompt": "Be brief.
+Topic rule.",
+      },
+      "assistantMsgId": "id-2",
+      "chatMode": undefined,
+      "hasSignal": true,
+      "messages": [
+        "u1",
+      ],
+      "projectId": undefined,
+      "sessionId": undefined,
+      "surface": undefined,
+      "surfaceSessionKey": undefined,
+      "timeout": 30000,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-2",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-4",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-4",
+      "messageId": "id-2",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-4",
+      "blockType": "unknown",
+      "messageId": "id-2",
+      "status": "processing",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-3",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-4",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "Hi there",
+        "status": "success",
+      },
+      "id": "id-3",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "Hi there",
+        "status": "success",
+      },
+      "id": "id-4",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeParts": [],
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-3",
+    },
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "metrics": {
+          "completion_tokens": 5,
+        },
+        "status": "success",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 10,
+          "total_tokens": 15,
+        },
+      },
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-2",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeParts": [],
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-4",
+    },
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-2",
+      "topicId": "topic-1",
+      "updates": {
+        "metrics": {
+          "completion_tokens": 5,
+        },
+        "status": "success",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 10,
+          "total_tokens": 15,
+        },
+      },
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "id-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "id-2",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`sending > answers with every mentioned model, one after another > state 1`] = `
+{
+  "blocks": [
+    {
+      "content": "Compare",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1-text",
+      "messageId": "u1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Hi there",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-3",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Hi there",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-4",
+      "messageId": "id-2",
+      "status": "success",
+      "type": "main_text",
+    },
+  ],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [
+      {
+        "content": "Compare",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-3",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-4",
+        "messageId": "id-2",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+    "files": [],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u1-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "u1",
+            "mentions": [
+              {
+                "group": "g",
+                "id": "m2",
+                "name": "M2",
+                "provider": "openai",
+              },
+              {
+                "group": "g",
+                "id": "m3",
+                "name": "M3",
+                "provider": "openai",
+              },
+            ],
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-3",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "id-1",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m2",
+              "name": "M2",
+              "provider": "openai",
+            },
+            "modelId": "m2",
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-4",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "id-2",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m3",
+              "name": "M3",
+              "provider": "openai",
+            },
+            "modelId": "m3",
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "topic-1": [
+      "u1",
+      "id-1",
+      "id-2",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "mentions": [
+        {
+          "group": "g",
+          "id": "m2",
+          "name": "M2",
+          "provider": "openai",
+        },
+        {
+          "group": "g",
+          "id": "m3",
+          "name": "M3",
+          "provider": "openai",
+        },
+      ],
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-3",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m2",
+        "name": "M2",
+        "provider": "openai",
+      },
+      "modelId": "m2",
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-4",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m3",
+        "name": "M3",
+        "provider": "openai",
+      },
+      "modelId": "m3",
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+  ],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`sending > keeps an OpenCode question and syncs the review diff on the assistant surface > log 1`] = `
+[
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/addMessage",
+    "payload": {
+      "message": {
+        "assistantId": "asst",
+        "blocks": [
+          "u1-text",
+        ],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1",
+        "role": "user",
+        "status": "success",
+        "topicId": "topic-1",
+      },
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/upsertManyBlocks",
+    "payload": [
+      {
+        "content": "go",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/addMessage",
+    "payload": {
+      "message": {
+        "askId": "u1",
+        "assistantId": "asst",
+        "blocks": [],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-1",
+        "model": {
+          "group": "g",
+          "id": "m1",
+          "name": "M1",
+          "provider": "openai",
+        },
+        "role": "assistant",
+        "status": "pending",
+        "topicId": "topic-1",
+      },
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "openCodeSessionRequests/sessionCleared",
+    "payload": {
+      "sessionId": "surf-2",
+    },
+  },
+  {
+    "request": {
+      "assistant": {
+        "model": "m1",
+        "prompt": "Be brief.
+Topic rule.",
+      },
+      "assistantMsgId": "id-1",
+      "chatMode": "plan",
+      "hasSignal": true,
+      "messages": [
+        "u1",
+      ],
+      "projectId": undefined,
+      "sessionId": undefined,
+      "surface": "assistant",
+      "surfaceSessionKey": "surf-2",
+      "timeout": 30000,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "unknown",
+      "messageId": "id-1",
+      "status": "processing",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeSessionId": "ses-1",
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "openCodeSessionRequests/runStarted",
+    "payload": {
+      "sessionId": "surf-2",
+    },
+  },
+  {
+    "action": "openCodeSessionRequests/questionAsked",
+    "payload": {
+      "id": "q1",
+      "questions": [
+        {
+          "options": [],
+          "question": "Which?",
+        },
+      ],
+      "sessionID": "surf-2",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "asked",
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "action": "openCodeSessionRequests/runFinished",
+    "payload": {
+      "sessionId": "surf-2",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeParts": [],
+            "openCodeSessionId": "ses-1",
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 10,
+          "total_tokens": 15,
+        },
+      },
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "id-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "openCodeSessionRequests/sessionCleared",
+    "payload": {
+      "sessionId": "surf-2",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "openCodeSessionRequests/sessionCleared",
+    "payload": {
+      "sessionId": "surf-2",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "sessionDiff": {
+      "sessionId": "ses-1",
+      "workingDirectory": "D:/w",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeParts": [],
+            "openCodeReview": {
+              "diffs": [
+                {
+                  "additions": 1,
+                  "after": "b",
+                  "before": "a",
+                  "deletions": 1,
+                  "file": "a.ts",
+                  "patch": "--- a.ts
++++ a.ts
+@@ -1,1 +1,1 @@
+-a
+\\ No newline at end of file
++b
+\\ No newline at end of file",
+                  "status": "modified",
+                },
+              ],
+              "sessionId": "ses-1",
+              "timestamp": 1767323045000,
+              "workingDirectory": "D:/w",
+            },
+            "openCodeSessionId": "ses-1",
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`sending > keeps an OpenCode question and syncs the review diff on the assistant surface > state 1`] = `
+{
+  "blocks": [
+    {
+      "content": "go",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1-text",
+      "messageId": "u1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "asked",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "main_text",
+    },
+  ],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [
+      {
+        "content": "go",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "asked",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-2",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+    "files": [],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u1-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "u1",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-2",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "id-1",
+            "model": {
+              "group": "g",
+              "id": "m1",
+              "name": "M1",
+              "provider": "openai",
+            },
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+                "openCodeReview": {
+                  "diffs": [
+                    {
+                      "additions": 1,
+                      "after": "b",
+                      "before": "a",
+                      "deletions": 1,
+                      "file": "a.ts",
+                      "patch": "--- a.ts
++++ a.ts
+@@ -1,1 +1,1 @@
+-a
+\\ No newline at end of file
++b
+\\ No newline at end of file",
+                      "status": "modified",
+                    },
+                  ],
+                  "sessionId": "ses-1",
+                  "timestamp": 1767323045000,
+                  "workingDirectory": "D:/w",
+                },
+                "openCodeSessionId": "ses-1",
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "topic-1": [
+      "u1",
+      "id-1",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-2",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+          "openCodeReview": {
+            "diffs": [
+              {
+                "additions": 1,
+                "after": "b",
+                "before": "a",
+                "deletions": 1,
+                "file": "a.ts",
+                "patch": "--- a.ts
++++ a.ts
+@@ -1,1 +1,1 @@
+-a
+\\ No newline at end of file
++b
+\\ No newline at end of file",
+                "status": "modified",
+              },
+            ],
+            "sessionId": "ses-1",
+            "timestamp": 1767323045000,
+            "workingDirectory": "D:/w",
+          },
+          "openCodeSessionId": "ses-1",
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+  ],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`sending > keeps the last streamed text when deltas outrun the throttle 1`] = `
+[
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/addMessage",
+    "payload": {
+      "message": {
+        "assistantId": "asst",
+        "blocks": [
+          "u1-text",
+        ],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1",
+        "role": "user",
+        "status": "success",
+        "topicId": "topic-1",
+      },
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/upsertManyBlocks",
+    "payload": [
+      {
+        "content": "stream",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/addMessage",
+    "payload": {
+      "message": {
+        "askId": "u1",
+        "assistantId": "asst",
+        "blocks": [],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-1",
+        "model": {
+          "group": "g",
+          "id": "m1",
+          "name": "M1",
+          "provider": "openai",
+        },
+        "role": "assistant",
+        "status": "pending",
+        "topicId": "topic-1",
+      },
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "request": {
+      "assistant": {
+        "model": "m1",
+        "prompt": "Be brief.
+Topic rule.",
+      },
+      "assistantMsgId": "id-1",
+      "chatMode": undefined,
+      "hasSignal": true,
+      "messages": [
+        "u1",
+      ],
+      "projectId": undefined,
+      "sessionId": undefined,
+      "surface": undefined,
+      "surfaceSessionKey": undefined,
+      "timeout": 30000,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "unknown",
+      "messageId": "id-1",
+      "status": "processing",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "abcdefg",
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeParts": [],
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 10,
+          "total_tokens": 15,
+        },
+      },
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "id-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`sending > pauses when the user stops the reply 1`] = `
+{
+  "blocks": [
+    {
+      "content": "stop me",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1-text",
+      "messageId": "u1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "paused",
+      "type": "main_text",
+    },
+    {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "error": {
+        "cause": ""[undefined]"",
+        "message": "pause_placeholder",
+        "name": "AbortError",
+        "stack": "<stack>",
+      },
+      "id": "id-3",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "error",
+    },
+  ],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [
+      {
+        "content": "stop me",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-2",
+        "messageId": "id-1",
+        "status": "paused",
+        "type": "main_text",
+      },
+      {
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "error": {
+          "cause": ""[undefined]"",
+          "message": "pause_placeholder",
+          "name": "AbortError",
+          "stack": "<stack>",
+        },
+        "id": "id-3",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "error",
+      },
+    ],
+    "files": [],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u1-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "u1",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-2",
+              "id-3",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "id-1",
+            "model": {
+              "group": "g",
+              "id": "m1",
+              "name": "M1",
+              "provider": "openai",
+            },
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+        ],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "topic-1": [
+      "u1",
+      "id-1",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-2",
+        "id-3",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  ],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`sending > relays OpenCode parts, session id and requests for a surface, then asks to implement a plan > log 1`] = `
+[
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/addMessage",
+    "payload": {
+      "message": {
+        "assistantId": "asst",
+        "blocks": [
+          "u1-text",
+        ],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1",
+        "role": "user",
+        "status": "success",
+        "topicId": "topic-1",
+      },
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/upsertManyBlocks",
+    "payload": [
+      {
+        "content": "plan it",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/addMessage",
+    "payload": {
+      "message": {
+        "askId": "u1",
+        "assistantId": "asst",
+        "blocks": [],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-1",
+        "model": {
+          "group": "g",
+          "id": "m1",
+          "name": "M1",
+          "provider": "openai",
+        },
+        "role": "assistant",
+        "status": "pending",
+        "topicId": "topic-1",
+      },
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "openCodeSessionRequests/sessionCleared",
+    "payload": {
+      "sessionId": "surf-1",
+    },
+  },
+  {
+    "request": {
+      "assistant": {
+        "model": "m1",
+        "prompt": "Be brief.
+Topic rule.",
+      },
+      "assistantMsgId": "id-1",
+      "chatMode": "plan",
+      "hasSignal": true,
+      "messages": [
+        "u1",
+      ],
+      "projectId": undefined,
+      "sessionId": "s1",
+      "surface": "research-claw",
+      "surfaceSessionKey": "surf-1",
+      "timeout": 30000,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "unknown",
+      "messageId": "id-1",
+      "status": "processing",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeSessionId": "ses-9",
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "openCodeSessionRequests/runStarted",
+    "payload": {
+      "conversationKey": "ck",
+      "requestId": "r1",
+      "sessionId": "surf-1",
+    },
+  },
+  {
+    "action": "openCodeSessionRequests/todosUpdated",
+    "payload": {
+      "sessionId": "surf-1",
+      "todos": [
+        {
+          "content": "step",
+          "status": "pending",
+        },
+      ],
+    },
+  },
+  {
+    "action": "openCodeSessionRequests/permissionAsked",
+    "payload": {
+      "id": "p1",
+      "sessionID": "surf-1",
+      "sourceSessionID": "other-session",
+      "type": "edit",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeParts": [],
+            "openCodeSessionId": "ses-9",
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeParts": [
+              {
+                "id": "x1",
+                "text": "1. Do the thing",
+                "type": "text",
+              },
+            ],
+            "openCodeSessionId": "ses-9",
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeParts": [
+              {
+                "id": "x1",
+                "text": "1. Do the thing",
+                "type": "text",
+              },
+            ],
+            "openCodeSessionId": "ses-9",
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "1. Do the thing",
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "action": "openCodeSessionRequests/runFinished",
+    "payload": {
+      "sessionId": "surf-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeParts": [
+              {
+                "id": "x1",
+                "text": "1. Do the thing",
+                "type": "text",
+              },
+            ],
+            "openCodeSessionId": "ses-9",
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "openCodeSessionRequests/questionAsked",
+    "payload": {
+      "easyidea": {
+        "kind": "plan-decision",
+        "planText": "1. Do the thing",
+        "targetAgent": "build",
+      },
+      "id": "local-plan-decision:surf-1:1767323045000",
+      "questions": [
+        {
+          "header": "计划确认",
+          "options": [
+            {
+              "description": "切换到实施模式，并按照当前计划开始执行",
+              "label": "开始实施（Recommended）",
+            },
+            {
+              "description": "继续停留在计划模式，补充或调整当前计划",
+              "label": "继续调整",
+            },
+          ],
+          "question": "当前计划已经整理完成。你希望现在开始实施，还是继续调整计划？",
+        },
+      ],
+      "sessionID": "surf-1",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "status": "success",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 10,
+          "total_tokens": 15,
+        },
+      },
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "id-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`sending > relays OpenCode parts, session id and requests for a surface, then asks to implement a plan > state 1`] = `
+{
+  "blocks": [
+    {
+      "content": "plan it",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1-text",
+      "messageId": "u1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "1. Do the thing",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "main_text",
+    },
+  ],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [
+      {
+        "content": "plan it",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "1. Do the thing",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-2",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+    "files": [],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u1-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "u1",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-2",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "id-1",
+            "model": {
+              "group": "g",
+              "id": "m1",
+              "name": "M1",
+              "provider": "openai",
+            },
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [
+                  {
+                    "id": "x1",
+                    "text": "1. Do the thing",
+                    "type": "text",
+                  },
+                ],
+                "openCodeSessionId": "ses-9",
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "topic-1": [
+      "u1",
+      "id-1",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-2",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [
+            {
+              "id": "x1",
+              "text": "1. Do the thing",
+              "type": "text",
+            },
+          ],
+          "openCodeSessionId": "ses-9",
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+  ],
+  "requests": {
+    "activeRuns": {
+      "surf-1": {
+        "phase": "awaiting-plan-decision",
+        "requestId": "local-plan-decision:surf-1:1767323045000",
+      },
+    },
+    "permissions": {},
+    "questions": {
+      "surf-1": [
+        {
+          "easyidea": {
+            "kind": "plan-decision",
+            "planText": "1. Do the thing",
+            "targetAgent": "build",
+          },
+          "id": "local-plan-decision:surf-1:1767323045000",
+          "questions": [
+            {
+              "header": "计划确认",
+              "options": [
+                {
+                  "description": "切换到实施模式，并按照当前计划开始执行",
+                  "label": "开始实施（Recommended）",
+                },
+                {
+                  "description": "继续停留在计划模式，补充或调整当前计划",
+                  "label": "继续调整",
+                },
+              ],
+              "question": "当前计划已经整理完成。你希望现在开始实施，还是继续调整计划？",
+            },
+          ],
+          "sessionID": "surf-1",
+        },
+      ],
+    },
+    "todos": {},
+  },
+}
+`;
+
+exports[`sending > saves the user message, streams one reply and persists both > log 1`] = `
+[
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/addMessage",
+    "payload": {
+      "message": {
+        "assistantId": "asst",
+        "blocks": [
+          "u1-text",
+        ],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1",
+        "role": "user",
+        "status": "success",
+        "topicId": "topic-1",
+      },
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/upsertManyBlocks",
+    "payload": [
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/addMessage",
+    "payload": {
+      "message": {
+        "askId": "u1",
+        "assistantId": "asst",
+        "blocks": [],
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-1",
+        "model": {
+          "group": "g",
+          "id": "m1",
+          "name": "M1",
+          "provider": "openai",
+        },
+        "role": "assistant",
+        "status": "pending",
+        "topicId": "topic-1",
+      },
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": true,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "request": {
+      "assistant": {
+        "model": "m1",
+        "prompt": "Be brief.
+Topic rule.",
+      },
+      "assistantMsgId": "id-1",
+      "chatMode": undefined,
+      "hasSignal": true,
+      "messages": [
+        "u1",
+      ],
+      "projectId": undefined,
+      "sessionId": undefined,
+      "surface": undefined,
+      "surfaceSessionKey": undefined,
+      "timeout": 30000,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "blockInstruction": {
+          "id": "id-2",
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/upsertOneBlock",
+    "payload": {
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "processing",
+      "type": "unknown",
+    },
+  },
+  {
+    "action": "newMessages/upsertBlockReference",
+    "payload": {
+      "blockId": "id-2",
+      "blockType": "unknown",
+      "messageId": "id-1",
+      "status": "processing",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "",
+        "status": "streaming",
+        "type": "main_text",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "content": "Hi there",
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "providerMetadata": {
+          "easyidea": {
+            "openCodeParts": [],
+          },
+        },
+      },
+    },
+  },
+  {
+    "action": "messageBlocks/updateOneBlock",
+    "payload": {
+      "changes": {
+        "status": "success",
+      },
+      "id": "id-2",
+    },
+  },
+  {
+    "autoRename": "topic-1",
+  },
+  {
+    "action": "newMessages/updateMessage",
+    "payload": {
+      "messageId": "id-1",
+      "topicId": "topic-1",
+      "updates": {
+        "metrics": {
+          "completion_tokens": 5,
+        },
+        "status": "success",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 10,
+          "total_tokens": 15,
+        },
+      },
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "assistants/updateTopicUpdatedAt",
+    "payload": {
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "event": "MESSAGE_COMPLETE",
+    "payload": {
+      "id": "id-1",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicLoading",
+    "payload": {
+      "loading": false,
+      "topicId": "topic-1",
+    },
+  },
+  {
+    "action": "newMessages/setTopicFulfilled",
+    "payload": {
+      "fulfilled": true,
+      "topicId": "topic-1",
+    },
+  },
+]
+`;
+
+exports[`sending > saves the user message, streams one reply and persists both > state 1`] = `
+{
+  "blocks": [
+    {
+      "content": "Hello",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1-text",
+      "messageId": "u1",
+      "status": "success",
+      "type": "main_text",
+    },
+    {
+      "content": "Hi there",
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-2",
+      "messageId": "id-1",
+      "status": "success",
+      "type": "main_text",
+    },
+  ],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [
+      {
+        "content": "Hello",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "u1-text",
+        "messageId": "u1",
+        "status": "success",
+        "type": "main_text",
+      },
+      {
+        "content": "Hi there",
+        "createdAt": "2026-01-02T03:04:05.000Z",
+        "id": "id-2",
+        "messageId": "id-1",
+        "status": "success",
+        "type": "main_text",
+      },
+    ],
+    "files": [],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [
+          {
+            "assistantId": "asst",
+            "blocks": [
+              "u1-text",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "u1",
+            "role": "user",
+            "status": "success",
+            "topicId": "topic-1",
+          },
+          {
+            "askId": "u1",
+            "assistantId": "asst",
+            "blocks": [
+              "id-2",
+            ],
+            "createdAt": "2026-01-02T03:04:05.000Z",
+            "id": "id-1",
+            "metrics": {
+              "completion_tokens": 5,
+            },
+            "model": {
+              "group": "g",
+              "id": "m1",
+              "name": "M1",
+              "provider": "openai",
+            },
+            "providerMetadata": {
+              "easyidea": {
+                "openCodeParts": [],
+              },
+            },
+            "role": "assistant",
+            "status": "success",
+            "topicId": "topic-1",
+            "usage": {
+              "completion_tokens": 5,
+              "prompt_tokens": 10,
+              "total_tokens": 15,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {
+    "topic-1": [
+      "u1",
+      "id-1",
+    ],
+  },
+  "messages": [
+    {
+      "assistantId": "asst",
+      "blocks": [
+        "u1-text",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "u1",
+      "role": "user",
+      "status": "success",
+      "topicId": "topic-1",
+    },
+    {
+      "askId": "u1",
+      "assistantId": "asst",
+      "blocks": [
+        "id-2",
+      ],
+      "createdAt": "2026-01-02T03:04:05.000Z",
+      "id": "id-1",
+      "metrics": {
+        "completion_tokens": 5,
+      },
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "openai",
+      },
+      "providerMetadata": {
+        "easyidea": {
+          "openCodeParts": [],
+        },
+      },
+      "role": "assistant",
+      "status": "success",
+      "topicId": "topic-1",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15,
+      },
+    },
+  ],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;
+
+exports[`sending > skips a message without blocks but still releases the topic 1`] = `
+{
+  "blocks": [],
+  "currentTopicId": null,
+  "db": {
+    "blocks": [],
+    "files": [],
+    "topics": [
+      {
+        "id": "topic-1",
+        "messages": [],
+      },
+    ],
+  },
+  "fulfilled": {
+    "topic-1": true,
+  },
+  "loading": {
+    "topic-1": false,
+  },
+  "messageIdsByTopic": {},
+  "messages": [],
+  "requests": {
+    "activeRuns": {},
+    "permissions": {},
+    "questions": {},
+    "todos": {},
+  },
+}
+`;

@@ -1,0 +1,286 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`error detail modal > copies the formatted details > ai sdk error 1`] = `
+[
+  "error.name: AI_InvalidMessageRoleError
+error.message: bad role
+error.stack: null",
+]
+`;
+
+exports[`error detail modal > copies the formatted details > plain error 1`] = `
+[
+  "error.name: TypeError
+error.message: x
+error.stack: at f",
+]
+`;
+
+exports[`error detail modal > lists the fields of apiCall 1`] = `
+{
+  "fields": [
+    "error.requestUrl: https://api.example.com/v1/chat/completions",
+    "error.responseBody: [code json] {"error":{"message":"quota exceeded"}}",
+    "error.statusCode: 400",
+    "error.responseHeaders: [code json] {
+  "content-type": "application/json"
+}",
+    "error.requestBodyValues: [code json] {"model":"gpt-x","messages":[{"role":"user","content":"hi"}]}",
+    "error.data: [code json] {"error":{"code":"quota"}}",
+    "error.name: AI_APICallError",
+    "error.message: Bad Request",
+    "error.stack: Error: Bad Request
+    at call (api.ts:1:1)",
+    "error.cause: [highlighted json] {
+  "detail": "quota exceeded"
+}",
+  ],
+  "header": "error.diagnosticTitleAI_APICallError / 400Bad Request",
+}
+`;
+
+exports[`error detail modal > lists the fields of download 1`] = `
+{
+  "fields": [
+    "error.requestUrl: https://x/y.png",
+    "error.statusCode: 404",
+    "error.statusText: Not Found",
+    "error.name: AI_DownloadError",
+    "error.message: fetch failed",
+  ],
+  "header": "error.diagnosticTitleAI_DownloadError / 404fetch failed",
+}
+`;
+
+exports[`error detail modal > lists the fields of invalidArgument 1`] = `
+{
+  "fields": [
+    "error.parameter: temperature",
+    "error.value: 7",
+    "error.name: AI_InvalidArgumentError",
+    "error.message: bad temperature",
+  ],
+  "header": "error.diagnosticTitleAI_InvalidArgumentErrorbad temperature",
+}
+`;
+
+exports[`error detail modal > lists the fields of invalidDataContent 1`] = `
+{
+  "fields": [
+    "error.content: {"bytes":3}",
+    "error.name: AI_InvalidDataContentError",
+    "error.message: bad data",
+  ],
+  "header": "error.diagnosticTitleAI_InvalidDataContentErrorbad data",
+}
+`;
+
+exports[`error detail modal > lists the fields of invalidMessageRole 1`] = `
+{
+  "fields": [
+    "error.role: robot",
+    "error.name: AI_InvalidMessageRoleError",
+    "error.message: bad role",
+  ],
+  "header": "error.diagnosticTitleAI_InvalidMessageRoleErrorbad role",
+}
+`;
+
+exports[`error detail modal > lists the fields of invalidPrompt 1`] = `
+{
+  "fields": [
+    "error.prompt: {"system":1}",
+    "error.name: AI_InvalidPromptError",
+    "error.message: bad prompt",
+  ],
+  "header": "error.diagnosticTitleAI_InvalidPromptErrorbad prompt",
+}
+`;
+
+exports[`error detail modal > lists the fields of invalidToolInput 1`] = `
+{
+  "fields": [
+    "error.toolName: search",
+    "error.toolInput: {"q":",
+    "error.name: AI_InvalidToolInputError",
+    "error.message: bad input",
+  ],
+  "header": "error.diagnosticTitleAI_InvalidToolInputErrorbad input",
+}
+`;
+
+exports[`error detail modal > lists the fields of jsonParse 1`] = `
+{
+  "fields": [
+    "error.text: {"a":",
+    "error.name: AI_JSONParseError",
+    "error.message: bad json",
+  ],
+  "header": "error.diagnosticTitleAI_JSONParseErrorbad json",
+}
+`;
+
+exports[`error detail modal > lists the fields of messageConversion 1`] = `
+{
+  "fields": [
+    "error.originalMessage: {"role":"x"}",
+    "error.name: AI_MessageConversionError",
+    "error.message: bad message",
+  ],
+  "header": "error.diagnosticTitleAI_MessageConversionErrorbad message",
+}
+`;
+
+exports[`error detail modal > lists the fields of noObjectGenerated 1`] = `
+{
+  "fields": [
+    "error.text: partial",
+    "error.response: {"id":"r1"}",
+    "error.usage: {"inputTokens":3}",
+    "error.finishReason: length",
+    "error.name: AI_NoObjectGeneratedError",
+    "error.message: no object",
+  ],
+  "header": "error.diagnosticTitleAI_NoObjectGeneratedErrorno object",
+}
+`;
+
+exports[`error detail modal > lists the fields of noSpeechGenerated 1`] = `
+{
+  "fields": [
+    "error.name: AI_NoSpeechGeneratedError",
+    "error.message: silent",
+  ],
+  "header": "error.diagnosticTitleAI_NoSpeechGeneratedErrorsilent",
+}
+`;
+
+exports[`error detail modal > lists the fields of noSuchModel 1`] = `
+{
+  "fields": [
+    "error.modelId: m1",
+    "error.modelType: languageModel",
+    "error.name: AI_NoSuchModelError",
+    "error.message: no model",
+  ],
+  "header": "error.diagnosticTitleAI_NoSuchModelErrorno model",
+}
+`;
+
+exports[`error detail modal > lists the fields of noSuchProvider 1`] = `
+{
+  "fields": [
+    "error.modelId: m1",
+    "error.modelType: languageModel",
+    "error.providerId: p1",
+    "error.availableProviders: openai, anthropic",
+    "error.name: AI_NoSuchProviderError",
+    "error.message: no provider",
+  ],
+  "header": "error.diagnosticTitleAI_NoSuchProviderErrorno provider",
+}
+`;
+
+exports[`error detail modal > lists the fields of noSuchTool 1`] = `
+{
+  "fields": [
+    "error.toolName: search",
+    "error.availableTools: fetch, read",
+    "error.name: AI_NoSuchToolError",
+    "error.message: no tool",
+  ],
+  "header": "error.diagnosticTitleAI_NoSuchToolErrorno tool",
+}
+`;
+
+exports[`error detail modal > lists the fields of noSuchToolWithoutList 1`] = `
+{
+  "fields": [
+    "error.toolName: search",
+    "error.name: AI_NoSuchToolError",
+    "error.message: no tool",
+  ],
+  "header": "error.diagnosticTitleAI_NoSuchToolErrorno tool",
+}
+`;
+
+exports[`error detail modal > lists the fields of providerSpecific 1`] = `
+{
+  "fields": [
+    "error.name: ProviderSpecificError",
+    "error.message: vendor said no",
+  ],
+  "header": "error.diagnosticTitleProviderSpecificErrorvendor said no",
+}
+`;
+
+exports[`error detail modal > lists the fields of retry 1`] = `
+{
+  "fields": [
+    "error.reason: maxRetriesExceeded",
+    "error.lastError: {"message":"timeout"}",
+    "error.errors: {"message":"timeout"}
+
+refused",
+    "error.name: AI_RetryError",
+    "error.message: gave up",
+  ],
+  "header": "error.diagnosticTitleAI_RetryErrorgave up",
+}
+`;
+
+exports[`error detail modal > lists the fields of tooManyEmbeddings 1`] = `
+{
+  "fields": [
+    "error.modelId: emb",
+    "error.provider: openai",
+    "error.maxEmbeddingsPerCall: 2048",
+    "error.values: [1,2]",
+    "error.name: AI_TooManyEmbeddingValuesForCallError",
+    "error.message: too many",
+  ],
+  "header": "error.diagnosticTitleAI_TooManyEmbeddingValuesForCallErrortoo many",
+}
+`;
+
+exports[`error detail modal > lists the fields of toolCallRepair 1`] = `
+{
+  "fields": [
+    "error.originalError: {"name":"AI_NoSuchToolError","message":"x","stack":null,"cause":null,"toolName":"t","availableTools":null}",
+    "error.name: AI_ToolCallRepairError",
+    "error.message: repair failed",
+  ],
+  "header": "error.diagnosticTitleAI_ToolCallRepairErrorrepair failed",
+}
+`;
+
+exports[`error detail modal > lists the fields of typeValidation 1`] = `
+{
+  "fields": [
+    "error.value: {"a":1}",
+    "error.name: AI_TypeValidationError",
+    "error.message: invalid",
+  ],
+  "header": "error.diagnosticTitleAI_TypeValidationErrorinvalid",
+}
+`;
+
+exports[`error detail modal > lists the fields of unsupported 1`] = `
+{
+  "fields": [
+    "error.functionality: images",
+    "error.name: AI_UnsupportedFunctionalityError",
+    "error.message: nope",
+  ],
+  "header": "error.diagnosticTitleAI_UnsupportedFunctionalityErrornope",
+}
+`;
+
+exports[`error detail modal > lists the name, message and stack of a plain error 1`] = `
+[
+  "error.name: TypeError",
+  "error.message: x is undefined",
+  "error.stack: TypeError: x
+    at f (a.js:1:1)",
+]
+`;

@@ -1,0 +1,6 @@
+{
+  "name": "DirectML (DirectML.dll, shipped inside onnxruntime-node)",
+  "version": "1.15.4",
+  "license": "Microsoft Software License Terms for DirectML (redistributable)",
+  "source": "https://www.nuget.org/packages/Microsoft.AI.DirectML/1.15.4"
+}

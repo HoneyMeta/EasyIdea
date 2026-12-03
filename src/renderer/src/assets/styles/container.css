@@ -1,0 +1,10 @@
+/* The page area next to the navigation; with the navigation on the left it gets a framed corner. */
+#content-container {
+  background-color: var(--color-background);
+
+  [navbar-position='left'] & {
+    border-top: 0.5px solid var(--color-border);
+    border-left: 0.5px solid var(--color-border);
+    border-top-left-radius: 10px;
+  }
+}

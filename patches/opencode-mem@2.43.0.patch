@@ -1,0 +1,46 @@
+diff --git a/dist/config.js b/dist/config.js
+index be94a8e..90889bd 100644
+--- a/dist/config.js
++++ b/dist/config.js
+@@ -6,12 +6,15 @@ import { resolveSecretValue } from "./services/secret-resolver.js";
+ import { isPlaceholderApiKey } from "./services/ai/api-key-placeholder.js";
+ import { isMemoryProviderPreset, resolveMemoryProviderPresetDefaults, } from "./services/ai/memory-provider-presets.js";
+ import { getDefaultInjectionMarkers } from "./services/injected-prompt-filter.js";
+-const CONFIG_DIR = join(homedir(), ".config", "opencode");
+-const DATA_DIR = join(homedir(), ".opencode-mem");
+-const CONFIG_FILES = [
+-    join(CONFIG_DIR, "opencode-mem.jsonc"),
+-    join(CONFIG_DIR, "opencode-mem.json"),
+-];
++// EasyIdea: the host points config and data at EasyIdea's own directory (never ~/.config/opencode).
++const CONFIG_DIR = process.env.EASYIDEA_OPENCODE_MEM_CONFIG_DIR || join(homedir(), ".config", "opencode");
++const DATA_DIR = process.env.EASYIDEA_OPENCODE_MEM_DATA_DIR || join(homedir(), ".opencode-mem");
++const CONFIG_FILES = process.env.EASYIDEA_OPENCODE_MEM_CONFIG_FILE
++    ? [process.env.EASYIDEA_OPENCODE_MEM_CONFIG_FILE]
++    : [
++        join(CONFIG_DIR, "opencode-mem.jsonc"),
++        join(CONFIG_DIR, "opencode-mem.json"),
++    ];
+ if (!existsSync(CONFIG_DIR)) {
+     mkdirSync(CONFIG_DIR, { recursive: true });
+ }
+@@ -1180,10 +1183,15 @@ export function hasAutoCaptureProviderConfig(config = CONFIG) {
+     return getAutoCaptureProviderStatus(config).ready;
+ }
+ export function initConfig(directory) {
+-    const projectPaths = [
+-        join(directory, ".opencode", "opencode-mem.jsonc"),
+-        join(directory, ".opencode", "opencode-mem.json"),
+-    ];
++    // EasyIdea: per-project settings live in EasyIdea's data dir, never in the project folder.
++    const easyideaProjectConfigFile = globalThis[Symbol.for("easyidea.opencode-mem.projectConfigFile")];
++    const managedProjectConfig = typeof easyideaProjectConfigFile === "function" ? easyideaProjectConfigFile(directory) : undefined;
++    const projectPaths = typeof managedProjectConfig === "string" && managedProjectConfig
++        ? [managedProjectConfig]
++        : [
++            join(directory, ".opencode", "opencode-mem.jsonc"),
++            join(directory, ".opencode", "opencode-mem.json"),
++        ];
+     const globalConfig = loadConfigFromPaths(CONFIG_FILES);
+     const projectConfig = loadConfigFromPaths(projectPaths);
+     assertProjectRemoteProviderConfigIsSafe(projectConfig);

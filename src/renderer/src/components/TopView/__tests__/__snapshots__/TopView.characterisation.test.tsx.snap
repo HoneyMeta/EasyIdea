@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TopView > shows popups above the app, once per id, and hides them by id 1`] = `
+"<div>
+  <div .css-dev-only-do-not-override-l9pxc0.ant-app>
+    <p data-testid="app">
+      "app"
+    <div .topview-fullscreen-container>
+      <div>
+      <section data-testid="first">
+        "first"
+    <div .topview-fullscreen-container>
+      <div>
+      <section data-testid="from-component">
+        "component""
+`;
+
+exports[`toast helpers > last three seconds by default and leave out empty parts > description only 1`] = `
+"<div .flex.flex-col.gap-1>
+  <div .text-sm>
+    "Only a description""
+`;
+
+exports[`toast helpers > last three seconds by default and leave out empty parts > title only 1`] = `
+"<div .flex.flex-col.gap-1>
+  <div .flex.items-center.gap-2.font-semibold>
+    "Saved""
+`;
+
+exports[`toast helpers > show a title, description and icon, with the timeout in seconds 1`] = `
+"<div .flex.flex-col.gap-1>
+  <div .flex.items-center.gap-2.font-semibold>
+    <i data-icon="true">
+    "Request failed"
+  <div .text-sm>
+    "quota exceeded""
+`;

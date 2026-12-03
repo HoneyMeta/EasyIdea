@@ -1,0 +1,469 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`default assistant dialog > asks before limiting the output length and keeps it off when declined 1`] = `
+{
+  "accepted": {
+    "actions": [
+      {
+        "payload": {
+          "assistant": {
+            "emoji": "😀",
+            "id": "default",
+            "messages": [],
+            "name": "Default Assistant",
+            "prompt": "",
+            "regularPhrases": [],
+            "settings": {
+              "contextCount": 5,
+              "enableMaxTokens": true,
+              "enableTemperature": false,
+              "enableTopP": false,
+              "maxTokens": 0,
+              "streamOutput": true,
+              "temperature": 0.7,
+              "topP": 1,
+            },
+            "topics": "<default topic>",
+            "type": "assistant",
+          },
+        },
+        "type": "assistants/updateDefaultAssistant",
+      },
+    ],
+    "api": [],
+    "locations": [
+      "/",
+    ],
+    "ui": [
+      [
+        "modal.confirm",
+        "chat.settings.max_tokens.confirm",
+        "chat.settings.max_tokens.confirm_content",
+      ],
+    ],
+  },
+  "declined": {
+    "actions": [],
+    "api": [],
+    "locations": [
+      "/",
+    ],
+    "ui": [
+      [
+        "modal.confirm",
+        "chat.settings.max_tokens.confirm",
+        "chat.settings.max_tokens.confirm_content",
+      ],
+    ],
+  },
+  "outline": [
+    "[switch off]",
+    "chat.settings.top_p.label",
+    "[switch off]",
+    "chat.settings.context_count.label 0 5 10 15 chat.settings.max",
+    "[input:text role=spinbutton value="5"]",
+    "chat.settings.max_tokens.label",
+    "[switch on]",
+    "[input:text role=spinbutton value="0"]",
+  ],
+}
+`;
+
+exports[`default assistant dialog > shows the prompt and the parameters > defaults 1`] = `
+[
+  "[button]",
+  "settings.assistant.title common.prompt",
+  "[textarea placeholder="common.assistantcommon.prompt"]",
+  "settings.assistant.model_params",
+  "[button .btn-color-default.btn-variant-text]",
+  "chat.settings.temperature.label",
+  "[switch off]",
+  "chat.settings.top_p.label",
+  "[switch off]",
+  "chat.settings.context_count.label 0 5 10 15 chat.settings.max",
+  "[input:text role=spinbutton value="5"]",
+  "chat.settings.max_tokens.label",
+  "[switch off]",
+]
+`;
+
+exports[`default assistant dialog > stores the prompt and each parameter > changes 1`] = `
+[
+  {
+    "payload": {
+      "assistant": {
+        "emoji": "😀",
+        "id": "default",
+        "messages": [],
+        "name": "Default Assistant",
+        "prompt": "Be brief.",
+        "regularPhrases": [],
+        "settings": {
+          "contextCount": 5,
+          "enableMaxTokens": false,
+          "enableTemperature": true,
+          "enableTopP": true,
+          "maxTokens": 0,
+          "streamOutput": true,
+          "temperature": 0.7,
+        },
+        "topics": "<default topic>",
+        "type": "assistant",
+      },
+    },
+    "type": "assistants/updateDefaultAssistant",
+  },
+  {
+    "payload": {
+      "assistant": {
+        "emoji": "😀",
+        "id": "default",
+        "messages": [],
+        "name": "Default Assistant",
+        "prompt": "Be brief.",
+        "regularPhrases": [],
+        "settings": {
+          "contextCount": 5,
+          "enableMaxTokens": false,
+          "enableTemperature": true,
+          "enableTopP": true,
+          "maxTokens": 0,
+          "streamOutput": true,
+          "temperature": 1.2,
+          "topP": 1,
+        },
+        "topics": "<default topic>",
+        "type": "assistant",
+      },
+    },
+    "type": "assistants/updateDefaultAssistant",
+  },
+  {
+    "payload": {
+      "assistant": {
+        "emoji": "😀",
+        "id": "default",
+        "messages": [],
+        "name": "Default Assistant",
+        "prompt": "Be brief.",
+        "regularPhrases": [],
+        "settings": {
+          "contextCount": 5,
+          "enableMaxTokens": false,
+          "enableTemperature": true,
+          "enableTopP": true,
+          "maxTokens": 0,
+          "streamOutput": true,
+          "temperature": 1.2,
+          "topP": 0.8,
+        },
+        "topics": "<default topic>",
+        "type": "assistant",
+      },
+    },
+    "type": "assistants/updateDefaultAssistant",
+  },
+  {
+    "payload": {
+      "assistant": {
+        "emoji": "😀",
+        "id": "default",
+        "messages": [],
+        "name": "Default Assistant",
+        "prompt": "Be brief.",
+        "regularPhrases": [],
+        "settings": {
+          "contextCount": 12,
+          "enableMaxTokens": false,
+          "enableTemperature": true,
+          "enableTopP": true,
+          "maxTokens": 0,
+          "streamOutput": true,
+          "temperature": 1.2,
+          "topP": 0.8,
+        },
+        "topics": "<default topic>",
+        "type": "assistant",
+      },
+    },
+    "type": "assistants/updateDefaultAssistant",
+  },
+]
+`;
+
+exports[`default assistant dialog > stores the prompt and each parameter > with sliders 1`] = `
+[
+  "[button]",
+  "settings.assistant.title common.prompt",
+  "[textarea placeholder="common.assistantcommon.prompt"]",
+  "settings.assistant.model_params",
+  "[button .btn-color-default.btn-variant-text]",
+  "chat.settings.temperature.label",
+  "[switch on]",
+  "0 0.7 2",
+  "[input:text role=spinbutton value="0.70"]",
+  "chat.settings.top_p.label",
+  "[switch on]",
+  "0 0.5 1",
+  "[input:text role=spinbutton value="1.00"]",
+  "chat.settings.context_count.label 0 5 10 15 chat.settings.max",
+  "[input:text role=spinbutton value="5"]",
+  "chat.settings.max_tokens.label",
+  "[switch off]",
+]
+`;
+
+exports[`default assistant dialog > switches temperature and top-p on and resets everything 1`] = `
+{
+  "outline": [
+    "[button]",
+    "settings.assistant.title common.prompt",
+    "[textarea placeholder="common.assistantcommon.prompt"]",
+    "settings.assistant.model_params",
+    "[button .btn-color-default.btn-variant-text]",
+    "chat.settings.temperature.label",
+    "[switch on]",
+    "0 0.7 2",
+    "[input:text role=spinbutton value="1.00"]",
+    "chat.settings.top_p.label",
+    "[switch off]",
+    "chat.settings.context_count.label 0 5 10 15 chat.settings.max",
+    "[input:text role=spinbutton value="5"]",
+    "chat.settings.max_tokens.label",
+    "[switch off]",
+  ],
+  "reset": [
+    {
+      "payload": {
+        "assistant": {
+          "emoji": "😀",
+          "id": "default",
+          "messages": [],
+          "name": "Default Assistant",
+          "prompt": "",
+          "regularPhrases": [],
+          "settings": {
+            "contextCount": 5,
+            "customParameters": [],
+            "enableMaxTokens": false,
+            "enableTemperature": false,
+            "enableTopP": false,
+            "maxTokens": 4096,
+            "reasoning_effort": "default",
+            "streamOutput": true,
+            "temperature": 1,
+            "toolUseMode": "function",
+            "topP": 1,
+          },
+          "topics": "<default topic>",
+          "type": "assistant",
+        },
+      },
+      "type": "assistants/updateDefaultAssistant",
+    },
+  ],
+  "turnedOn": [
+    {
+      "payload": {
+        "assistant": {
+          "emoji": "😀",
+          "id": "default",
+          "messages": [],
+          "name": "Default Assistant",
+          "prompt": "",
+          "regularPhrases": [],
+          "settings": {
+            "contextCount": 5,
+            "enableMaxTokens": false,
+            "enableTemperature": true,
+            "enableTopP": false,
+            "maxTokens": 0,
+            "streamOutput": true,
+            "temperature": 0.7,
+            "topP": 1,
+          },
+          "topics": "<default topic>",
+          "type": "assistant",
+        },
+      },
+      "type": "assistants/updateDefaultAssistant",
+    },
+    {
+      "payload": {
+        "assistant": {
+          "emoji": "😀",
+          "id": "default",
+          "messages": [],
+          "name": "Default Assistant",
+          "prompt": "",
+          "regularPhrases": [],
+          "settings": {
+            "contextCount": 5,
+            "enableMaxTokens": false,
+            "enableTemperature": true,
+            "enableTopP": true,
+            "maxTokens": 0,
+            "streamOutput": true,
+            "temperature": 0.7,
+            "topP": 1,
+          },
+          "topics": "<default topic>",
+          "type": "assistant",
+        },
+      },
+      "type": "assistants/updateDefaultAssistant",
+    },
+  ],
+}
+`;
+
+exports[`default models > lists the models each picker offers 1`] = `
+[
+  "settings.models.default_work_model settings.models.default_work_model_description",
+  "@testid=model-selector",
+  "[select value="{\\"id\\":\\"gpt-4o\\",\\"provider\\":\\"openai\\"}" options=["{\\"id\\":\\"easyidea-expert-agent\\",\\"provider\\":\\"easyidea\\"}","{\\"id\\":\\"gpt-4o\\",\\"provider\\":\\"openai\\"}","{\\"id\\":\\"gpt-4o-mini\\",\\"provider\\":\\"openai\\"}"]]",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "settings.models.default_translate_model settings.models.optional settings.models.default_translate_model_description",
+  "@testid=model-selector",
+  "[select value="" options=["{\\"id\\":\\"easyidea-expert-agent\\",\\"provider\\":\\"easyidea\\"}","{\\"id\\":\\"gpt-4o\\",\\"provider\\":\\"openai\\"}","{\\"id\\":\\"gpt-4o-mini\\",\\"provider\\":\\"openai\\"}"]]",
+  "settings.models.default_image_model settings.models.optional settings.models.default_image_model_description",
+  "@testid=model-selector",
+  "[select value="" options=["{\\"id\\":\\"dall-e-3\\",\\"provider\\":\\"openai\\"}"]]",
+  "[switch off disabled]",
+  "settings.models.image_mode_toggle settings.models.image_mode_quota_notice",
+]
+`;
+
+exports[`default models > opens the default assistant settings 1`] = `
+[
+  "[button]",
+  "settings.assistant.title common.prompt",
+  "[textarea placeholder="common.assistantcommon.prompt"]",
+  "settings.assistant.model_params",
+  "[button .btn-color-default.btn-variant-text]",
+  "chat.settings.temperature.label",
+  "[switch off]",
+  "chat.settings.top_p.label",
+  "[switch off]",
+  "chat.settings.context_count.label 0 5 10 15 chat.settings.max",
+  "[input:text role=spinbutton value="5"]",
+  "chat.settings.max_tokens.label",
+  "[switch off]",
+]
+`;
+
+exports[`default models > sets the image model, turns image mode on and says it costs quota > switch on 1`] = `
+[
+  "settings.models.default_work_model settings.models.default_work_model_description",
+  "@testid=model-selector",
+  "[select value="{\\"id\\":\\"gpt-4o\\",\\"provider\\":\\"openai\\"}" options=["{\\"id\\":\\"easyidea-expert-agent\\",\\"provider\\":\\"easyidea\\"}","{\\"id\\":\\"gpt-4o\\",\\"provider\\":\\"openai\\"}","{\\"id\\":\\"gpt-4o-mini\\",\\"provider\\":\\"openai\\"}"]]",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "settings.models.default_translate_model settings.models.optional settings.models.default_translate_model_description",
+  "@testid=model-selector",
+  "[select value="" options=["{\\"id\\":\\"easyidea-expert-agent\\",\\"provider\\":\\"easyidea\\"}","{\\"id\\":\\"gpt-4o\\",\\"provider\\":\\"openai\\"}","{\\"id\\":\\"gpt-4o-mini\\",\\"provider\\":\\"openai\\"}"]]",
+  "settings.models.default_image_model settings.models.optional settings.models.default_image_model_description",
+  "@testid=model-selector",
+  "[select value="{\\"id\\":\\"dall-e-3\\",\\"provider\\":\\"openai\\"}" options=["{\\"id\\":\\"dall-e-3\\",\\"provider\\":\\"openai\\"}"]]",
+  "[switch on]",
+  "settings.models.image_mode_toggle settings.models.image_mode_quota_notice settings.models.image_mode_quota_notice",
+]
+`;
+
+exports[`default models > sets the image model, turns image mode on and says it costs quota 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "model": {
+          "endpoint_type": "image-generation",
+          "group": "OpenAI",
+          "id": "dall-e-3",
+          "name": "dall-e-3",
+          "provider": "openai",
+        },
+      },
+      "type": "llm/setImageModel",
+    },
+    {
+      "payload": true,
+      "type": "datahubAi/setImageModeEnabled",
+    },
+  ],
+  "notices": [
+    "settings.models.image_mode_quota_notice",
+  ],
+}
+`;
+
+exports[`default models > sets the translation model 1`] = `
+[
+  {
+    "payload": {
+      "model": {
+        "group": "OpenAI",
+        "id": "gpt-4o",
+        "name": "gpt-4o",
+        "provider": "openai",
+      },
+    },
+    "type": "llm/setTranslateModel",
+  },
+]
+`;
+
+exports[`default models > sets the work model as the default and quick model 1`] = `
+[
+  {
+    "payload": {
+      "model": {
+        "group": "OpenAI",
+        "id": "gpt-4o-mini",
+        "name": "gpt-4o-mini",
+        "provider": "openai",
+      },
+    },
+    "type": "llm/setDefaultModel",
+  },
+  {
+    "payload": {
+      "model": {
+        "group": "OpenAI",
+        "id": "gpt-4o-mini",
+        "name": "gpt-4o-mini",
+        "provider": "openai",
+      },
+    },
+    "type": "llm/setQuickModel",
+  },
+]
+`;
+
+exports[`default models > switches image mode off and on with a ready image model 1`] = `
+{
+  "actions": [
+    {
+      "payload": true,
+      "type": "datahubAi/setImageModeEnabled",
+    },
+    {
+      "payload": false,
+      "type": "datahubAi/setImageModeEnabled",
+    },
+  ],
+  "first": true,
+  "notices": [
+    "settings.models.image_mode_quota_notice",
+  ],
+}
+`;
+
+exports[`default models > warns when no work model is set up 1`] = `
+[
+  "<alert-warning>",
+  "settings.models.no_default_work_model_message settings.models.default_work_model settings.models.default_work_model_description",
+  "@testid=model-selector",
+  "[select value="" options=["{\\"id\\":\\"easyidea-expert-agent\\",\\"provider\\":\\"easyidea\\"}","{\\"id\\":\\"gpt-4o\\",\\"provider\\":\\"openai\\"}","{\\"id\\":\\"gpt-4o-mini\\",\\"provider\\":\\"openai\\"}"]]",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "settings.models.default_translate_model settings.models.optional settings.models.default_translate_model_description",
+]
+`;

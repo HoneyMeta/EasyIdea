@@ -1,0 +1,383 @@
+{
+  "full": {
+    "settings": {
+      "language": "zh-CN",
+      "sidebarIcons": {
+        "visible": ["projects", "mcp", "openclaw", "git"],
+        "disabled": ["git"]
+      },
+      "codeEditor": {
+        "fontSize": 15,
+        "lineNumbers": true,
+        "minimap": true,
+        "wordWrap": true
+      },
+      "notification": {
+        "assistant": true
+      },
+      "exportMenuOptions": {
+        "markdown": true
+      },
+      "topicNamingPrompt": "keep me"
+    },
+    "llm": {
+      "providers": [
+        {
+          "id": "easyidea-enterprise",
+          "name": "EasyIdea Enterprise",
+          "type": "openai",
+          "apiHost": "",
+          "models": [],
+          "easyideaMode": "enterprise"
+        },
+        {
+          "id": "easyidea",
+          "name": "EasyIdea",
+          "apiHost": "http://127.0.0.1:4000/api/easyidea",
+          "models": [
+            {
+              "id": "ei-1",
+              "provider": "easyidea",
+              "name": "EI One",
+              "maxContextTokens": 100000
+            }
+          ],
+          "easyideaMode": "personal",
+          "anthropicApiHost": "http://127.0.0.1:4000/api/easyidea"
+        },
+        {
+          "id": "openai",
+          "name": "OpenAI",
+          "apiHost": "https://api.openai.com",
+          "models": [
+            {
+              "id": "gpt-a",
+              "provider": "openai",
+              "name": "A",
+              "contextWindow": 128000,
+              "maxContextTokens": 128000
+            },
+            {
+              "id": "gpt-b",
+              "provider": "openai",
+              "name": "B",
+              "maxContextTokens": 200000
+            },
+            {
+              "id": "gpt-c",
+              "provider": "openai",
+              "name": "C",
+              "max_context_tokens": "64000"
+            },
+            {
+              "id": "gpt-d",
+              "provider": "openai",
+              "name": "D",
+              "maxContextTokens": 32000,
+              "context_length": 32000
+            }
+          ]
+        }
+      ],
+      "defaultModel": {
+        "id": "gpt-b",
+        "provider": "openai",
+        "name": "B",
+        "maxContextTokens": 200000
+      },
+      "topicNamingModel": {
+        "id": "gpt-a",
+        "provider": "openai",
+        "name": "A",
+        "maxContextTokens": 128000
+      },
+      "quickModel": {
+        "id": "missing",
+        "provider": "openai",
+        "name": "?"
+      },
+      "translateModel": null
+    },
+    "assistants": {
+      "defaultAssistant": {
+        "id": "default",
+        "model": {
+          "id": "gpt-c",
+          "provider": "openai",
+          "name": "C"
+        }
+      },
+      "assistants": [
+        {
+          "id": "a1",
+          "model": {
+            "id": "gpt-b",
+            "provider": "openai",
+            "name": "B",
+            "maxContextTokens": 200000
+          }
+        },
+        {
+          "id": "a2",
+          "defaultModel": {
+            "id": "gpt-d",
+            "provider": "openai",
+            "name": "D",
+            "maxContextTokens": 32000
+          }
+        }
+      ],
+      "presets": [
+        {
+          "id": "p1"
+        }
+      ]
+    },
+    "shortcuts": {
+      "shortcuts": [
+        {
+          "key": "zoom_in",
+          "shortcut": ["CommandOrControl", "="],
+          "enabled": true
+        },
+        {
+          "key": "research_claw_window",
+          "shortcut": ["CommandOrControl", "Shift", "R"],
+          "enabled": true
+        },
+        {
+          "key": "search_message_in_chat",
+          "shortcut": ["CommandOrControl", "F"],
+          "enabled": true
+        },
+        {
+          "key": "project_editor_search",
+          "shortcut": ["CommandOrControl", "Shift", "F"],
+          "enabled": true
+        }
+      ]
+    },
+    "researchClaw": {
+      "enabled": true,
+      "floatingBubbleEnabled": true,
+      "silentModeEnabled": false,
+      "contextScope": "currentStay"
+    },
+    "websearch": {
+      "compressionConfig": {
+        "method": "none"
+      }
+    },
+    "billing": {
+      "summary": null,
+      "plans": null,
+      "loading": false
+    },
+    "mcp": {
+      "servers": []
+    },
+    "note": {},
+    "_persist": {
+      "version": 198,
+      "rehydrated": false
+    },
+    "enterprise": {
+      "easyideaMode": "personal",
+      "activationStatus": "inactive",
+      "licenseStatus": "none",
+      "organizationSummary": null,
+      "seatBinding": null,
+      "managedModels": [],
+      "expiresAt": null,
+      "activatedAt": null,
+      "loading": false,
+      "lastSyncedAt": null
+    }
+  },
+  "sparse": {
+    "llm": {
+      "providers": [
+        {
+          "id": "easyidea-enterprise",
+          "name": "EasyIdea Enterprise",
+          "type": "openai",
+          "apiHost": "",
+          "models": [],
+          "easyideaMode": "enterprise"
+        },
+        {
+          "id": "easyidea",
+          "name": "EasyIdea",
+          "type": "openai",
+          "apiHost": "http://127.0.0.1:4000/api/easyidea",
+          "models": [
+            {
+              "id": "ei-1",
+              "provider": "easyidea",
+              "name": "EI One",
+              "maxContextTokens": 100000
+            }
+          ],
+          "easyideaMode": "personal",
+          "anthropicApiHost": "http://127.0.0.1:4000/api/easyidea"
+        }
+      ]
+    },
+    "researchClaw": {
+      "enabled": true,
+      "floatingBubbleEnabled": false,
+      "silentModeEnabled": true,
+      "contextScope": "project"
+    },
+    "_persist": {
+      "version": 198,
+      "rehydrated": false
+    },
+    "enterprise": {
+      "easyideaMode": "personal",
+      "activationStatus": "inactive",
+      "licenseStatus": "none",
+      "organizationSummary": null,
+      "seatBinding": null,
+      "managedModels": [],
+      "expiresAt": null,
+      "activatedAt": null,
+      "loading": false,
+      "lastSyncedAt": null
+    },
+    "billing": {
+      "summary": null,
+      "plans": null,
+      "loading": false
+    },
+    "settings": {
+      "language": "en-US",
+      "codeEditor": {
+        "fontSize": 13,
+        "lineNumbers": true,
+        "minimap": true,
+        "wordWrap": true
+      }
+    }
+  },
+  "noShortcutsMatch": {
+    "settings": {
+      "language": "en-US",
+      "sidebarIcons": {
+        "visible": ["mcp", "git"],
+        "disabled": []
+      },
+      "codeEditor": {
+        "fontSize": 13,
+        "lineNumbers": true,
+        "minimap": true,
+        "wordWrap": true
+      }
+    },
+    "llm": {
+      "providers": [
+        {
+          "id": "easyidea-enterprise",
+          "name": "EasyIdea Enterprise",
+          "type": "openai",
+          "apiHost": "",
+          "models": [],
+          "easyideaMode": "enterprise"
+        },
+        {
+          "id": "easyidea",
+          "name": "EasyIdea",
+          "type": "openai",
+          "apiHost": "http://127.0.0.1:4000/api/easyidea",
+          "models": [
+            {
+              "id": "ei-1",
+              "provider": "easyidea",
+              "name": "EI One",
+              "maxContextTokens": 100000
+            }
+          ],
+          "easyideaMode": "personal",
+          "anthropicApiHost": "http://127.0.0.1:4000/api/easyidea"
+        }
+      ]
+    },
+    "assistants": {
+      "defaultAssistant": {
+        "id": "d"
+      },
+      "assistants": []
+    },
+    "shortcuts": {
+      "shortcuts": [
+        {
+          "key": "zoom_out",
+          "shortcut": [],
+          "enabled": true
+        },
+        {
+          "key": "research_claw_window",
+          "shortcut": ["CommandOrControl", "Shift", "R"],
+          "enabled": true
+        },
+        {
+          "key": "project_editor_search",
+          "shortcut": ["CommandOrControl", "Shift", "F"],
+          "enabled": true
+        }
+      ]
+    },
+    "_persist": {
+      "version": 198,
+      "rehydrated": false
+    },
+    "enterprise": {
+      "easyideaMode": "personal",
+      "activationStatus": "inactive",
+      "licenseStatus": "none",
+      "organizationSummary": null,
+      "seatBinding": null,
+      "managedModels": [],
+      "expiresAt": null,
+      "activatedAt": null,
+      "loading": false,
+      "lastSyncedAt": null
+    },
+    "billing": {
+      "summary": null,
+      "plans": null,
+      "loading": false
+    }
+  },
+  "fromV213": {
+    "settings": {
+      "language": "ja",
+      "sidebarIcons": {
+        "visible": ["git"],
+        "disabled": []
+      },
+      "codeEditor": {
+        "lineNumbers": false
+      }
+    },
+    "llm": {
+      "providers": []
+    },
+    "assistants": {
+      "defaultAssistant": {
+        "id": "d"
+      },
+      "assistants": []
+    },
+    "shortcuts": {
+      "shortcuts": []
+    },
+    "researchClaw": {
+      "enabled": false
+    },
+    "_persist": {
+      "version": 213,
+      "rehydrated": false
+    }
+  }
+}

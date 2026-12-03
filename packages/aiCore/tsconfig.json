@@ -1,0 +1,13 @@
+// Used when the package is built on its own (tsdown writes the .d.ts files from it).
+// Inside the app the sources are type-checked by the root tsconfig.web.json.
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "rootDir": "./src",
+    "outDir": "./dist"
+  },
+  "include": ["src/**/*"]
+}

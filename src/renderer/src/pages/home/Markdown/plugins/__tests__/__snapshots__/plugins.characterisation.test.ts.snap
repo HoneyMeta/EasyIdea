@@ -1,0 +1,140 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`rehypeHeadingIds > slugs heading text and numbers repeats 1`] = `
+[
+  "heading-blk--hello-world-0",
+  "heading-blk--hello-world-1",
+  "heading-blk--quoted-parens-x-a-b-c-d-e-f-0",
+  "heading-blk--中文-标题-mixed-123-0",
+  "heading-blk--zero-width-0",
+  "heading-blk--section-0",
+  "heading-blk--a-b-0",
+  "heading-blk--code-and-bold-0",
+  "heading-blk--upper-tag-0",
+]
+`;
+
+exports[`rehypeScalableSvg > handles nested and repeated SVGs 1`] = `
+[
+  {
+    "style": "max-width: 10",
+    "viewBox": "0 0 10 10",
+    "width": "100%",
+  },
+  {
+    "style": "max-width: 5",
+    "viewBox": "0 0 5 5",
+    "width": "100%",
+  },
+]
+`;
+
+exports[`rehypeScalableSvg > prepares SVGs of every size kind 1`] = `
+[
+  {
+    "style": "max-width: 100",
+    "viewBox": "0 0 100 50",
+    "width": "100%",
+  },
+  {
+    "style": "max-width: 12.5",
+    "viewBox": "0 0 12.5 7.25",
+    "width": "100%",
+  },
+  {
+    "height": "50",
+    "style": "max-width: 100",
+    "viewBox": "0 0 10 10",
+    "width": "100",
+  },
+  {
+    "data-needs-measurement": "true",
+    "height": "10pt",
+    "style": "max-width: 20pt",
+    "width": "20pt",
+  },
+  {
+    "data-needs-measurement": "true",
+    "height": "3rem",
+    "style": "max-width: 2em",
+    "width": "2em",
+  },
+  {
+    "data-needs-measurement": "true",
+    "height": "5%",
+    "style": "max-width: 100",
+    "width": "100",
+  },
+  {
+    "style": "max-width: 100",
+    "width": "100",
+  },
+  {
+    "height": "100",
+  },
+  {},
+  {
+    "height": "  ",
+    "width": "   ",
+  },
+  {
+    "data-needs-measurement": "true",
+    "height": "def",
+    "style": "max-width: abc",
+    "width": "abc",
+  },
+  {
+    "style": "max-width: 100",
+    "viewBox": "0 0 100 50",
+    "width": "100%",
+  },
+  {
+    "style": "color: red; max-width: 100",
+    "viewBox": "0 0 100 50",
+    "width": "100%",
+  },
+  {
+    "style": "max-width: 100",
+    "viewBox": "0 0 100 50",
+    "width": "100%",
+  },
+  {
+    "style": "max-width: 100",
+    "viewBox": "0 0 100 50",
+    "width": "100%",
+  },
+  {
+    "data-needs-measurement": "true",
+    "height": "5pt",
+    "style": "fill: blue; stroke: red; max-width: 10pt",
+    "width": "10pt",
+  },
+  {
+    "data-needs-measurement": "true",
+    "height": "1e2",
+    "style": "max-width: 01",
+    "width": "01",
+  },
+  {
+    "height": "50",
+    "width": "100",
+  },
+]
+`;
+
+exports[`remarkDisableConstructs > turns indented code into a paragraph while fenced and inline code stay code 1`] = `
+[
+  "root",
+  "paragraph",
+  "text",
+  "code",
+  "list",
+  "listItem",
+  "paragraph",
+  "text",
+  "paragraph",
+  "text",
+  "paragraph",
+  "inlineCode",
+]
+`;

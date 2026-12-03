@@ -1,0 +1,897 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Markdown LaTeX copy buttons > adds one copy button per formula and copies its TeX source 1`] = `
+[
+  [
+    "katex easyidea-latex-copy-host",
+    "⎘",
+    "common.copy",
+  ],
+  [
+    "katex-display easyidea-latex-copy-host",
+    "⎘",
+    "common.copy",
+  ],
+]
+`;
+
+exports[`Markdown SVG > makes an SVG with unit sizes adaptive once it is mounted 1`] = `
+"svg.ant-dropdown-trigger style="max-width: 20pt;" width="100%"
+  rect"
+`;
+
+exports[`Markdown SVG > makes an SVG with unit sizes adaptive once it is mounted 2`] = `
+"svg.ant-dropdown-trigger style="max-width: 20pt;"
+  rect"
+`;
+
+exports[`Markdown code blocks > passes the language and the image-tools flag, but no save handler 1`] = `
+"div.markdown
+  pre
+    div data-force-image-tools="true" data-language="py" data-stand-in="code-block-view"
+      button data-action="save" type="button"
+      "print(1)""
+`;
+
+exports[`Markdown corpus with KaTeX > renders alerts 1`] = `
+"div.markdown
+  div.markdown-alert.markdown-alert-note
+    p.markdown-alert-title
+      svg.ant-dropdown-trigger.octicon aria-hidden="true" height="16" viewBox="0 0 16 16" width="16"
+        path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"
+      "NOTE"
+    p
+      "Useful info"
+  div.markdown-alert.markdown-alert-warning
+    p.markdown-alert-title
+      svg.ant-dropdown-trigger.octicon aria-hidden="true" height="16" viewBox="0 0 16 16" width="16"
+        path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"
+      "WARNING"
+    p
+      "Careful"
+  blockquote
+    p
+      "plain quote""
+`;
+
+exports[`Markdown corpus with KaTeX > renders citations 1`] = `
+"div.markdown
+  p
+    "Fact"
+    a aria-describedby="test-id" href="https://news.example.com/a" rel="noreferrer" target="_blank"
+      sup data-citation="{"id":1,"url":"https://news.example.com/a","title":"News","content":"Body text"}"
+        "1"
+    "and"
+    a aria-describedby="test-id" href="https://other.example.com" rel="noreferrer" target="_blank"
+      sup
+        "2""
+`;
+
+exports[`Markdown corpus with KaTeX > renders cjk 1`] = `
+"div.markdown
+  p
+    "中文"
+    strong
+      "加粗"
+    "文字，以及"
+    em
+      "斜体"
+    "。""
+`;
+
+exports[`Markdown corpus with KaTeX > renders codeBlocks 1`] = `
+"div.markdown
+  pre style="overflow: visible;"
+    div data-force-image-tools="false" data-language="ts" data-stand-in="code-block-view"
+      button data-action="save" type="button"
+      "const a = 1"
+  pre style="overflow: visible;"
+    div data-force-image-tools="false" data-language="mermaid" data-stand-in="code-block-view"
+      button data-action="save" type="button"
+      "graph TD; A-->B"
+  pre style="overflow: visible;"
+    div data-force-image-tools="false" data-language="svg" data-stand-in="code-block-view"
+      button data-action="save" type="button"
+      "<svg width="10" height="10"></svg>"
+  pre style="overflow: visible;"
+    div data-force-image-tools="false" data-language="text" data-stand-in="code-block-view"
+      button data-action="save" type="button"
+      "plain fence second line"
+  pre style="overflow: visible;"
+    div data-stand-in="html-artifacts" data-streaming="false"
+      button data-action="save" type="button"
+      "<p>hi</p>"
+  pre style="overflow: visible;"
+    div data-force-image-tools="false" data-language="text" data-stand-in="code-block-view"
+      button data-action="save" type="button"
+      "one line""
+`;
+
+exports[`Markdown corpus with KaTeX > renders disallowed 1`] = `
+"div.markdown
+  p
+    "ok"
+  "after""
+`;
+
+exports[`Markdown corpus with KaTeX > renders emphasis 1`] = `
+"div.markdown
+  p
+    em
+      "em"
+    strong
+      "strong"
+    del
+      "strike"
+    "~single~"
+    code style="text-wrap: wrap; font-size: 95%; padding: 2px 4px;"
+      "code"
+    "<kbd>"
+    "Ctrl"
+    "</kbd>"
+    "line two"
+    br
+    "hard break""
+`;
+
+exports[`Markdown corpus with KaTeX > renders footnotes 1`] = `
+"div.markdown
+  p
+    "Claim"
+    sup
+      span.link
+        "1"
+    "and another"
+    sup
+      span.link
+        "2"
+    "."
+  section.footnotes data-footnotes="true"
+    h4.sr-only id="footnote-label"
+      "common.footnotes"
+    ol
+      li id="user-content-fn-1"
+        p
+          "First note."
+          span.link
+      li id="user-content-fn-note"
+        p
+          "Second note."
+          span.link"
+`;
+
+exports[`Markdown corpus with KaTeX > renders headings 1`] = `
+"div.markdown
+  h1 id="heading-blk--title-0"
+    "Title"
+  h2 id="heading-blk--section-one-0"
+    "Section One"
+  h2 id="heading-blk--section-one-1"
+    "Section One"
+  h3 id="heading-blk--中文-标题-0"
+    "中文 标题!"
+  h4 id="heading-blk--code-and-bold-0"
+    code style="text-wrap: wrap; font-size: 95%; padding: 2px 4px;"
+      "code"
+    "and"
+    strong
+      "bold"
+  h5 id="heading-blk--zero-width-0"
+    "​zero-width"
+  h6 id="heading-blk--section-0""
+`;
+
+exports[`Markdown corpus with KaTeX > renders hr 1`] = `
+"div.markdown
+  p
+    "above"
+  hr
+  p
+    "below""
+`;
+
+exports[`Markdown corpus with KaTeX > renders images 1`] = `
+"div.markdown
+  div
+    img alt="alt text" data-stand-in="image-viewer" src="https://img.example.com/a.png" style="max-width: 500px; max-height: 500px;" title="Title"
+  div
+  div
+    "text"
+    img alt="inline" data-stand-in="image-viewer" src="data:image/png;base64,AAAA" style="max-width: 500px; max-height: 500px;"
+    "more"
+  div
+    img alt="jpeg" data-stand-in="image-viewer" src="data:image/jpeg;base64,BBBB" style="max-width: 500px; max-height: 500px;""
+`;
+
+exports[`Markdown corpus with KaTeX > renders indentedCode 1`] = `
+"div.markdown
+  p
+    "Paragraph"
+  p
+    "indented code stays text"
+  p
+    "end""
+`;
+
+exports[`Markdown corpus with KaTeX > renders inlineCode 1`] = `
+"div.markdown
+  p
+    "Use"
+    code style="text-wrap: wrap; font-size: 95%; padding: 2px 4px;"
+      "npm install"
+    "here""
+`;
+
+exports[`Markdown corpus with KaTeX > renders links 1`] = `
+"div.markdown
+  p
+    a aria-describedby="test-id" href="https://example.com/a%20b" rel="noreferrer" target="_blank"
+      "site"
+    a aria-describedby="test-id" href="https://auto.example.org" rel="noreferrer" target="_blank"
+      "https://auto.example.org"
+    span.link
+      "anchor"
+    a aria-describedby="test-id" href="mailto:x@y.z" rel="noreferrer" target="_blank"
+      "mail"
+    a href="" rel="noreferrer" target="_blank"
+      "bad""
+`;
+
+exports[`Markdown corpus with KaTeX > renders lists 1`] = `
+"div.markdown
+  ul
+    li
+      "a"
+    li
+      "b"
+      ul
+        li
+          "nested"
+  ol
+    li
+      p
+        "one"
+    li
+      p
+        "two"
+    li
+      p
+        "three"
+  ul.contains-task-list
+    li.task-list-item
+      input disabled="" type="checkbox"
+      "todo"
+    li.task-list-item
+      input checked="" disabled="" type="checkbox"
+      "done""
+`;
+
+exports[`Markdown corpus with KaTeX > renders mathBlock 1`] = `
+"div.markdown
+  span.katex-display.easyidea-latex-copy-host
+    span.katex
+      span.katex-mathml
+        math display="block" xmlns="http://www.w3.org/1998/Math/MathML"
+          semantics
+            mrow
+              msubsup
+                mo
+                  "∫"
+                mn
+                  "0"
+                mn
+                  "1"
+              mi
+                "x"
+              mtext
+              mi
+                "d"
+              mi
+                "x"
+            annotation encoding="application/x-tex"
+              "\\int_0^1 x\\,dx"
+      span.katex-html aria-hidden="true"
+        span.base
+          span.strut style="height: 2.476em; vertical-align: -0.9119em;"
+          span.mop
+            span.mop.op-symbol.large-op style="margin-right: 0.44445em; position: relative; top: -0.0011em;"
+              "∫"
+            span.msupsub
+              span.vlist-t.vlist-t2
+                span.vlist-r
+                  span.vlist style="height: 1.564em;"
+                    span style="top: -1.7881em; margin-left: -0.4445em; margin-right: 0.05em;"
+                      span.pstrut style="height: 2.7em;"
+                      span.sizing.reset-size6.size3.mtight
+                        span.mord.mtight
+                          "0"
+                    span style="top: -3.8129em; margin-right: 0.05em;"
+                      span.pstrut style="height: 2.7em;"
+                      span.sizing.reset-size6.size3.mtight
+                        span.mord.mtight
+                          "1"
+                  span.vlist-s
+                    "​"
+                span.vlist-r
+                  span.vlist style="height: 0.9119em;"
+                    span
+          span.mspace style="margin-right: 0.1667em;"
+          span.mord.mathnormal
+            "x"
+          span.mspace style="margin-right: 0.1667em;"
+          span.mord.mathnormal
+            "d"
+          span.mord.mathnormal
+            "x"
+    button.easyidea-latex-copy-btn aria-label="common.copy" title="common.copy" type="button"
+      "⎘"
+  p
+    "and"
+    span.katex.easyidea-latex-copy-host
+      span.katex-mathml
+        math xmlns="http://www.w3.org/1998/Math/MathML"
+          semantics
+            mrow
+              msup
+                mi
+                  "b"
+                mn
+                  "2"
+            annotation encoding="application/x-tex"
+              "b^2"
+      span.katex-html aria-hidden="true"
+        span.base
+          span.strut style="height: 0.8141em;"
+          span.mord
+            span.mord.mathnormal
+              "b"
+            span.msupsub
+              span.vlist-t
+                span.vlist-r
+                  span.vlist style="height: 0.8141em;"
+                    span style="top: -3.063em; margin-right: 0.05em;"
+                      span.pstrut style="height: 2.7em;"
+                      span.sizing.reset-size6.size3.mtight
+                        span.mord.mtight
+                          "2"
+      button.easyidea-latex-copy-btn aria-label="common.copy" title="common.copy" type="button"
+        "⎘"
+    "display""
+`;
+
+exports[`Markdown corpus with KaTeX > renders mathInline 1`] = `
+"div.markdown
+  p
+    "Euler"
+    span.katex.easyidea-latex-copy-host
+      span.katex-mathml
+        math xmlns="http://www.w3.org/1998/Math/MathML"
+          semantics
+            mrow
+              msup
+                mi
+                  "e"
+                mrow
+                  mi
+                    "i"
+                  mi
+                    "π"
+              mo
+                "+"
+              mn
+                "1"
+              mo
+                "="
+              mn
+                "0"
+            annotation encoding="application/x-tex"
+              "e^{i\\pi}+1=0"
+      span.katex-html aria-hidden="true"
+        span.base
+          span.strut style="height: 0.908em; vertical-align: -0.0833em;"
+          span.mord
+            span.mord.mathnormal
+              "e"
+            span.msupsub
+              span.vlist-t
+                span.vlist-r
+                  span.vlist style="height: 0.8247em;"
+                    span style="top: -3.063em; margin-right: 0.05em;"
+                      span.pstrut style="height: 2.7em;"
+                      span.sizing.reset-size6.size3.mtight
+                        span.mord.mtight
+                          span.mord.mathnormal.mtight style="margin-right: 0.03588em;"
+                            "iπ"
+          span.mspace style="margin-right: 0.2222em;"
+          span.mbin
+            "+"
+          span.mspace style="margin-right: 0.2222em;"
+        span.base
+          span.strut style="height: 0.6444em;"
+          span.mord
+            "1"
+          span.mspace style="margin-right: 0.2778em;"
+          span.mrel
+            "="
+          span.mspace style="margin-right: 0.2778em;"
+        span.base
+          span.strut style="height: 0.6444em;"
+          span.mord
+            "0"
+      button.easyidea-latex-copy-btn aria-label="common.copy" title="common.copy" type="button"
+        "⎘"
+    "and"
+    span.katex.easyidea-latex-copy-host
+      span.katex-mathml
+        math xmlns="http://www.w3.org/1998/Math/MathML"
+          semantics
+            mrow
+              msup
+                mi
+                  "a"
+                mn
+                  "2"
+            annotation encoding="application/x-tex"
+              "a^2"
+      span.katex-html aria-hidden="true"
+        span.base
+          span.strut style="height: 0.8141em;"
+          span.mord
+            span.mord.mathnormal
+              "a"
+            span.msupsub
+              span.vlist-t
+                span.vlist-r
+                  span.vlist style="height: 0.8141em;"
+                    span style="top: -3.063em; margin-right: 0.05em;"
+                      span.pstrut style="height: 2.7em;"
+                      span.sizing.reset-size6.size3.mtight
+                        span.mord.mtight
+                          "2"
+      button.easyidea-latex-copy-btn aria-label="common.copy" title="common.copy" type="button"
+        "⎘"
+    "inline""
+`;
+
+exports[`Markdown corpus with KaTeX > renders mathSingleDollarPrices 1`] = `
+"div.markdown
+  p
+    "It costs"
+    span.katex.easyidea-latex-copy-host
+      span.katex-mathml
+        math xmlns="http://www.w3.org/1998/Math/MathML"
+          semantics
+            mrow
+              mn
+                "5"
+              mi
+                "a"
+              mi
+                "n"
+              mi
+                "d"
+            annotation encoding="application/x-tex"
+              "5 and"
+      span.katex-html aria-hidden="true"
+        span.base
+          span.strut style="height: 0.6944em;"
+          span.mord
+            "5"
+          span.mord.mathnormal
+            "an"
+          span.mord.mathnormal
+            "d"
+      button.easyidea-latex-copy-btn aria-label="common.copy" title="common.copy" type="button"
+        "⎘"
+    "10 today""
+`;
+
+exports[`Markdown corpus with KaTeX > renders protocol 1`] = `
+"div.markdown
+  p
+    "Answer <tool_use>secret</tool_use> to=functions.x: hidden final channel stuff visible end""
+`;
+
+exports[`Markdown corpus with KaTeX > renders rawHtml 1`] = `
+"div.markdown
+  details
+    summary
+      "More"
+    p
+      "Hidden"
+      strong
+        "text"
+  div align="center"
+    b
+      "bold"
+    span data-x="1"
+      "span"
+  p
+    sub
+      "low"
+    sup
+      "high""
+`;
+
+exports[`Markdown corpus with KaTeX > renders styleTag 1`] = `
+"div.markdown
+  div
+    "内容较重，已关闭高开销渲染以保证窗口稳定。"
+  "<style>.x{color:red}</style><p class="x">styled</p>""
+`;
+
+exports[`Markdown corpus with KaTeX > renders svg 1`] = `
+"div.markdown
+  p
+    svg.ant-dropdown-trigger style="max-width: 100;" viewBox="0 0 100 50" width="100%"
+      rect height="10" width="10"
+  p
+    svg.ant-dropdown-trigger height="10pt" style="max-width: 20pt;" viewBox="0 0 10 10" width="20pt"
+  p
+    svg.ant-dropdown-trigger style="color: red; max-width: 3em;" width="100%""
+`;
+
+exports[`Markdown corpus with KaTeX > renders table 1`] = `
+"div.markdown
+  div.table-wrapper
+    table
+      thead
+        tr
+          th style="text-align: left;"
+            "A"
+          th style="text-align: right;"
+            "B"
+      tbody
+        tr
+          td style="text-align: left;"
+            "1"
+          td style="text-align: right;"
+            strong
+              "2"
+        tr
+          td style="text-align: left;"
+            "x"
+          td style="text-align: right;"
+            code style="text-wrap: wrap; font-size: 95%; padding: 2px 4px;"
+              "y"
+    div.table-toolbar
+      div aria-describedby="test-id" aria-label="common.copy" role="button"
+        i data-icon="CopyIcon" data-size="14"
+      div aria-describedby="test-id" aria-label="common.export.excel" role="button"
+        i data-icon="FileXls" data-size="14""
+`;
+
+exports[`Markdown corpus with KaTeX > renders unknownHtmlOnly 1`] = `
+"div.markdown
+  div
+    "text with"
+    custom-tag
+      "inside"
+    "and"
+    img data-stand-in="image-viewer" src="x.png" style="max-width: 500px; max-height: 500px;""
+`;
+
+exports[`Markdown links and citations > shows the citation card and opens the source from its header and footer 1`] = `
+"div
+  div aria-label="Open News in new tab" role="button"
+    i data-alt="News" data-hostname="news.example.com" data-stand-in="favicon"
+    div aria-level="3" role="heading" title="News"
+      "News"
+  div aria-label="Citation content" role="article"
+    "Body text"
+  div aria-label="Visit news.example.com" role="button"
+    "news.example.com""
+`;
+
+exports[`Markdown math settings > ignores single dollars when the setting is off 1`] = `
+"div.markdown
+  p
+    "Euler $e^{i\\pi}+1=0$ and $a^2$ inline"
+  span.katex-display.easyidea-latex-copy-host
+    span.katex
+      span.katex-mathml
+        math display="block" xmlns="http://www.w3.org/1998/Math/MathML"
+          semantics
+            mrow
+              msubsup
+                mo
+                  "∫"
+                mn
+                  "0"
+                mn
+                  "1"
+              mi
+                "x"
+              mtext
+              mi
+                "d"
+              mi
+                "x"
+            annotation encoding="application/x-tex"
+              "\\int_0^1 x\\,dx"
+      span.katex-html aria-hidden="true"
+        span.base
+          span.strut style="height: 2.476em; vertical-align: -0.9119em;"
+          span.mop
+            span.mop.op-symbol.large-op style="margin-right: 0.44445em; position: relative; top: -0.0011em;"
+              "∫"
+            span.msupsub
+              span.vlist-t.vlist-t2
+                span.vlist-r
+                  span.vlist style="height: 1.564em;"
+                    span style="top: -1.7881em; margin-left: -0.4445em; margin-right: 0.05em;"
+                      span.pstrut style="height: 2.7em;"
+                      span.sizing.reset-size6.size3.mtight
+                        span.mord.mtight
+                          "0"
+                    span style="top: -3.8129em; margin-right: 0.05em;"
+                      span.pstrut style="height: 2.7em;"
+                      span.sizing.reset-size6.size3.mtight
+                        span.mord.mtight
+                          "1"
+                  span.vlist-s
+                    "​"
+                span.vlist-r
+                  span.vlist style="height: 0.9119em;"
+                    span
+          span.mspace style="margin-right: 0.1667em;"
+          span.mord.mathnormal
+            "x"
+          span.mspace style="margin-right: 0.1667em;"
+          span.mord.mathnormal
+            "d"
+          span.mord.mathnormal
+            "x"
+    button.easyidea-latex-copy-btn aria-label="common.copy" title="common.copy" type="button"
+      "⎘"
+  p
+    "and"
+    span.katex.easyidea-latex-copy-host
+      span.katex-mathml
+        math xmlns="http://www.w3.org/1998/Math/MathML"
+          semantics
+            mrow
+              msup
+                mi
+                  "b"
+                mn
+                  "2"
+            annotation encoding="application/x-tex"
+              "b^2"
+      span.katex-html aria-hidden="true"
+        span.base
+          span.strut style="height: 0.8141em;"
+          span.mord
+            span.mord.mathnormal
+              "b"
+            span.msupsub
+              span.vlist-t
+                span.vlist-r
+                  span.vlist style="height: 0.8141em;"
+                    span style="top: -3.063em; margin-right: 0.05em;"
+                      span.pstrut style="height: 2.7em;"
+                      span.sizing.reset-size6.size3.mtight
+                        span.mord.mtight
+                          "2"
+      button.easyidea-latex-copy-btn aria-label="common.copy" title="common.copy" type="button"
+        "⎘"
+    "display"
+  p
+    "It costs $5 and $10 today""
+`;
+
+exports[`Markdown math settings > lets the caller force math rendering, the engine and single dollars 1`] = `
+"div.markdown
+  p
+    span.katex.easyidea-latex-copy-host
+      span.katex-mathml
+        math xmlns="http://www.w3.org/1998/Math/MathML"
+          semantics
+            mrow
+              mi
+                "a"
+            annotation encoding="application/x-tex"
+              "a"
+      span.katex-html aria-hidden="true"
+        span.base
+          span.strut style="height: 0.4306em;"
+          span.mord.mathnormal
+            "a"
+      button.easyidea-latex-copy-btn aria-label="common.copy" title="common.copy" type="button"
+        "⎘"
+    "and"
+    span.katex.easyidea-latex-copy-host
+      span.katex-mathml
+        math xmlns="http://www.w3.org/1998/Math/MathML"
+          semantics
+            mrow
+              mi
+                "b"
+            annotation encoding="application/x-tex"
+              "b"
+      span.katex-html aria-hidden="true"
+        span.base
+          span.strut style="height: 0.6944em;"
+          span.mord.mathnormal
+            "b"
+      button.easyidea-latex-copy-btn aria-label="common.copy" title="common.copy" type="button"
+        "⎘""
+`;
+
+exports[`Markdown math settings > renders MathJax output 1`] = `
+[
+  [
+    "class=MathJax",
+    "jax=SVG",
+  ],
+  [
+    "class=MathJax",
+    "jax=SVG",
+  ],
+]
+`;
+
+exports[`Markdown math settings > renders no math when the engine is none 1`] = `
+"div.markdown
+  p
+    "Euler $e^{i\\pi}+1=0$ and $a^2$ inline"
+  p
+    "$$ \\int_0^1 x,dx $$"
+  p
+    "and $$ b^2 $$ display"
+  p
+    "It costs $5 and $10 today""
+`;
+
+exports[`Markdown safety plan > switches to plain text for dangerous inline styles 1`] = `
+"div.markdown
+  div
+    "内容包含高风险 HTML/CSS，已切换为安全文本模式。"
+  pre
+    "<div style="position: fixed; top: 0">overlay</div> **not bold**""
+`;
+
+exports[`Markdown safety plan > switches to plain text for too many raw tags and truncates very long content 1`] = `
+"div.markdown
+  div
+    "内容包含高风险 HTML/CSS，已切换为安全文本模式。"
+  pre
+    "<b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b>""
+`;
+
+exports[`Markdown tables > copies the table source as text and HTML 1`] = `
+"div.table-toolbar
+  div aria-describedby="test-id" aria-label="common.copy" role="button"
+    i data-icon="CopyIcon" data-size="14"
+  div aria-describedby="test-id" aria-label="common.export.excel" role="button"
+    i data-icon="FileXls" data-size="14""
+`;
+
+exports[`Markdown tables > copies the table source as text and HTML 2`] = `
+"<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+"
+`;
+
+exports[`Markdown text pipeline > feeds appended text as chunks, resets on a new block or rewritten text, and reports stream state 1`] = `
+[
+  [
+    "render",
+    {
+      "initialText": "Hel",
+      "streamDone": false,
+    },
+  ],
+  [
+    "render",
+    {
+      "initialText": "Hello",
+      "streamDone": false,
+    },
+  ],
+  [
+    "addChunk",
+    "lo",
+  ],
+  [
+    "render",
+    {
+      "initialText": "Hello",
+      "streamDone": false,
+    },
+  ],
+  [
+    "render",
+    {
+      "initialText": "Hello world",
+      "streamDone": false,
+    },
+  ],
+  [
+    "addChunk",
+    " world",
+  ],
+  [
+    "render",
+    {
+      "initialText": "Hello world",
+      "streamDone": false,
+    },
+  ],
+  [
+    "render",
+    {
+      "initialText": "Hello world",
+      "streamDone": false,
+    },
+  ],
+  [
+    "render",
+    {
+      "initialText": "Rewritten",
+      "streamDone": false,
+    },
+  ],
+  [
+    "reset",
+    "Rewritten",
+  ],
+  [
+    "render",
+    {
+      "initialText": "Rewritten",
+      "streamDone": false,
+    },
+  ],
+  [
+    "render",
+    {
+      "initialText": "Other",
+      "streamDone": false,
+    },
+  ],
+  [
+    "reset",
+    "Other",
+  ],
+  [
+    "render",
+    {
+      "initialText": "Other",
+      "streamDone": false,
+    },
+  ],
+  [
+    "render",
+    {
+      "initialText": "Other done",
+      "streamDone": false,
+    },
+  ],
+  [
+    "addChunk",
+    " done",
+  ],
+  [
+    "render",
+    {
+      "initialText": "Other done",
+      "streamDone": true,
+    },
+  ],
+]
+`;
+
+exports[`Markdown text pipeline > shows the paused text for an empty paused block, and real content otherwise 1`] = `"div.markdown"`;

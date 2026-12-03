@@ -1,0 +1,19 @@
+# Hooks run by prek (installed by `pnpm install` through the `prepare` script) on every commit.
+# Biome formats the staged files in place. It is started through node so the same entry works on
+# Windows, macOS and Linux without a global pnpm.
+repos:
+  - repo: local
+    hooks:
+      - id: biome-format-scripts
+        name: Biome formatting of JavaScript and TypeScript
+        language: system
+        entry: node node_modules/@biomejs/biome/bin/biome format --write --no-errors-on-unmatched
+        files: '\.(c|m)?(j|t)sx?$'
+        pass_filenames: true
+
+      - id: biome-format-data
+        name: Biome formatting of JSON, YAML, CSS and HTML
+        language: system
+        entry: node node_modules/@biomejs/biome/bin/biome format --write --no-errors-on-unmatched
+        files: '\.(json|ya?ml|css|html)$'
+        pass_filenames: true

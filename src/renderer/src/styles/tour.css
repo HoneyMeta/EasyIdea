@@ -1,0 +1,235 @@
+/**
+ * Tour (Driver.js) Custom Styles
+ * 自定义用户引导样式 - 专业现代设计
+ */
+
+/* 高亮区域样式 - 添加醒目边框 */
+.driver-active-element {
+  outline: 3px solid var(--color-primary, #1890ff) !important;
+  outline-offset: 4px !important;
+  box-shadow:
+    0 0 0 6px rgba(var(--color-primary-rgb, 24, 144, 255), 0.16),
+    0 0 20px 4px rgba(var(--color-primary-rgb, 24, 144, 255), 0.32) !important;
+}
+
+/* Popover container */
+.driver-popover.easyidea-tour-popover {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06),
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  padding: 20px 24px;
+  max-width: 380px;
+  min-width: 280px;
+}
+
+/*
+ * Narrow, right-shifted popovers for first-step hints that point at slim
+ * side panels. This keeps the highlighted target visible instead of covering
+ * it with a wide card.
+ */
+.driver-popover.easyidea-tour-popover.easyidea-tour-popover-compact {
+  max-width: 320px;
+  min-width: 250px;
+  padding: 18px 20px;
+}
+
+/* Popover arrow */
+.driver-popover.easyidea-tour-popover .driver-popover-arrow {
+  border: none;
+}
+
+.driver-popover.easyidea-tour-popover .driver-popover-arrow-side-left::before,
+.driver-popover.easyidea-tour-popover .driver-popover-arrow-side-left::after,
+.driver-popover.easyidea-tour-popover .driver-popover-arrow-side-right::before,
+.driver-popover.easyidea-tour-popover .driver-popover-arrow-side-right::after,
+.driver-popover.easyidea-tour-popover .driver-popover-arrow-side-top::before,
+.driver-popover.easyidea-tour-popover .driver-popover-arrow-side-top::after,
+.driver-popover.easyidea-tour-popover .driver-popover-arrow-side-bottom::before,
+.driver-popover.easyidea-tour-popover .driver-popover-arrow-side-bottom::after {
+  background-color: var(--color-background);
+  border-color: var(--color-border);
+}
+
+/* Title */
+.driver-popover.easyidea-tour-popover .driver-popover-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 10px;
+  line-height: 1.5;
+  padding-right: 28px;
+}
+
+/* Description */
+.driver-popover.easyidea-tour-popover .driver-popover-description {
+  font-size: 14px;
+  color: var(--color-text-2);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* Progress text */
+.driver-popover.easyidea-tour-popover .driver-popover-progress-text {
+  font-size: 12px;
+  color: var(--color-text-3);
+  margin-right: auto;
+  font-weight: 500;
+}
+
+/* Footer */
+.driver-popover.easyidea-tour-popover .driver-popover-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 0;
+  border-top: none;
+  margin-top: 0;
+}
+
+/* All buttons base */
+.driver-popover.easyidea-tour-popover .driver-popover-footer button {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  outline: none;
+  min-width: 72px;
+}
+
+/* Previous button */
+.driver-popover.easyidea-tour-popover .driver-popover-prev-btn {
+  background-color: var(--color-background-soft);
+  color: var(--color-text);
+  border: 1px solid var(--color-border) !important;
+}
+
+.driver-popover.easyidea-tour-popover .driver-popover-prev-btn:hover {
+  background-color: var(--color-background-mute);
+  border-color: var(--color-border) !important;
+}
+
+/* Next button (primary action) */
+.driver-popover.easyidea-tour-popover .driver-popover-next-btn {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-soft));
+  color: white;
+  box-shadow: 0 2px 8px rgba(var(--color-primary-rgb, 64, 150, 255), 0.35);
+}
+
+.driver-popover.easyidea-tour-popover .driver-popover-next-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(var(--color-primary-rgb, 64, 150, 255), 0.45);
+}
+
+.driver-popover.easyidea-tour-popover .driver-popover-next-btn:active {
+  transform: translateY(0);
+}
+
+/* Close/Skip button - 改为文字按钮在 footer 左侧 */
+.driver-popover.easyidea-tour-popover .driver-popover-close-btn {
+  position: absolute;
+  bottom: 20px;
+  left: 24px;
+  top: auto;
+  right: auto;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  border: none;
+  padding: 8px 12px;
+}
+
+.driver-popover.easyidea-tour-popover .driver-popover-close-btn:hover {
+  background: var(--color-background-soft);
+  color: var(--color-text);
+}
+
+/* Overlay - 使用主题色调 */
+.driver-overlay {
+  background-color: rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Highlighted element - 使用主题主色调 */
+.driver-active-element {
+  outline: 3px solid var(--color-primary) !important;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* Animation keyframes */
+@keyframes tour-popover-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.driver-popover.easyidea-tour-popover {
+  animation: tour-popover-enter 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 进度条样式 */
+.driver-popover.easyidea-tour-popover .driver-popover-navigation-btns {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* 确保在暗色模式下也有良好效果 */
+[data-theme='dark'] .driver-popover.easyidea-tour-popover {
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.3),
+    0 2px 4px -1px rgba(0, 0, 0, 0.2),
+    0 20px 25px -5px rgba(0, 0, 0, 0.3),
+    0 10px 10px -5px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme='dark'] .driver-overlay {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* 响应式调整 */
+@media (max-width: 480px) {
+  .driver-popover.easyidea-tour-popover {
+    max-width: 320px;
+    min-width: 260px;
+    padding: 16px 20px;
+  }
+
+  .driver-popover.easyidea-tour-popover .driver-popover-title {
+    font-size: 15px;
+  }
+
+  .driver-popover.easyidea-tour-popover .driver-popover-description {
+    font-size: 13px;
+  }
+
+  .driver-popover.easyidea-tour-popover .driver-popover-footer button {
+    padding: 6px 14px;
+    font-size: 13px;
+    min-width: 64px;
+  }
+}

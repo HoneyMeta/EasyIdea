@@ -1,0 +1,1096 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`debounced drawing > a successful drawing clears an earlier error 1`] = `
+{
+  "after": null,
+  "failed": "bad",
+  "toolbar": [
+    "preview.pan_up | CaretUp",
+    "preview.dialog | Scan",
+    "preview.pan_left | CaretLeft",
+    "preview.reset | ResetIcon",
+    "preview.pan_right | CaretRight",
+    "preview.zoom_out | MagnifyingGlassMinus",
+    "preview.pan_down | CaretDown",
+    "preview.zoom_in | MagnifyingGlassPlus",
+  ],
+}
+`;
+
+exports[`debounced drawing > an emptied source stops a pending drawing and clears the error 1`] = `
+{
+  "calls": [
+    "digraph {",
+  ],
+  "emptied": {
+    "error": "bad",
+    "spinning": false,
+  },
+  "failed": {
+    "error": "bad",
+    "spinning": false,
+  },
+  "pending": {
+    "error": "bad",
+    "spinning": true,
+  },
+}
+`;
+
+exports[`debounced drawing > an empty source draws nothing 1`] = `
+{
+  "shadow": false,
+  "spinning": false,
+}
+`;
+
+exports[`debounced drawing > draws once the source has been still for 300 ms 1`] = `
+{
+  "calls": [
+    "digraph { a -> b }",
+  ],
+  "early": 0,
+}
+`;
+
+exports[`graphviz > renders the DOT source to SVG with viz.js 1`] = `
+[
+  [
+    "digraph G {
+  "中" -> b
+}",
+    {
+      "format": "svg",
+    },
+  ],
+]
+`;
+
+exports[`graphviz > shows what viz.js throws 1`] = `
+{
+  "error": "syntax error in line 1 near ->",
+  "spinning": false,
+  "toolbar": [],
+}
+`;
+
+exports[`mermaid > checks the syntax, then renders in a hidden element as wide as the preview 1`] = `
+{
+  "drawn": "style
+svg viewBox="0 0 1 1" width="100%" xmlns="http://www.w3.org/2000/svg"
+  style data-easyidea-mermaid-accessible="true"
+  text
+    "graph TD A-->B"",
+  "idLooksRight": true,
+  "measureElementRemoved": true,
+  "measured": {
+    "inBody": true,
+    "left": "-9999px",
+    "position": "absolute",
+    "top": "-9999px",
+    "width": "640px",
+  },
+  "parse": [
+    [
+      "graph TD
+  A-->B",
+    ],
+  ],
+  "text": "graph TD
+  A-->B",
+}
+`;
+
+exports[`mermaid > does not draw into a zero-width preview 1`] = `
+{
+  "drawn": false,
+  "parsed": 1,
+  "rendered": 0,
+  "spinning": false,
+}
+`;
+
+exports[`mermaid > keeps one diagram id and draws again when the source or the mermaid setup changes 1`] = `
+{
+  "ids": 1,
+  "renders": [
+    "graph TD
+  A-->B",
+    "graph LR
+  X-->Y",
+    "graph LR
+  X-->Y",
+  ],
+}
+`;
+
+exports[`mermaid > opens the diagram large on click, Enter or Space once it is drawn 1`] = `
+{
+  "afterDrawn": {
+    "role": "alert",
+    "style": "cursor: zoom-in;",
+    "tabindex": "0",
+  },
+  "beforeDrawn": {
+    "role": "alert",
+    "style": "",
+  },
+  "opened": [
+    [
+      "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" width="100%" style="max-width: 120;"><style data-easyidea-mermaid-accessible="true">
+  .node rect,
+  .node circle,
+  .node ellipse,
+  .node polygon,
+  .node path,
+  .cluster rect,
+  .cluster polygon,
+  .mindmap-node &gt; rect,
+  .mindmap-node &gt; circle,
+  .mindmap-node &gt; ellipse,
+  .mindmap-node &gt; polygon,
+  .mindmap-node &gt; path,
+  .label-container {
+    fill: #f8fafc !important;
+    stroke: #94a3b8 !important;
+  }
+
+  .edgeLabel rect,
+  .edgeLabel .label rect,
+  .cluster-label rect {
+    fill: rgba(248, 250, 252, 0.96) !important;
+    stroke: #cbd5e1 !important;
+  }
+
+  text,
+  tspan,
+  .nodeLabel,
+  .label,
+  .cluster-label,
+  .edgeLabel {
+    fill: #0f172a !important;
+    color: #0f172a !important;
+  }
+
+  .edgePath path,
+  .flowchart-link,
+  line,
+  polyline,
+  path.path {
+    stroke: #64748b !important;
+  }
+
+  marker path {
+    fill: #64748b !important;
+    stroke: #64748b !important;
+  }
+</style><g class="node" transform="translate(0, 0)"><text>graph TD
+  A--&gt;B</text></g></svg>",
+      {
+        "backgroundColor": "rgb(255, 255, 255)",
+        "format": "png",
+        "scale": 4,
+      },
+    ],
+    [
+      "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" width="100%" style="max-width: 120;"><style data-easyidea-mermaid-accessible="true">
+  .node rect,
+  .node circle,
+  .node ellipse,
+  .node polygon,
+  .node path,
+  .cluster rect,
+  .cluster polygon,
+  .mindmap-node &gt; rect,
+  .mindmap-node &gt; circle,
+  .mindmap-node &gt; ellipse,
+  .mindmap-node &gt; polygon,
+  .mindmap-node &gt; path,
+  .label-container {
+    fill: #f8fafc !important;
+    stroke: #94a3b8 !important;
+  }
+
+  .edgeLabel rect,
+  .edgeLabel .label rect,
+  .cluster-label rect {
+    fill: rgba(248, 250, 252, 0.96) !important;
+    stroke: #cbd5e1 !important;
+  }
+
+  text,
+  tspan,
+  .nodeLabel,
+  .label,
+  .cluster-label,
+  .edgeLabel {
+    fill: #0f172a !important;
+    color: #0f172a !important;
+  }
+
+  .edgePath path,
+  .flowchart-link,
+  line,
+  polyline,
+  path.path {
+    stroke: #64748b !important;
+  }
+
+  marker path {
+    fill: #64748b !important;
+    stroke: #64748b !important;
+  }
+</style><g class="node" transform="translate(0, 0)"><text>graph TD
+  A--&gt;B</text></g></svg>",
+      {
+        "backgroundColor": "rgb(255, 255, 255)",
+        "format": "png",
+        "scale": 4,
+      },
+    ],
+    [
+      "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" width="100%" style="max-width: 120;"><style data-easyidea-mermaid-accessible="true">
+  .node rect,
+  .node circle,
+  .node ellipse,
+  .node polygon,
+  .node path,
+  .cluster rect,
+  .cluster polygon,
+  .mindmap-node &gt; rect,
+  .mindmap-node &gt; circle,
+  .mindmap-node &gt; ellipse,
+  .mindmap-node &gt; polygon,
+  .mindmap-node &gt; path,
+  .label-container {
+    fill: #f8fafc !important;
+    stroke: #94a3b8 !important;
+  }
+
+  .edgeLabel rect,
+  .edgeLabel .label rect,
+  .cluster-label rect {
+    fill: rgba(248, 250, 252, 0.96) !important;
+    stroke: #cbd5e1 !important;
+  }
+
+  text,
+  tspan,
+  .nodeLabel,
+  .label,
+  .cluster-label,
+  .edgeLabel {
+    fill: #0f172a !important;
+    color: #0f172a !important;
+  }
+
+  .edgePath path,
+  .flowchart-link,
+  line,
+  polyline,
+  path.path {
+    stroke: #64748b !important;
+  }
+
+  marker path {
+    fill: #64748b !important;
+    stroke: #64748b !important;
+  }
+</style><g class="node" transform="translate(0, 0)"><text>graph TD
+  A--&gt;B</text></g></svg>",
+      {
+        "backgroundColor": "rgb(255, 255, 255)",
+        "format": "png",
+        "scale": 4,
+      },
+    ],
+  ],
+}
+`;
+
+exports[`mermaid > opens the diagram on the background of the page around it, or of the theme 1`] = `
+[
+  [
+    "light",
+    "",
+    "rgb(255, 255, 255)",
+  ],
+  [
+    "dark",
+    "",
+    "rgb(15, 23, 42)",
+  ],
+  [
+    "light",
+    "rgb(1, 2, 3)",
+    "rgb(1, 2, 3)",
+  ],
+]
+`;
+
+exports[`mermaid > other previews do not open on click 1`] = `
+[
+  [
+    "graphviz",
+    "alert",
+    null,
+    0,
+  ],
+  [
+    "plantuml",
+    "alert",
+    null,
+    0,
+  ],
+  [
+    "svg",
+    "alert",
+    null,
+    0,
+  ],
+]
+`;
+
+exports[`mermaid > shows a syntax error and hides the toolbar 1`] = `
+{
+  "dom": "div
+  div.ant-spin-nested-loading
+    div.ant-spin-container
+      div.image-preview-layout.ant-flex.ant-flex-align-stretch.ant-flex-vertical role="alert" style=""
+        div
+          "Parse error on line 2"
+        div.mermaid.special-preview",
+  "error": "Parse error on line 2",
+  "toolbar": [],
+}
+`;
+
+exports[`mermaid > shows the state of the mermaid module: loading and failed 1`] = `
+{
+  "error": "boom",
+  "rendered": 0,
+  "spinning": true,
+  "toolbar": [],
+}
+`;
+
+exports[`mermaid > shows the state of the mermaid module: loading mermaid 1`] = `
+{
+  "error": null,
+  "rendered": 0,
+  "spinning": true,
+  "toolbar": [
+    "preview.pan_up | CaretUp",
+    "preview.dialog | Scan",
+    "preview.pan_left | CaretLeft",
+    "preview.reset | ResetIcon",
+    "preview.pan_right | CaretRight",
+    "preview.zoom_out | MagnifyingGlassMinus",
+    "preview.pan_down | CaretDown",
+    "preview.zoom_in | MagnifyingGlassPlus",
+  ],
+}
+`;
+
+exports[`mermaid > shows the state of the mermaid module: mermaid failed to load 1`] = `
+{
+  "error": "Failed to initialize Mermaid",
+  "rendered": 1,
+  "spinning": false,
+  "toolbar": [],
+}
+`;
+
+exports[`pan and zoom > a theme change puts the drawing back 1`] = `
+{
+  "afterThemeChange": "translate(0px, 0px) scale(1)",
+  "moved": "translate(-20px, 0px) scale(1.1)",
+}
+`;
+
+exports[`pan and zoom > ctrl or cmd and the wheel zoom; the wheel alone does nothing 1`] = `
+[
+  [
+    "wheel up",
+    "",
+  ],
+  [
+    "ctrl wheel up",
+    "translate(0px, 0px) scale(1.1)",
+  ],
+  [
+    "ctrl wheel up",
+    "translate(0px, 0px) scale(1.2000000000000002)",
+  ],
+  [
+    "meta wheel down",
+    "translate(0px, 0px) scale(1.1)",
+  ],
+  [
+    "ctrl wheel zero",
+    "translate(0px, 0px) scale(1)",
+  ],
+]
+`;
+
+exports[`pan and zoom > dragging with the left button moves the drawing 1`] = `
+[
+  [
+    "right button",
+    "",
+    "",
+  ],
+  [
+    "down",
+    "",
+    "grabbing",
+  ],
+  [
+    "move",
+    "translate(30px, 20px) scale(1)",
+    "grabbing",
+  ],
+  [
+    "up",
+    "translate(40px, 40px) scale(1)",
+    "default",
+  ],
+  [
+    "move after up",
+    "translate(40px, 40px) scale(1)",
+  ],
+  [
+    "second drag",
+    "translate(40px, 40px) scale(1)",
+  ],
+]
+`;
+
+exports[`pan and zoom > the open button opens the drawing large 1`] = `
+[
+  [
+    "<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 62 116" style="max-width: 62pt;"><g id="graph0"><text>digraph { a - b }</text></g></svg>",
+    {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "format": "png",
+      "scale": 4,
+    },
+  ],
+]
+`;
+
+exports[`pan and zoom > the toolbar moves and scales the drawing 1`] = `
+{
+  "buttons": [
+    "preview.pan_up | CaretUp",
+    "preview.dialog | Scan",
+    "preview.pan_left | CaretLeft",
+    "preview.reset | ResetIcon",
+    "preview.pan_right | CaretRight",
+    "preview.zoom_out | MagnifyingGlassMinus",
+    "preview.pan_down | CaretDown",
+    "preview.zoom_in | MagnifyingGlassPlus",
+  ],
+  "origin": "top left",
+  "steps": [
+    [
+      "start",
+      "",
+    ],
+    [
+      "preview.pan_up",
+      "translate(0px, -20px) scale(1)",
+    ],
+    [
+      "preview.pan_left",
+      "translate(-20px, -20px) scale(1)",
+    ],
+    [
+      "preview.pan_right",
+      "translate(0px, -20px) scale(1)",
+    ],
+    [
+      "preview.pan_right",
+      "translate(20px, -20px) scale(1)",
+    ],
+    [
+      "preview.pan_down",
+      "translate(20px, 0px) scale(1)",
+    ],
+    [
+      "preview.zoom_in",
+      "translate(20px, 0px) scale(1.1)",
+    ],
+    [
+      "preview.zoom_in",
+      "translate(20px, 0px) scale(1.2000000000000002)",
+    ],
+    [
+      "preview.zoom_out",
+      "translate(20px, 0px) scale(1.1)",
+    ],
+    [
+      "preview.reset",
+      "translate(0px, 0px) scale(1)",
+    ],
+  ],
+}
+`;
+
+exports[`pan and zoom > zoom stays between 0.1 and 3 1`] = `
+{
+  "least": "translate(0px, 0px) scale(0.1)",
+  "most": "translate(0px, 0px) scale(3)",
+}
+`;
+
+exports[`plantuml > asks the PlantUML server for an SVG: a longer diagram 1`] = `
+[
+  "https://www.plantuml.com/plantuml/svg/FTDBJaCn58FXULPnDu1KsxUFom0rtGaIdG52jEmVDyxfrAF_EqhEj_lxx_tlwxFrtVBojbnshyljVlrPTgrZ39W3MkSOE0UshZ5e3cfz7SCwXxNr_HZsSzYtVXZ3OGw7rezZECxXsFff3ASvd5hVnh3DONDOKb6jUCJEscUkUv5WL36SZ3IZek5g91lL3OSZvQXqk1s9HzN3-KW_2W0B40BA02CG1Oe1EnW7oq4x60VBmSVTv-6VbxU3SR0Sj8Dni1oqWt6m7BI3SR0Sj8Dni1oqWt6m7BI3SR0Sj4Dng1ooGt6e7B93SQWSUZoX-OQUZyWEnQ5oo0x5eNB83iMXSiWEnQ5oo0x5eNB83iMXScXhv-ltXt_2Fm00",
+]
+`;
+
+exports[`plantuml > asks the PlantUML server for an SVG: a sequence 1`] = `
+[
+  "https://www.plantuml.com/plantuml/svg/SoWkIImgAStDuNBCoKnELT2rKt3AJx9IoCZaSaZDIm5A0000",
+]
+`;
+
+exports[`plantuml > asks the PlantUML server for an SVG: a whole group 1`] = `
+[
+  "https://www.plantuml.com/plantuml/svg/IqnA1W00",
+]
+`;
+
+exports[`plantuml > asks the PlantUML server for an SVG: one byte short of a group 1`] = `
+[
+  "https://www.plantuml.com/plantuml/svg/Iqm20000",
+]
+`;
+
+exports[`plantuml > asks the PlantUML server for an SVG: two bytes short of a group 1`] = `
+[
+  "https://www.plantuml.com/plantuml/svg/IqnAJW40",
+]
+`;
+
+exports[`plantuml > asks the PlantUML server for an SVG: unicode 1`] = `
+[
+  "https://www.plantuml.com/plantuml/svg/SoWkIImgAStDuNe-PSMpZkqAkdOAppVlVhvxlfN2yvcxd-wTgl1epcGkXzIy5A0Y0000",
+]
+`;
+
+exports[`plantuml > explains a server error 1`] = `
+{
+  "error": "Diagram rendering failed (503): The PlantUML server is temporarily unavailable. Please try again later.",
+  "toolbar": [],
+}
+`;
+
+exports[`plantuml > explains a syntax error 1`] = `
+{
+  "error": "Diagram rendering failed (400): This is likely due to a syntax error in the diagram. Please check your code.",
+  "toolbar": [],
+}
+`;
+
+exports[`plantuml > explains another error 1`] = `
+{
+  "error": "Diagram rendering failed, server returned: 404 Not Found",
+  "toolbar": [],
+}
+`;
+
+exports[`svg > an svg with a script 1`] = `
+{
+  "error": null,
+  "shadow": "style
+svg style="max-width: 640px;" viewBox="0 0 640 200" width="100%" xmlns="http://www.w3.org/2000/svg"
+  rect height="1" width="1"",
+}
+`;
+
+exports[`svg > an svg with animate and use 1`] = `
+{
+  "error": null,
+  "shadow": "style
+svg style="max-width: 640px;" viewBox="0 0 640 200" width="100%" xmlns="http://www.w3.org/2000/svg"
+  rect height="1" width="1"
+    animate
+  use href="#r"",
+}
+`;
+
+exports[`svg > an svg with foreignObject 1`] = `
+{
+  "error": null,
+  "shadow": "style
+svg style="max-width: 640px;" viewBox="0 0 640 200" width="100%" xmlns="http://www.w3.org/2000/svg"
+  foreignobject height="10" width="10"
+    div
+      "hi"",
+}
+`;
+
+exports[`svg > an svg without namespace 1`] = `
+{
+  "error": null,
+  "shadow": "style
+svg style="max-width: 640px;" viewBox="0 0 640 200" width="100%" xmlns="http://www.w3.org/2000/svg"
+  circle",
+}
+`;
+
+exports[`svg > broken xml 1`] = `
+{
+  "error": null,
+  "shadow": "style
+svg style="max-width: 640px;" viewBox="0 0 640 200" width="100%" xmlns="http://www.w3.org/2000/svg"
+  rect",
+}
+`;
+
+exports[`svg > not svg 1`] = `
+{
+  "error": "Invalid SVG content: The provided string does not contain a valid SVG element.",
+  "shadow": "style",
+}
+`;
+
+exports[`svg > only whitespace 1`] = `
+{
+  "error": null,
+  "shadow": "style",
+}
+`;
+
+exports[`svg > xml that is not svg 1`] = `
+{
+  "error": "SVG parsing error: 1:1: text data outside of root node.",
+  "shadow": "style",
+}
+`;
+
+exports[`the handle the code-block toolbar uses > copies the drawing as PNG without the pan and zoom 1`] = `
+{
+  "clipboard": [
+    [
+      "image/png",
+    ],
+  ],
+  "converted": [
+    "<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 62 116" style="max-width: 62pt;"><g id="graph0"><text>digraph { a - b }</text></g></svg>",
+  ],
+  "onScreen": "translate(0px, 0px) scale(1.1)",
+  "toasts": [
+    [
+      "message.copy.success",
+    ],
+  ],
+}
+`;
+
+exports[`the handle the code-block toolbar uses > downloads graphviz as SVG and PNG 1`] = `
+{
+  "downloads": [
+    [
+      "blob:test/1-image/svg+xml",
+      "graphviz-1795852800300.svg",
+    ],
+    [
+      "blob:test/2-image/png",
+      "graphviz-1795852801800.png",
+    ],
+  ],
+  "pngFrom": [
+    "svg",
+  ],
+  "revoked": [
+    [
+      "blob:test/1-image/svg+xml",
+    ],
+    [
+      "blob:test/2-image/png",
+    ],
+  ],
+  "svgFrom": [
+    "svg",
+  ],
+}
+`;
+
+exports[`the handle the code-block toolbar uses > downloads mermaid as SVG and PNG 1`] = `
+{
+  "downloads": [
+    [
+      "blob:test/1-image/svg+xml",
+      "mermaid-1795852800300.svg",
+    ],
+    [
+      "blob:test/2-image/png",
+      "mermaid-1795852801800.png",
+    ],
+  ],
+  "pngFrom": [
+    "svg",
+  ],
+  "revoked": [
+    [
+      "blob:test/1-image/svg+xml",
+    ],
+    [
+      "blob:test/2-image/png",
+    ],
+  ],
+  "svgFrom": [
+    "svg",
+  ],
+}
+`;
+
+exports[`the handle the code-block toolbar uses > downloads plantuml as SVG and PNG 1`] = `
+{
+  "downloads": [
+    [
+      "blob:test/1-image/svg+xml",
+      "plantuml-1795852800300.svg",
+    ],
+    [
+      "blob:test/2-image/png",
+      "plantuml-1795852801800.png",
+    ],
+  ],
+  "pngFrom": [
+    "svg",
+  ],
+  "revoked": [
+    [
+      "blob:test/1-image/svg+xml",
+    ],
+    [
+      "blob:test/2-image/png",
+    ],
+  ],
+  "svgFrom": [
+    "svg",
+  ],
+}
+`;
+
+exports[`the handle the code-block toolbar uses > downloads svg as SVG and PNG 1`] = `
+{
+  "downloads": [
+    [
+      "blob:test/1-image/svg+xml",
+      "svg-1795852800300.svg",
+    ],
+    [
+      "blob:test/2-image/png",
+      "svg-1795852801800.png",
+    ],
+  ],
+  "pngFrom": [
+    "svg",
+  ],
+  "revoked": [
+    [
+      "blob:test/1-image/svg+xml",
+    ],
+    [
+      "blob:test/2-image/png",
+    ],
+  ],
+  "svgFrom": [
+    "svg",
+  ],
+}
+`;
+
+exports[`the handle the code-block toolbar uses > reports failures 1`] = `
+{
+  "downloads": 0,
+  "errors": [
+    [
+      "message.copy.failed",
+    ],
+    [
+      "message.download.failed",
+    ],
+    [
+      "message.download.failed",
+    ],
+  ],
+}
+`;
+
+exports[`what each preview draws (recorded) > graphviz, toolbar false 1`] = `
+{
+  "beforeDebounce": {
+    "drawn": false,
+    "spinning": false,
+  },
+  "dom": "div
+  div.ant-spin-nested-loading
+    div.ant-spin-container
+      div.image-preview-layout.ant-flex.ant-flex-align-stretch.ant-flex-vertical role="alert"
+        div.graphviz.special-preview
+          #shadow-root
+            style
+            svg style="max-width: 62pt;" viewBox="0 0 62 116" width="100%" xmlns="http://www.w3.org/2000/svg"
+              g
+                text
+                  "digraph { a - b }"",
+}
+`;
+
+exports[`what each preview draws (recorded) > graphviz, toolbar true 1`] = `
+{
+  "beforeDebounce": {
+    "drawn": false,
+    "spinning": false,
+  },
+  "dom": "div
+  div.ant-spin-nested-loading
+    div.ant-spin-container
+      div.image-preview-layout.ant-flex.ant-flex-align-stretch.ant-flex-vertical role="alert"
+        div.graphviz.special-preview
+          #shadow-root
+            style
+            svg style="max-width: 62pt;" viewBox="0 0 62 116" width="100%" xmlns="http://www.w3.org/2000/svg"
+              g
+                text
+                  "digraph { a - b }"
+        div.preview-toolbar aria-label="preview.label" role="toolbar"
+          div
+            div
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_up" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretUp" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.dialog" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="Scan" data-size="1rem"
+          div
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_left" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretLeft" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.reset" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="ResetIcon" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_right" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretRight" data-size="1rem"
+          div
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.zoom_out" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="MagnifyingGlassMinus" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_down" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretDown" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.zoom_in" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="MagnifyingGlassPlus" data-size="1rem"",
+}
+`;
+
+exports[`what each preview draws (recorded) > mermaid, toolbar false 1`] = `
+{
+  "beforeDebounce": {
+    "drawn": false,
+    "spinning": false,
+  },
+  "dom": "div
+  div.ant-spin-nested-loading
+    div.ant-spin-container
+      div.image-preview-layout.ant-flex.ant-flex-align-stretch.ant-flex-vertical role="alert" style="cursor: zoom-in;" tabindex="0"
+        div.mermaid.special-preview
+          #shadow-root
+            style
+            svg style="max-width: 120;" viewBox="0 0 120 40" width="100%" xmlns="http://www.w3.org/2000/svg"
+              style data-easyidea-mermaid-accessible="true"
+              g.node transform="translate(0, 0)"
+                text
+                  "graph TD A-->B"",
+}
+`;
+
+exports[`what each preview draws (recorded) > mermaid, toolbar true 1`] = `
+{
+  "beforeDebounce": {
+    "drawn": false,
+    "spinning": false,
+  },
+  "dom": "div
+  div.ant-spin-nested-loading
+    div.ant-spin-container
+      div.image-preview-layout.ant-flex.ant-flex-align-stretch.ant-flex-vertical role="alert" style="cursor: zoom-in;" tabindex="0"
+        div.mermaid.special-preview
+          #shadow-root
+            style
+            svg style="max-width: 120;" viewBox="0 0 120 40" width="100%" xmlns="http://www.w3.org/2000/svg"
+              style data-easyidea-mermaid-accessible="true"
+              g.node transform="translate(0, 0)"
+                text
+                  "graph TD A-->B"
+        div.preview-toolbar aria-label="preview.label" role="toolbar"
+          div
+            div
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_up" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretUp" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.dialog" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="Scan" data-size="1rem"
+          div
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_left" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretLeft" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.reset" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="ResetIcon" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_right" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretRight" data-size="1rem"
+          div
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.zoom_out" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="MagnifyingGlassMinus" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_down" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretDown" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.zoom_in" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="MagnifyingGlassPlus" data-size="1rem"",
+}
+`;
+
+exports[`what each preview draws (recorded) > plantuml, toolbar false 1`] = `
+{
+  "beforeDebounce": {
+    "drawn": false,
+    "spinning": false,
+  },
+  "dom": "div
+  div.ant-spin-nested-loading
+    div.ant-spin-container
+      div.image-preview-layout.ant-flex.ant-flex-align-stretch.ant-flex-vertical role="alert"
+        div.plantuml-preview.special-preview
+          #shadow-root
+            style
+            svg viewBox="0 0 80 30" width="100%" xmlns="http://www.w3.org/2000/svg"
+              text
+                "86"",
+}
+`;
+
+exports[`what each preview draws (recorded) > plantuml, toolbar true 1`] = `
+{
+  "beforeDebounce": {
+    "drawn": false,
+    "spinning": false,
+  },
+  "dom": "div
+  div.ant-spin-nested-loading
+    div.ant-spin-container
+      div.image-preview-layout.ant-flex.ant-flex-align-stretch.ant-flex-vertical role="alert"
+        div.plantuml-preview.special-preview
+          #shadow-root
+            style
+            svg viewBox="0 0 80 30" width="100%" xmlns="http://www.w3.org/2000/svg"
+              text
+                "86"
+        div.preview-toolbar aria-label="preview.label" role="toolbar"
+          div
+            div
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_up" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretUp" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.dialog" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="Scan" data-size="1rem"
+          div
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_left" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretLeft" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.reset" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="ResetIcon" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_right" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretRight" data-size="1rem"
+          div
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.zoom_out" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="MagnifyingGlassMinus" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_down" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretDown" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.zoom_in" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="MagnifyingGlassPlus" data-size="1rem"",
+}
+`;
+
+exports[`what each preview draws (recorded) > svg, toolbar false 1`] = `
+{
+  "beforeDebounce": {
+    "drawn": false,
+    "spinning": false,
+  },
+  "dom": "div
+  div.ant-spin-nested-loading
+    div.ant-spin-container
+      div.image-preview-layout.ant-flex.ant-flex-align-stretch.ant-flex-vertical role="alert"
+        div.svg-preview.special-preview
+          #shadow-root
+            style
+            svg style="max-width: 640px;" viewBox="0 0 640 200" width="100%" xmlns="http://www.w3.org/2000/svg"
+              rect fill="red" height="20" width="40"",
+}
+`;
+
+exports[`what each preview draws (recorded) > svg, toolbar true 1`] = `
+{
+  "beforeDebounce": {
+    "drawn": false,
+    "spinning": false,
+  },
+  "dom": "div
+  div.ant-spin-nested-loading
+    div.ant-spin-container
+      div.image-preview-layout.ant-flex.ant-flex-align-stretch.ant-flex-vertical role="alert"
+        div.svg-preview.special-preview
+          #shadow-root
+            style
+            svg style="max-width: 640px;" viewBox="0 0 640 200" width="100%" xmlns="http://www.w3.org/2000/svg"
+              rect fill="red" height="20" width="40"
+        div.preview-toolbar aria-label="preview.label" role="toolbar"
+          div
+            div
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_up" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretUp" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.dialog" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="Scan" data-size="1rem"
+          div
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_left" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretLeft" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.reset" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="ResetIcon" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_right" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretRight" data-size="1rem"
+          div
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.zoom_out" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="MagnifyingGlassMinus" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.pan_down" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="CaretDown" data-size="1rem"
+            button.ant-btn.ant-btn-circle.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined.ant-btn-icon-only aria-describedby="test-id" aria-label="preview.zoom_in" role="button" type="button"
+              span.ant-btn-icon
+                i data-icon="MagnifyingGlassPlus" data-size="1rem"",
+}
+`;

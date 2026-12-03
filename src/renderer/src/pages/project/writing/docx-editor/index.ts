@@ -1,0 +1,7 @@
+export { AI_AUTHOR, DocxEditorController, TARGET_AUTHOR } from './controller'
+export type { DocxEditorHandle, DocxEditorProps } from './DocxEditor'
+export { default, DocxEditor } from './DocxEditor'
+export { docxEngineAdapter, EngineAdapter, type EngineDoc } from './engine/docxEngineAdapter'
+export { MemoryEngine } from './engine/memoryEngine'
+export type * from './engine/types'
+export type * from './session'

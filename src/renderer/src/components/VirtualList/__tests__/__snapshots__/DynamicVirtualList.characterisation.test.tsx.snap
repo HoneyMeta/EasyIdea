@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DynamicVirtualList > lets clicks through only below the pinned rows > first row 1`] = `"left: 0px; pointer-events: auto; position: absolute; top: 0px; transform: translateY(30px); width: 100%; z-index: 0"`;
+
+exports[`DynamicVirtualList > lets clicks through only below the pinned rows > pinned first group 1`] = `"background-color: var(--color-background); left: 0px; pointer-events: auto; position: sticky; top: 0px; width: 100%; z-index: 1100"`;
+
+exports[`DynamicVirtualList > marks group rows that are not pinned 1`] = `"left: 0px; pointer-events: auto; position: absolute; top: 0px; transform: translateY(0px); width: 100%; z-index: 999"`;
+
+exports[`DynamicVirtualList > marks group rows that are not pinned 2`] = `"left: 0px; pointer-events: auto; position: absolute; top: 0px; transform: translateY(30px); width: 100%; z-index: 0"`;
+
+exports[`DynamicVirtualList > pins that group row and lays out the rest > pinned group row 1`] = `"background-color: var(--color-background); left: 0px; pointer-events: auto; position: sticky; top: 0px; width: 100%; z-index: 1100"`;
+
+exports[`DynamicVirtualList > pins that group row and lays out the rest > row after the pinned group 1`] = `"left: 0px; pointer-events: auto; position: absolute; top: 0px; transform: translateY(150px); width: 100%; z-index: 0"`;
+
+exports[`DynamicVirtualList > renders the rows the virtualizer returns, offset by their start 1`] = `"left: 0px; padding: 4px 0px; pointer-events: auto; position: absolute; top: 0px; transform: translateY(60px); width: 100%; z-index: 0"`;

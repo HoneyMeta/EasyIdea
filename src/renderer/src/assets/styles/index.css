@@ -1,0 +1,177 @@
+/*
+ * The stylesheet every renderer window loads first (Tailwind comes after it). It pulls in the theme
+ * tokens, fonts and component styles, then sets up the page box, text selection, window dragging and
+ * the chat bubble layout. Only Chromium (Electron) renders these, so no other engine's prefixes.
+ */
+@import './color.css';
+@import './font.css';
+@import './markdown.css';
+@import './ant.css';
+@import './scrollbar.css';
+@import './container.css';
+@import './animation.css';
+@import './richtext.css';
+@import './responsive.css';
+@import '../fonts/ubuntu/ubuntu.css';
+@import '../fonts/country-flag-fonts/flag.css';
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    font-weight: normal;
+  }
+
+  /* Lucide icons take the icon colour, unless a component colours one itself (lucide-custom). */
+  .lucide:not(.lucide-custom) {
+    color: var(--color-icon);
+  }
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus {
+    outline-style: none;
+  }
+}
+
+/* The window is the page: the root fills it and lays out its children in a row. */
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#root {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+
+  & > .ant-app {
+    flex: 1;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+}
+
+body {
+  display: flex;
+  overflow: hidden;
+  min-height: 100vh;
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: unset;
+  transition: background-color 0.3s linear;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  /* Nothing is selectable by default; text fields, messages and code opt back in below. */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+pre,
+code,
+[contenteditable='true'],
+.markdown,
+.selectable,
+#messages {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+
+a {
+  -webkit-user-drag: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Frameless windows: .drag areas move the window, .nodrag areas inside them stay clickable. */
+.drag {
+  -webkit-app-region: drag;
+}
+
+.nodrag {
+  -webkit-app-region: no-drag;
+}
+
+/* One line, cut with an ellipsis (a one-line clamp, so it also works on wrapping text). */
+.text-nowrap {
+  overflow: hidden;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  white-space: normal;
+  word-wrap: break-word;
+  text-overflow: ellipsis;
+}
+
+/* Chat in bubble style (not while messages are being multi-selected). */
+.bubble:not(.multi-select-mode) {
+  & .block-wrapper {
+    display: flow-root;
+  }
+
+  & .block-wrapper:last-child > *:last-child,
+  & .message-content-container > *:last-child {
+    margin-bottom: 0;
+  }
+
+  & .message-thought-container {
+    margin-top: 8px;
+  }
+
+  & code {
+    color: var(--color-text);
+  }
+
+  & .markdown {
+    display: flow-root;
+  }
+
+  /* The user's messages sit on the right, in a tinted bubble. */
+  & .message-user {
+    & .message-header,
+    & .message-header .message-header-info-wrap {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    & .message-content-container {
+      align-self: self-end;
+      padding: 10px 16px 10px 16px;
+      border-radius: 10px;
+      background-color: var(--chat-background-user);
+    }
+
+    & .MessageFooter {
+      align-self: self-end;
+      margin-top: 2px;
+    }
+  }
+
+  & .message-assistant .MessageFooter {
+    margin-left: 0;
+  }
+}
+
+.bubble:not(.multi-select-mode):not(.researchclaw-chat) .message-assistant .message-content-container {
+  padding-left: 0;
+}
+
+textarea::-webkit-resizer {
+  display: none;
+}

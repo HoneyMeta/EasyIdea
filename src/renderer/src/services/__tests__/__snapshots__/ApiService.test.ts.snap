@@ -1,0 +1,1348 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`chat through OpenCode > answers a direct prompt without text when the model says nothing, and starts the API server when needed > calls 1`] = `
+[
+  {
+    "apiServer": "status",
+  },
+  {
+    "apiServer": "start",
+  },
+  {
+    "apiServer": "status",
+  },
+  {
+    "getSession": {
+      "sessionId": "ses-1",
+      "workingDirectory": "D:/proj",
+    },
+  },
+  {
+    "generate": {
+      "agent": "build",
+      "conversationKey": "surf",
+      "domainContext": {
+        "hiddenToolNames": [
+          "hidden-for-undefined",
+        ],
+        "moduleKey": undefined,
+        "projectId": undefined,
+        "surface": "assistant",
+        "surfaceSessionKey": "surf",
+      },
+      "enableWebSearch": undefined,
+      "hasSignal": false,
+      "mcpServers": [
+        {
+          "baseUrl": "http://10.0.0.1:4000/v1/easyidea-domain/mcp",
+          "headers": {
+            "x-ei-session-surface": "assistant",
+            "x-ei-working-directory": "D%3A%2Fproj",
+          },
+          "id": "easyidea-domain",
+          "name": "EasyIdea Domain",
+          "oauth": false,
+          "timeout": 1920,
+          "type": "streamableHttp",
+        },
+      ],
+      "memory": {
+        "enabled": true,
+      },
+      "messages": [
+        {
+          "content": "Just this",
+          "role": "user",
+        },
+      ],
+      "modelId": "p1/m1",
+      "sessionId": "ses-1",
+      "sessionTitle": undefined,
+      "systemPrompt": "<rename-first><lang:en><naming:undefined><directive:{"surface":"assistant"}>",
+      "workingDirectory": "D:/proj",
+    },
+  },
+  {
+    "toolCall": {
+      "input": {
+        "path": "a",
+      },
+      "providerExecuted": true,
+      "providerMetadata": undefined,
+      "toolCallId": "c1",
+      "toolName": "read",
+      "type": "tool-call",
+    },
+  },
+  {
+    "toolResult": {
+      "input": undefined,
+      "output": "ok",
+      "providerExecuted": true,
+      "providerMetadata": undefined,
+      "toolCallId": "c1",
+      "toolName": "read",
+      "type": "tool-result",
+    },
+  },
+  {
+    "toolError": {
+      "error": "denied",
+      "input": undefined,
+      "providerExecuted": true,
+      "providerMetadata": undefined,
+      "toolCallId": "c2",
+      "toolName": "write",
+      "type": "tool-error",
+    },
+  },
+]
+`;
+
+exports[`chat through OpenCode > answers a direct prompt without text when the model says nothing, and starts the API server when needed > chunks 1`] = `
+[
+  {
+    "type": "llm_response_created",
+  },
+  {
+    "id": "c1",
+    "type": "tool-call-relayed",
+  },
+  {
+    "response": {
+      "metrics": {
+        "completion_tokens": 0,
+        "time_completion_millsec": 0,
+        "time_first_token_millsec": 0,
+      },
+      "text": "",
+      "usage": {
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0,
+      },
+    },
+    "type": "block_complete",
+  },
+  {
+    "response": {
+      "metrics": {
+        "completion_tokens": 0,
+        "time_completion_millsec": 0,
+        "time_first_token_millsec": 0,
+      },
+      "text": "",
+      "usage": {
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0,
+      },
+    },
+    "type": "llm_response_complete",
+  },
+]
+`;
+
+exports[`chat through OpenCode > reports failures as error chunks 1`] = `
+[
+  {
+    "error": {},
+    "type": "error",
+  },
+  {
+    "error": {},
+    "type": "error",
+  },
+  {
+    "error": {},
+    "type": "error",
+  },
+  {
+    "type": "llm_response_created",
+  },
+  {
+    "id": "c1",
+    "type": "tool-call-relayed",
+  },
+  {
+    "type": "text.start",
+  },
+  {
+    "text": "Hel",
+    "type": "text.delta",
+  },
+  {
+    "text": "Hello there",
+    "type": "text.delta",
+  },
+  {
+    "text": "Hello there",
+    "type": "text.complete",
+  },
+  {
+    "response": {
+      "metrics": {
+        "completion_tokens": 0,
+        "time_completion_millsec": 0,
+        "time_first_token_millsec": 0,
+      },
+      "text": "Hello there",
+      "usage": {
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0,
+      },
+    },
+    "type": "block_complete",
+  },
+  {
+    "response": {
+      "metrics": {
+        "completion_tokens": 0,
+        "time_completion_millsec": 0,
+        "time_first_token_millsec": 0,
+      },
+      "text": "Hello there",
+      "usage": {
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0,
+      },
+    },
+    "type": "llm_response_complete",
+  },
+  {
+    "error": {},
+    "type": "error",
+  },
+  {
+    "error": {},
+    "type": "error",
+  },
+  {
+    "type": "llm_response_created",
+  },
+  {
+    "error": {},
+    "type": "error",
+  },
+  {
+    "type": "llm_response_created",
+  },
+  {
+    "error": {},
+    "type": "error",
+  },
+]
+`;
+
+exports[`chat through OpenCode > sends attachments from UI messages and resets a shortened conversation > calls 1`] = `
+[
+  {
+    "prepare": [
+      "u1",
+      "a1",
+      "u1",
+    ],
+  },
+  {
+    "apiServer": "status",
+  },
+  {
+    "getSession": {
+      "sessionId": "t2",
+      "workingDirectory": "D:/work",
+    },
+  },
+  {
+    "generate": {
+      "agent": "agent-vibe",
+      "conversationKey": "assistant:t2:vibe",
+      "domainContext": {
+        "hiddenToolNames": [
+          "hidden-for-undefined",
+        ],
+        "moduleKey": undefined,
+        "projectId": undefined,
+        "surface": "assistant",
+        "surfaceSessionKey": "assistant:t2:vibe",
+      },
+      "enableWebSearch": undefined,
+      "hasSignal": false,
+      "mcpServers": [
+        {
+          "baseUrl": "http://127.0.0.1:23333/v1/easyidea-domain/mcp",
+          "headers": {
+            "x-api-key": "local-key",
+            "x-ei-session-surface": "assistant",
+            "x-ei-working-directory": "D%3A%2Fwork",
+          },
+          "id": "easyidea-domain",
+          "name": "EasyIdea Domain",
+          "oauth": false,
+          "timeout": 1920,
+          "type": "streamableHttp",
+        },
+      ],
+      "memory": undefined,
+      "messages": [
+        {
+          "content": [
+            {
+              "text": "See these",
+              "type": "text",
+            },
+            {
+              "image": "data:image/png;base64,AAA",
+              "type": "image",
+            },
+            {
+              "image": "data:image/png;base64,img.png",
+              "type": "image",
+            },
+            {
+              "filename": "notes.md",
+              "mime": "text/plain",
+              "type": "file",
+              "url": "asset://D:/work/notes.md",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "content": "ok",
+          "role": "assistant",
+        },
+        {
+          "content": [
+            {
+              "text": "See these",
+              "type": "text",
+            },
+            {
+              "image": "data:image/png;base64,AAA",
+              "type": "image",
+            },
+            {
+              "image": "data:image/png;base64,img.png",
+              "type": "image",
+            },
+            {
+              "filename": "notes.md",
+              "mime": "text/plain",
+              "type": "file",
+              "url": "asset://D:/work/notes.md",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "modelId": "p1/m1",
+      "sessionId": "t2",
+      "sessionTitle": "Helper · t2",
+      "systemPrompt": "Be kind.<vars:M1><lang:en><naming:Old title><directive:{"surface":"assistant"}>",
+      "workingDirectory": "D:/work",
+    },
+  },
+  {
+    "toolCall": {
+      "input": {
+        "path": "a",
+      },
+      "providerExecuted": true,
+      "providerMetadata": undefined,
+      "toolCallId": "c1",
+      "toolName": "read",
+      "type": "tool-call",
+    },
+  },
+  {
+    "toolResult": {
+      "input": undefined,
+      "output": "ok",
+      "providerExecuted": true,
+      "providerMetadata": undefined,
+      "toolCallId": "c1",
+      "toolName": "read",
+      "type": "tool-result",
+    },
+  },
+  {
+    "toolError": {
+      "error": "denied",
+      "input": undefined,
+      "providerExecuted": true,
+      "providerMetadata": undefined,
+      "toolCallId": "c2",
+      "toolName": "write",
+      "type": "tool-error",
+    },
+  },
+  {
+    "prepare": [
+      "u1",
+    ],
+  },
+  {
+    "apiServer": "status",
+  },
+  {
+    "getSession": {
+      "sessionId": "t2",
+      "workingDirectory": "D:/work",
+    },
+  },
+  {
+    "reset": "assistant:t2:vibe",
+  },
+  {
+    "generate": {
+      "agent": "agent-vibe",
+      "conversationKey": "assistant:t2:vibe",
+      "domainContext": {
+        "hiddenToolNames": [
+          "hidden-for-undefined",
+        ],
+        "moduleKey": undefined,
+        "projectId": undefined,
+        "surface": "assistant",
+        "surfaceSessionKey": "assistant:t2:vibe",
+      },
+      "enableWebSearch": undefined,
+      "hasSignal": false,
+      "mcpServers": [
+        {
+          "baseUrl": "http://127.0.0.1:23333/v1/easyidea-domain/mcp",
+          "headers": {
+            "x-api-key": "local-key",
+            "x-ei-session-surface": "assistant",
+            "x-ei-working-directory": "D%3A%2Fwork",
+          },
+          "id": "easyidea-domain",
+          "name": "EasyIdea Domain",
+          "oauth": false,
+          "timeout": 1920,
+          "type": "streamableHttp",
+        },
+      ],
+      "memory": undefined,
+      "messages": [
+        {
+          "content": [
+            {
+              "text": "See these",
+              "type": "text",
+            },
+            {
+              "image": "data:image/png;base64,AAA",
+              "type": "image",
+            },
+            {
+              "image": "data:image/png;base64,img.png",
+              "type": "image",
+            },
+            {
+              "filename": "notes.md",
+              "mime": "text/plain",
+              "type": "file",
+              "url": "asset://D:/work/notes.md",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "modelId": "p1/m1",
+      "sessionId": "t2",
+      "sessionTitle": "Helper · t2",
+      "systemPrompt": "Be kind.<vars:M1><vars:M1><lang:en><naming:Old title><directive:{"surface":"assistant"}>",
+      "workingDirectory": "D:/work",
+    },
+  },
+  {
+    "toolCall": {
+      "input": {
+        "path": "a",
+      },
+      "providerExecuted": true,
+      "providerMetadata": undefined,
+      "toolCallId": "c1",
+      "toolName": "read",
+      "type": "tool-call",
+    },
+  },
+  {
+    "toolResult": {
+      "input": undefined,
+      "output": "ok",
+      "providerExecuted": true,
+      "providerMetadata": undefined,
+      "toolCallId": "c1",
+      "toolName": "read",
+      "type": "tool-result",
+    },
+  },
+  {
+    "toolError": {
+      "error": "denied",
+      "input": undefined,
+      "providerExecuted": true,
+      "providerMetadata": undefined,
+      "toolCallId": "c2",
+      "toolName": "write",
+      "type": "tool-error",
+    },
+  },
+]
+`;
+
+exports[`chat through OpenCode > sends attachments from UI messages and resets a shortened conversation > chunks 1`] = `
+[
+  {
+    "type": "llm_response_created",
+  },
+  {
+    "id": "c1",
+    "type": "tool-call-relayed",
+  },
+  {
+    "type": "text.start",
+  },
+  {
+    "text": "Hel",
+    "type": "text.delta",
+  },
+  {
+    "text": "Hello there",
+    "type": "text.delta",
+  },
+  {
+    "text": "Hello there",
+    "type": "text.complete",
+  },
+  {
+    "response": {
+      "metrics": {
+        "completion_tokens": 0,
+        "time_completion_millsec": 0,
+        "time_first_token_millsec": 0,
+      },
+      "text": "Hello there",
+      "usage": {
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0,
+      },
+    },
+    "type": "block_complete",
+  },
+  {
+    "response": {
+      "metrics": {
+        "completion_tokens": 0,
+        "time_completion_millsec": 0,
+        "time_first_token_millsec": 0,
+      },
+      "text": "Hello there",
+      "usage": {
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0,
+      },
+    },
+    "type": "llm_response_complete",
+  },
+  {
+    "type": "llm_response_created",
+  },
+  {
+    "id": "c1",
+    "type": "tool-call-relayed",
+  },
+  {
+    "type": "text.start",
+  },
+  {
+    "text": "Hel",
+    "type": "text.delta",
+  },
+  {
+    "text": "Hello there",
+    "type": "text.delta",
+  },
+  {
+    "text": "Hello there",
+    "type": "text.complete",
+  },
+  {
+    "response": {
+      "metrics": {
+        "completion_tokens": 0,
+        "time_completion_millsec": 0,
+        "time_first_token_millsec": 0,
+      },
+      "text": "Hello there",
+      "usage": {
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0,
+      },
+    },
+    "type": "block_complete",
+  },
+  {
+    "response": {
+      "metrics": {
+        "completion_tokens": 0,
+        "time_completion_millsec": 0,
+        "time_first_token_millsec": 0,
+      },
+      "text": "Hello there",
+      "usage": {
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0,
+      },
+    },
+    "type": "llm_response_complete",
+  },
+]
+`;
+
+exports[`chat through OpenCode > turns UI messages into an OpenCode request and relays text and tool chunks > calls 1`] = `
+[
+  {
+    "prepare": [
+      "u1",
+      "a0",
+      "u2",
+    ],
+  },
+  {
+    "apiServer": "status",
+  },
+  {
+    "getSession": {
+      "sessionId": "t1",
+      "workingDirectory": undefined,
+    },
+  },
+  {
+    "generate": {
+      "agent": "agent-plan",
+      "conversationKey": "claw:t1:plan",
+      "domainContext": {
+        "hiddenToolNames": [
+          "hidden-for-writing",
+        ],
+        "moduleKey": "writing",
+        "projectId": "proj",
+        "surface": "research-claw",
+        "surfaceSessionKey": "claw:t1:plan",
+      },
+      "enableWebSearch": undefined,
+      "hasSignal": true,
+      "mcpServers": [
+        {
+          "baseUrl": "http://mcp.test",
+          "headers": {
+            "a": "1",
+          },
+          "id": "s-url",
+          "name": "Url",
+          "oauth": undefined,
+          "timeout": 9,
+          "type": "streamableHttp",
+        },
+        {
+          "args": [
+            "x",
+          ],
+          "command": "npx",
+          "env": {
+            "E": "1",
+          },
+          "id": "s-cmd",
+          "name": "Cmd",
+          "timeout": undefined,
+          "type": undefined,
+        },
+        {
+          "baseUrl": "http://extra",
+          "headers": undefined,
+          "id": "extra",
+          "name": "Extra",
+          "oauth": undefined,
+          "timeout": undefined,
+          "type": undefined,
+        },
+        {
+          "baseUrl": "http://127.0.0.1:23333/v1/mcps/builtin%3A%40easyidea%2Fmemory/mcp",
+          "headers": {
+            "x-api-key": "local-key",
+          },
+          "id": "builtin:@easyidea/memory",
+          "name": "@easyidea/memory",
+          "oauth": false,
+          "type": "streamableHttp",
+        },
+        {
+          "baseUrl": "http://127.0.0.1:23333/v1/mcps/builtin%3A%40easyidea%2Fsequentialthinking/mcp",
+          "headers": {
+            "x-api-key": "local-key",
+          },
+          "id": "builtin:@easyidea/sequentialthinking",
+          "name": "@easyidea/sequentialthinking",
+          "oauth": false,
+          "type": "streamableHttp",
+        },
+        {
+          "baseUrl": "http://127.0.0.1:23333/v1/mcps/builtin%3A%40easyidea%2Ffetch/mcp",
+          "headers": {
+            "x-api-key": "local-key",
+          },
+          "id": "builtin:@easyidea/fetch",
+          "name": "@easyidea/fetch",
+          "oauth": false,
+          "type": "streamableHttp",
+        },
+        {
+          "baseUrl": "http://127.0.0.1:23333/v1/mcps/builtin%3A%40easyidea%2Facademic-search/mcp",
+          "headers": {
+            "x-api-key": "local-key",
+          },
+          "id": "builtin:@easyidea/academic-search",
+          "name": "@easyidea/academic-search",
+          "oauth": false,
+          "type": "streamableHttp",
+        },
+        {
+          "baseUrl": "http://127.0.0.1:23333/v1/mcps/builtin%3A%40easyidea%2Fcitation-qa/mcp",
+          "headers": {
+            "x-api-key": "local-key",
+          },
+          "id": "builtin:@easyidea/citation-qa",
+          "name": "@easyidea/citation-qa",
+          "oauth": false,
+          "type": "streamableHttp",
+        },
+        {
+          "baseUrl": "http://127.0.0.1:23333/v1/mcps/builtin%3A%40easyidea%2Flatex-installer/mcp",
+          "headers": {
+            "x-api-key": "local-key",
+          },
+          "id": "builtin:@easyidea/latex-installer",
+          "name": "@easyidea/latex-installer",
+          "oauth": false,
+          "type": "streamableHttp",
+        },
+        {
+          "baseUrl": "http://127.0.0.1:23333/v1/easyidea-domain/mcp",
+          "headers": {
+            "x-api-key": "local-key",
+            "x-ei-project-id": "proj",
+            "x-ei-session-surface": "research-claw",
+          },
+          "id": "easyidea-domain",
+          "name": "EasyIdea Domain",
+          "oauth": false,
+          "timeout": 1920,
+          "type": "streamableHttp",
+        },
+        {
+          "baseUrl": "http://127.0.0.1:23333/v1/researchclaw-remote-notify/mcp",
+          "headers": {
+            "x-api-key": "local-key",
+            "x-ei-remote-channel": "dingtalk",
+            "x-ei-remote-conversation-id": "conv-1",
+          },
+          "id": "researchclaw-remote-notify",
+          "name": "ResearchClaw Remote Notify",
+          "oauth": false,
+          "type": "streamableHttp",
+        },
+      ],
+      "memory": undefined,
+      "messages": [
+        {
+          "content": "Hi",
+          "role": "user",
+        },
+        {
+          "content": "Hey",
+          "role": "assistant",
+        },
+        {
+          "content": "More",
+          "role": "user",
+        },
+      ],
+      "modelId": "p1/m1",
+      "sessionId": "t1",
+      "sessionTitle": "EasyIdea · researchclaw · a1 · t1 · Helper",
+      "systemPrompt": "Be kind.<vars:M1><lang:en><naming:Old title><directive:{"chatMode":"plan","surface":"research-claw"}>",
+      "workingDirectory": undefined,
+    },
+  },
+  {
+    "toolCall": {
+      "input": {
+        "path": "a",
+      },
+      "providerExecuted": true,
+      "providerMetadata": undefined,
+      "toolCallId": "c1",
+      "toolName": "read",
+      "type": "tool-call",
+    },
+  },
+  {
+    "toolResult": {
+      "input": undefined,
+      "output": "ok",
+      "providerExecuted": true,
+      "providerMetadata": undefined,
+      "toolCallId": "c1",
+      "toolName": "read",
+      "type": "tool-result",
+    },
+  },
+  {
+    "toolError": {
+      "error": "denied",
+      "input": undefined,
+      "providerExecuted": true,
+      "providerMetadata": undefined,
+      "toolCallId": "c2",
+      "toolName": "write",
+      "type": "tool-error",
+    },
+  },
+]
+`;
+
+exports[`chat through OpenCode > turns UI messages into an OpenCode request and relays text and tool chunks > chunks 1`] = `
+[
+  {
+    "type": "llm_response_created",
+  },
+  {
+    "id": "c1",
+    "type": "tool-call-relayed",
+  },
+  {
+    "type": "text.start",
+  },
+  {
+    "text": "Hel",
+    "type": "text.delta",
+  },
+  {
+    "text": "Hello there",
+    "type": "text.delta",
+  },
+  {
+    "text": "Hello there",
+    "type": "text.complete",
+  },
+  {
+    "response": {
+      "metrics": {
+        "completion_tokens": 0,
+        "time_completion_millsec": 0,
+        "time_first_token_millsec": 0,
+      },
+      "text": "Hello there",
+      "usage": {
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0,
+      },
+    },
+    "type": "block_complete",
+  },
+  {
+    "response": {
+      "metrics": {
+        "completion_tokens": 0,
+        "time_completion_millsec": 0,
+        "time_first_token_millsec": 0,
+      },
+      "text": "Hello there",
+      "usage": {
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "total_tokens": 0,
+      },
+    },
+    "type": "llm_response_complete",
+  },
+]
+`;
+
+exports[`providers > checks a chat model with a tiny request and an embedding model by its vector 1`] = `
+[
+  {
+    "newAi": [
+      {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "p1",
+      },
+      {
+        "apiHost": "https://h.test",
+        "apiKey": "k1",
+        "id": "p1",
+        "isSystem": false,
+        "models": [
+          {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "p1",
+          },
+        ],
+        "name": "Provider One",
+        "type": "openai",
+      },
+    ],
+  },
+  {
+    "completions": {
+      "config": {
+        "callType": "check",
+        "enableGenerateImage": false,
+        "enableReasoning": false,
+        "enableUrlContext": false,
+        "enableWebSearch": false,
+        "isImageGenerationEndpoint": false,
+        "isPromptToolUse": false,
+        "isSupportedToolUse": false,
+        "streamOutput": true,
+      },
+      "modelId": "m1",
+      "params": {
+        "abortSignal": true,
+        "prompt": "hi",
+        "system": "test",
+      },
+      "prompt": "test",
+    },
+  },
+  {
+    "newAi": [
+      {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "p1",
+      },
+      {
+        "apiHost": "https://h.test",
+        "apiKey": "k1",
+        "id": "p1",
+        "isSystem": false,
+        "models": [
+          {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "p1",
+          },
+        ],
+        "name": "Provider One",
+        "type": "openai",
+      },
+    ],
+  },
+  {
+    "completions": {
+      "config": {
+        "callType": "check",
+        "enableGenerateImage": false,
+        "enableReasoning": false,
+        "enableUrlContext": false,
+        "enableWebSearch": false,
+        "isImageGenerationEndpoint": false,
+        "isPromptToolUse": false,
+        "isSupportedToolUse": false,
+        "streamOutput": true,
+      },
+      "modelId": "m1",
+      "params": {
+        "abortSignal": true,
+        "prompt": "hi",
+        "system": "test",
+      },
+      "prompt": "test",
+    },
+  },
+  {
+    "newAi": [
+      {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "p1",
+      },
+      {
+        "apiHost": "https://h.test",
+        "apiKey": "k1",
+        "id": "p1",
+        "isSystem": false,
+        "models": [
+          {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "p1",
+          },
+        ],
+        "name": "Provider One",
+        "type": "openai",
+      },
+    ],
+  },
+  {
+    "completions": {
+      "config": {
+        "callType": "check",
+        "enableGenerateImage": false,
+        "enableReasoning": false,
+        "enableUrlContext": false,
+        "enableWebSearch": false,
+        "isImageGenerationEndpoint": false,
+        "isPromptToolUse": false,
+        "isSupportedToolUse": false,
+        "streamOutput": true,
+      },
+      "modelId": "m1",
+      "params": {
+        "abortSignal": true,
+        "prompt": "hi",
+        "system": "test",
+      },
+      "prompt": "test",
+    },
+  },
+  {
+    "newAi": [
+      {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "p1",
+      },
+      {
+        "apiHost": "https://h.test",
+        "apiKey": "k1",
+        "id": "p1",
+        "isSystem": false,
+        "models": [
+          {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "p1",
+          },
+        ],
+        "name": "Provider One",
+        "type": "openai",
+      },
+    ],
+  },
+  {
+    "completions": {
+      "config": {
+        "callType": "check",
+        "enableGenerateImage": false,
+        "enableReasoning": false,
+        "enableUrlContext": false,
+        "enableWebSearch": false,
+        "isImageGenerationEndpoint": false,
+        "isPromptToolUse": false,
+        "isSupportedToolUse": false,
+        "streamOutput": true,
+      },
+      "modelId": "m1",
+      "params": {
+        "abortSignal": true,
+        "prompt": "hi",
+        "system": "test",
+      },
+      "prompt": "test",
+    },
+  },
+  {
+    "newAi": [
+      {
+        "group": "g",
+        "id": "embed-small",
+        "name": "EMBED-SMALL",
+        "provider": "p1",
+      },
+      {
+        "apiHost": "https://h.test",
+        "apiKey": "k1",
+        "id": "p1",
+        "isSystem": false,
+        "models": [
+          {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "p1",
+          },
+        ],
+        "name": "Provider One",
+        "type": "openai",
+      },
+    ],
+  },
+  {
+    "embedding": "embed-small",
+  },
+  {
+    "newAi": [
+      {
+        "group": "g",
+        "id": "embed-small",
+        "name": "EMBED-SMALL",
+        "provider": "p1",
+      },
+      {
+        "apiHost": "https://h.test",
+        "apiKey": "k1",
+        "id": "p1",
+        "isSystem": false,
+        "models": [
+          {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "p1",
+          },
+        ],
+        "name": "Provider One",
+        "type": "openai",
+      },
+    ],
+  },
+  {
+    "embedding": "embed-small",
+  },
+]
+`;
+
+exports[`providers > rotates through comma-separated keys when listing models 1`] = `
+[
+  {
+    "newAi": [
+      {
+        "apiHost": "https://h.test",
+        "apiKey": "k1",
+        "id": "p1",
+        "isSystem": false,
+        "models": [
+          {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "p1",
+          },
+        ],
+        "name": "Provider One",
+        "type": "openai",
+      },
+    ],
+  },
+  {
+    "models": true,
+  },
+  {
+    "newAi": [
+      {
+        "apiHost": "https://h.test",
+        "apiKey": "k2",
+        "id": "p1",
+        "isSystem": false,
+        "models": [
+          {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "p1",
+          },
+        ],
+        "name": "Provider One",
+        "type": "openai",
+      },
+    ],
+  },
+  {
+    "models": true,
+  },
+  {
+    "newAi": [
+      {
+        "apiHost": "https://h.test",
+        "apiKey": "k3",
+        "id": "p1",
+        "isSystem": false,
+        "models": [
+          {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "p1",
+          },
+        ],
+        "name": "Provider One",
+        "type": "openai",
+      },
+    ],
+  },
+  {
+    "models": true,
+  },
+  {
+    "newAi": [
+      {
+        "apiHost": "https://h.test",
+        "apiKey": "k1",
+        "id": "p1",
+        "isSystem": false,
+        "models": [
+          {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "p1",
+          },
+        ],
+        "name": "Provider One",
+        "type": "openai",
+      },
+    ],
+  },
+  {
+    "models": true,
+  },
+  {
+    "newAi": [
+      {
+        "apiHost": "https://h.test",
+        "apiKey": "",
+        "id": "p1",
+        "isSystem": false,
+        "models": [
+          {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "p1",
+          },
+        ],
+        "name": "Provider One",
+        "type": "openai",
+      },
+    ],
+  },
+  {
+    "models": true,
+  },
+  {
+    "newAi": [
+      {
+        "apiHost": "https://h.test",
+        "apiKey": "solo",
+        "id": "p1",
+        "isSystem": false,
+        "models": [
+          {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "p1",
+          },
+        ],
+        "name": "Provider One",
+        "type": "openai",
+      },
+    ],
+  },
+  {
+    "models": true,
+  },
+  {
+    "newAi": [
+      {
+        "apiHost": "https://h.test",
+        "apiKey": "k1",
+        "id": "p1",
+        "isSystem": false,
+        "models": [
+          {
+            "group": "g",
+            "id": "m1",
+            "name": "M1",
+            "provider": "p1",
+          },
+        ],
+        "name": "Provider One",
+        "type": "openai",
+      },
+    ],
+  },
+  {
+    "models": true,
+  },
+]
+`;
+
+exports[`providers > validates a provider before checking it 1`] = `
+[
+  {
+    "toast": "message.error.enter.api.label",
+  },
+  {
+    "toast": "message.error.enter.api.host",
+  },
+  {
+    "toast": "message.error.enter.model",
+  },
+]
+`;
+
+exports[`summaries > names a topic from its last five messages with the quick model and the naming prompt 1`] = `
+[
+  {
+    "easyIdeaGenerate": {
+      "allowLegacyFallback": false,
+      "model": {
+        "group": "g",
+        "id": "quick",
+        "name": "QUICK",
+        "provider": "p1",
+      },
+      "stream": false,
+      "systemPrompt": "Name it {{model_name}}<vars:QUICK>",
+      "userPrompt": "[{"role":"assistant","mainText":"text 2 ![img](x.png)"},{"role":"user","mainText":"text 3 ![img](x.png)"},{"role":"assistant","mainText":"text 4 ![img](x.png)"},{"role":"user","mainText":"text 5 ![img](x.png)"},{"role":"assistant","mainText":"text 6 ![img](x.png)","files":["a.pdf"]}]",
+    },
+  },
+  {
+    "easyIdeaGenerate": {
+      "allowLegacyFallback": false,
+      "model": {
+        "group": "g",
+        "id": "m1",
+        "name": "M1",
+        "provider": "p1",
+      },
+      "stream": false,
+      "systemPrompt": "prompts.title",
+      "userPrompt": "[{"role":"user","mainText":"text 1 ![img](x.png)"}]",
+    },
+  },
+]
+`;

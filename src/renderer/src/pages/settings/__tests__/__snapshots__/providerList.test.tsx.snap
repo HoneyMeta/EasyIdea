@@ -1,0 +1,461 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`provider actions > adds a provider with the add button > added 1`] = `
+{
+  "added": {
+    "apiHost": "",
+    "apiKey": "",
+    "enabled": true,
+    "id": "uuid-1",
+    "isSystem": false,
+    "models": [],
+    "name": "Local LLM",
+    "type": "openai",
+  },
+  "title": [
+    "Local LLM",
+    "[button .btn-color-default.btn-variant-text]",
+  ],
+}
+`;
+
+exports[`provider actions > adds a provider with the add button > dialog 1`] = `
+[
+  "settings.provider.add.title P settings.provider.add.preview_hint",
+  "(title "settings.provider.add.name.label")",
+  "settings.provider.add.name.label",
+  "[input:text placeholder="settings.provider.add.name.placeholder"]",
+  "settings.provider.add.name_description",
+  "(title "settings.provider.add.type")",
+  "settings.provider.add.type",
+  "[input:search role=combobox]",
+  "(title "settings.provider.add.type_option.openai")",
+  "settings.provider.add.type_option.openai settings.provider.add.type_description",
+  "[button "Cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "OK" disabled .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`provider actions > deletes a custom provider and its logo after confirmation 1`] = `
+{
+  "gone": true,
+  "logo": false,
+  "title": [
+    "EasyIdea",
+    "[switch on disabled]",
+  ],
+  "ui": [
+    [
+      "modal.confirm",
+      "settings.provider.delete.title",
+      "settings.provider.delete.content",
+    ],
+  ],
+}
+`;
+
+exports[`provider actions > edits name and type of a custom provider > dialog 1`] = `
+[
+  "settings.provider.add.edit_title M settings.provider.add.preview_hint",
+  "(title "settings.provider.add.name.label")",
+  "settings.provider.add.name.label",
+  "[input:text value="My Gateway" placeholder="settings.provider.add.name.placeholder"]",
+  "settings.provider.add.name_description",
+  "(title "settings.provider.add.type")",
+  "settings.provider.add.type",
+  "[input:search role=combobox]",
+  "(title "settings.provider.add.type_option.openai")",
+  "settings.provider.add.type_option.openai settings.provider.add.type_description",
+  "[button "Cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "OK" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`provider actions > edits name and type of a custom provider > saved 1`] = `
+{
+  "name": "Renamed",
+  "type": "openai",
+}
+`;
+
+exports[`provider actions > offers only notes for a system provider 1`] = `
+[
+  "settings.provider.notes.title",
+]
+`;
+
+exports[`provider actions > saves provider notes > dialog 1`] = `
+[
+  "[button]",
+  "settings.provider.notes.title",
+  "@testid=text-editor",
+  "[textarea value="old notes" placeholder="settings.provider.notes.placeholder"]",
+  "[button "Cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "OK" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`provider key links > adds a key to a known provider after confirmation > added 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "anthropicApiHost": "https://api.deepseek.com/anthropic",
+        "apiHost": "https://api.deepseek.com",
+        "apiKey": "sk-deep,sk-new",
+        "enabled": true,
+        "id": "deepseek",
+        "isSystem": true,
+        "models": [
+          {
+            "group": "DeepSeek Chat",
+            "id": "deepseek-chat",
+            "name": "DeepSeek Chat",
+            "provider": "deepseek",
+          },
+          {
+            "group": "DeepSeek Reasoner",
+            "id": "deepseek-reasoner",
+            "name": "DeepSeek Reasoner",
+            "provider": "deepseek",
+          },
+        ],
+        "name": "deepseek",
+        "type": "openai",
+      },
+      "type": "llm/updateProvider",
+    },
+  ],
+  "provider": "sk-deep,sk-new",
+  "ui": [
+    [
+      "navigate",
+      "/settings/provider?id=deepseek",
+    ],
+    [
+      "toast.success",
+      "settings.models.provider_key_added {"provider":"provider.deepseek"}",
+    ],
+  ],
+}
+`;
+
+exports[`provider key links > adds a key to a known provider after confirmation > dialog 1`] = `
+[
+  "[button]",
+  "settings.models.provider_key_confirm_title {"provider":"provider.deepseek"} settings.models.provider_name provider.deepseek settings.models.provider_id deepseek settings.models.base_url https://api.deepseek.com settings.models.api_key sk-new",
+  "[button .btn-color-link.btn-variant-link]",
+  "settings.models.provider_key_add_confirm {"provider":"provider.deepseek"}",
+  "[button "common.cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "common.add" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`provider key links > changes nothing when cancelled and rejects broken links > broken 1`] = `
+[
+  [
+    "toast.error",
+    "settings.models.provider_key_add_failed_by_invalid_data",
+  ],
+  [
+    "navigate",
+    "/settings/provider",
+  ],
+]
+`;
+
+exports[`provider key links > changes nothing when cancelled and rejects broken links > cancelled 1`] = `
+{
+  "actions": [],
+  "api": [],
+  "locations": [
+    "/settings/provider?addProviderData=%7B%22id%22%3A%22deepseek%22%2C%22apiKey%22%3A%22sk-other%22%2C%22baseUrl%22%3A%22https%3A%2F%2Fapi.deepseek.com%22%7D",
+  ],
+  "ui": [
+    [
+      "navigate",
+      "/settings/provider?id=deepseek",
+    ],
+  ],
+}
+`;
+
+exports[`provider key links > changes nothing when cancelled and rejects broken links > missing fields 1`] = `
+[
+  [
+    "toast.error",
+    "settings.models.provider_key_add_failed_by_invalid_data",
+  ],
+  [
+    "navigate",
+    "/settings/provider",
+  ],
+]
+`;
+
+exports[`provider key links > creates a provider unknown so far > created 1`] = `
+{
+  "apiHost": "https://fresh.example/v1",
+  "apiKey": "sk-f",
+  "enabled": true,
+  "id": "fresh",
+  "isSystem": false,
+  "models": [],
+  "name": "Fresh",
+  "type": "anthropic",
+}
+`;
+
+exports[`provider key links > creates a provider unknown so far > dialog 1`] = `
+[
+  "[button]",
+  "settings.models.provider_key_confirm_title {"provider":"Fresh"} settings.models.provider_name Fresh settings.models.provider_id fresh settings.models.base_url https://fresh.example/v1 settings.models.api_key sk-f",
+  "[button .btn-color-link.btn-variant-link]",
+  "settings.models.provider_key_add_confirm {"provider":"Fresh"}",
+  "[button "common.cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "common.add" .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`provider key links > only offers to confirm a key that is already there, and changes the host if it differs > host changed 1`] = `"https://mirror.example"`;
+
+exports[`provider key links > only offers to confirm a key that is already there, and changes the host if it differs > same key and host 1`] = `
+[
+  "[button]",
+  "settings.models.provider_key_confirm_title {"provider":"provider.deepseek"} settings.models.provider_name provider.deepseek settings.models.provider_id deepseek settings.models.base_url https://api.deepseek.com settings.models.api_key sk-deep",
+  "[button .btn-color-link.btn-variant-link]",
+  "settings.models.provider_key_already_exists {"provider":"provider.deepseek"}",
+  "[button "common.cancel" .btn-color-default.btn-variant-outlined]",
+  "[button "common.confirm" disabled .btn-color-primary.btn-variant-solid]",
+]
+`;
+
+exports[`provider list > lists OVMS only where it is supported 1`] = `[]`;
+
+exports[`provider list > lists enabled providers first and opens the first one > list 1`] = `
+[
+  "@tour=provider-list",
+  "@tour=provider-item",
+  "[img /src/renderer/src/assets/images/logo.png]",
+  "provider.easyidea",
+  "<tag-green>",
+  "ON",
+  "[img /src/renderer/src/assets/images/providers/deepseek.png]",
+  "provider.deepseek",
+  "<tag-green>",
+  "ON M My Gateway",
+  "<tag-green>",
+  "ON",
+  "[img /src/renderer/src/assets/images/providers/anthropic.png]",
+  "provider.anthropic",
+  "[img /src/renderer/src/assets/images/providers/openai.png]",
+  "provider.openai",
+  "[img /src/renderer/src/assets/images/providers/nvidia.png]",
+  "provider.nvidia",
+  "[img /src/renderer/src/assets/images/providers/groq.png]",
+  "provider.groq",
+  "[img /src/renderer/src/assets/images/providers/google.png]",
+  "provider.gemini",
+  "[img /src/renderer/src/assets/images/providers/github.png]",
+  "provider.github",
+  "[img /src/renderer/src/assets/images/providers/cerebras.webp]",
+  "provider.cerebras",
+  "[img /src/renderer/src/assets/images/providers/silicon.png]",
+  "provider.silicon",
+  "[img /src/renderer/src/assets/images/providers/openrouter.png]",
+  "provider.openrouter",
+  "[img /src/renderer/src/assets/images/providers/fireworks.png]",
+  "provider.fireworks",
+  "[img /src/renderer/src/assets/images/providers/together.png]",
+  "provider.together",
+  "[img /src/renderer/src/assets/images/providers/hyperbolic.png]",
+  "provider.hyperbolic",
+  "[img /src/renderer/src/assets/images/providers/zhipu.png]",
+  "provider.zhipu",
+  "[img /src/renderer/src/assets/images/providers/bailian.png]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/volcengine.png]",
+  "provider.doubao",
+  "[img /src/renderer/src/assets/images/providers/moonshot.webp]",
+  "provider.moonshot",
+  "[img /src/renderer/src/assets/images/providers/baichuan.png]",
+  "provider.baichuan",
+  "[img /src/renderer/src/assets/images/providers/step.png]",
+  "provider.stepfun",
+  "[img /src/renderer/src/assets/images/providers/minimax.png]",
+  "provider.minimax",
+  "[img /src/renderer/src/assets/images/providers/zero-one.png]",
+  "provider.yi",
+  "[img /src/renderer/src/assets/images/models/hunyuan.png]",
+  "provider.hunyuan",
+  "[img /src/renderer/src/assets/images/providers/infini.png]",
+  "provider.infini",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png]",
+  "provider.modelscope",
+  "[img /src/renderer/src/assets/images/providers/xirang.png]",
+  "provider.xirang",
+  "[img data:image/svg+xml,%3csvg%20height='1em'%20style='flex:none;line-height:1'%20viewBox='0%200%2024%2024'%20width='1em'%20xmlns='http://www.w3.org/2000/svg'%3e%3ctitle%3eBaiduCloud%3c/title%3e%3cpath%20d='M21.715%205.61l-3.983%202.31a.903.903%200%2001-.896%200L12.44%205.384a.903.903%200%2000-.897%200L7.156%207.92a.903.903%200%2001-.896%200L2.276%205.617%2012.002%200l9.713%205.61z'%20fill='%235BCA87'%3e%3c/path%3e%3cpath%20d='M18.641%209.467a.89.89%200%2000-.438.77v5.072a.896.896%200%2001-.445.77l-4.428%202.51a.884.884%200%2000-.445.777v4.607l4.429-2.536%205.31-3.047V7.157l-3.983%202.31z'%20fill='%23EC5D3E'%3e%3c/path%3e%3cpath%20d='M10.98%2018.941a.936.936%200%2000-.305-.352l-4.429-2.516a.903.903%200%2001-.431-.764v-5.078a.89.89%200%2000-.452-.757l-.451-.26L1.38%207.158V18.39l5.311%203.047L11.126%2024v-4.608a.881.881%200%2000-.146-.45z'%20fill='%232464F5'%3e%3c/path%3e%3c/svg%3e]",
+  "provider.baidu-cloud",
+  "[img /src/renderer/src/assets/images/providers/tencent-cloud-ti.png]",
+  "provider.tencent-cloud-ti",
+  "[img /src/renderer/src/assets/images/providers/qiniu.webp]",
+  "provider.qiniu",
+  "[img /src/renderer/src/assets/images/providers/mimo.svg]",
+  "provider.mimo",
+  "[img /src/renderer/src/assets/images/logo.png]",
+  "provider.easyidea-enterprise",
+  "[img /src/renderer/src/assets/images/providers/aihubmix.webp]",
+  "provider.aihubmix",
+  "[img /src/renderer/src/assets/images/providers/ocoolai.png]",
+  "provider.ocoolai",
+  "[img /src/renderer/src/assets/images/providers/alayanew.webp]",
+  "provider.alayanew",
+  "[img /src/renderer/src/assets/images/providers/DMXAPI.png]",
+  "provider.dmxapi",
+  "[img /src/renderer/src/assets/images/providers/aiOnly.webp]",
+  "provider.aionly",
+  "[img /src/renderer/src/assets/images/providers/burncloud.png]",
+  "provider.burncloud",
+  "[img /src/renderer/src/assets/images/providers/tokenflux.png]",
+  "provider.tokenflux",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp]",
+  "provider.302ai",
+  "[img /src/renderer/src/assets/images/providers/cephalon.jpeg]",
+  "provider.cephalon",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/ph8.png]",
+  "provider.ph8",
+  "[img data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='33'%20height='38'%20viewBox='0%200%2033%2038'%20fill='none'%3e%3cg%20clip-path='url(%23clip0_4321_9943)'%3e%3cpath%20d='M1.51221%206.59813C1.51221%204.09263%203.54331%202.06152%206.04881%202.06152H27.9757C30.4812%202.06152%2032.5123%204.09263%2032.5123%206.59813C32.5123%209.10362%2030.4812%2011.1347%2027.9757%2011.1347H6.04881C3.54331%2011.1347%201.51221%209.10362%201.51221%206.59813Z'%20fill='%236200EE'/%3e%3cpath%20d='M3.38905%203.56467C5.26076%201.89906%208.12831%202.06615%209.79391%203.93785L22.1493%2017.8221C23.8149%2019.6938%2023.6478%2022.5614%2021.7761%2024.227C19.9044%2025.8926%2017.0369%2025.7255%2015.3713%2023.8538L3.01586%209.96953C1.35026%208.09782%201.51734%205.23027%203.38905%203.56467Z'%20fill='%236200EE'/%3e%3cpath%20d='M1.51221%2020.9643C1.51221%2018.4588%203.54331%2016.4277%206.04881%2016.4277H18.9025C21.408%2016.4277%2023.4391%2018.4588%2023.4391%2020.9643C23.4391%2023.4698%2021.408%2025.5009%2018.9025%2025.5009H6.04881C3.54331%2025.5009%201.51221%2023.4698%201.51221%2020.9643Z'%20fill='%236200EE'/%3e%3cpath%20d='M10.5854%2032.3052C10.5854%2034.8107%208.55431%2036.8418%206.04881%2036.8418C3.54331%2036.8418%201.51221%2034.8107%201.51221%2032.3052C1.51221%2029.7997%203.54331%2027.7686%206.04881%2027.7686C8.55431%2027.7686%2010.5854%2029.7997%2010.5854%2032.3052Z'%20fill='%23BF7AFF'/%3e%3c/g%3e%3cdefs%3e%3cclipPath%20id='clip0_4321_9943'%3e%3crect%20width='32.5124'%20height='36.9029'%20fill='white'%20transform='translate(0%200.548828)'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e]",
+  "provider.sophnet",
+  "[img /src/renderer/src/assets/images/providers/ppio.png]",
+  "provider.ppio",
+  "[img /src/renderer/src/assets/images/providers/ollama.png]",
+  "provider.ollama",
+  "[img /src/renderer/src/assets/images/providers/newapi.png]",
+  "provider.new-api",
+  "[img /src/renderer/src/assets/images/providers/lmstudio.png]",
+  "provider.lmstudio",
+  "[img /src/renderer/src/assets/images/models/microsoft.png]",
+  "provider.azure-openai",
+  "[img data:image/svg+xml,%3csvg%20height='1em'%20style='flex:none;line-height:1'%20viewBox='0%200%2024%2024'%20width='1em'%20xmlns='http://www.w3.org/2000/svg'%3e%3ctitle%3eVertexAI%3c/title%3e%3cpath%20d='M11.995%2020.216a1.892%201.892%200%20100%203.785%201.892%201.892%200%20000-3.785zm0%202.806a.927.927%200%2011.927-.914.914.914%200%2001-.927.914z'%20fill='%234285F4'%3e%3c/path%3e%3cpath%20clip-rule='evenodd'%20d='M21.687%2014.144c.237.038.452.16.605.344a.978.978%200%2001-.18%201.3l-8.24%206.082a1.892%201.892%200%2000-1.147-1.508l8.28-6.08a.991.991%200%2001.682-.138z'%20fill='%23669DF6'%20fill-rule='evenodd'%3e%3c/path%3e%3cpath%20clip-rule='evenodd'%20d='M10.122%2021.842l-8.217-6.066a.952.952%200%2001-.206-1.287.978.978%200%20011.287-.206l8.28%206.08a1.893%201.893%200%2000-1.144%201.479z'%20fill='%23AECBFA'%20fill-rule='evenodd'%3e%3c/path%3e%3cpath%20d='M4.273%204.475a.978.978%200%2001-.965-.965V1.09a.978.978%200%20111.943%200v2.42a.978.978%200%2001-.978.965zM4.247%2013.034a.978.978%200%20100-1.956.978.978%200%20000%201.956zM4.247%2010.19a.978.978%200%20100-1.956.978.978%200%20000%201.956zM4.247%207.332a.978.978%200%20100-1.956.978.978%200%20000%201.956z'%20fill='%23AECBFA'%3e%3c/path%3e%3cpath%20d='M19.718%207.307a.978.978%200%2001-.965-.979v-2.42a.965.965%200%20011.93%200v2.42a.964.964%200%2001-.965.979zM19.743%2013.047a.978.978%200%20100-1.956.978.978%200%20000%201.956zM19.743%2010.151a.978.978%200%20100-1.956.978.978%200%20000%201.956zM19.743%202.068a.978.978%200%20100-1.956.978.978%200%20000%201.956z'%20fill='%234285F4'%3e%3c/path%3e%3cpath%20d='M11.995%2015.917a.978.978%200%2001-.965-.965v-2.459a.978.978%200%20011.943%200v2.433a.976.976%200%2001-.978.991zM11.995%2018.762a.978.978%200%20100-1.956.978.978%200%20000%201.956zM11.995%2010.64a.978.978%200%20100-1.956.978.978%200%20000%201.956zM11.995%207.783a.978.978%200%20100-1.956.978.978%200%20000%201.956z'%20fill='%23669DF6'%3e%3c/path%3e%3cpath%20d='M15.856%2010.177a.978.978%200%2001-.965-.965v-2.42a.977.977%200%20011.702-.763.979.979%200%2001.241.763v2.42a.978.978%200%2001-.978.965zM15.869%204.913a.978.978%200%20100-1.956.978.978%200%20000%201.956zM15.869%2015.853a.978.978%200%20100-1.956.978.978%200%20000%201.956zM15.869%2012.996a.978.978%200%20100-1.956.978.978%200%20000%201.956z'%20fill='%234285F4'%3e%3c/path%3e%3cpath%20d='M8.121%2015.853a.978.978%200%20100-1.956.978.978%200%20000%201.956zM8.121%207.783a.978.978%200%20100-1.956.978.978%200%20000%201.956zM8.121%204.913a.978.978%200%20100-1.957.978.978%200%20000%201.957zM8.134%2012.996a.978.978%200%2001-.978-.94V9.611a.965.965%200%20011.93%200v2.445a.966.966%200%2001-.952.94z'%20fill='%23AECBFA'%3e%3c/path%3e%3c/svg%3e]",
+  "provider.vertexai",
+  "[img /src/renderer/src/assets/images/providers/github.png]",
+  "provider.copilot",
+  "[img /src/renderer/src/assets/images/providers/grok.png]",
+  "provider.grok",
+  "[img /src/renderer/src/assets/images/providers/mistral.png]",
+  "provider.mistral",
+  "[img /src/renderer/src/assets/images/providers/jina.png]",
+  "provider.jina",
+  "[img /src/renderer/src/assets/images/providers/perplexity.png]",
+  "provider.perplexity",
+  "[img /src/renderer/src/assets/images/providers/gpustack.svg]",
+  "provider.gpustack",
+  "[img /src/renderer/src/assets/images/providers/voyageai.png]",
+  "provider.voyageai",
+  "[img /src/renderer/src/assets/images/providers/aws-bedrock.webp]",
+  "provider.aws-bedrock provider.poe",
+  "[img /src/renderer/src/assets/images/providers/longcat.png]",
+  "provider.longcat",
+  "[img /src/renderer/src/assets/images/providers/huggingface.webp]",
+  "provider.huggingface",
+  "[img data:image/svg+xml,%3csvg%20fill='currentColor'%20fill-rule='evenodd'%20height='1em'%20style='flex:none;line-height:1'%20viewBox='0%200%2024%2024'%20width='1em'%20xmlns='http://www.w3.org/2000/svg'%3e%3ctitle%3eVercel%3c/title%3e%3cpath%20d='M12%200l12%2020.785H0L12%200z'%3e%3c/path%3e%3c/svg%3e]",
+  "provider.ai-gateway",
+]
+`;
+
+exports[`provider list > lists enabled providers first and opens the first one > selected 1`] = `
+[
+  "EasyIdea",
+  "[switch on disabled]",
+]
+`;
+
+exports[`provider list > searches provider names and model names, Escape clears > by model 1`] = `
+[
+  "@tour=provider-list",
+  "@tour=provider-item",
+  "M My Gateway",
+  "<tag-green>",
+  "ON",
+]
+`;
+
+exports[`provider list > searches provider names and model names, Escape clears > by name 1`] = `
+[
+  "@tour=provider-list",
+  "@tour=provider-item",
+  "[img /src/renderer/src/assets/images/providers/deepseek.png]",
+  "provider.deepseek",
+  "<tag-green>",
+  "ON",
+  "[img /src/renderer/src/assets/images/providers/nvidia.png]",
+  "provider.nvidia",
+  "[img /src/renderer/src/assets/images/providers/silicon.png]",
+  "provider.silicon",
+  "[img /src/renderer/src/assets/images/providers/openrouter.png]",
+  "provider.openrouter",
+  "[img /src/renderer/src/assets/images/providers/volcengine.png]",
+  "provider.doubao",
+  "[img /src/renderer/src/assets/images/providers/infini.png]",
+  "provider.infini",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png]",
+  "provider.modelscope",
+  "[img data:image/svg+xml,%3csvg%20height='1em'%20style='flex:none;line-height:1'%20viewBox='0%200%2024%2024'%20width='1em'%20xmlns='http://www.w3.org/2000/svg'%3e%3ctitle%3eBaiduCloud%3c/title%3e%3cpath%20d='M21.715%205.61l-3.983%202.31a.903.903%200%2001-.896%200L12.44%205.384a.903.903%200%2000-.897%200L7.156%207.92a.903.903%200%2001-.896%200L2.276%205.617%2012.002%200l9.713%205.61z'%20fill='%235BCA87'%3e%3c/path%3e%3cpath%20d='M18.641%209.467a.89.89%200%2000-.438.77v5.072a.896.896%200%2001-.445.77l-4.428%202.51a.884.884%200%2000-.445.777v4.607l4.429-2.536%205.31-3.047V7.157l-3.983%202.31z'%20fill='%23EC5D3E'%3e%3c/path%3e%3cpath%20d='M10.98%2018.941a.936.936%200%2000-.305-.352l-4.429-2.516a.903.903%200%2001-.431-.764v-5.078a.89.89%200%2000-.452-.757l-.451-.26L1.38%207.158V18.39l5.311%203.047L11.126%2024v-4.608a.881.881%200%2000-.146-.45z'%20fill='%232464F5'%3e%3c/path%3e%3c/svg%3e]",
+  "provider.baidu-cloud",
+  "[img /src/renderer/src/assets/images/providers/tencent-cloud-ti.png]",
+  "provider.tencent-cloud-ti",
+  "[img /src/renderer/src/assets/images/providers/qiniu.webp]",
+  "provider.qiniu",
+  "[img /src/renderer/src/assets/images/providers/aihubmix.webp]",
+  "provider.aihubmix",
+  "[img /src/renderer/src/assets/images/providers/ocoolai.png]",
+  "provider.ocoolai",
+  "[img /src/renderer/src/assets/images/providers/DMXAPI.png]",
+  "provider.dmxapi",
+  "[img /src/renderer/src/assets/images/providers/burncloud.png]",
+  "provider.burncloud",
+  "[img /src/renderer/src/assets/images/providers/tokenflux.png]",
+  "provider.tokenflux",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp]",
+  "provider.302ai",
+  "[img /src/renderer/src/assets/images/providers/cephalon.jpeg]",
+  "provider.cephalon",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/ph8.png]",
+  "provider.ph8",
+  "[img /src/renderer/src/assets/images/providers/ppio.png]",
+  "provider.ppio",
+  "[img /src/renderer/src/assets/images/providers/perplexity.png]",
+  "provider.perplexity",
+]
+`;
+
+exports[`provider list > selects a provider by click and by ?id=, then drops the parameter > by id 1`] = `
+{
+  "locations": [
+    "/settings/provider?id=deepseek",
+    "/settings/provider",
+  ],
+  "title": [
+    "provider.deepseek",
+    "[link https://deepseek.com/]",
+  ],
+}
+`;
+
+exports[`provider list > selects a provider by click and by ?id=, then drops the parameter > clicked 1`] = `
+[
+  "My Gateway",
+  "[button .btn-color-default.btn-variant-text]",
+]
+`;
+
+exports[`provider list > selects a provider by click and by ?id=, then drops the parameter > unknown id 1`] = `
+[
+  "EasyIdea",
+  "[switch on disabled]",
+]
+`;

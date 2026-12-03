@@ -1,0 +1,383 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`asking to unfold > a collapsed selection clears what was saved for copying 1`] = `
+{
+  "text/plain": "line 5
+line 6",
+}
+`;
+
+exports[`copy > a folded view copies the selected text of the rows itself 1`] = `
+{
+  "acrossRows": {
+    "data": {
+      "text/plain": "ne 2
+line 3
+line",
+    },
+    "prevented": true,
+  },
+  "oneRow": {
+    "data": {
+      "text/plain": "ine ",
+    },
+    "prevented": true,
+  },
+}
+`;
+
+exports[`copy > a folded view with line numbers copies the code only 1`] = `
+{
+  "data": {
+    "text/plain": "line 1
+line 2
+lin",
+  },
+  "prevented": true,
+}
+`;
+
+exports[`copy > uses the selection saved while scrolling 1`] = `
+{
+  "data": {
+    "text/plain": "line 1
+line 2",
+  },
+  "prevented": true,
+}
+`;
+
+exports[`height > reports the scroll height when it mounts and when the number of lines changes 1`] = `
+[
+  [
+    120,
+  ],
+  [
+    500,
+  ],
+]
+`;
+
+exports[`tokens > asks for highlighting up to the last rendered row once the rows are still for 300 ms 1`] = `
+{
+  "all": [
+    [
+      40,
+    ],
+    [
+      40,
+    ],
+  ],
+  "callerId": true,
+  "early": 0,
+  "first": [
+    [
+      40,
+    ],
+  ],
+  "language": "text",
+  "lineCount": 101,
+  "rendered": [
+    0,
+    39,
+  ],
+  "sameCaller": 1,
+}
+`;
+
+exports[`tokens > renders the highlighted tokens and the rest of each row unhighlighted 1`] = `
+"div.shiki-list style="height: 42px; width: 100%; position: relative;"
+  div style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(0px);"
+    div data-index="0"
+      div.line
+        span.line-content
+          span style="color: rgb(215, 58, 73);"
+            "const"
+          span style="color: rgb(36, 41, 46);"
+            "a"
+          span style="color: rgb(0, 92, 197); font-style: italic;"
+            "= 1"
+    div data-index="1"
+      div.line
+        span.line-content
+          span style="color: rgb(215, 58, 73);"
+            "cons"
+          span style="opacity: 0.35;"
+            "ole.log(a)""
+`;
+
+exports[`tokens > renders the rows near the scroll position only 1`] = `
+{
+  "list": "6300px",
+  "middle": [
+    130,
+    189,
+    60,
+  ],
+  "offset": "translateY(2730px)",
+  "top": [
+    0,
+    39,
+    40,
+  ],
+}
+`;
+
+exports[`what it renders (recorded) > a class name 1`] = `
+"div
+  div.shiki.one-light.lang-go.code-viewer.source-view.shiki-light style="background-color: rgb(250, 250, 250); color: rgb(36, 41, 46);"
+    div.shiki-scroller style="--gutter-width: 0ch; font-size: 15px; overflow-y: hidden;"
+      div.shiki-list style="height: 21px; width: 100%; position: relative;"
+        div style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(0px);"
+          div data-index="0"
+            div.line
+              span.line-content
+                span style="opacity: 0.35;"
+                  "x""
+`;
+
+exports[`what it renders (recorded) > a dark Shiki theme marks the view dark 1`] = `"shiki one-light lang-rust code-viewer shiki-dark"`;
+
+exports[`what it renders (recorded) > collapsed with a maximum height 1`] = `
+"div
+  div.shiki.one-light.lang-python.code-viewer.shiki-light style="background-color: rgb(250, 250, 250); color: rgb(36, 41, 46);"
+    div.shiki-scroller style="--gutter-width: 0ch; font-size: 13px; max-height: 350px; overflow-y: auto;"
+      div.shiki-list style="height: 105px; width: 100%; position: relative;"
+        div style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(0px);"
+          div data-index="0"
+            div.line
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 1"
+          div data-index="1"
+            div.line
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 2"
+          div data-index="2"
+            div.line
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 3"
+          div data-index="3"
+            div.line
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 4"
+          div data-index="4"
+            div.line
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 5""
+`;
+
+exports[`what it renders (recorded) > collapsed, unwrapped, numeric maximum 1`] = `
+"div
+  div.shiki.one-light.lang-json.code-viewer.shiki-light style="background-color: rgb(250, 250, 250); color: rgb(36, 41, 46);"
+    div.shiki-scroller style="--gutter-width: 0ch; font-size: 13px; max-height: 240px; overflow-y: auto;"
+      div.shiki-list style="height: 42px; width: 100%; position: relative;"
+        div style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(0px);"
+          div data-index="0"
+            div.line
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 1"
+          div data-index="1"
+            div.line
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 2""
+`;
+
+exports[`what it renders (recorded) > empty 1`] = `
+"div
+  div.shiki.one-light.lang-text.code-viewer.shiki-light style="background-color: rgb(250, 250, 250); color: rgb(36, 41, 46);"
+    div.shiki-scroller style="--gutter-width: 0ch; font-size: 13px; overflow-y: hidden;"
+      div.shiki-list style="height: 21px; width: 100%; position: relative;"
+        div style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(0px);"
+          div data-index="0"
+            div.line
+              span.line-content
+                span style="opacity: 0.35;""
+`;
+
+exports[`what it renders (recorded) > line numbers from the caller 1`] = `
+"div
+  div.shiki.one-light.lang-text.code-viewer.shiki-light style="background-color: rgb(250, 250, 250); color: rgb(36, 41, 46);"
+    div.shiki-scroller style="--gutter-width: 1ch; font-size: 13px; overflow-y: hidden;"
+      div.shiki-list style="height: 63px; width: 100%; position: relative;"
+        div style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(0px);"
+          div data-index="0"
+            div.line
+              span.line-number
+                "1"
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 1"
+          div data-index="1"
+            div.line
+              span.line-number
+                "2"
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 2"
+          div data-index="2"
+            div.line
+              span.line-number
+                "3"
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 3""
+`;
+
+exports[`what it renders (recorded) > line numbers from the settings 1`] = `
+"div
+  div.shiki.one-light.lang-text.code-viewer.shiki-light style="background-color: rgb(250, 250, 250); color: rgb(36, 41, 46);"
+    div.shiki-scroller style="--gutter-width: 2ch; font-size: 13px; overflow-y: hidden;"
+      div.shiki-list style="height: 252px; width: 100%; position: relative;"
+        div style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(0px);"
+          div data-index="0"
+            div.line
+              span.line-number
+                "1"
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 1"
+          div data-index="1"
+            div.line
+              span.line-number
+                "2"
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 2"
+          div data-index="2"
+            div.line
+              span.line-number
+                "3"
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 3"
+          div data-index="3"
+            div.line
+              span.line-number
+                "4"
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 4"
+          div data-index="4"
+            div.line
+              span.line-number
+                "5"
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 5"
+          div data-index="5"
+            div.line
+              span.line-number
+                "6"
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 6"
+          div data-index="6"
+            div.line
+              span.line-number
+                "7"
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 7"
+          div data-index="7"
+            div.line
+              span.line-number
+                "8"
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 8"
+          div data-index="8"
+            div.line
+              span.line-number
+                "9"
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 9"
+          div data-index="9"
+            div.line
+              span.line-number
+                "10"
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 10"
+          div data-index="10"
+            div.line
+              span.line-number
+                "11"
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 11"
+          div data-index="11"
+            div.line
+              span.line-number
+                "12"
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 12""
+`;
+
+exports[`what it renders (recorded) > no line numbers from the caller 1`] = `
+"div
+  div.shiki.one-light.lang-text.code-viewer.shiki-light style="background-color: rgb(250, 250, 250); color: rgb(36, 41, 46);"
+    div.shiki-scroller style="--gutter-width: 0ch; font-size: 13px; overflow-y: hidden;"
+      div.shiki-list style="height: 63px; width: 100%; position: relative;"
+        div style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(0px);"
+          div data-index="0"
+            div.line
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 1"
+          div data-index="1"
+            div.line
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 2"
+          div data-index="2"
+            div.line
+              span.line-content
+                span style="opacity: 0.35;"
+                  "line 3""
+`;
+
+exports[`what it renders (recorded) > plain 1`] = `
+"div
+  div.shiki.one-light.lang-javascript.code-viewer.shiki-light style="background-color: rgb(250, 250, 250); color: rgb(36, 41, 46);"
+    div.shiki-scroller style="--gutter-width: 0ch; font-size: 13px; overflow-y: hidden;"
+      div.shiki-list style="height: 63px; width: 100%; position: relative;"
+        div style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(0px);"
+          div data-index="0"
+            div.line
+              span.line-content
+                span style="opacity: 0.35;"
+                  "const a = 1"
+          div data-index="1"
+            div.line
+              span.line-content
+                span style="opacity: 0.35;"
+          div data-index="2"
+            div.line
+              span.line-content
+                span style="opacity: 0.35;"
+                  "console.log(a)""
+`;
+
+exports[`what it renders (recorded) > takes the class and style of the Shiki pre element for the language 1`] = `
+{
+  "asked": [
+    [
+      "rust",
+    ],
+    [
+      "python",
+    ],
+  ],
+  "className": "shiki one-light lang-python code-viewer source-view shiki-light",
+  "style": "background-color: rgb(250, 250, 250); color: rgb(36, 41, 46);",
+}
+`;

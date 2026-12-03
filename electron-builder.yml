@@ -1,0 +1,264 @@
+# electron-builder configuration for the EasyIdea installers (Windows NSIS + portable, macOS dmg + zip,
+# Linux AppImage/deb/rpm). The hooks at the end live in scripts/; before-pack.js also re-reads the `files`
+# list below and appends target-specific exclusions, so keep `files` a plain list.
+
+appId: com.easyidea.app
+productName: EasyIdea
+
+# Chromium locales to keep (the others are removed from the package). macOS uses the underscore names.
+electronLanguages: [zh-CN, zh-TW, en-US, ja, ru, zh_CN, zh_TW, en, de]
+
+directories:
+  buildResources: build
+
+# easyidea:// links (OAuth callback and deep links) open the app.
+protocols:
+  - name: EasyIdea
+    schemes: [easyidea]
+
+# What goes into app.asar. Order matters: a later pattern overrides an earlier one for the same file.
+files:
+  - "**/*"
+  # editor, tool and repository files
+  - "!**/{.vscode,.yarn,.yarn-lock,.github,.cursorrules,.prettierrc}"
+  - "!electron.vite.config.{js,ts,mjs,cjs}}"
+  - "!.*"
+  - "!components.json"
+  # local release output, reference material and scratch files in the work tree
+  - "!release"
+  - "!release/**"
+  - "!参考项目"
+  - "!参考项目/**"
+  - "!tmp-*"
+  - "!tmp-*/**"
+  - "!resources/remote-ide"
+  - "!resources/remote-ide/**"
+  - "!resources/openharness"
+  - "!resources/openharness/**"
+  - "!EILoading.gif"
+  - "!EILogo.mp4"
+  - "!EILogo.png"
+  - "!QQ群二维码.jpg"
+  - "!C*buildcheck*.txt"
+  - "!YOUR_MEMORY_FILE_PATH"
+  - "!nul"
+  # lint, format, TypeScript and environment configuration
+  - "!**/{.eslintignore,.eslintrc.js,.eslintrc.json,.eslintcache,root.eslint.config.js,eslint.config.js,.eslintrc.cjs,.prettierignore,.prettierrc.yaml,eslint.config.mjs,dev-app-update.yml,CHANGELOG.md,README.md,biome.jsonc}"
+  - "!**/{.env,.env.*,.npmrc,pnpm-lock.yaml}"
+  - "!**/{tsconfig.json,tsconfig.tsbuildinfo,tsconfig.node.json,tsconfig.web.json}"
+  - "!**/{.editorconfig,.jekyll-metadata}"
+  # sources (the app runs from out/) and everything that is not part of the desktop app
+  - "!src"
+  - "!dist"
+  - "!dist/**"
+  - "!dist-*"
+  - "!dist-*/**"
+  - "!outputs"
+  - "!outputs/**"
+  - "!server"
+  - "!server/**"
+  - "!playwright-report"
+  - "!playwright-report/**"
+  - "!test-results"
+  - "!test-results/**"
+  - "!officeParserTemp"
+  - "!officeParserTemp/**"
+  - "!config"
+  - "!patches"
+  - "!app-upgrade-config.json"
+  # native build leftovers in dependencies
+  - "!**/node_modules/**/*.cpp"
+  - "!**/node_modules/node-addon-api/**"
+  - "!**/node_modules/prebuild-install/**"
+  - "!scripts"
+  - "!local"
+  - "!docs"
+  - "!packages"
+  - "!.swc"
+  - "!.bin"
+  - "!._*"
+  - "!*.log"
+  - "!stats.html"
+  - "!*.md"
+  # source maps, type declarations, tests, examples and docs inside dependencies
+  - "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}"
+  - "!**/*.{map,ts,tsx,jsx,less,scss,sass,css.d.ts,d.cts,d.mts,md,markdown,yaml,yml}"
+  - "!**/{test,tests,__tests__,powered-test,coverage}/**"
+  - "!**/{example,examples}/**"
+  - "!**/*.{spec,test}.{js,jsx,ts,tsx}"
+  - "!**/*.min.*.map"
+  - "!**/*.d.ts"
+  - "!**/dist/es6/**"
+  - "!**/dist/demo/**"
+  - "!**/amd/**"
+  - "!**/{.DS_Store,Thumbs.db,thumbs.db,__pycache__}"
+  - "!**/{LICENSE,license,LICENSE.*,*.LICENSE.txt,NOTICE.txt,README.md,readme.md,CHANGELOG.md}"
+  # dependencies or builds of them that the app never loads
+  - "!node_modules/rollup-plugin-visualizer"
+  - "!node_modules/js-tiktoken"
+  - "!node_modules/@tavily/core/node_modules/js-tiktoken"
+  - "!node_modules/pdf-parse/lib/pdf.js/{v1.9.426,v1.10.88,v2.0.550}"
+  - "!node_modules/mammoth/{mammoth.browser.js,mammoth.browser.min.js}"
+  - "!**/*.{h,iobj,ipdb,tlog,recipe,vcxproj,vcxproj.filters,Makefile,*.Makefile}"
+  # Put back what the rules above would drop: the built-in skills (with their docs and schemas) and the
+  # sample project, which is mostly Markdown.
+  - "resources/builtin-skills/**"
+  - "resources/builtin-skills/**/*.{md,markdown,txt,py,xsd,xml,json}"
+  - "resources/sample-project/**"
+  - "resources/sample-project/**/*.{md,markdown}"
+  # The OpenCode engine's peer-to-peer machine pairing (iroh, about 16 MB) is not used by EasyIdea.
+  - "!node_modules/@number0/**"
+
+# EasyIdea's own licence (AGPL-3.0-only) and notices, which every copy of the app must carry. `files` above keeps
+# LICENSE* and *.md out of app.asar, so they are copied as plain files into the resources folder, next to the
+# THIRD_PARTY_LICENSES.txt that before-pack.js adds (it keeps this list and appends to it): <install dir>/
+# resources on Windows and Linux, EasyIdea.app/Contents/Resources on macOS. extraFiles would put them next to
+# the executable instead, which on macOS means loose files in Contents/, outside what code signing seals.
+extraResources:
+  - from: LICENSE
+    to: LICENSE
+  - from: NOTICE
+    to: NOTICE
+  - from: THIRD_PARTY_NOTICES.md
+    to: THIRD_PARTY_NOTICES.md
+
+# Files that must exist as real files next to app.asar: native addons and binaries started as processes.
+asarUnpack:
+  # OpenCode engine (utility process): pty, file watcher and helper binaries
+  - "node_modules/@lydell/node-pty*/**"
+  - "node_modules/@opencode/pty*/**"
+  - "node_modules/@parcel/watcher*/**"
+  - "node_modules/@ff-labs/**"
+  - "node_modules/@yuuang/**"
+  - "node_modules/.pnpm/@lydell+node-pty*/**"
+  - "node_modules/.pnpm/@opencode+pty*/**"
+  - "node_modules/.pnpm/@parcel+watcher*/**"
+  - "node_modules/.pnpm/@ff-labs+*/**"
+  - "node_modules/.pnpm/@yuuang+*/**"
+  # memory (opencode-mem): Turso/libSQL stores and the ONNX embedding runtime with its DLLs
+  - "node_modules/@tursodatabase/**"
+  - "node_modules/@libsql/**"
+  - "node_modules/onnxruntime-node/bin/**"
+  - "node_modules/.pnpm/@tursodatabase+*/**"
+  - "node_modules/.pnpm/@libsql+*/**"
+  - "node_modules/.pnpm/onnxruntime-node@*/node_modules/onnxruntime-node/bin/**"
+  # app resources (install scripts, Python helpers, skills ...), Metal shaders and import libraries
+  - resources/**
+  - "**/*.{metal,exp,lib}"
+  # sharp's libvips and node-pty's prebuilt binaries
+  - "node_modules/@img/sharp-libvips-*/**"
+  - "node_modules/node-pty/prebuilds/**"
+  - "node_modules/.pnpm/node-pty@*/node_modules/node-pty/prebuilds/**"
+  # (ripgrep is not here: before-pack.js ships the release binary as the `ripgrep` extra resource.)
+
+# Artifact names: <product>-<version>-<arch>[-setup|-portable].<ext>; the &anchors are reused below.
+win:
+  executableName: EasyIdea
+  artifactName: &setupName ${productName}-${version}-${arch}-setup.${ext}
+  target:
+    - target: nsis
+    - target: portable
+  signtoolOptions:
+    # signs only when WIN_SIGN is set; see the script
+    sign: scripts/win-sign.js
+  verifyUpdateCodeSignature: false
+
+nsis:
+  artifactName: *setupName
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+  allowToChangeInstallationDirectory: true
+  oneClick: false
+  # .docx "Open with" registration and other installer steps
+  include: build/nsis-installer.nsh
+  buildUniversalInstaller: false
+  differentialPackage: true
+
+portable:
+  artifactName: ${productName}-${version}-${arch}-portable.${ext}
+  buildUniversalInstaller: false
+
+mac:
+  entitlements: config/entitlements.mac.plist
+  entitlementsInherit: config/entitlements.mac.plist
+  hardenedRuntime: true
+  # scripts/notarize.js (afterSign) notarizes and staples the app. Without this, electron-builder
+  # submits it once more by itself whenever Apple credentials are in the environment.
+  notarize: false
+  artifactName: &plainName ${productName}-${version}-${arch}.${ext}
+  extendInfo:
+    - NSCameraUsageDescription: Application requests access to the device's camera.
+    - NSMicrophoneUsageDescription: Application requests access to the device's microphone.
+    - NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
+    - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
+  # Listed in Finder's "Open With" for Word documents without becoming their default app (rank Alternate).
+  # macOS only: as a top-level setting, NSIS would write HKCR\.docx and take the default from Word/WPS;
+  # build/nsis-installer.nsh registers .docx on Windows without touching the default.
+  fileAssociations:
+    - ext: docx
+      name: Word Document
+      role: Editor
+      rank: Alternate
+  target:
+    - target: dmg
+    - target: zip
+
+dmg:
+  # update metadata comes from the zip target
+  writeUpdateInfo: false
+
+linux:
+  artifactName: *plainName
+  executableName: EasyIdea
+  target:
+    - target: AppImage
+    - target: deb
+    - target: rpm
+  maintainer: electronjs.org
+  category: Utility
+  desktop:
+    entry:
+      Name: EasyIdea
+      StartupWMClass: EasyIdea
+  mimeTypes: [x-scheme-handler/easyidea]
+
+rpm:
+  # Without this, rpmbuild fails on Electron's build-id links (https://github.com/electron/forge/issues/3594).
+  fpm: ["--rpm-rpmbuild-define=_build_id_links none"]
+
+# Update feed (electron-updater) and the mirror Electron itself is downloaded from.
+publish:
+  provider: generic
+  url: https://releases.honeymeta.com
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/
+
+beforePack: scripts/before-pack.js
+afterPack: scripts/after-pack.js
+afterSign: scripts/notarize.js
+artifactBuildCompleted: scripts/artifact-build-completed.js
+
+# Release notes shown by the updater. Before every release:
+# 1. git fetch --tags --force
+# 2. create and push the tag v{new_version}
+# 3. have the user-facing changes from <previous_tag>..v{new_version} summarized
+# 4. replace the bullets below with 1-6 features, in English and Chinese
+# 5. keep the English and Chinese bullets one-to-one, and check that dist/latest.yml stays UTF-8
+releaseInfo:
+  releaseNotes: |
+    <!--LANG:en-->
+    EasyIdea - 2.0.47 Release
+    - Stop now stops all of the work: sub-agents the AI started stop too, and a task cut off by quitting or a crash no longer starts again by itself.
+    - Settings and MCP servers are no longer lost while Research Claw or another EasyIdea window is open.
+    - Fixed draw.io diagrams in the installed app, chart autosave, PDF export of slides and Ctrl+S in the Word editor; skills now work the first time they are used.
+    - The Claude subscription sign-in and the Boxcat desktop-pet skin were removed. To use Claude, add Anthropic with an API key.
+    - Rebuilt internals and many smaller fixes.
+    <!--LANG:zh-CN-->
+    EasyIdea - 2.0.47 版本发布
+    - "停止"现在会停下全部工作：AI 派出的子 Agent 也会停止，因退出或崩溃中断的任务不会再自行重新运行。
+    - 打开 Research Claw 或其他 EasyIdea 窗口时，设置和 MCP 服务器不再丢失。
+    - 修复了安装版中的 draw.io 绘图、图表自动保存、幻灯片导出 PDF 和 Word 编辑器 Ctrl+S；技能第一次使用就能正常运行。
+    - 移除了 Claude 订阅登录和 Boxcat 桌宠皮肤。如需使用 Claude，请用 API Key 添加 Anthropic。
+    - 重写了底层代码，并修复了大量小问题。
+    <!--LANG:END-->

@@ -1,0 +1,1765 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MCP built-in servers page > shows every built-in server as a card 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router settings.mcp.builtinServers @easyidea/mcp-auto-install",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.mcp_auto_install",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory @easyidea/memory",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.memory",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-warning>",
+  "settings.mcp.requiresConfig @easyidea/sequentialthinking",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.sequentialthinking",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory @easyidea/brave-search",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.brave_search",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-warning>",
+  "settings.mcp.requiresConfig @easyidea/fetch",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.fetch",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory @easyidea/academic-search",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.academic_search",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory @easyidea/citation-qa",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.citation_qa",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory @easyidea/filesystem",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.filesystem",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-warning>",
+  "settings.mcp.requiresConfig @easyidea/dify-knowledge",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.dify_knowledge",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-warning>",
+  "settings.mcp.requiresConfig @easyidea/python",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.python",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory @easyidea/didi-mcp",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.didi_mcp",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+  "<tag-warning>",
+  "settings.mcp.requiresConfig @easyidea/browser",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.browser",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory @easyidea/playwright",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.playwright",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory @easyidea/latex-installer",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.latex_installer",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory @easyidea/research-index-inspector",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.research_index_inspector",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory @easyidea/nowledge-mem",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.nowledge_mem",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory @easyidea/remote-workspace",
+  "[button disabled .btn-color-default.btn-variant-text]",
+  "settings.mcp.builtinServersDescriptions.remote_workspace",
+  "<tag-gold>",
+  "已内置",
+  "<tag-processing>",
+  "settings.mcp.types.inMemory",
+]
+`;
+
+exports[`MCP provider pages > 302ai answers ai302_token 1`] = `
+{
+  "token": null,
+  "ui": [
+    [
+      "toast.error",
+      "settings.mcp.sync.unauthorized",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > 302ai: keeps the token, fetches the list, saves it and adds a server > added 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "baseUrl": "https://302/search",
+        "description": "Search",
+        "id": "@302ai/search",
+        "isActive": true,
+        "name": "search",
+        "provider": "302",
+        "tags": [
+          "s",
+        ],
+        "type": "sse",
+      },
+      "type": "mcp/addMCPServer",
+    },
+  ],
+  "api": [],
+  "locations": [
+    "/settings/mcp/302ai",
+  ],
+  "outline": [
+    "[link https://dash.302.ai/apis/list "settings.provider.get_api_key"]",
+    "settings.mcp.servers",
+    "[input:text placeholder="settings.mcp.search.placeholder"]",
+    "[button]",
+    "search Search",
+    "[button disabled .btn-color-default.btn-variant-outlined]",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.addSuccess",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > 302ai: keeps the token, fetches the list, saves it and adds a server > empty page 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router 302.AI",
+  "[link https://302.ai]",
+  "[button "settings.mcp.fetch.button" disabled .btn-color-primary.btn-variant-solid]",
+  "settings.provider.api_key.label",
+  "[input:password placeholder="settings.mcp.sync.tokenPlaceholder"]",
+  "[link https://dash.302.ai/apis/list "settings.provider.get_api_key"]",
+]
+`;
+
+exports[`MCP provider pages > 302ai: keeps the token, fetches the list, saves it and adds a server > fetched 1`] = `
+{
+  "actions": [],
+  "api": [],
+  "fetches": [
+    {
+      "headers": {
+        "Content-Type": "application/json",
+        "x-api-key": "secret-token",
+      },
+      "method": "GET",
+      "url": "https://api.302.ai/mcp/v1/mcps/list?baseUrl=https://api.302.ai/custom-mcp/mcp",
+    },
+  ],
+  "locations": [
+    "/settings/mcp/302ai",
+  ],
+  "stored": [
+    {
+      "baseUrl": "https://302/search",
+      "description": "Search",
+      "id": "@302ai/search",
+      "isActive": true,
+      "name": "search",
+      "provider": "302",
+      "tags": [
+        "s",
+      ],
+      "type": "sse",
+    },
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.fetch.success",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > 302ai: keeps the token, fetches the list, saves it and adds a server > list 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router 302.AI",
+  "[link https://302.ai]",
+  "[button "settings.mcp.fetch.button" .btn-color-primary.btn-variant-solid]",
+  "settings.provider.api_key.label",
+  "[input:password value="secret-token" placeholder="settings.mcp.sync.tokenPlaceholder"]",
+  "[link https://dash.302.ai/apis/list "settings.provider.get_api_key"]",
+  "settings.mcp.servers",
+  "[input:text placeholder="settings.mcp.search.placeholder"]",
+  "[button]",
+  "search Search",
+  "[button .btn-color-default.btn-variant-outlined]",
+]
+`;
+
+exports[`MCP provider pages > bailian answers bailian_token 1`] = `
+{
+  "token": null,
+  "ui": [
+    [
+      "toast.error",
+      "settings.mcp.sync.unauthorized",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > bailian answers bailian_token 2`] = `
+{
+  "token": "tok",
+  "ui": [
+    [
+      "toast.error",
+      "settings.mcp.sync.error",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > bailian: keeps the token, fetches the list, saves it and adds a server > added 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "args": [],
+        "baseUrl": "https://dash/a1",
+        "command": "",
+        "description": "Maps",
+        "env": {},
+        "headers": {
+          "Authorization": "Bearer secret-token",
+        },
+        "id": "@bailian/a1",
+        "isActive": true,
+        "logoUrl": "https://l/a1.png",
+        "name": "Amap",
+        "provider": "Ali",
+        "providerUrl": "https://ali",
+        "tags": [
+          "map",
+        ],
+        "type": "sse",
+      },
+      "type": "mcp/addMCPServer",
+    },
+  ],
+  "api": [],
+  "locations": [
+    "/settings/mcp/bailian",
+  ],
+  "outline": [
+    "Filler 7",
+    "[button .btn-color-default.btn-variant-outlined]",
+    "Filler 8",
+    "[button .btn-color-default.btn-variant-outlined]",
+    "Filler 9",
+    "[button .btn-color-default.btn-variant-outlined]",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.addSuccess",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > bailian: keeps the token, fetches the list, saves it and adds a server > empty page 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router provider.dashscope",
+  "[link https://bailian.console.aliyun.com/?tab=mcp#/mcp-market]",
+  "[button "settings.mcp.fetch.button" disabled .btn-color-primary.btn-variant-solid]",
+  "settings.provider.api_key.label",
+  "[input:password placeholder="settings.mcp.sync.tokenPlaceholder"]",
+  "[link https://bailian.console.aliyun.com/?tab=app#/api-key "settings.provider.get_api_key"]",
+]
+`;
+
+exports[`MCP provider pages > bailian: keeps the token, fetches the list, saves it and adds a server > fetched 1`] = `
+{
+  "actions": [],
+  "api": [],
+  "fetches": [
+    {
+      "headers": {
+        "Authorization": "Bearer secret-token",
+        "Content-Type": "application/json",
+      },
+      "method": "GET",
+      "url": "https://dashscope.aliyuncs.com/api/v1/mcps/user/list?pageNo=1&pageSize=20",
+    },
+    {
+      "headers": {
+        "Authorization": "Bearer secret-token",
+        "Content-Type": "application/json",
+      },
+      "method": "GET",
+      "url": "https://dashscope.aliyuncs.com/api/v1/mcps/user/list?pageNo=2&pageSize=20",
+    },
+  ],
+  "locations": [
+    "/settings/mcp/bailian",
+  ],
+  "stored": [
+    {
+      "args": [],
+      "baseUrl": "https://dash/a1",
+      "command": "",
+      "description": "Maps",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/a1",
+      "isActive": true,
+      "logoUrl": "https://l/a1.png",
+      "name": "Amap",
+      "provider": "Ali",
+      "providerUrl": "https://ali",
+      "tags": [
+        "map",
+      ],
+      "type": "sse",
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f0",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f0",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 0",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f1",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f1",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 1",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f2",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f2",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 2",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f3",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f3",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 3",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f4",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f4",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 4",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f5",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f5",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 5",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f6",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f6",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 6",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f7",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f7",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 7",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f8",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f8",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 8",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f9",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f9",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 9",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f10",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f10",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 10",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f11",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f11",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 11",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f12",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f12",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 12",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f13",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f13",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 13",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f14",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f14",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 14",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f15",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f15",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 15",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f16",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f16",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 16",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/f17",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/f17",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Filler 17",
+      "tags": [],
+    },
+    {
+      "args": [],
+      "baseUrl": "https://dash/b1",
+      "command": "",
+      "description": "",
+      "env": {},
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@bailian/b1",
+      "isActive": false,
+      "logoUrl": "",
+      "name": "Bing",
+      "tags": [],
+      "type": "streamableHttp",
+    },
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.fetch.success",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > bailian: keeps the token, fetches the list, saves it and adds a server > list 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router provider.dashscope",
+  "[link https://bailian.console.aliyun.com/?tab=mcp#/mcp-market]",
+  "[button "settings.mcp.fetch.button" .btn-color-primary.btn-variant-solid]",
+  "settings.provider.api_key.label",
+  "[input:password value="secret-token" placeholder="settings.mcp.sync.tokenPlaceholder"]",
+  "[link https://bailian.console.aliyun.com/?tab=app#/api-key "settings.provider.get_api_key"]",
+  "settings.mcp.servers",
+  "[input:text placeholder="settings.mcp.search.placeholder"]",
+  "[button]",
+  "[img https://l/a1.png alt=Amap]",
+  "Amap Maps",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Bing",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 0",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 1",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 10",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 11",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 12",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 13",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 14",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 15",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 16",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 17",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 2",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 3",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 4",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 5",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 6",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 7",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 8",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Filler 9",
+  "[button .btn-color-default.btn-variant-outlined]",
+]
+`;
+
+exports[`MCP provider pages > lanyun answers tokenLanyunToken 1`] = `
+{
+  "token": null,
+  "ui": [
+    [
+      "toast.error",
+      "settings.mcp.sync.unauthorized",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > lanyun: keeps the token, fetches the list, saves it and adds a server > added 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "args": [],
+        "baseUrl": "https://ly/l1",
+        "command": "",
+        "description": "Docs",
+        "env": {},
+        "id": "@lanyun/l1",
+        "isActive": true,
+        "logoUrl": "https://ly/l1.png",
+        "name": "文档",
+        "provider": "provider.lanyun",
+        "providerUrl": "https://ly/l1",
+        "tags": [
+          "文档",
+        ],
+        "type": "sse",
+      },
+      "type": "mcp/addMCPServer",
+    },
+  ],
+  "api": [],
+  "locations": [
+    "/settings/mcp/lanyun",
+  ],
+  "outline": [
+    "[button]",
+    "[img https://ly/l1.png alt=文档]",
+    "文档 Docs",
+    "[button disabled .btn-color-default.btn-variant-outlined]",
+    "Search",
+    "[button .btn-color-default.btn-variant-outlined]",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.addSuccess",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > lanyun: keeps the token, fetches the list, saves it and adds a server > empty page 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router provider.lanyun",
+  "[link https://mcp.lanyun.net]",
+  "[button "settings.mcp.fetch.button" disabled .btn-color-primary.btn-variant-solid]",
+  "settings.provider.api_key.label",
+  "[input:password placeholder="settings.mcp.sync.tokenPlaceholder"]",
+  "[link https://mcp.lanyun.net/#/manage/apiKey "settings.provider.get_api_key"]",
+]
+`;
+
+exports[`MCP provider pages > lanyun: keeps the token, fetches the list, saves it and adds a server > fetched 1`] = `
+{
+  "actions": [],
+  "api": [],
+  "fetches": [
+    {
+      "headers": {
+        "Authorization": "Bearer secret-token",
+        "Content-Type": "application/json",
+      },
+      "method": "POST",
+      "url": "https://mcp.lanyun.net/mcp/manager/selectListByApiKey",
+    },
+  ],
+  "locations": [
+    "/settings/mcp/lanyun",
+  ],
+  "stored": [
+    {
+      "args": [],
+      "baseUrl": "https://ly/l1",
+      "command": "",
+      "description": "Docs",
+      "env": {},
+      "id": "@lanyun/l1",
+      "isActive": true,
+      "logoUrl": "https://ly/l1.png",
+      "name": "文档",
+      "provider": "provider.lanyun",
+      "providerUrl": "https://ly/l1",
+      "tags": [
+        "文档",
+      ],
+      "type": "sse",
+    },
+    {
+      "args": [],
+      "baseUrl": "https://ly/l2",
+      "command": "",
+      "description": "",
+      "env": {},
+      "id": "@lanyun/l2",
+      "isActive": true,
+      "logoUrl": "",
+      "name": "Search",
+      "provider": "provider.lanyun",
+      "providerUrl": "https://ly/l2",
+      "tags": [
+        "s",
+      ],
+      "type": "sse",
+    },
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.fetch.success",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > lanyun: keeps the token, fetches the list, saves it and adds a server > list 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router provider.lanyun",
+  "[link https://mcp.lanyun.net]",
+  "[button "settings.mcp.fetch.button" .btn-color-primary.btn-variant-solid]",
+  "settings.provider.api_key.label",
+  "[input:password value="secret-token" placeholder="settings.mcp.sync.tokenPlaceholder"]",
+  "[link https://mcp.lanyun.net/#/manage/apiKey "settings.provider.get_api_key"]",
+  "settings.mcp.servers",
+  "[input:text placeholder="settings.mcp.search.placeholder"]",
+  "[button]",
+  "[img https://ly/l1.png alt=文档]",
+  "文档 Docs",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "Search",
+  "[button .btn-color-default.btn-variant-outlined]",
+]
+`;
+
+exports[`MCP provider pages > lists the servers saved by an earlier fetch and filters them > filtered 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router ModelScope",
+  "[link https://www.modelscope.cn/mcp?hosted=1&page=1]",
+  "[button "settings.mcp.fetch.button" .btn-color-primary.btn-variant-solid]",
+  "settings.provider.api_key.label",
+  "[input:password value="kept" placeholder="settings.mcp.sync.tokenPlaceholder"]",
+  "[link https://www.modelscope.cn/my/myaccesstoken "settings.provider.get_api_key"]",
+  "settings.mcp.servers",
+  "[input:text value="LOGO" placeholder="settings.mcp.search.placeholder"]",
+  "[button]",
+  "[img https://m.png alt=mid]",
+  "mid has logo",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "alpha no logo",
+  "[button .btn-color-default.btn-variant-outlined]",
+]
+`;
+
+exports[`MCP provider pages > lists the servers saved by an earlier fetch and filters them > sorted 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router ModelScope",
+  "[link https://www.modelscope.cn/mcp?hosted=1&page=1]",
+  "[button "settings.mcp.fetch.button" .btn-color-primary.btn-variant-solid]",
+  "settings.provider.api_key.label",
+  "[input:password value="kept" placeholder="settings.mcp.sync.tokenPlaceholder"]",
+  "[link https://www.modelscope.cn/my/myaccesstoken "settings.provider.get_api_key"]",
+  "settings.mcp.servers",
+  "[input:text placeholder="settings.mcp.search.placeholder"]",
+  "[button]",
+  "[img https://m.png alt=mid]",
+  "mid has logo",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "alpha no logo",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "zeta last",
+  "[button .btn-color-default.btn-variant-outlined]",
+]
+`;
+
+exports[`MCP provider pages > mcprouter answers mcprouter_token 1`] = `
+{
+  "token": "tok",
+  "ui": [
+    [
+      "toast.error",
+      "settings.mcp.sync.error",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > mcprouter: keeps the token, fetches the list, saves it and adds a server > added 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "baseUrl": "https://r/news",
+        "description": "",
+        "headers": {
+          "Authorization": "Bearer secret-token",
+        },
+        "id": "@mcprouter/news",
+        "isActive": true,
+        "logoUrl": "",
+        "name": "news",
+        "provider": "MCPRouter",
+        "providerUrl": "https://mcprouter.co/news",
+        "tags": [],
+        "type": "streamableHttp",
+      },
+      "type": "mcp/addMCPServer",
+    },
+  ],
+  "api": [],
+  "locations": [
+    "/settings/mcp/mcprouter",
+  ],
+  "outline": [
+    "[input:text placeholder="settings.mcp.search.placeholder"]",
+    "[button]",
+    "Known Server Already added",
+    "[button disabled .btn-color-default.btn-variant-outlined]",
+    "news",
+    "[button disabled .btn-color-default.btn-variant-outlined]",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.addSuccess",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > mcprouter: keeps the token, fetches the list, saves it and adds a server > empty page 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router MCP Router",
+  "[link https://mcprouter.co]",
+  "[button "settings.mcp.fetch.button" disabled .btn-color-primary.btn-variant-solid]",
+  "settings.provider.api_key.label",
+  "[input:password placeholder="settings.mcp.sync.tokenPlaceholder"]",
+  "[link https://mcprouter.co/settings/keys "settings.provider.get_api_key"]",
+]
+`;
+
+exports[`MCP provider pages > mcprouter: keeps the token, fetches the list, saves it and adds a server > fetched 1`] = `
+{
+  "actions": [],
+  "api": [],
+  "fetches": [
+    {
+      "body": "{}",
+      "headers": {
+        "Authorization": "Bearer secret-token",
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://officialsite.honeymeta.com",
+        "X-Title": "EasyIdea",
+      },
+      "method": "POST",
+      "url": "https://api.mcprouter.to/v1/list-servers",
+    },
+  ],
+  "locations": [
+    "/settings/mcp/mcprouter",
+  ],
+  "stored": [
+    {
+      "baseUrl": "https://r/known",
+      "description": "Already added",
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@mcprouter/known",
+      "isActive": true,
+      "logoUrl": "",
+      "name": "Known Server",
+      "provider": "MCPRouter",
+      "providerUrl": "https://mcprouter.co/known",
+      "tags": [],
+      "type": "streamableHttp",
+    },
+    {
+      "baseUrl": "https://r/news",
+      "description": "",
+      "headers": {
+        "Authorization": "Bearer secret-token",
+      },
+      "id": "@mcprouter/news",
+      "isActive": true,
+      "logoUrl": "",
+      "name": "news",
+      "provider": "MCPRouter",
+      "providerUrl": "https://mcprouter.co/news",
+      "tags": [],
+      "type": "streamableHttp",
+    },
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.fetch.success",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > mcprouter: keeps the token, fetches the list, saves it and adds a server > list 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router MCP Router",
+  "[link https://mcprouter.co]",
+  "[button "settings.mcp.fetch.button" .btn-color-primary.btn-variant-solid]",
+  "settings.provider.api_key.label",
+  "[input:password value="secret-token" placeholder="settings.mcp.sync.tokenPlaceholder"]",
+  "[link https://mcprouter.co/settings/keys "settings.provider.get_api_key"]",
+  "settings.mcp.servers",
+  "[input:text placeholder="settings.mcp.search.placeholder"]",
+  "[button]",
+  "Known Server Already added",
+  "[button disabled .btn-color-default.btn-variant-outlined]",
+  "news",
+  "[button .btn-color-default.btn-variant-outlined]",
+]
+`;
+
+exports[`MCP provider pages > modelscope answers modelscope_token 1`] = `
+{
+  "token": null,
+  "ui": [
+    [
+      "toast.error",
+      "settings.mcp.sync.unauthorized",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > modelscope answers modelscope_token 2`] = `
+{
+  "token": "tok",
+  "ui": [
+    [
+      "toast.error",
+      "settings.mcp.sync.error",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > modelscope: keeps the token, fetches the list, saves it and adds a server > added 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "args": [],
+        "baseUrl": "https://ms/ms1/sse",
+        "command": "",
+        "description": "Fetches",
+        "env": {},
+        "id": "@modelscope/ms1",
+        "isActive": true,
+        "logoUrl": "https://ms/logo.png",
+        "name": "抓取",
+        "provider": "ModelScope",
+        "providerUrl": "https://www.modelscope.cn/mcp/servers/ms1",
+        "tags": [
+          "web",
+        ],
+        "type": "sse",
+      },
+      "type": "mcp/addMCPServer",
+    },
+  ],
+  "api": [],
+  "locations": [
+    "/settings/mcp/modelscope",
+  ],
+  "outline": [
+    "[button]",
+    "[img https://ms/logo.png alt=抓取]",
+    "抓取 Fetches",
+    "[button disabled .btn-color-default.btn-variant-outlined]",
+    "calc",
+    "[button .btn-color-default.btn-variant-outlined]",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.addSuccess",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > modelscope: keeps the token, fetches the list, saves it and adds a server > empty page 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router ModelScope",
+  "[link https://www.modelscope.cn/mcp?hosted=1&page=1]",
+  "[button "settings.mcp.fetch.button" disabled .btn-color-primary.btn-variant-solid]",
+  "settings.provider.api_key.label",
+  "[input:password placeholder="settings.mcp.sync.tokenPlaceholder"]",
+  "[link https://www.modelscope.cn/my/myaccesstoken "settings.provider.get_api_key"]",
+]
+`;
+
+exports[`MCP provider pages > modelscope: keeps the token, fetches the list, saves it and adds a server > fetched 1`] = `
+{
+  "actions": [],
+  "api": [],
+  "fetches": [
+    {
+      "headers": {
+        "Authorization": "Bearer secret-token",
+        "Content-Type": "application/json",
+      },
+      "method": "GET",
+      "url": "https://www.modelscope.cn/api/v1/mcp/services/operational",
+    },
+  ],
+  "locations": [
+    "/settings/mcp/modelscope",
+  ],
+  "stored": [
+    {
+      "args": [],
+      "baseUrl": "https://ms/ms1/sse",
+      "command": "",
+      "description": "Fetches",
+      "env": {},
+      "id": "@modelscope/ms1",
+      "isActive": true,
+      "logoUrl": "https://ms/logo.png",
+      "name": "抓取",
+      "provider": "ModelScope",
+      "providerUrl": "https://www.modelscope.cn/mcp/servers/ms1",
+      "tags": [
+        "web",
+      ],
+      "type": "sse",
+    },
+    {
+      "args": [],
+      "baseUrl": "https://ms/ms2/mcp",
+      "command": "",
+      "description": "",
+      "env": {},
+      "id": "@modelscope/ms2",
+      "isActive": true,
+      "logoUrl": "",
+      "name": "calc",
+      "provider": "ModelScope",
+      "providerUrl": "https://www.modelscope.cn/mcp/servers/ms2",
+      "tags": [],
+      "type": "streamableHttp",
+    },
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.fetch.success",
+    ],
+  ],
+}
+`;
+
+exports[`MCP provider pages > modelscope: keeps the token, fetches the list, saves it and adds a server > list 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router ModelScope",
+  "[link https://www.modelscope.cn/mcp?hosted=1&page=1]",
+  "[button "settings.mcp.fetch.button" .btn-color-primary.btn-variant-solid]",
+  "settings.provider.api_key.label",
+  "[input:password value="secret-token" placeholder="settings.mcp.sync.tokenPlaceholder"]",
+  "[link https://www.modelscope.cn/my/myaccesstoken "settings.provider.get_api_key"]",
+  "settings.mcp.servers",
+  "[input:text placeholder="settings.mcp.search.placeholder"]",
+  "[button]",
+  "[img https://ms/logo.png alt=抓取]",
+  "抓取 Fetches",
+  "[button .btn-color-default.btn-variant-outlined]",
+  "calc",
+  "[button .btn-color-default.btn-variant-outlined]",
+]
+`;
+
+exports[`MCP provider pages > reports codes inside a Lanyun reply, an empty list and a network failure 1`] = `
+[
+  {
+    "token": "tok",
+    "ui": [
+      [
+        "toast.error",
+        "settings.mcp.sync.unauthorized",
+      ],
+    ],
+  },
+  {
+    "token": "tok",
+    "ui": [
+      [
+        "toast.error",
+        "settings.mcp.sync.error",
+      ],
+    ],
+  },
+  {
+    "token": "tok",
+    "ui": [
+      [
+        "toast.success",
+        "settings.mcp.fetch.success",
+      ],
+    ],
+  },
+  {
+    "ui": [
+      [
+        "toast.error",
+        "settings.mcp.sync.error",
+      ],
+    ],
+  },
+]
+`;
+
+exports[`MCP runtime install page > chooses, restores, rechecks and opens the python runtime > outline 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router",
+  "[link /settings/mcp/servers]",
+  "<alert-success>",
+  "UV Installed C:/bin/uv.exe",
+  "<alert-success>",
+  "Bun Installed C:/bin/bun.exe",
+  "<alert-success>",
+  "Python 3.11.0",
+  "[button "settings.mcp.python.select_interpreter" .btn-color-default.btn-variant-outlined]",
+  "[button "settings.mcp.python.restore_bundled" .btn-color-default.btn-variant-outlined]",
+  "[button "settings.mcp.python.recheck" .btn-color-default.btn-variant-outlined]",
+  "[button "settings.mcp.python.open_dir" .btn-color-default.btn-variant-outlined]",
+  "settings.mcp.python.current_source {"source":"bundled"} C:/py/python.exe",
+  "[button "settings.mcp.installHelp" .btn-color-link.btn-variant-link]",
+]
+`;
+
+exports[`MCP runtime install page > chooses, restores, rechecks and opens the python runtime > records 1`] = `
+{
+  "actions": [],
+  "api": [
+    [
+      "select",
+      {
+        "properties": [
+          "openFile",
+        ],
+        "title": "settings.mcp.python.select_interpreter_title",
+      },
+    ],
+    [
+      "pythonRuntime.selectInterpreter",
+      "D:/python/python.exe",
+    ],
+    [
+      "pythonRuntime.restoreBundled",
+    ],
+    [
+      "pythonRuntime.getInfo",
+    ],
+    [
+      "openPath",
+      "C:/py",
+    ],
+    [
+      "openPath",
+      "C:/bin",
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/mcp-install",
+  ],
+  "ui": [
+    [
+      "toast.success",
+      "settings.mcp.python.switched_custom",
+    ],
+    [
+      "toast.error",
+      "no bundle",
+    ],
+    [
+      "window.open",
+      "https://officialsite.honeymeta.com/docs/advanced-basic/mcp/python-runtime-and-registry",
+      "_blank",
+    ],
+  ],
+}
+`;
+
+exports[`MCP runtime install page > installs uv and bun, then checks again a second later 1`] = `
+{
+  "actions": [
+    {
+      "payload": true,
+      "type": "mcp/setIsUvInstalled",
+    },
+    {
+      "payload": false,
+      "type": "mcp/setIsUvInstalled",
+    },
+    {
+      "payload": false,
+      "type": "mcp/setIsBunInstalled",
+    },
+  ],
+  "api": [
+    [
+      "installUVBinary",
+    ],
+    [
+      "installBunBinary",
+    ],
+    [
+      "isBinaryExist",
+      "uv",
+    ],
+    [
+      "isBinaryExist",
+      "bun",
+    ],
+    [
+      "mcp.getInstallInfo",
+    ],
+    [
+      "pythonRuntime.getInfo",
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/mcp-install",
+  ],
+  "ui": [
+    [
+      "toast.error",
+      "settings.mcp.installError: offline",
+    ],
+  ],
+}
+`;
+
+exports[`MCP runtime install page > offers installs when uv and bun are missing and python is not found 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router",
+  "[link /settings/mcp/servers]",
+  "<alert-warning>",
+  "UV settings.mcp.missingDependencies",
+  "[button "settings.mcp.install" .btn-color-primary.btn-variant-solid]",
+  "C:/bin/uv.exe",
+  "<alert-warning>",
+  "Bun settings.mcp.missingDependencies",
+  "[button "settings.mcp.install" .btn-color-primary.btn-variant-solid]",
+  "C:/bin/bun.exe",
+  "<alert-warning>",
+  "Python Runtime Missing",
+  "[button "settings.mcp.python.select_interpreter" .btn-color-default.btn-variant-outlined]",
+  "[button "settings.mcp.python.restore_bundled" .btn-color-default.btn-variant-outlined]",
+  "[button "settings.mcp.python.recheck" .btn-color-default.btn-variant-outlined]",
+  "[button "settings.mcp.python.open_dir" disabled .btn-color-default.btn-variant-outlined]",
+  "settings.mcp.python.current_source {"source":"missing"} · not found settings.mcp.python.no_path",
+  "[button "settings.mcp.installHelp" .btn-color-link.btn-variant-link]",
+]
+`;
+
+exports[`MCP runtime install page > sends the mini status button to the install page 1`] = `
+[
+  "/settings/mcp/servers",
+  "/settings/mcp/mcp-install",
+]
+`;
+
+exports[`MCP runtime install page > shows uv, bun and python ready > outline 1`] = `
+[
+  "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+  "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+  "provider.dashscope",
+  "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+  "ModelScope",
+  "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+  "provider.lanyun",
+  "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+  "302.AI",
+  "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+  "MCP Router",
+  "[link /settings/mcp/servers]",
+  "<alert-success>",
+  "UV Installed C:/bin/uv.exe",
+  "<alert-success>",
+  "Bun Installed C:/bin/bun.exe",
+  "<alert-success>",
+  "Python 3.12.1",
+  "[button "settings.mcp.python.select_interpreter" .btn-color-default.btn-variant-outlined]",
+  "[button "settings.mcp.python.restore_bundled" .btn-color-default.btn-variant-outlined]",
+  "[button "settings.mcp.python.recheck" .btn-color-default.btn-variant-outlined]",
+  "[button "settings.mcp.python.open_dir" disabled .btn-color-default.btn-variant-outlined]",
+  "settings.mcp.python.current_source {"source":"missing"} settings.mcp.python.no_path",
+  "[button "settings.mcp.installHelp" .btn-color-link.btn-variant-link]",
+]
+`;
+
+exports[`MCP runtime install page > shows uv, bun and python ready > records 1`] = `
+{
+  "actions": [
+    {
+      "payload": true,
+      "type": "mcp/setIsUvInstalled",
+    },
+    {
+      "payload": true,
+      "type": "mcp/setIsBunInstalled",
+    },
+  ],
+  "api": [
+    [
+      "isBinaryExist",
+      "uv",
+    ],
+    [
+      "isBinaryExist",
+      "bun",
+    ],
+    [
+      "mcp.getInstallInfo",
+    ],
+    [
+      "pythonRuntime.getInfo",
+    ],
+  ],
+  "locations": [
+    "/settings/mcp/mcp-install",
+  ],
+  "ui": [],
+}
+`;
+
+exports[`MCP settings layout > /settings/mcp shows the list 1`] = `
+{
+  "backButton": false,
+  "location": [
+    "/settings/mcp",
+    "/settings/mcp/servers",
+  ],
+  "menu": [
+    "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+    "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+    "provider.dashscope",
+    "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+    "ModelScope",
+    "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+    "provider.lanyun",
+    "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+    "302.AI",
+    "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+    "MCP Router settings.mcp.newServer",
+    "[input:text placeholder="settings.mcp.search.placeholder"]",
+  ],
+}
+`;
+
+exports[`MCP settings layout > /settings/mcp/builtin shows the built-in 1`] = `
+{
+  "backButton": false,
+  "location": [
+    "/settings/mcp/builtin",
+  ],
+  "menu": [
+    "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+    "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+    "provider.dashscope",
+    "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+    "ModelScope",
+    "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+    "provider.lanyun",
+    "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+    "302.AI",
+    "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+    "MCP Router settings.mcp.builtinServers @easyidea/mcp-auto-install",
+    "[button disabled .btn-color-default.btn-variant-text]",
+  ],
+}
+`;
+
+exports[`MCP settings layout > /settings/mcp/marketplaces shows the marketplaces 1`] = `
+{
+  "backButton": false,
+  "location": [
+    "/settings/mcp/marketplaces",
+  ],
+  "menu": [
+    "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+    "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+    "provider.dashscope",
+    "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+    "ModelScope",
+    "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+    "provider.lanyun",
+    "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+    "302.AI",
+    "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+    "MCP Router settings.mcp.findMore",
+    "[input:search placeholder="settings.mcp.market.search_placeholder"]",
+  ],
+}
+`;
+
+exports[`MCP settings layout > /settings/mcp/mcp-install shows the install page with back button 1`] = `
+{
+  "backButton": true,
+  "location": [
+    "/settings/mcp/mcp-install",
+  ],
+  "menu": [
+    "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+    "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+    "provider.dashscope",
+    "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+    "ModelScope",
+    "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+    "provider.lanyun",
+    "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+    "302.AI",
+    "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+    "MCP Router",
+    "[link /settings/mcp/servers]",
+  ],
+}
+`;
+
+exports[`MCP settings layout > /settings/mcp/modelscope shows the provider 1`] = `
+{
+  "backButton": false,
+  "location": [
+    "/settings/mcp/modelscope",
+  ],
+  "menu": [
+    "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+    "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+    "provider.dashscope",
+    "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+    "ModelScope",
+    "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+    "provider.lanyun",
+    "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+    "302.AI",
+    "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+    "MCP Router ModelScope",
+    "[link https://www.modelscope.cn/mcp?hosted=1&page=1]",
+  ],
+}
+`;
+
+exports[`MCP settings layout > /settings/mcp/settings/%40mcprouter%2Fknown shows the server page with back button 1`] = `
+{
+  "backButton": true,
+  "location": [
+    "/settings/mcp/settings/%40mcprouter%2Fknown",
+  ],
+  "menu": [
+    "settings.mcp.servers settings.mcp.discover settings.mcp.builtinServers settings.mcp.marketplaces settings.mcp.providers",
+    "[img /src/renderer/src/assets/images/providers/bailian.png alt=Bailian]",
+    "provider.dashscope",
+    "[img /src/renderer/src/assets/images/providers/modelscope.png alt=ModelScope]",
+    "ModelScope",
+    "[img /src/renderer/src/assets/images/providers/lanyun.png alt=Lanyun]",
+    "provider.lanyun",
+    "[img /src/renderer/src/assets/images/providers/302ai.webp alt=302AI]",
+    "302.AI",
+    "[img /src/renderer/src/assets/images/providers/mcprouter.webp alt=MCPRouter]",
+    "MCP Router",
+    "[link /settings/mcp/servers]",
+  ],
+}
+`;
+
+exports[`MCP settings layout > moves between pages from the menu 1`] = `
+[
+  "/settings/mcp/servers",
+  "/settings/mcp/builtin",
+  "/settings/mcp/lanyun",
+  "/settings/mcp/servers",
+]
+`;

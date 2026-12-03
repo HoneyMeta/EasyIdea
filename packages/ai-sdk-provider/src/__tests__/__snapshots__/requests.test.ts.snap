@@ -1,0 +1,1243 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`language models by endpoint type > anthropic 1`] = `
+{
+  "generate": [
+    {
+      "body": "{"model":"some-model","max_tokens":64,"temperature":0.2,"system":[{"type":"text","text":"Answer briefly."}],"messages":[{"role":"user","content":[{"type":"text","text":"Say \\"hi\\""}]}],"tools":[{"name":"weather","description":"Weather for a city","input_schema":{"type":"object","properties":{"city":{"type":"string"}}}}],"tool_choice":{"type":"any"}}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-api-key",
+          "test-key",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/anthropic/v1/messages",
+    },
+  ],
+  "provider": "easyidea.anthropic",
+  "stream": [
+    {
+      "body": "{"model":"some-model","max_tokens":64,"temperature":0.2,"system":[{"type":"text","text":"Answer briefly."}],"messages":[{"role":"user","content":[{"type":"text","text":"Say \\"hi\\""}]}],"stream":true}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-api-key",
+          "test-key",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/anthropic/v1/messages",
+    },
+  ],
+}
+`;
+
+exports[`language models by endpoint type > drops tool_choice when the chat API gets an empty tool list 1`] = `
+{
+  "body": "{"model":"some-model","max_tokens":64,"temperature":0.2,"messages":[{"role":"system","content":"Answer briefly."},{"role":"user","content":"Say \\"hi\\""}],"tools":[]}",
+  "headers": [
+    [
+      "authorization",
+      "Bearer test-key",
+    ],
+    [
+      "content-type",
+      "application/json",
+    ],
+    [
+      "user-agent",
+      "<user-agent>",
+    ],
+    [
+      "x-client",
+      "easyidea-test",
+    ],
+  ],
+  "method": "POST",
+  "url": "https://api.example.test/v1/chat/completions",
+}
+`;
+
+exports[`language models by endpoint type > gemini 1`] = `
+{
+  "generate": [
+    {
+      "body": "{"generationConfig":{"maxOutputTokens":64,"temperature":0.2},"contents":[{"role":"user","parts":[{"text":"Say \\"hi\\""}]}],"systemInstruction":{"parts":[{"text":"Answer briefly."}]},"tools":[{"functionDeclarations":[{"name":"weather","description":"Weather for a city","parameters":{"type":"object","properties":{"city":{"type":"string"}}}}]}],"toolConfig":{"functionCallingConfig":{"mode":"ANY"}}}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+        [
+          "x-goog-api-key",
+          "test-key",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1beta/models/models/some-model:generateContent",
+    },
+  ],
+  "provider": "easyidea.google",
+  "stream": [
+    {
+      "body": "{"generationConfig":{"maxOutputTokens":64,"temperature":0.2},"contents":[{"role":"user","parts":[{"text":"Say \\"hi\\""}]}],"systemInstruction":{"parts":[{"text":"Answer briefly."}]}}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+        [
+          "x-goog-api-key",
+          "test-key",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1beta/models/models/some-model:streamGenerateContent?alt=sse",
+    },
+  ],
+}
+`;
+
+exports[`language models by endpoint type > image-generation 1`] = `
+{
+  "generate": [
+    {
+      "body": "{"model":"some-model","input":[{"role":"developer","content":"Answer briefly."},{"role":"user","content":[{"type":"input_text","text":"Say \\"hi\\""}]}],"max_output_tokens":64,"tools":[{"type":"function","name":"weather","description":"Weather for a city","parameters":{"type":"object","properties":{"city":{"type":"string"}}},"strict":false}],"tool_choice":"required"}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+        [
+          "x-model-header",
+          "m",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/responses",
+    },
+  ],
+  "provider": "easyidea.openai",
+  "stream": [
+    {
+      "body": "{"model":"some-model","input":[{"role":"developer","content":"Answer briefly."},{"role":"user","content":[{"type":"input_text","text":"Say \\"hi\\""}]}],"max_output_tokens":64,"stream":true}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+        [
+          "x-model-header",
+          "m",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/responses",
+    },
+  ],
+}
+`;
+
+exports[`language models by endpoint type > jina-rerank 1`] = `
+{
+  "generate": [
+    {
+      "body": "{"model":"some-model","input":[{"role":"developer","content":"Answer briefly."},{"role":"user","content":[{"type":"input_text","text":"Say \\"hi\\""}]}],"max_output_tokens":64,"tools":[{"type":"function","name":"weather","description":"Weather for a city","parameters":{"type":"object","properties":{"city":{"type":"string"}}},"strict":false}],"tool_choice":"required"}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+        [
+          "x-model-header",
+          "m",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/responses",
+    },
+  ],
+  "provider": "easyidea.openai",
+  "stream": [
+    {
+      "body": "{"model":"some-model","input":[{"role":"developer","content":"Answer briefly."},{"role":"user","content":[{"type":"input_text","text":"Say \\"hi\\""}]}],"max_output_tokens":64,"stream":true}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+        [
+          "x-model-header",
+          "m",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/responses",
+    },
+  ],
+}
+`;
+
+exports[`language models by endpoint type > openai 1`] = `
+{
+  "generate": [
+    {
+      "body": "{"model":"some-model","max_tokens":64,"temperature":0.2,"messages":[{"role":"system","content":"Answer briefly."},{"role":"user","content":"Say \\"hi\\""}],"tools":[{"type":"function","function":{"name":"weather","description":"Weather for a city","parameters":{"type":"object","properties":{"city":{"type":"string"}}}}}],"tool_choice":"required"}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/chat/completions",
+    },
+  ],
+  "provider": "easyidea.openai-chat",
+  "stream": [
+    {
+      "body": "{"model":"some-model","max_tokens":64,"temperature":0.2,"messages":[{"role":"system","content":"Answer briefly."},{"role":"user","content":"Say \\"hi\\""}],"stream":true}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/chat/completions",
+    },
+  ],
+}
+`;
+
+exports[`language models by endpoint type > openai-response 1`] = `
+{
+  "generate": [
+    {
+      "body": "{"model":"some-model","input":[{"role":"developer","content":"Answer briefly."},{"role":"user","content":[{"type":"input_text","text":"Say \\"hi\\""}]}],"max_output_tokens":64,"tools":[{"type":"function","name":"weather","description":"Weather for a city","parameters":{"type":"object","properties":{"city":{"type":"string"}}},"strict":false}],"tool_choice":"required"}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+        [
+          "x-model-header",
+          "m",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/responses",
+    },
+  ],
+  "provider": "easyidea.openai",
+  "stream": [
+    {
+      "body": "{"model":"some-model","input":[{"role":"developer","content":"Answer briefly."},{"role":"user","content":[{"type":"input_text","text":"Say \\"hi\\""}]}],"max_output_tokens":64,"stream":true}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+        [
+          "x-model-header",
+          "m",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/responses",
+    },
+  ],
+}
+`;
+
+exports[`language models by model id > a google/ id 1`] = `
+{
+  "generate": [
+    {
+      "body": "{"generationConfig":{"maxOutputTokens":64,"temperature":0.2},"contents":[{"role":"user","parts":[{"text":"Say \\"hi\\""}]}],"systemInstruction":{"parts":[{"text":"Answer briefly."}]}}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+        [
+          "x-goog-api-key",
+          "test-key",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1beta/models/google/gemini-2.5-pro:generateContent",
+    },
+  ],
+  "provider": "easyidea.google",
+  "stream": [
+    {
+      "body": "{"generationConfig":{"maxOutputTokens":64,"temperature":0.2},"contents":[{"role":"user","parts":[{"text":"Say \\"hi\\""}]}],"systemInstruction":{"parts":[{"text":"Answer briefly."}]}}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+        [
+          "x-goog-api-key",
+          "test-key",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1beta/models/google/gemini-2.5-pro:streamGenerateContent?alt=sse",
+    },
+  ],
+}
+`;
+
+exports[`language models by model id > an OpenAI id (Responses API) 1`] = `
+{
+  "generate": [
+    {
+      "body": "{"model":"gpt-4.1","input":[{"role":"system","content":"Answer briefly."},{"role":"user","content":[{"type":"input_text","text":"Say \\"hi\\""}]}],"temperature":0.2,"max_output_tokens":64}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+        [
+          "x-model-header",
+          "m",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/responses",
+    },
+  ],
+  "provider": "easyidea.openai",
+  "stream": [
+    {
+      "body": "{"model":"gpt-4.1","input":[{"role":"system","content":"Answer briefly."},{"role":"user","content":[{"type":"input_text","text":"Say \\"hi\\""}]}],"temperature":0.2,"max_output_tokens":64,"stream":true}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+        [
+          "x-model-header",
+          "m",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/responses",
+    },
+  ],
+}
+`;
+
+exports[`language models by model id > an anthropic/ id 1`] = `
+{
+  "generate": [
+    {
+      "body": "{"model":"anthropic/claude-sonnet-4","max_tokens":64,"temperature":0.2,"system":[{"type":"text","text":"Answer briefly."}],"messages":[{"role":"user","content":[{"type":"text","text":"Say \\"hi\\""}]}]}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-api-key",
+          "test-key",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/anthropic/v1/messages",
+    },
+  ],
+  "provider": "easyidea.anthropic",
+  "stream": [
+    {
+      "body": "{"model":"anthropic/claude-sonnet-4","max_tokens":64,"temperature":0.2,"system":[{"type":"text","text":"Answer briefly."}],"messages":[{"role":"user","content":[{"type":"text","text":"Say \\"hi\\""}]}],"stream":true}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-api-key",
+          "test-key",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/anthropic/v1/messages",
+    },
+  ],
+}
+`;
+
+exports[`language models by model id > an upper-case Anthropic/ id 1`] = `
+{
+  "generate": [
+    {
+      "body": "{"model":"Anthropic/claude-3","max_tokens":64,"temperature":0.2,"system":[{"type":"text","text":"Answer briefly."}],"messages":[{"role":"user","content":[{"type":"text","text":"Say \\"hi\\""}]}]}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-api-key",
+          "test-key",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/anthropic/v1/messages",
+    },
+  ],
+  "provider": "easyidea.anthropic",
+  "stream": [
+    {
+      "body": "{"model":"Anthropic/claude-3","max_tokens":64,"temperature":0.2,"system":[{"type":"text","text":"Answer briefly."}],"messages":[{"role":"user","content":[{"type":"text","text":"Say \\"hi\\""}]}],"stream":true}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-api-key",
+          "test-key",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/anthropic/v1/messages",
+    },
+  ],
+}
+`;
+
+exports[`language models by model id > calls the provider function like languageModel 1`] = `
+{
+  "generate": [
+    {
+      "body": "{"model":"gpt-4.1","input":[{"role":"system","content":"Answer briefly."},{"role":"user","content":[{"type":"input_text","text":"Say \\"hi\\""}]}],"temperature":0.2,"max_output_tokens":64}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/responses",
+    },
+  ],
+  "provider": "easyidea.openai",
+}
+`;
+
+exports[`settings > takes headers from a function, which may replace Authorization 1`] = `
+{
+  "anthropic": [
+    {
+      "body": "{"model":"anthropic/claude","max_tokens":64,"temperature":0.2,"system":[{"type":"text","text":"Answer briefly."}],"messages":[{"role":"user","content":[{"type":"text","text":"Say \\"hi\\""}]}]}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer override",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-api-key",
+          "override",
+        ],
+        [
+          "x-from-function",
+          "1",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://officialsite.honeymeta.com/v1/messages",
+    },
+  ],
+  "gemini": [
+    {
+      "body": "{"generationConfig":{"maxOutputTokens":64,"temperature":0.2},"contents":[{"role":"user","parts":[{"text":"Say \\"hi\\""}]}],"systemInstruction":{"parts":[{"text":"Answer briefly."}]}}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer override",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-from-function",
+          "1",
+        ],
+        [
+          "x-goog-api-key",
+          "override",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://officialsite.honeymeta.com/v1beta/models/google/gemini:generateContent",
+    },
+  ],
+  "transcription": [
+    {
+      "body": {
+        "formData": [
+          [
+            "model",
+            "whisper-1",
+          ],
+          [
+            "file",
+            {
+              "name": "audio.mp3",
+              "text": "	",
+              "type": "audio/mpeg",
+            },
+          ],
+        ],
+      },
+      "headers": [
+        [
+          "authorization",
+          "Bearer override",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-from-function",
+          "1",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://officialsite.honeymeta.com/v1/audio/transcriptions",
+    },
+  ],
+}
+`;
+
+exports[`settings > uses the EasyIdea defaults for URLs 1`] = `
+[
+  "https://officialsite.honeymeta.com/v1/responses",
+  "https://officialsite.honeymeta.com/v1/messages",
+  "https://officialsite.honeymeta.com/v1beta/models/google/gemini:generateContent",
+]
+`;
+
+exports[`the other model kinds > chat 1`] = `
+{
+  "emptyTools": [
+    {
+      "body": "{"model":"gpt-4o","max_tokens":64,"temperature":0.2,"messages":[{"role":"system","content":"Answer briefly."},{"role":"user","content":"Say \\"hi\\""}],"tools":[]}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/chat/completions",
+    },
+  ],
+  "generate": [
+    {
+      "body": "{"model":"gpt-4o","max_tokens":64,"temperature":0.2,"messages":[{"role":"system","content":"Answer briefly."},{"role":"user","content":"Say \\"hi\\""}],"tools":[{"type":"function","function":{"name":"weather","description":"Weather for a city","parameters":{"type":"object","properties":{"city":{"type":"string"}}}}}],"tool_choice":"required"}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/chat/completions",
+    },
+  ],
+  "provider": "easyidea.openai-chat",
+  "stream": [
+    {
+      "body": "{"model":"gpt-4o","max_tokens":64,"temperature":0.2,"messages":[{"role":"system","content":"Answer briefly."},{"role":"user","content":"Say \\"hi\\""}],"stream":true}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/chat/completions",
+    },
+  ],
+}
+`;
+
+exports[`the other model kinds > completion 1`] = `
+{
+  "generate": [
+    {
+      "body": "{"model":"gpt-3.5-turbo-instruct","max_tokens":64,"temperature":0.2,"prompt":"Answer briefly.\\n\\nuser:\\nSay \\"hi\\"\\n\\nassistant:\\n","stop":["\\nuser:"]}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/completions",
+    },
+  ],
+  "provider": "easyidea.completion",
+}
+`;
+
+exports[`the other model kinds > embeddings, under all three names 1`] = `
+{
+  "embed": [
+    {
+      "body": "{"model":"text-embedding-3-small","input":["one","two"],"encoding_format":"float"}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/embeddings",
+    },
+  ],
+  "provider": "easyidea.embeddings",
+}
+`;
+
+exports[`the other model kinds > embeddings, under all three names 2`] = `
+{
+  "embed": [
+    {
+      "body": "{"model":"text-embedding-3-small","input":["one","two"],"encoding_format":"float"}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/embeddings",
+    },
+  ],
+  "provider": "easyidea.embeddings",
+}
+`;
+
+exports[`the other model kinds > embeddings, under all three names 3`] = `
+{
+  "embed": [
+    {
+      "body": "{"model":"text-embedding-3-small","input":["one","two"],"encoding_format":"float"}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/embeddings",
+    },
+  ],
+  "provider": "easyidea.embeddings",
+}
+`;
+
+exports[`the other model kinds > images, under both names 1`] = `
+{
+  "generate": [
+    {
+      "body": "{"model":"gpt-image-1","prompt":"a lighthouse","n":2,"size":"1024x1024","quality":"high"}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/images/generations",
+    },
+  ],
+  "maxImagesPerCall": 10,
+  "provider": "easyidea.image",
+}
+`;
+
+exports[`the other model kinds > images, under both names 2`] = `
+{
+  "generate": [
+    {
+      "body": "{"model":"gpt-image-1","prompt":"a lighthouse","n":2,"size":"1024x1024","quality":"high"}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/images/generations",
+    },
+  ],
+  "maxImagesPerCall": 10,
+  "provider": "easyidea.image",
+}
+`;
+
+exports[`the other model kinds > responses 1`] = `
+{
+  "generate": [
+    {
+      "body": "{"model":"gpt-4o","input":[{"role":"system","content":"Answer briefly."},{"role":"user","content":[{"type":"input_text","text":"Say \\"hi\\""}]}],"temperature":0.2,"max_output_tokens":64}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/responses",
+    },
+  ],
+  "provider": "easyidea.responses",
+}
+`;
+
+exports[`the other model kinds > speech, under both names 1`] = `
+{
+  "generate": [
+    {
+      "body": "{"model":"tts-1","input":"Hello there","voice":"alloy","response_format":"mp3"}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/audio/speech",
+    },
+  ],
+  "provider": "easyidea.speech",
+}
+`;
+
+exports[`the other model kinds > speech, under both names 2`] = `
+{
+  "generate": [
+    {
+      "body": "{"model":"tts-1","input":"Hello there","voice":"alloy","response_format":"mp3"}",
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "content-type",
+          "application/json",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/audio/speech",
+    },
+  ],
+  "provider": "easyidea.speech",
+}
+`;
+
+exports[`the other model kinds > transcription, under both names 1`] = `
+{
+  "generate": [
+    {
+      "body": {
+        "formData": [
+          [
+            "model",
+            "whisper-1",
+          ],
+          [
+            "file",
+            {
+              "name": "audio.wav",
+              "text": "",
+              "type": "audio/wav",
+            },
+          ],
+        ],
+      },
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/audio/transcriptions",
+    },
+  ],
+  "provider": "easyidea.transcription",
+}
+`;
+
+exports[`the other model kinds > transcription, under both names 2`] = `
+{
+  "generate": [
+    {
+      "body": {
+        "formData": [
+          [
+            "model",
+            "whisper-1",
+          ],
+          [
+            "file",
+            {
+              "name": "audio.wav",
+              "text": "",
+              "type": "audio/wav",
+            },
+          ],
+        ],
+      },
+      "headers": [
+        [
+          "authorization",
+          "Bearer test-key",
+        ],
+        [
+          "user-agent",
+          "<user-agent>",
+        ],
+        [
+          "x-client",
+          "easyidea-test",
+        ],
+      ],
+      "method": "POST",
+      "url": "https://api.example.test/v1/audio/transcriptions",
+    },
+  ],
+  "provider": "easyidea.transcription",
+}
+`;
