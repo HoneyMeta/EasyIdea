@@ -38,6 +38,7 @@ import {
   QuickPanelView,
   useQuickPanel
 } from '@renderer/components/QuickPanel'
+import { ScreenshotAskButton, useScreenshotAsk } from '@renderer/components/ScreenshotAsk'
 import ToolStallWarningBanner from '@renderer/components/ToolStallWarningBanner'
 import { TURN_ERROR_TOAST_DURATION_MS } from '@renderer/components/TopView/toast'
 import { isMac, RESEARCH_CLAW_SHORTCUT_LABEL } from '@renderer/config/constant'
@@ -2551,6 +2552,17 @@ const ResearchClawMiniView: FC<ResearchClawMiniViewProps> = ({
   }, [effectiveTurnBusy])
 
   const inputRef = useRef<InputRef | null>(null)
+  // 截图问 AI：截图作为附件放进输入框并聚焦，不自动发送
+  const screenshotAsk = useScreenshotAsk({
+    surface: 'claw',
+    draft: input,
+    attachmentCount: files.length,
+    onImage: async (image) => {
+      const file = await window.api.file.get(image.path)
+      if (file) setFiles((current) => [...current, file])
+      inputRef.current?.focus()
+    }
+  })
 
   useEffect(() => {
     queuedFollowupsRef.current = queuedFollowups
@@ -7185,6 +7197,11 @@ const ResearchClawMiniView: FC<ResearchClawMiniViewProps> = ({
                 <ToolsRow>
                   <ToolsGroup>
                     <AttachmentButton couldAddImageFile extensions={extensions} files={files} setFiles={setFiles} />
+                    <ScreenshotAskButton
+                      as={DeepThinkIconButton}
+                      buttonProps={{ $active: false }}
+                      onClick={screenshotAsk.start}
+                    />
                     <FolderReferenceButton
                       active={folderReferences.length > 0}
                       onClick={() => void openFolderReferencePicker()}
@@ -7302,7 +7319,7 @@ const ResearchClawMiniView: FC<ResearchClawMiniViewProps> = ({
                   ref={inputRef}
                   autoSize={{ minRows: 3, maxRows: isMiniWindowMaximized ? 10 : 6 }}
                   disabled={!isSessionReady || !!sessionPermissionRequest || !!sessionQuestionRequest}
-                  placeholder={composerPlaceholder}
+                  placeholder={screenshotAsk.placeholder ?? composerPlaceholder}
                   styles={{
                     textarea: {
                       padding: 0,

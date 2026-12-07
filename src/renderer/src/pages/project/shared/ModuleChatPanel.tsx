@@ -41,6 +41,7 @@ import OpenCodeTimelineMessageItem, {
   shouldShowOpenCodeTimelineTimestampForRoleSequence
 } from '@renderer/components/OpenCodeSession/OpenCodeTimelineMessageItem'
 import OpenCodeUserAttachments from '@renderer/components/OpenCodeSession/OpenCodeUserAttachments'
+import { ScreenshotAskButton, useScreenshotAsk } from '@renderer/components/ScreenshotAsk'
 import ScrollToBottomButton from '@renderer/components/ScrollToBottomButton'
 import ToolStallWarningBanner from '@renderer/components/ToolStallWarningBanner'
 import { TURN_ERROR_TOAST_DURATION_MS } from '@renderer/components/TopView/toast'
@@ -3816,6 +3817,19 @@ const ModuleChatPanel = ({
     ])
   }, [])
 
+  // 截图问 AI：图片进附件、输入框聚焦，不自动发送
+  const screenshotAsk = useScreenshotAsk({
+    surface: 'module',
+    containerRef,
+    hidden: effectiveCollapsed,
+    draft: input,
+    attachmentCount: attachments.length,
+    onImage: (image) => {
+      addImageAttachment({ dataUrl: image.dataUrl, name: image.name })
+      mentionInputRef.current?.focus()
+    }
+  })
+
   const addExternalContextRef = useCallback((reference: ReferenceReaderContextRef) => {
     setExternalContextRefs((prev) => {
       if (prev.some((item) => item.key === reference.key)) {
@@ -7136,7 +7150,7 @@ const ModuleChatPanel = ({
           </InputResizeHandle>
           <ChatMentionInput
             ref={mentionInputRef}
-            placeholder={chatInputPlaceholder}
+            placeholder={screenshotAsk.placeholder ?? chatInputPlaceholder}
             disabled={isAwaitingSessionRequest}
             style={inputCustomHeight ? { height: inputCustomHeight, maxHeight: inputCustomHeight } : undefined}
             onChange={handleMentionChange}
@@ -7292,6 +7306,12 @@ const ModuleChatPanel = ({
                   <Paperclip size={14} />
                 </ToolbarBtn>
               </Tooltip>
+              <ScreenshotAskButton
+                as={ToolbarBtn}
+                iconSize={14}
+                disabled={isAwaitingSessionRequest}
+                onClick={screenshotAsk.start}
+              />
               <Dropdown
                 trigger={['click']}
                 disabled={isAwaitingSessionRequest}
