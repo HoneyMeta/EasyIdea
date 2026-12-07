@@ -8,6 +8,7 @@ import { getFancyProviderName } from '@renderer/utils/naming'
 import type { TooltipProps } from 'antd'
 import { Empty, Popover, Tooltip } from 'antd'
 import { sortBy } from 'lodash'
+import type { ReactNode } from 'react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
@@ -18,6 +19,12 @@ interface MiniDefaultModelButtonProps {
   placement?: TooltipProps['placement']
   size?: number
   className?: string
+  /** Lists only the models it accepts. */
+  modelFilter?: (model: Model) => boolean
+  /** Shown when no model is listed. */
+  emptyText?: string
+  /** Opens the list instead of the model's avatar button. */
+  children?: ReactNode
 }
 
 const getMiniModelUniqId = (model?: Model) => (model?.id ? `${model.provider || ''}::${model.id}` : '')
@@ -27,7 +34,10 @@ const MiniDefaultModelButton = ({
   onSelectModel,
   placement = 'top',
   size = 30,
-  className
+  className,
+  modelFilter,
+  emptyText,
+  children
 }: MiniDefaultModelButtonProps) => {
   const { t } = useTranslation()
   const { providers } = useProviders()
@@ -39,10 +49,13 @@ const MiniDefaultModelButton = ({
         .map((provider) => ({
           providerId: provider.id,
           providerName: getFancyProviderName(provider),
-          models: sortBy(provider.models.filter(agentModelFilter), 'name')
+          models: sortBy(
+            provider.models.filter((item) => agentModelFilter(item) && (!modelFilter || modelFilter(item))),
+            'name'
+          )
         }))
         .filter((group) => group.models.length > 0),
-    [providers]
+    [modelFilter, providers]
   )
 
   const currentModelId = useMemo(() => getMiniModelUniqId(model), [model])
@@ -59,7 +72,7 @@ const MiniDefaultModelButton = ({
     if (groupedModels.length === 0) {
       return (
         <EmptyWrapper>
-          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={t('openclaw.model_button.no_models')} />
+          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={emptyText ?? t('openclaw.model_button.no_models')} />
         </EmptyWrapper>
       )
     }
@@ -87,7 +100,7 @@ const MiniDefaultModelButton = ({
         ))}
       </MenuPanel>
     )
-  }, [currentModelId, groupedModels, handleSelect, t])
+  }, [currentModelId, emptyText, groupedModels, handleSelect, t])
 
   return (
     <Popover
@@ -97,17 +110,19 @@ const MiniDefaultModelButton = ({
       onOpenChange={setOpen}
       placement={placement}
       styles={{ body: { padding: 8 } }}>
-      <Tooltip
-        title={t('openclaw.model_button.default_model', { name: model.name })}
-        placement={placement}
-        mouseLeaveDelay={0}>
-        <SwitchButton
-          className={className}
-          aria-label={t('openclaw.model_button.switch_default_model', { name: model.name })}
-          $size={size}>
-          <ModelAvatar model={model} size={Math.max(18, size - 10)} />
-        </SwitchButton>
-      </Tooltip>
+      {children ?? (
+        <Tooltip
+          title={t('openclaw.model_button.default_model', { name: model.name })}
+          placement={placement}
+          mouseLeaveDelay={0}>
+          <SwitchButton
+            className={className}
+            aria-label={t('openclaw.model_button.switch_default_model', { name: model.name })}
+            $size={size}>
+            <ModelAvatar model={model} size={Math.max(18, size - 10)} />
+          </SwitchButton>
+        </Tooltip>
+      )}
     </Popover>
   )
 }

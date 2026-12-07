@@ -5148,6 +5148,11 @@
       "row": "Screenshot and ask",
       "taken": "Another app is using these keys. Try a different combination.",
       "title": "Shortcuts"
+    },
+    "vision_hint": {
+      "no_models": "No model that can see images yet. You can add one in Settings › Custom Models.",
+      "switch": "Switch model",
+      "text": "The current model can't see images. Switch to one that can before you ask."
     }
   },
   "settings": {

@@ -91,6 +91,9 @@ export class WindowService {
   private bubbleEnabled = false
   /** "Hide for now" from the bubble menu lasts until the main window is shown again. */
   private bubbleHiddenUntilMainShows = false
+  /** A screenshot is being taken: the bubble (the desktop pet) stays off the screen until it is released. */
+  private bubbleHeld = false
+  private bubbleWantedWhileHeld = false
   private bubblePosition: Point | null = null
   /** 74×74 for the classic ball; the desktop pet supplies its own size per skin. */
   private bubbleSize: Size = { width: BUBBLE_DEFAULT_EDGE, height: BUBBLE_DEFAULT_EDGE }
@@ -465,6 +468,10 @@ export class WindowService {
   public showResearchClawBubbleWindow(force: boolean = false) {
     if (!this.bubbleEnabled) return
     if (this.bubbleHiddenUntilMainShows && !force) return
+    if (this.bubbleHeld) {
+      this.bubbleWantedWhileHeld = true
+      return
+    }
 
     const bubble = alive(this.bubbleWindow) ? this.bubbleWindow : this.createResearchClawBubbleWindow()
     this.placeBubble()
@@ -482,6 +489,25 @@ export class WindowService {
   public hideResearchClawBubbleWindow(temporary: boolean = false) {
     if (temporary) this.bubbleHiddenUntilMainShows = true
     if (alive(this.bubbleWindow)) this.bubbleWindow.hide()
+  }
+
+  /** Takes the bubble (the desktop pet) off the screen while a screenshot is taken; true when it was on it. */
+  public holdResearchClawBubble(): boolean {
+    this.bubbleHeld = true
+    this.bubbleWantedWhileHeld = false
+    const bubble = this.bubbleWindow
+    if (!alive(bubble) || !bubble.isVisible()) return false
+    bubble.hide()
+    return true
+  }
+
+  /** Lets the bubble back after a screenshot if it was on the screen, or was asked for meanwhile. */
+  public releaseResearchClawBubble(wasShown: boolean) {
+    if (!this.bubbleHeld) return
+    this.bubbleHeld = false
+    const wanted = wasShown || this.bubbleWantedWhileHeld
+    this.bubbleWantedWhileHeld = false
+    if (wanted) this.showResearchClawBubbleWindow()
   }
 
   public setResearchClawBubbleEnabled(enabled: boolean) {

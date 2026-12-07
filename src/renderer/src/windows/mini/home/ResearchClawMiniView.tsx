@@ -38,7 +38,12 @@ import {
   QuickPanelView,
   useQuickPanel
 } from '@renderer/components/QuickPanel'
-import { ScreenshotAskButton, useScreenshotAsk } from '@renderer/components/ScreenshotAsk'
+import {
+  hasImageAttachment,
+  ScreenshotAskButton,
+  useScreenshotAsk,
+  VisionModelHint
+} from '@renderer/components/ScreenshotAsk'
 import ToolStallWarningBanner from '@renderer/components/ToolStallWarningBanner'
 import { TURN_ERROR_TOAST_DURATION_MS } from '@renderer/components/TopView/toast'
 import { isMac, RESEARCH_CLAW_SHORTCUT_LABEL } from '@renderer/config/constant'
@@ -7304,6 +7309,11 @@ const ResearchClawMiniView: FC<ResearchClawMiniViewProps> = ({
                     ))}
                   </ComposerReferenceBar>
                 )}
+                <VisionModelHint
+                  model={effectiveResearchClawModel}
+                  hasImage={hasImageAttachment(files)}
+                  onSelectModel={handleSelectResearchClawModel}
+                />
                 <Input.TextArea
                   key={`researchclaw-composer-${activeTopicId || 'none'}-${composerInstanceKey}`}
                   value={input}

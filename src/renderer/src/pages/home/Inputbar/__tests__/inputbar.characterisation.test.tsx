@@ -149,6 +149,16 @@ describe('attachment preview', () => {
     expect(rendered(view.container, { style: true })).toMatchSnapshot()
   })
 
+  it('shows a small picture for an image, and the image icon when the picture cannot be loaded', () => {
+    const view = render(<AttachmentPreview files={[file('shot', '.PNG')]} setFiles={() => undefined} />)
+    const picture = view.container.querySelector('img')!
+    expect(picture.getAttribute('src')).toBe('file:///safe/shot.PNG')
+    expect(view.container.querySelector('[data-icon="FileImage"]')).toBeNull()
+    fireEvent.error(picture)
+    expect(view.container.querySelector('img')).toBeNull()
+    expect(view.container.querySelector('[data-icon="FileImage"]')).not.toBeNull()
+  })
+
   it('renders nothing without files', () => {
     expect(render(<AttachmentPreview files={[]} setFiles={() => undefined} />).container.innerHTML).toBe('')
   })

@@ -381,7 +381,8 @@ export const IpcChannel = channels(
     'OverlayReady',
     'OverlaySelectionStarted',
     'OverlayFinish',
-    'OverlayReset'
+    'OverlayReset',
+    'OverlayResume'
   ]),
   // Python execution
   area('Python', ['Execute']),

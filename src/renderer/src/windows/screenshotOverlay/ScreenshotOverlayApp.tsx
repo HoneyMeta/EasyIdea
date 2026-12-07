@@ -124,6 +124,15 @@ export default function ScreenshotOverlayApp() {
     []
   )
 
+  // the save dialog was cancelled: the selection is still here and can be used again
+  useEffect(
+    () =>
+      overlay().onResume(() => {
+        finishedRef.current = false
+      }),
+    []
+  )
+
   useEffect(() => {
     if (!init) return
     const onKeyDown = (event: KeyboardEvent) => {

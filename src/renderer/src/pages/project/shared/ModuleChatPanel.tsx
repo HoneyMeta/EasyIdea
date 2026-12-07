@@ -41,7 +41,12 @@ import OpenCodeTimelineMessageItem, {
   shouldShowOpenCodeTimelineTimestampForRoleSequence
 } from '@renderer/components/OpenCodeSession/OpenCodeTimelineMessageItem'
 import OpenCodeUserAttachments from '@renderer/components/OpenCodeSession/OpenCodeUserAttachments'
-import { ScreenshotAskButton, useScreenshotAsk } from '@renderer/components/ScreenshotAsk'
+import {
+  hasImageAttachment,
+  ScreenshotAskButton,
+  useScreenshotAsk,
+  VisionModelHint
+} from '@renderer/components/ScreenshotAsk'
 import ScrollToBottomButton from '@renderer/components/ScrollToBottomButton'
 import ToolStallWarningBanner from '@renderer/components/ToolStallWarningBanner'
 import { TURN_ERROR_TOAST_DURATION_MS } from '@renderer/components/TopView/toast'
@@ -7037,6 +7042,11 @@ const ModuleChatPanel = ({
             ))}
           </AttachmentPreview>
         )}
+        <VisionModelHint
+          model={defaultModel}
+          hasImage={hasImageAttachment(attachments)}
+          onSelectModel={handleSelectModuleChatModel}
+        />
         {visibleQuickPhrases.length > 0 && (
           <QuickPhraseFloatBar>
             <QuickPhraseTrack>
@@ -8957,14 +8967,19 @@ const AttachmentChip = styled.div`
   border: 1px solid var(--color-border);
   font-size: 11px;
   color: var(--color-text-2);
-  max-width: 200px;
+  max-width: 240px;
 `
 
+/** The whole picture, letterboxed, so that a wide screenshot does not shrink to a blur of its middle. */
 const AttachmentThumb = styled.img`
-  width: 20px;
-  height: 20px;
+  display: block;
+  height: 22px;
+  min-width: 16px;
+  max-width: 40px;
   border-radius: 3px;
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--color-background);
+  box-shadow: 0 0 0 1px var(--color-border);
   flex-shrink: 0;
 `
 

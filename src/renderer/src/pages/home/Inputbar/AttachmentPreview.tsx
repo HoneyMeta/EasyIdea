@@ -1,6 +1,6 @@
 /**
- * The files attached to a message being written, as closable tags with an icon for the file type and a
- * shortened name. Hovering a name shows its full name, size and (for images) a thumbnail; clicking it
+ * The files attached to a message being written, as closable tags with an icon for the file type (a small
+ * picture for images) and a shortened name. Hovering a name shows its full name, size and (for images) a thumbnail; clicking it
  * opens the image or previews the file. Right-clicking a text file asks whether to paste it into the
  * message as text, which the caller then does.
  */
@@ -57,6 +57,16 @@ function fileIcon(extension?: string): ReactNode {
   return group ? group[1]() : <File weight="fill" />
 }
 
+const isImage = (file: FileMetadata) => IMAGE_EXTENSIONS.includes(file.ext.toLocaleLowerCase())
+const imageAddress = (file: FileMetadata) => 'file://' + FileManager.getSafePath(file)
+
+/** The tag icon of an image: the picture itself, or the image icon when it cannot be shown. */
+function ImageIcon({ file }: { file: FileMetadata }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) return fileIcon(file.ext)
+  return <Thumb src={imageAddress(file)} alt="" draggable={false} onError={() => setFailed(true)} />
+}
+
 const THUMBNAIL = { width: 80, maxHeight: 200 }
 const BREAK_ANYWHERE = { wordBreak: 'break-all' } as const
 const TOOLTIP_BODY = { body: { padding: 5 } }
@@ -65,10 +75,10 @@ const DETAILS_LAYOUT = { vertical: true, gap: 2, align: 'center' } as const
 function AttachmentName({ file }: { file: FileMetadata }) {
   const attachment = useAttachment()
   const [viewing, setViewing] = useState(false)
-  const image = IMAGE_EXTENSIONS.includes(file.ext.toLocaleLowerCase())
+  const image = isImage(file)
   const fullName = FileManager.formatFileName(file)
   const size = formatFileSize(file.size)
-  const address = 'file://' + FileManager.getSafePath(file)
+  const address = imageAddress(file)
 
   const open = () => {
     if (image) setViewing(true)
@@ -150,7 +160,7 @@ export default function AttachmentPreview({
         {files.map((attached) => (
           <CustomTag
             key={attached.id}
-            icon={fileIcon(attached.ext)}
+            icon={isImage(attached) ? <ImageIcon file={attached} /> : fileIcon(attached.ext)}
             color={color}
             size={tagSize}
             style={tagStyle}
@@ -176,6 +186,12 @@ export default function AttachmentPreview({
 
 const Tags = styled.div`
   display: flex; flex-wrap: wrap; gap: 4px 4px; width: 100%; padding: 5px 15px 5px 15px;
+`
+
+/** A little taller than the tag's text; wide pictures are letterboxed. */
+const Thumb = styled.img`
+  display: block; height: 1.6em; min-width: 1.2em; max-width: 2.8em; object-fit: contain; border-radius: 3px;
+  background: var(--color-background); box-shadow: 0 0 0 1px var(--color-border);
 `
 
 const Name = styled.span`

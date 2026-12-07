@@ -719,7 +719,9 @@ const api = {
       ready: tell(IpcChannel.Screenshot_OverlayReady, 0),
       selectionStarted: tell(IpcChannel.Screenshot_OverlaySelectionStarted, 0),
       finish: tell<[result: ScreenshotOverlayResult]>(IpcChannel.Screenshot_OverlayFinish, 1),
-      onReset: listen<() => void>(IpcChannel.Screenshot_OverlayReset, (callback) => callback())
+      onReset: listen<() => void>(IpcChannel.Screenshot_OverlayReset, (callback) => callback()),
+      /** the save dialog was cancelled: the overlay is back with its selection */
+      onResume: listen<() => void>(IpcChannel.Screenshot_OverlayResume, (callback) => callback())
     }
   },
   aes: {

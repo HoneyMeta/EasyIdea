@@ -43,6 +43,8 @@ const log = loggerService.withContext('ScreenshotService')
 
 /** Time for the hidden Claw window to leave the screen before it is captured. */
 const CLAW_HIDE_SETTLE_MS = 180
+/** The same for the Claw bubble (the desktop pet), which has no hide animation. */
+const BUBBLE_HIDE_SETTLE_MS = 80
 /** How long the main window gets to say which chat panel is on screen. */
 const VISIBLE_PANEL_TIMEOUT_MS = 800
 /** An overlay that has not painted its picture by then means the capture failed. */
@@ -73,6 +75,10 @@ interface Session {
   /** by webContents id */
   overlays: Map<number, Overlay>
   clawHidden: boolean
+  /** the Claw bubble (the desktop pet) was on the screen and comes back afterwards */
+  bubbleShown: boolean
+  /** the save dialog is open; the overlays are hidden meanwhile */
+  saving: boolean
   finished: boolean
   readyTimer: NodeJS.Timeout | null
   stopWatchingScreens: () => void
@@ -81,6 +87,13 @@ interface Session {
 }
 
 const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
+
+/** The selected part of the picture, at physical pixels; null when nothing usable was selected. */
+function selectedPart(result: ScreenshotOverlayResult, shot: Shot | null) {
+  const rect = result?.rect ? normalizeRect(result.rect) : null
+  if (!shot || !rect || rect.width <= 0 || rect.height <= 0) return null
+  return { rect, image: shot.image.crop(cropRect(rect, shot.image.getSize())) }
+}
 
 export const screenshotTempDir = () => path.join(getTempDir(), 'screenshots')
 
@@ -148,11 +161,17 @@ export class ScreenshotService {
     }
     this.starting = true
     let clawHidden = false
+    let bubbleHeld = false
+    let bubbleShown = false
     try {
       if (!(await ensureScreenAccess())) return { started: false, reason: 'permission' }
 
       if (context.origin === 'claw') clawHidden = this.hideClaw(context.senderId)
+      // the bubble (the desktop pet) keeps out of the picture too
+      bubbleHeld = true
+      bubbleShown = windowService.holdResearchClawBubble()
       if (clawHidden) await delay(CLAW_HIDE_SETTLE_MS)
+      else if (bubbleShown) await delay(BUBBLE_HIDE_SETTLE_MS)
 
       const startedAt = Date.now()
       const displays = screen.getAllDisplays()
@@ -165,6 +184,8 @@ export class ScreenshotService {
         shots: new Map(),
         overlays: new Map(),
         clawHidden,
+        bubbleShown,
+        saving: false,
         finished: false,
         readyTimer: null,
         stopWatchingScreens: () => undefined,
@@ -191,6 +212,7 @@ export class ScreenshotService {
         this.end(session)
         session.mainCover.stop()
         if (clawHidden) windowService.showResearchClawMiniWindow()
+        windowService.releaseResearchClawBubble(bubbleShown)
         showScreenshotToast(t('screenshot.capture_failed'), null)
         return { started: false, reason: 'failed' }
       }
@@ -214,6 +236,7 @@ export class ScreenshotService {
         this.end(this.session)
       }
       if (clawHidden) windowService.showResearchClawMiniWindow()
+      if (bubbleHeld) windowService.releaseResearchClawBubble(bubbleShown)
       return { started: false, reason: 'failed' }
     } finally {
       this.starting = false
@@ -265,7 +288,7 @@ export class ScreenshotService {
 
   private focusOverlay() {
     const session = this.session
-    if (!session) return
+    if (!session || session.saving) return
     const overlays = [...session.overlays.values()].filter((overlay) => overlay.ready && !overlay.win.isDestroyed())
     const target = overlays.find((overlay) => overlay.displayId === session.cursorDisplayId) ?? overlays[0]
     target?.win.focus()
@@ -320,9 +343,10 @@ export class ScreenshotService {
 
   overlayFinish(sender: WebContents, result: ScreenshotOverlayResult): void {
     const found = this.overlayOf(sender)
-    if (!found) return
+    if (!found || found.session.saving) return
     const shot = found.session.shots.get(found.overlay.displayId) ?? null
-    this.finish(found.session, result, shot)
+    if (result?.action === 'save') void this.saveFromOverlay(found.session, found.overlay, result, shot)
+    else this.finish(found.session, result, shot)
   }
 
   // ------------------------------------------------------------------ finishing
@@ -348,33 +372,65 @@ export class ScreenshotService {
 
   private async complete(session: Session, result: ScreenshotOverlayResult, shot: Shot | null) {
     const action = result?.action
-    const rect = result?.rect ? normalizeRect(result.rect) : null
-    const usable = !!shot && !!rect && rect.width > 0 && rect.height > 0
+    const selected = action === 'copy' || action === 'ask' ? selectedPart(result, shot) : null
     let clawShown = false
 
     try {
       // the main window must count as visible again before a chat panel is looked for or the Claw comes back
       await session.mainCover.uncovered(MAIN_UNCOVER_TIMEOUT_MS)
-      if (usable && (action === 'copy' || action === 'save' || action === 'ask')) {
-        const area = cropRect(rect, shot.image.getSize())
-        const image = shot.image.crop(area)
-        log.info('Screenshot taken', { action, width: area.width, height: area.height })
+      if (selected && shot) {
+        log.info('Screenshot taken', { action, ...selected.image.getSize() })
         if (action === 'copy') {
-          clipboard.writeImage(image)
-          showScreenshotToast(t('screenshot.copied'), rectOnScreen(rect, shot.display))
-        } else if (action === 'save') {
-          await this.save(image)
+          clipboard.writeImage(selected.image)
+          showScreenshotToast(t('screenshot.copied'), rectOnScreen(selected.rect, shot.display))
         } else {
-          clawShown = await this.ask(session.context, image)
+          clawShown = await this.ask(session.context, selected.image)
         }
       }
     } finally {
       session.mainCover.stop()
       if (session.clawHidden && !clawShown) windowService.showResearchClawMiniWindow()
+      windowService.releaseResearchClawBubble(session.bubbleShown)
     }
   }
 
-  private async save(image: NativeImage) {
+  /**
+   * Save keeps the capture open: the overlays step aside for the save dialog, and come back with the
+   * selection when the dialog is cancelled. A saved picture ends the capture.
+   */
+  private async saveFromOverlay(
+    session: Session,
+    overlay: Overlay,
+    result: ScreenshotOverlayResult,
+    shot: Shot | null
+  ) {
+    const selected = selectedPart(result, shot)
+    if (!selected) return this.finish(session, { action: 'cancel' }, null)
+    log.info('Screenshot taken', { action: 'save', ...selected.image.getSize() })
+
+    session.saving = true
+    for (const each of session.overlays.values()) if (!each.win.isDestroyed()) each.win.hide()
+    let cancelled = false
+    try {
+      cancelled = !(await this.save(selected.image))
+    } catch (error) {
+      log.error('Saving the screenshot failed', error as Error)
+      showScreenshotToast(t('screenshot.action_failed'), null)
+    } finally {
+      session.saving = false
+    }
+
+    if (session.finished) return
+    if (!cancelled) return this.finish(session, { action: 'cancel' }, null)
+    for (const each of session.overlays.values()) {
+      const display = session.displays.find((candidate) => candidate.id === each.displayId)
+      if (display && each.ready) revealOverlayWindow(each.win, display, each === overlay)
+    }
+    if (!overlay.win.isDestroyed()) overlay.win.webContents.send(IpcChannel.Screenshot_OverlayResume)
+  }
+
+  /** True when the picture was written, false when the user cancelled the dialog. */
+  private async save(image: NativeImage): Promise<boolean> {
     const folder = await saveFolder(configManager.get<string>(ConfigKeys.ScreenshotSaveFolder), app.getPath('pictures'))
     // the dialog has no parent window, so EasyIdea must be in front for it to show
     if (isMac) app.focus({ steal: true })
@@ -383,11 +439,12 @@ export class ScreenshotService {
       defaultPath: path.join(folder, screenshotFileName(fileNamePrefix(), new Date())),
       filters: [{ name: 'PNG', extensions: ['png'] }]
     })
-    if (canceled || !filePath) return
+    if (canceled || !filePath) return false
     const target = path.extname(filePath) ? filePath : `${filePath}.png`
     await fs.writeFile(target, image.toPNG())
     configManager.set(ConfigKeys.ScreenshotSaveFolder, path.dirname(target))
     log.info('Screenshot saved')
+    return true
   }
 
   /** Puts the picture into a chat input; true when it went to the Research Claw (which is then shown). */
