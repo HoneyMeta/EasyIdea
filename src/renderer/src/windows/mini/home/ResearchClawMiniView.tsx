@@ -82,6 +82,8 @@ import { buildEasyIdeaUserLanguageInstruction } from '@renderer/services/EasyIde
 import { EVENT_NAMES, EventEmitter, type OpenCodeSessionRenamedEvent } from '@renderer/services/EventService'
 import FileManager from '@renderer/services/FileManager'
 import { checkRateLimit, getAssistantMessage, getUserMessage } from '@renderer/services/MessagesService'
+import { useClawTopicRequests } from '@renderer/services/mindMap/navigation'
+import { recordResearchClawQuestion } from '@renderer/services/mindMap/recorder'
 import {
   buildResearchClawOpenCodeSurfaceKey,
   type OpenCodeChatMode,
@@ -2939,6 +2941,13 @@ const ResearchClawMiniView: FC<ResearchClawMiniViewProps> = ({
     [activeTopic?.id, dispatch, focusComposerInput, resetComposerForTopic]
   )
 
+  // "open the conversation" on a question of the daily mind map
+  useClawTopicRequests(async (topicId) => {
+    const known = sessionList.find((topic) => topic.id === topicId)
+    const topic = known ?? (await refreshSessionList()).find((item) => item.id === topicId)
+    if (topic) await switchToTopic(topic)
+  })
+
   const handleCreateSession = useCallback(
     async (group?: ResearchClawSessionHistoryGroup<ResearchClawTopicSummary>) => {
       if (isCreatingSession) {
@@ -5344,6 +5353,14 @@ const ResearchClawMiniView: FC<ResearchClawMiniViewProps> = ({
       if (canQueueUserFollowup) {
         const queued = createQueuedFollowupFromComposer(preset, options)
         if (!queued) return
+        if (preset === undefined) {
+          recordResearchClawQuestion({
+            text: input,
+            topicId: activeTopic?.id,
+            projectId: currentProjectId || currentBoundProject?.id,
+            projectName: currentBoundProject?.name
+          })
+        }
         clearComposerDraft()
         researchClawInputOptimization.reset()
         quickPanelController.close()
@@ -5499,6 +5516,15 @@ const ResearchClawMiniView: FC<ResearchClawMiniViewProps> = ({
       )
 
       if (!options?.preserveComposerDraft && !queuedDraft) {
+        // the daily mind map: only questions typed into the input box are recorded
+        if (preset === undefined && !remotePayload) {
+          recordResearchClawQuestion({
+            text: normalizedInput,
+            topicId: activeTopic.id,
+            projectId: turnProjectId,
+            projectName: turnBoundProject?.name
+          })
+        }
         clearComposerDraft()
         researchClawInputOptimization.reset()
         quickPanelController.close()

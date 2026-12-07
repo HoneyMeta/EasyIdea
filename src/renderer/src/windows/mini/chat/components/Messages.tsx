@@ -1,5 +1,6 @@
 import { Copy, NotePencil } from '@phosphor-icons/react'
 import InlineUserMessageEditor from '@renderer/components/InlineUserMessageEditor'
+import FiledQuestionNotice, { useFiledQuestionNotices } from '@renderer/components/MindMap/FiledQuestionNotice'
 import OpenCodeTimelineMessageItem, {
   shouldShowOpenCodeTimelineTimestampForRoleSequence
 } from '@renderer/components/OpenCodeSession/OpenCodeTimelineMessageItem'
@@ -32,7 +33,7 @@ import { getMessageOpenCodeParts } from '@renderer/utils/opencodeMessageParts'
 import { Tooltip } from 'antd'
 import { useLiveQuery } from 'dexie-react-hooks'
 import type { FC, ReactNode } from 'react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
 
@@ -113,6 +114,8 @@ function hasAttachmentBlocks(message: Message, blockEntities: Record<string, Mes
     return block?.type === MessageBlockType.IMAGE || block?.type === MessageBlockType.FILE
   })
 }
+
+const NO_PROJECTED_MESSAGES: OpenCodeProjectedMessage[] = []
 
 function getProjectedUserOrdinal(messages: OpenCodeProjectedMessage[], messageId: string) {
   let userOrdinal = -1
@@ -419,6 +422,14 @@ const Messages: FC<Props> = ({
   const terminalReviewPartsByMessageId = useMemo(
     () => (isResearchClaw ? buildTerminalReviewPartsByMessageId(visibleOpenCodeMessages) : new Map()),
     [isResearchClaw, visibleOpenCodeMessages]
+  )
+  // the "filed in the daily mind map" line under Research Claw answers
+  const filedNotices = useFiledQuestionNotices(
+    useProjectedRendering ? visibleOpenCodeMessages : NO_PROJECTED_MESSAGES,
+    {
+      busy: turnBusy,
+      conversationId: topic.id
+    }
   )
   const lastEditableResearchClawUserMessageId = useMemo(() => {
     if (!isResearchClaw || !hasLoadedOpenCodeMessages) {
@@ -978,20 +989,23 @@ const Messages: FC<Props> = ({
                   return null
                 })()
               : null
+          const filedNotice = filedNotices.get(message.id)
           return (
-            <OpenCodeProjectedMessageItem
-              key={message.id}
-              actionSlot={renderResearchClawEditAction(message as OpenCodeProjectedMessage)}
-              message={message as OpenCodeProjectedMessage}
-              aggregateOpenCodeParts={terminalReviewPartsByMessageId.get(message.id)}
-              previousUserMessage={previousUserMessage}
-              index={index}
-              projectDataPath={currentProject?.dataPath || null}
-              projectId={currentProjectId || null}
-              showTimestamp={showTimestamp}
-              total={activeResearchClawMessages.length}
-              route={route}
-            />
+            <Fragment key={message.id}>
+              <OpenCodeProjectedMessageItem
+                actionSlot={renderResearchClawEditAction(message as OpenCodeProjectedMessage)}
+                message={message as OpenCodeProjectedMessage}
+                aggregateOpenCodeParts={terminalReviewPartsByMessageId.get(message.id)}
+                previousUserMessage={previousUserMessage}
+                index={index}
+                projectDataPath={currentProject?.dataPath || null}
+                projectId={currentProjectId || null}
+                showTimestamp={showTimestamp}
+                total={activeResearchClawMessages.length}
+                route={route}
+              />
+              {filedNotice ? <FiledQuestionNotice notice={filedNotice} /> : null}
+            </Fragment>
           )
         }),
         ...pendingLocalMessages.map((message, index) => {

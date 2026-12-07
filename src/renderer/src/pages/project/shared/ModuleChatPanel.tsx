@@ -35,6 +35,7 @@ import ContextCompactionStatus, {
 import ContextUsageRing from '@renderer/components/ContextUsageRing'
 import InlineUserMessageEditor from '@renderer/components/InlineUserMessageEditor'
 import InputOptimizationButton from '@renderer/components/InputOptimizationButton'
+import FiledQuestionNotice, { useFiledQuestionNotices } from '@renderer/components/MindMap/FiledQuestionNotice'
 import OpenCodeContextTray from '@renderer/components/OpenCodeSession/OpenCodeContextTray'
 import OpenCodeQuestionDock from '@renderer/components/OpenCodeSession/OpenCodeQuestionDock'
 import OpenCodeTimelineMessageItem, {
@@ -66,6 +67,7 @@ import { isEasyIdeaErrorUiHandled } from '@renderer/services/EasyIdeaAiQuotaDial
 import { EasyIdeaAiService } from '@renderer/services/EasyIdeaAiService'
 import { buildEasyIdeaUserLanguageInstruction } from '@renderer/services/EasyIdeaLanguagePromptService'
 import { EVENT_NAMES, EventEmitter, type OpenCodeSessionRenamedEvent } from '@renderer/services/EventService'
+import { recordModuleChatQuestion } from '@renderer/services/mindMap/recorder'
 import {
   buildModuleChatOpenCodeSurfaceKey,
   getModuleChatOpenCodeChatMode,
@@ -173,7 +175,17 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import type { TFunction } from 'i18next'
 import MarkdownIt from 'markdown-it'
 import type { MouseEvent as ReactMouseEvent, WheelEvent as ReactWheelEvent } from 'react'
-import { memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  Fragment,
+  memo,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState
+} from 'react'
 import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
 
@@ -575,6 +587,8 @@ export interface ModuleChatPanelProps {
   selectedContext?: SelectedContextItem[]
   /** 选中上下文标题（默认：上下文） */
   selectedContextTitle?: string
+  /** 空会话时的引导内容；不传时按模块和是否有选中上下文生成 */
+  emptyState?: ModuleEmptyStateContent
   workspaceContext?: ModuleChatWorkspaceContext
   contextPromptBuilder?: () => string | Promise<string>
   /** 斜杠引用使用的真实项目 ID；不传时回退到 projectId */
@@ -647,7 +661,7 @@ function formatSelectedContextInline(item: SelectedContextItem): string {
   return details.length > 0 ? `${item.label} (${details.join(', ')})` : item.label
 }
 
-type ModuleEmptyStateContent = {
+export type ModuleEmptyStateContent = {
   badge?: string
   title?: string
   description: string
@@ -1203,6 +1217,7 @@ const ModuleChatMessagesList = memo(function ModuleChatMessagesList({
         ?.id || null,
     [messages]
   )
+  const filedNotices = useFiledQuestionNotices(messages, { busy: effectiveLoading })
 
   return (
     <>
@@ -1266,25 +1281,28 @@ const ModuleChatMessagesList = memo(function ModuleChatMessagesList({
               </Tooltip>
             </ModuleChatUserMessageActions>
           ) : undefined
+        const filedNotice = filedNotices.get(msg.id)
         return (
-          <ModuleChatMessageRow
-            key={msg.id}
-            actionSlot={actionSlot}
-            busyHint={isStreamingMessage ? currentBusyHint : undefined}
-            busyHintKey={isStreamingMessage ? thinkingHintIdx : undefined}
-            canRollback={msg.role === 'user' && index > 0 && !effectiveLoading}
-            deleteMessageLabel={deleteMessageLabel}
-            extractActions={extractActions}
-            index={index}
-            isStreamingMessage={isStreamingMessage}
-            msg={msg}
-            onDeleteMessage={onDeleteMessage}
-            onExecuteActions={onExecuteActions}
-            onOpenCodeReviewFile={onOpenCodeReviewFile}
-            onRollback={onRollback}
-            projectWorkingDirectory={projectWorkingDirectory}
-            showTimestamp={showTimestamp}
-          />
+          <Fragment key={msg.id}>
+            <ModuleChatMessageRow
+              actionSlot={actionSlot}
+              busyHint={isStreamingMessage ? currentBusyHint : undefined}
+              busyHintKey={isStreamingMessage ? thinkingHintIdx : undefined}
+              canRollback={msg.role === 'user' && index > 0 && !effectiveLoading}
+              deleteMessageLabel={deleteMessageLabel}
+              extractActions={extractActions}
+              index={index}
+              isStreamingMessage={isStreamingMessage}
+              msg={msg}
+              onDeleteMessage={onDeleteMessage}
+              onExecuteActions={onExecuteActions}
+              onOpenCodeReviewFile={onOpenCodeReviewFile}
+              onRollback={onRollback}
+              projectWorkingDirectory={projectWorkingDirectory}
+              showTimestamp={showTimestamp}
+            />
+            {filedNotice ? <FiledQuestionNotice notice={filedNotice} /> : null}
+          </Fragment>
         )
       })}
     </>
@@ -1807,7 +1825,7 @@ const MAX_VISIBLE_QUICK_PHRASES = 4
 const MODULE_CHAT_SCROLL_TO_BOTTOM_THRESHOLD = 80
 export const MODULE_CHAT_COLLAPSED_WIDTH = 44
 
-const MODULE_QUICK_PHRASES: Record<ModuleChatPanelProps['moduleType'], ModuleQuickPhrase[]> = {
+export const MODULE_QUICK_PHRASES: Record<ModuleChatPanelProps['moduleType'], ModuleQuickPhrase[]> = {
   coding: [
     {
       label: '帮我修复报错',
@@ -2267,6 +2285,7 @@ const ModuleChatPanel = ({
   quickPhrases,
   selectedContext,
   selectedContextTitle,
+  emptyState,
   workspaceContext,
   contextPromptBuilder,
   slashReferenceProjectId,
@@ -3374,8 +3393,8 @@ const ModuleChatPanel = ({
   const [visibleQuickPhrases, setVisibleQuickPhrases] = useState<ModuleQuickPhrase[]>([])
   const hasSelectedContext = Boolean(selectedContext?.length)
   const emptyStateContent = useMemo(
-    () => getEmptyStateContent(moduleType, hasSelectedContext, selectedContextTitle, t),
-    [moduleType, hasSelectedContext, selectedContextTitle, t]
+    () => emptyState ?? getEmptyStateContent(moduleType, hasSelectedContext, selectedContextTitle, t),
+    [emptyState, moduleType, hasSelectedContext, selectedContextTitle, t]
   )
 
   const refreshQuickPhrases = useCallback(() => {
@@ -5724,14 +5743,26 @@ const ModuleChatPanel = ({
   const handleSend = useCallback(async () => {
     if (!hasComposerContent) return
     if (!guardReadyToSend()) return
+    const typed = input
     const followup = await buildQueuedFollowupFromCurrentInput()
     if (!followup) return
     clearComposerAfterSubmit()
+    // the daily mind map: only what the user typed and sent from the input box is recorded
+    const recorded = recordModuleChatQuestion({
+      text: typed,
+      sentText: followup.text,
+      moduleType,
+      projectId,
+      sessionScopeKey,
+      sessionId: getCurrentSessionId(),
+      cannedPrompts: phrasePool.map((phrase) => phrase.prompt)
+    })
     if (effectiveSessionBusy) {
       enqueueFollowup(followup)
       return
     }
     await sendQueuedFollowupAsTurn(followup)
+    recorded.settle(getCurrentSessionId())
     setTimeout(() => {
       scrollMessagesToBottom('auto')
     }, 100)
@@ -5740,10 +5771,16 @@ const ModuleChatPanel = ({
     clearComposerAfterSubmit,
     effectiveSessionBusy,
     enqueueFollowup,
+    getCurrentSessionId,
     guardReadyToSend,
     hasComposerContent,
+    input,
+    moduleType,
+    phrasePool,
+    projectId,
     scrollMessagesToBottom,
-    sendQueuedFollowupAsTurn
+    sendQueuedFollowupAsTurn,
+    sessionScopeKey
   ])
 
   const handleSendQuickPhrase = useCallback(
