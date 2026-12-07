@@ -85,7 +85,9 @@ const SHARED_WITH_OTHER_WINDOWS: SliceName[] = [
   'datahubAi',
   'workspaceContext',
   // servers added in the settings show up in the Claw window; tool calls there can add one too
-  'mcp'
+  'mcp',
+  // the screenshot button of the Claw window shows the shortcut's keys
+  'shortcuts'
 ]
 
 const rootReducer = combineReducers(slices)
@@ -95,7 +97,7 @@ export type RootState = ReturnType<typeof rootReducer>
 storeSyncService.setOptions({ syncList: SHARED_WITH_OTHER_WINDOWS.map((name) => `${name}/`) })
 
 const persisted = persistReducer(
-  { key: 'easyidea', storage: createWindowStorage(storage), version: 217, blacklist: SESSION_ONLY, migrate },
+  { key: 'easyidea', storage: createWindowStorage(storage), version: 218, blacklist: SESSION_ONLY, migrate },
   rootReducer
 ) as unknown as typeof rootReducer
 

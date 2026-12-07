@@ -14,6 +14,7 @@ import type { Model, Provider } from '@renderer/types'
 import { SystemProviderIds } from '@renderer/types'
 import { normalizeLanguage } from '@shared/config/languages'
 import { readPositiveInt } from '@shared/config/modelLimits'
+import { SCREENSHOT_SHORTCUT_KEY } from '@shared/screenshot'
 import { createMigrate } from 'redux-persist'
 
 import type { RootState } from '.'
@@ -397,7 +398,9 @@ const steps: Array<[version: number, step: Step]> = [
         if ((provider as { authType?: string } | null)?.authType === 'oauth') provider.authType = 'apiKey'
       }
     }
-  ]
+  ],
+  // The screenshot shortcut (Ctrl+Alt+Q) joins the list, after the ResearchClaw one.
+  [218, (state) => insertDefaultShortcuts(state, [SCREENSHOT_SHORTCUT_KEY], 'research_claw_window')]
 ]
 
 /** Step 208 never logged its success; keep the log output as it was. */

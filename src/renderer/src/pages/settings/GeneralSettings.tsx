@@ -28,6 +28,7 @@ import {
 } from '.'
 import { notice } from './notify'
 import PrivacyLockSettings from './PrivacyLockSettings'
+import ScreenshotShortcutSetting from './ScreenshotShortcutSetting'
 
 type ProxyMode = 'system' | 'custom' | 'none'
 
@@ -44,7 +45,10 @@ const SQUARE = { borderRadius: '2px' }
 /** The app restarts this long after hardware acceleration is switched. */
 const RESTART_DELAY = 500
 
-/** Language, proxy, hardware acceleration, tours, task notifications, launch at login and the privacy lock. */
+/**
+ * Language, proxy, hardware acceleration, tours, task notifications, launch at login, the screenshot shortcut
+ * and the privacy lock.
+ */
 const General: FC = () => {
   const { t } = useTranslation()
   const theme = useTheme().theme
@@ -181,6 +185,7 @@ const General: FC = () => {
         <Title>{t('settings.launch.title')}</Title>
         {row(t('settings.launch.onboot'), <Switch checked={launchOnBoot} onChange={(on) => settings.setLaunch(on)} />)}
       </Group>
+      <ScreenshotShortcutSetting theme={theme} />
       <PrivacyLockSettings theme={theme} />
     </Page>
   )

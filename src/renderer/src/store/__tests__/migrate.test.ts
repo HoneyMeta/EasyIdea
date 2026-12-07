@@ -27,6 +27,7 @@ vi.mock('../shortcuts', () => ({
     shortcuts: [
       { key: 'zoom_in', shortcut: ['CommandOrControl', '='], enabled: true },
       { key: 'research_claw_window', shortcut: ['CommandOrControl', 'Shift', 'R'], enabled: true },
+      { key: 'screenshot', shortcut: ['Ctrl', 'Alt', 'Q'], editable: true, enabled: true, system: true },
       { key: 'project_editor_search', shortcut: ['CommandOrControl', 'Shift', 'F'], enabled: true }
     ]
   }
@@ -112,6 +113,56 @@ describe('migration 217: the Claude subscription sign-in is gone', () => {
   it('copes with state without a provider list', async () => {
     const stored = { settings: { language: 'en-US' }, _persist: { version: 216, rehydrated: false } }
     expect(await migrate(structuredClone(stored) as any, 217)).toEqual(stored)
+  })
+})
+
+describe('migration 218: the screenshot shortcut', () => {
+  const screenshot = { key: 'screenshot', shortcut: ['Ctrl', 'Alt', 'Q'], editable: true, enabled: true, system: true }
+  const stored = (shortcuts: unknown[]) => ({ shortcuts: { shortcuts }, _persist: { version: 217, rehydrated: false } })
+
+  it('adds Ctrl+Alt+Q after the ResearchClaw shortcut', async () => {
+    const before = [
+      { key: 'zoom_in', shortcut: ['CommandOrControl', '='], enabled: true },
+      { key: 'research_claw_window', shortcut: ['Alt', 'O'], enabled: true },
+      { key: 'project_editor_search', shortcut: ['CommandOrControl', 'F'], enabled: true }
+    ]
+    const upgraded = (await migrate(structuredClone(stored(before)) as any, 218)) as any
+    expect(upgraded.shortcuts.shortcuts).toEqual([before[0], before[1], screenshot, before[2]])
+  })
+
+  it('keeps a screenshot shortcut the user already has', async () => {
+    const mine = { key: 'screenshot', shortcut: ['Alt', 'S'], editable: true, enabled: false, system: true }
+    const upgraded = (await migrate(structuredClone(stored([mine])) as any, 218)) as any
+    expect(upgraded.shortcuts.shortcuts).toEqual([mine])
+  })
+
+  it('appends it when the ResearchClaw shortcut is missing', async () => {
+    const only = [{ key: 'zoom_in', shortcut: ['CommandOrControl', '='], enabled: true }]
+    const upgraded = (await migrate(structuredClone(stored(only)) as any, 218)) as any
+    expect(upgraded.shortcuts.shortcuts).toEqual([only[0], screenshot])
+  })
+
+  it('upgrades the recorded fixtures with only the screenshot shortcut added', async () => {
+    const inputs: Record<string, any> = readFixture('persisted-v198.json')
+    const expected: Record<string, any> = readFixture('persisted-v198.expected.json')
+    for (const name of Object.keys(inputs)) {
+      const upgraded = JSON.parse(JSON.stringify(await migrate(structuredClone(inputs[name]), 218)))
+      const list: any[] | undefined = upgraded.shortcuts?.shortcuts
+      if (!list) {
+        expect(upgraded).toEqual(expected[name])
+        continue
+      }
+      expect(list.filter((entry) => entry.key === 'screenshot')).toHaveLength(1)
+      expect({
+        ...upgraded,
+        shortcuts: { ...upgraded.shortcuts, shortcuts: list.filter((e) => e.key !== 'screenshot') }
+      }).toEqual(expected[name])
+    }
+  })
+
+  it('copes with state without a shortcuts slice', async () => {
+    const bare = { settings: { language: 'en-US' }, _persist: { version: 217, rehydrated: false } }
+    expect(await migrate(structuredClone(bare) as any, 218)).toEqual(bare)
   })
 })
 

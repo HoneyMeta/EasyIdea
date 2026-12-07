@@ -21,6 +21,7 @@ import { useEffect } from 'react'
 
 import { useDefaultModel } from './useAssistant'
 import useFullScreenNotice from './useFullScreenNotice'
+import { useScreenshotBridge } from './useScreenshotBridge'
 import { useSettings } from './useSettings'
 import { useSignIn } from './useSignIn'
 import useUpdateHandler from './useUpdateHandler'
@@ -49,6 +50,7 @@ export function useAppInit() {
   useLocalAiModels()
   useSignIn()
   useFloatingBubble()
+  useScreenshotBridge()
 }
 
 /** Removes the boot spinner and starts what only needs to run once. */
