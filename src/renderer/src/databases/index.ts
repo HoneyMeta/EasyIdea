@@ -1,6 +1,7 @@
 /**
  * The app's IndexedDB database (`EasyIdea`, via Dexie): files, topics, message blocks, settings,
- * quick phrases, translation data and the project data of the research workspace.
+ * quick phrases, translation data, the project data of the research workspace and the mind maps of
+ * the notes page.
  *
  * Table names, index specs and version numbers are stored in every user's database and must not
  * change; a schema change needs a new version. The database got its name at version 13 (commit
@@ -10,6 +11,12 @@
  */
 import type { CustomTranslateLanguage, FileMetadata, QuickPhrase, TranslateHistory } from '@renderer/types'
 import type * as EI from '@renderer/types/easyidea'
+import type {
+  MindMapNodeRecord,
+  MindMapQuestionRecord,
+  MindMapRecord,
+  MindMapSnapshotRecord
+} from '@renderer/types/mindMap'
 import type { Message, MessageBlock } from '@renderer/types/newMessage'
 import type { ReadingNote } from '@renderer/types/readingNote'
 import type { SkillBinding } from '@renderer/types/skill'
@@ -46,6 +53,10 @@ export const db = new Dexie('EasyIdea', { chromeTransactionDurability: 'strict' 
   coding_workspace_profiles: Table<EI.CodingWorkspaceProfile>
   coding_workspace_state: Table<EI.CodingWorkspaceSelection>
   reading_notes: Table<ReadingNote>
+  mind_maps: Table<MindMapRecord>
+  mind_map_nodes: Table<MindMapNodeRecord>
+  mind_map_questions: Table<MindMapQuestionRecord>
+  mind_map_snapshots: Table<MindMapSnapshotRecord>
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -95,6 +106,13 @@ const addedIn = {
   22: {
     reading_notes:
       '&id, scope, projectId, referenceId, source, createdAt, updatedAt, deletedAt, [scope+projectId], [referenceId+updatedAt]'
+  },
+  // mind maps of the notes page, their nodes, the questions typed to the AI and undo snapshots
+  24: {
+    mind_maps: '&id, kind, updatedAt',
+    mind_map_nodes: '&id, mapId, [mapId+parentId], questionId',
+    mind_map_questions: '&id, createdAt, status, textKey, sessionId',
+    mind_map_snapshots: '&id, mapId, [mapId+createdAt]'
   }
 } as const
 
@@ -155,7 +173,7 @@ const upgrades: Record<number, (tx: Transaction) => Promise<void>> = {
 }
 
 // Version 18 was never used.
-for (const version of [13, 14, 15, 16, 17, 19, 20, 21, 22, 23]) {
+for (const version of [13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24]) {
   const declared = db.version(version).stores(tablesAt(version))
   const upgrade = upgrades[version]
   if (upgrade) declared.upgrade(upgrade)

@@ -45,9 +45,26 @@ describe('Dexie schema', () => {
     expect([recorded.name, recorded.options]).toEqual([expected.name, expected.options])
   })
 
+  const shape = (versions: any[]) => versions.map(({ version, stores, upgrade }) => ({ version, stores, upgrade }))
+
   it('declares versions 13 to 23 exactly as before', () => {
-    const shape = (versions: any[]) => versions.map(({ version, stores, upgrade }) => ({ version, stores, upgrade }))
-    expect(shape(recorded.versions)).toEqual(shape(expected.versions.filter((v: any) => v.version >= 13)))
+    expect(shape(recorded.versions.filter((v) => v.version <= 23))).toEqual(
+      shape(expected.versions.filter((v: any) => v.version >= 13))
+    )
+  })
+
+  it('adds the mind map tables in version 24 and keeps every table of version 23 as it was', () => {
+    const v23 = recorded.versions.find((v) => v.version === 23)
+    const v24 = recorded.versions.find((v) => v.version === 24)
+    expect(recorded.versions.at(-1)?.version).toBe(24)
+    expect(v24.upgrade).toBe(false)
+    expect(v24.stores).toEqual({
+      ...v23.stores,
+      mind_maps: '&id, kind, updatedAt',
+      mind_map_nodes: '&id, mapId, [mapId+parentId], questionId',
+      mind_map_questions: '&id, createdAt, status, textKey, sessionId',
+      mind_map_snapshots: '&id, mapId, [mapId+createdAt]'
+    })
   })
 
   it('fills in fields of stored rows when upgrading', async () => {

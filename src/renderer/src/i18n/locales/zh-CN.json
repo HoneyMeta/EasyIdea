@@ -2437,6 +2437,141 @@
       "fetch_complete": "找到 {{count}} 个搜索结果"
     }
   },
+  "mindMap": {
+    "chatEmpty": {
+      "badge": "导图助手",
+      "description": "导图的主题和提问已自动带入，可以让 AI 整理学习路线、总结最近在想什么、找出薄弱点，或解释某个主题。",
+      "tipAsk": "在底部输入框直接提问，AI 会参考导图里的主题和提问",
+      "tipQuick": "不知道怎么开头时，可以点底部的示例问题",
+      "title": "围绕这张导图提问"
+    },
+    "context": {
+      "current": "当前思维导图",
+      "heading": "当前思维导图",
+      "intro": "下面是这张导图的大纲（Markdown 列表，缩进表示层级）。"
+    },
+    "daily": {
+      "title": "日常思维导图"
+    },
+    "editor": {
+      "addChild": "添加下级主题",
+      "addSibling": "添加同级主题",
+      "canvasLabel": "思维导图画布",
+      "collapse": "收起",
+      "deleteConfirmContent": "它下面的主题和提问会一起删除。可以用“撤销”找回。",
+      "deleteConfirmTitle": "删除“{{title}}”？",
+      "expand": "展开",
+      "lockedHint": "你建过或改过这个节点，AI 整理时不会改名、移动或删除它",
+      "makeRoot": "设为独立主题",
+      "newTopic": "新主题",
+      "rename": "重命名"
+    },
+    "empty": {
+      "addFirst": "添加第一个主题",
+      "daily": "你在各模块 AI 面板、笔记 AI 和科研Claw 里提的问题，会按主题自动记在这里，方便以后回看自己想过什么、学过什么。",
+      "dailyPaused": "记录已暂停。继续记录后，你向 AI 提的问题会按主题记在这里。",
+      "user": "这张导图还是空的。选中节点后按 Enter 加同级、Tab 加下级。"
+    },
+    "import": {
+      "collecting": "正在读取最近 30 天的对话（{{read}}/{{total}}）…",
+      "collectingStart": "正在查找最近 30 天的对话…",
+      "done": "完成：归档了 {{placed}} 条提问，跳过 {{skipped}} 条。",
+      "failed": "读取历史对话失败，请稍后再试。",
+      "none": "最近 30 天没有找到还没记下的提问。",
+      "ready": "找到 {{num}} 条还没记下的提问。归档要调用快速模型约 {{calls}} 次（每次 {{batch}} 条）。",
+      "running": "正在归档 {{done}}/{{total}}…",
+      "start": "开始生成",
+      "stop": "停止",
+      "stopped": "已停止。归档了 {{placed}} 条，没处理的留在“待整理”里。",
+      "title": "从最近 30 天的提问生成"
+    },
+    "meta": {
+      "daily": "自动记下你向 AI 提的问题，按主题归档",
+      "keys": "Enter 同级 · Tab 下级 · F2 改名 · 拖到节点上可移动",
+      "user": "我的思维导图"
+    },
+    "notice": {
+      "filed": "已记到日常思维导图「{{where}}」",
+      "view": "在笔记中查看"
+    },
+    "question": {
+      "cannotOpen": "找不到原来的对话了。",
+      "copy": "复制问题",
+      "open": "打开原对话"
+    },
+    "quick": {
+      "gapsLabel": "找出薄弱点",
+      "gapsPrompt": "请根据这张思维导图，指出我在哪些主题上问得多但可能还没弄懂，哪些相关的重要内容我还没涉及，并给出接下来值得问的 3 个问题。",
+      "studyPathLabel": "整理学习路线",
+      "studyPathPrompt": "请根据这张思维导图，帮我整理一条循序渐进的学习路线：先学什么、后学什么，每一步列出要点和可以检验掌握程度的小练习。",
+      "summaryLabel": "总结最近在想什么",
+      "summaryPrompt": "请根据这张思维导图，总结我最近主要在想哪些问题、关注点有什么变化，并用几句话概括每个主要主题的现状。"
+    },
+    "restructure": {
+      "confirmContent": "AI 会合并相近的主题、调整层级、拆分过大的主题，调用一次快速模型。你自己建的或改过的节点不会动。整理前会先存一份，可以用“撤销上次整理”还原。",
+      "confirmTitle": "重新整理日常思维导图？",
+      "done": "整理完成，改动了 {{num}} 处",
+      "empty": "导图里还没有主题，先向 AI 提几个问题吧",
+      "failed": "整理没有成功，请检查快速模型是否可用",
+      "nothing": "导图已经很整齐，没有需要改的",
+      "ok": "开始整理"
+    },
+    "settings": {
+      "autoPlace": "自动归档",
+      "autoPlaceHint": "每条提问调用一次快速模型，放到合适的主题下。关闭后提问先攒着，点“立即整理”时再归档。",
+      "autoRestructure": "定期自动重新整理",
+      "autoRestructureHint": "每归档 30 条或每周一次，用快速模型重新整理导图。你建的或改过的节点不会动。",
+      "modelNote": "用的是设置里的“快速模型”，没设置时用默认模型。提问只存在这台电脑上。",
+      "record": "记录我向 AI 提的问题",
+      "recordHint": "只记你在输入框里打的问题，不记快捷按钮和“继续”“好的”这类回复。"
+    },
+    "sidebar": {
+      "create": "新建思维导图",
+      "createOk": "新建",
+      "defaultName": "新的思维导图",
+      "deleteContent": "导图里的所有主题都会删除，无法恢复。",
+      "deleteTitle": "删除思维导图“{{title}}”？",
+      "deleted": "已删除思维导图",
+      "group": "思维导图",
+      "nameLabel": "导图名称",
+      "renameTitle": "重命名思维导图",
+      "untitled": "未命名导图"
+    },
+    "source": {
+      "claw": "科研Claw",
+      "module": "模块 AI 面板",
+      "notes": "笔记 AI"
+    },
+    "toolbar": {
+      "addRoot": "添加一个独立主题",
+      "addRootShort": "主题",
+      "export": "导出",
+      "exportFailed": "导出失败",
+      "exportMarkdown": "Markdown 大纲",
+      "exportPng": "PNG 图片",
+      "fileFailed": "还有 {{num}} 条没能归档，稍后可以再试",
+      "fileNow": "立即整理",
+      "filed": "归档了 {{placed}} 条，跳过 {{skipped}} 条",
+      "fitView": "显示全部",
+      "nothingToUndo": "没有可以撤销的改动",
+      "pause": "暂停记录",
+      "restructure": "重新整理",
+      "restructureHint": "让 AI 合并相近主题、调整层级",
+      "resume": "继续记录",
+      "search": "搜索节点",
+      "searchHits": "{{num}} 处",
+      "undoAi": "撤销上次整理",
+      "undoConflict": "之后导图又改过，这一步没法直接撤销",
+      "undoHint": {
+        "edit": "撤销上一步编辑",
+        "import": "撤销导入的历史提问",
+        "place": "撤销归档：{{label}}",
+        "restructure": "撤销上次重新整理"
+      },
+      "undone": "已撤销",
+      "waiting": "待整理 {{num}} 条"
+    }
+  },
   "models": {
     "edit": "编辑模型",
     "parameter_type": {

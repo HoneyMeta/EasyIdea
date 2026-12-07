@@ -1,6 +1,7 @@
 /**
  * The direct model calls EasyIdea makes outside OpenCode chat: the API check, prompt input
- * optimisation, the selection explainer, image generation, model lists and the embedding check.
+ * optimisation, the selection explainer, the mind map's filing and restructuring, image generation,
+ * model lists and the embedding check.
  * They go through ai-core's executor and the Vercel AI SDK; chat itself runs in OpenCode.
  * Callers import the default export (as AiProviderNew) and ModernAiProviderConfig.
  */

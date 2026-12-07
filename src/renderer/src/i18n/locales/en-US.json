@@ -2437,6 +2437,141 @@
       "fetch_complete": "{{count}} search result(s) found"
     }
   },
+  "mindMap": {
+    "chatEmpty": {
+      "badge": "Mind map assistant",
+      "description": "The map's topics and questions come along automatically. Ask the AI for a study path, a summary of what you have been thinking about, your weak spots, or an explanation of a topic.",
+      "tipAsk": "Ask in the box below; the AI takes the map's topics and questions into account",
+      "tipQuick": "Not sure where to start? Pick one of the example questions below",
+      "title": "Ask about this mind map"
+    },
+    "context": {
+      "current": "Current mind map",
+      "heading": "Current mind map",
+      "intro": "Below is the outline of this mind map (a Markdown list; indentation shows the levels)."
+    },
+    "daily": {
+      "title": "Daily mind map"
+    },
+    "editor": {
+      "addChild": "Add child topic",
+      "addSibling": "Add sibling topic",
+      "canvasLabel": "Mind map canvas",
+      "collapse": "Collapse",
+      "deleteConfirmContent": "Its topics and questions are deleted with it. Undo brings them back.",
+      "deleteConfirmTitle": "Delete \"{{title}}\"?",
+      "expand": "Expand",
+      "lockedHint": "You created or changed this node, so the AI will not rename, move or delete it",
+      "makeRoot": "Make it a root topic",
+      "newTopic": "New topic",
+      "rename": "Rename"
+    },
+    "empty": {
+      "addFirst": "Add the first topic",
+      "daily": "The questions you ask the AI in the module panels, the notes AI and Research Claw are filed here by topic, so you can look back on what you have been thinking about and learning.",
+      "dailyPaused": "Recording is paused. Once you resume it, the questions you ask the AI are filed here by topic.",
+      "user": "This mind map is empty. Select a node and press Enter for a sibling, Tab for a child."
+    },
+    "import": {
+      "collecting": "Reading the last 30 days of conversations ({{read}}/{{total}})…",
+      "collectingStart": "Looking for the last 30 days of conversations…",
+      "done": "Done: {{placed}} questions filed, {{skipped}} skipped.",
+      "failed": "Reading past conversations failed. Please try again later.",
+      "none": "No questions from the last 30 days that are not in the map yet.",
+      "ready": "Found {{num}} questions not in the map yet. Filing them takes about {{calls}} quick-model calls ({{batch}} per call).",
+      "running": "Filing {{done}}/{{total}}…",
+      "start": "Start",
+      "stop": "Stop",
+      "stopped": "Stopped. {{placed}} filed; the rest wait in the list to file.",
+      "title": "Build from the last 30 days of questions"
+    },
+    "meta": {
+      "daily": "Your questions to the AI, filed by topic",
+      "keys": "Enter sibling · Tab child · F2 rename · drag onto a node to move",
+      "user": "My mind map"
+    },
+    "notice": {
+      "filed": "Filed in the daily mind map: {{where}}",
+      "view": "View in Notes"
+    },
+    "question": {
+      "cannotOpen": "The original conversation is no longer available.",
+      "copy": "Copy question",
+      "open": "Open the conversation"
+    },
+    "quick": {
+      "gapsLabel": "Find the gaps",
+      "gapsPrompt": "Based on this mind map, point out the topics I ask about a lot but may not have understood yet, the related important areas I have not touched, and three questions worth asking next.",
+      "studyPathLabel": "Plan a study path",
+      "studyPathPrompt": "Based on this mind map, lay out a step-by-step study path for me: what to learn first and next, with the key points of each step and a small exercise to check I have understood it.",
+      "summaryLabel": "Summarise my recent thinking",
+      "summaryPrompt": "Based on this mind map, summarise which questions I have mainly been thinking about recently and how my focus has shifted, with a few sentences on where each main topic stands."
+    },
+    "restructure": {
+      "confirmContent": "The AI merges similar topics, adjusts levels and splits topics that grew too big, in one quick-model call. Nodes you created or changed stay as they are. A copy is kept first, so \"Undo last filing\" restores it.",
+      "confirmTitle": "Reorganise the daily mind map?",
+      "done": "Reorganised: {{num}} changes",
+      "empty": "The map has no topics yet. Ask the AI a few questions first.",
+      "failed": "That did not work. Please check that the quick model is available.",
+      "nothing": "The map is already tidy; nothing to change",
+      "ok": "Reorganise"
+    },
+    "settings": {
+      "autoPlace": "File automatically",
+      "autoPlaceHint": "Each question takes one quick-model call to put it under a fitting topic. When off, questions wait until you click \"File now\".",
+      "autoRestructure": "Reorganise regularly",
+      "autoRestructureHint": "Every 30 filed questions or once a week, the quick model reorganises the map. Nodes you created or changed stay as they are.",
+      "modelNote": "Uses the quick model from Settings, or the default model if none is set. Questions are stored on this computer only.",
+      "record": "Record the questions I ask the AI",
+      "recordHint": "Only questions you type into the input box; not quick buttons or replies like \"continue\" or \"OK\"."
+    },
+    "sidebar": {
+      "create": "New mind map",
+      "createOk": "Create",
+      "defaultName": "New mind map",
+      "deleteContent": "All its topics are deleted. This cannot be undone.",
+      "deleteTitle": "Delete the mind map \"{{title}}\"?",
+      "deleted": "Mind map deleted",
+      "group": "Mind maps",
+      "nameLabel": "Mind map name",
+      "renameTitle": "Rename mind map",
+      "untitled": "Untitled mind map"
+    },
+    "source": {
+      "claw": "Research Claw",
+      "module": "Module AI panel",
+      "notes": "Notes AI"
+    },
+    "toolbar": {
+      "addRoot": "Add a root topic",
+      "addRootShort": "Topic",
+      "export": "Export",
+      "exportFailed": "Export failed",
+      "exportMarkdown": "Markdown outline",
+      "exportPng": "PNG image",
+      "fileFailed": "{{num}} could not be filed; try again later",
+      "fileNow": "File now",
+      "filed": "{{placed}} filed, {{skipped}} skipped",
+      "fitView": "Fit to view",
+      "nothingToUndo": "Nothing to undo",
+      "pause": "Pause recording",
+      "restructure": "Reorganise",
+      "restructureHint": "Let the AI merge similar topics and adjust levels",
+      "resume": "Resume recording",
+      "search": "Search nodes",
+      "searchHits": "{{num}} found",
+      "undoAi": "Undo last filing",
+      "undoConflict": "The map has changed since, so this step cannot be undone",
+      "undoHint": {
+        "edit": "Undo the last edit",
+        "import": "Undo the history import",
+        "place": "Undo filing: {{label}}",
+        "restructure": "Undo the last reorganisation"
+      },
+      "undone": "Undone",
+      "waiting": "{{num}} to file"
+    }
+  },
   "models": {
     "edit": "Edit Model",
     "parameter_type": {
