@@ -7,10 +7,15 @@
 import { Trash } from '@phosphor-icons/react'
 import AffineNoteEditor from '@renderer/components/Notes/AffineNoteEditor'
 import { db } from '@renderer/databases'
-import ModuleChatPanel, { type ModuleChatPanelHandle } from '@renderer/pages/project/shared/ModuleChatPanel'
+import ModuleChatPanel, {
+  type ModuleChatPanelHandle,
+  type ModuleEmptyStateContent
+} from '@renderer/pages/project/shared/ModuleChatPanel'
+import { ensureDailyMap } from '@renderer/services/mindMap/store'
 import { buildReadingNoteAssetDirectory } from '@renderer/services/NoteAssetStorageService'
 import { ReadingNotesService } from '@renderer/services/ReadingNotesService'
 import type { Project, Reference } from '@renderer/types/easyidea'
+import { DAILY_MIND_MAP_ID } from '@renderer/types/mindMap'
 import type { ReadingNote, ReadingNoteBlockLink } from '@renderer/types/readingNote'
 import type { MenuProps } from 'antd'
 import { Button, Empty, message, Modal, Spin } from 'antd'
@@ -18,8 +23,12 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import type { MouseEvent, ReactNode } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 
+import { mindMapContextPrompt } from './mindmap/mindMapContext'
+import MindMapTreeGroup, { mapTitle } from './mindmap/MindMapTreeGroup'
+import MindMapWorkspace from './mindmap/MindMapWorkspace'
+import { useMindMaps } from './mindmap/useMindMapData'
 import {
   blockLinksOf,
   buildNotesTree,
@@ -33,7 +42,8 @@ import {
   notesToDelete,
   pruneSelection,
   referenceOverviewMarkdown,
-  settleTarget
+  settleTarget,
+  targetFromSearch
 } from './readingNotesModel'
 import ReadingNotesTree, { type NewNoteChoice } from './ReadingNotesTree'
 import ReferenceOverview from './ReferenceOverview'
@@ -99,7 +109,11 @@ function ReadingNotesWorkspace() {
   const references = useLiveQuery(() => db.references.toArray(), [], [] as Reference[])
   const notes = useLiveQuery(() => ReadingNotesService.list(), [], [] as ReadingNote[])
 
-  const [target, setTarget] = useState<NotesTarget | null>(null)
+  const maps = useMindMaps()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [target, setTarget] = useState<NotesTarget | null>(() => targetFromSearch(searchParams)?.target ?? null)
+  // a node of a mind map to show (from a "filed to" notice); the nonce makes the same node showable again
+  const [focusRequest, setFocusRequest] = useState<{ mapId: string; nodeId: string; nonce: number }>()
   const [selection, setSelection] = useState<Set<string>>(() => new Set())
   const [treeFolded, setTreeFolded] = useState(false)
   const [chatFolded, setChatFolded] = useState(false)
@@ -122,19 +136,48 @@ function ReadingNotesWorkspace() {
     ? buildReadingNoteAssetDirectory({ projectDataPath: noteProject.dataPath, noteId: openNote?.id })
     : ''
   const panelProjectId = chatProjectId(openNote, target, projects)
+  const openMap = target?.kind === 'mindmap' ? maps?.find((map) => map.id === target.mapId) : undefined
 
   const title =
+    (openMap && mapTitle(openMap, t('mindMap.daily.title'), t('mindMap.sidebar.untitled'))) ||
     openNote?.title ||
     (overviewReference
       ? t('notesPage.referenceOverallTitle', { title: overviewReference.title || t('notesPage.referenceFallback') })
       : t('notesPage.myNotes'))
   const markdown = openNote ? openNote.markdown : overviewReference ? referenceOverviewMarkdown(overviewNotes, t) : ''
 
+  // `?mindmap=…&node=…` or `?note=…`: open it, then drop the parameters from the address
+  const requestedNote = useRef<string | null>(null)
   useEffect(() => {
+    const asked = targetFromSearch(searchParams)
+    if (!asked) return
+    setTarget(asked.target)
+    requestedNote.current = asked.target.kind === 'note' ? asked.target.noteId : null
+    if (asked.nodeId && asked.target.kind === 'mindmap') {
+      setFocusRequest({ mapId: asked.target.mapId, nodeId: asked.nodeId, nonce: Date.now() })
+    }
+    setSearchParams({}, { replace: true })
+  }, [searchParams, setSearchParams])
+  useEffect(() => {
+    // a note asked for in the address waits for the note list to load before it can be found missing
+    if (target?.kind === 'note' && target.noteId === requestedNote.current) {
+      if (notes.length === 0) return
+      requestedNote.current = null
+    }
     const settled = settleTarget(target, notes)
     if (settled !== target) setTarget(settled)
   }, [notes, target])
   useEffect(() => setSelection((current) => pruneSelection(current, notes)), [notes])
+
+  useEffect(() => {
+    void ensureDailyMap()
+  }, [])
+  // a map that was deleted (or never existed) gives way to the daily map
+  useEffect(() => {
+    if (target?.kind === 'mindmap' && maps?.length && !maps.some((map) => map.id === target.mapId)) {
+      setTarget({ kind: 'mindmap', mapId: DAILY_MIND_MAP_ID })
+    }
+  }, [maps, target])
 
   const scheduleSave = useNoteSaver(
     useCallback((error: unknown) => message.error(errorText(error, t('notesPage.saveNoteFailed'))), [t])
@@ -263,18 +306,42 @@ function ReadingNotesWorkspace() {
     [t]
   )
 
+  const openMapId = openMap?.id
   const contextPrompt = useCallback(
-    () => notesContextPrompt({ title, note: openNote, referenceId: overviewReference?.id, markdown }, t),
-    [markdown, openNote, overviewReference?.id, t, title]
+    () =>
+      openMapId
+        ? mindMapContextPrompt(openMapId, title, t)
+        : notesContextPrompt({ title, note: openNote, referenceId: overviewReference?.id, markdown }, t),
+    [markdown, openMapId, openNote, overviewReference?.id, t, title]
   )
 
   const quickPhrases = useMemo(
-    () => [
-      { label: t('notesPage.quickOrganizeLabel'), prompt: t('notesPage.quickOrganizePrompt') },
-      { label: t('notesPage.quickExtractLabel'), prompt: t('notesPage.quickExtractPrompt') },
-      { label: t('notesPage.quickReviewLabel'), prompt: t('notesPage.quickReviewPrompt') }
-    ],
-    [t]
+    () =>
+      openMapId
+        ? [
+            { label: t('mindMap.quick.studyPathLabel'), prompt: t('mindMap.quick.studyPathPrompt') },
+            { label: t('mindMap.quick.summaryLabel'), prompt: t('mindMap.quick.summaryPrompt') },
+            { label: t('mindMap.quick.gapsLabel'), prompt: t('mindMap.quick.gapsPrompt') }
+          ]
+        : [
+            { label: t('notesPage.quickOrganizeLabel'), prompt: t('notesPage.quickOrganizePrompt') },
+            { label: t('notesPage.quickExtractLabel'), prompt: t('notesPage.quickExtractPrompt') },
+            { label: t('notesPage.quickReviewLabel'), prompt: t('notesPage.quickReviewPrompt') }
+          ],
+    [openMapId, t]
+  )
+  // with a map open, the empty AI panel talks about the map (the default text is about references)
+  const emptyState = useMemo<ModuleEmptyStateContent | undefined>(
+    () =>
+      openMapId
+        ? {
+            badge: t('mindMap.chatEmpty.badge'),
+            title: t('mindMap.chatEmpty.title'),
+            description: t('mindMap.chatEmpty.description'),
+            tips: [t('mindMap.chatEmpty.tipAsk'), t('mindMap.chatEmpty.tipQuick')]
+          }
+        : undefined,
+    [openMapId, t]
   )
 
   const scopeLabel = openNote
@@ -286,16 +353,31 @@ function ReadingNotesWorkspace() {
             : 'notesPage.scopeReference'
       )
     : ''
-  const meta = openNote
-    ? [scopeLabel, formatNoteTime(openNote.updatedAt, t('notesPage.justNow'))]
-        .concat(selection.size > 1 ? [t('notesPage.selectedNotesCount', { num: selection.size })] : [])
-        .join(' · ')
-    : overviewReference
-      ? t('notesPage.overviewMeta')
-      : t('notesPage.editorMetaEmpty')
+  const meta = openMap
+    ? [t(openMap.kind === 'daily' ? 'mindMap.meta.daily' : 'mindMap.meta.user'), t('mindMap.meta.keys')].join(' · ')
+    : openNote
+      ? [scopeLabel, formatNoteTime(openNote.updatedAt, t('notesPage.justNow'))]
+          .concat(selection.size > 1 ? [t('notesPage.selectedNotesCount', { num: selection.size })] : [])
+          .join(' · ')
+      : overviewReference
+        ? t('notesPage.overviewMeta')
+        : t('notesPage.editorMetaEmpty')
 
   let editor: ReactNode
-  if (target?.kind === 'overview') {
+  if (target?.kind === 'mindmap') {
+    editor = openMap ? (
+      <MindMapWorkspace
+        key={openMap.id}
+        map={openMap}
+        title={title}
+        focusRequest={focusRequest?.mapId === openMap.id ? focusRequest : undefined}
+      />
+    ) : (
+      <S.Blank>
+        <Spin />
+      </S.Blank>
+    )
+  } else if (target?.kind === 'overview') {
     editor = <ReferenceOverview notes={overviewNotes} onOpenExcerpt={openExcerpt} />
   } else if (target) {
     editor = (
@@ -350,6 +432,25 @@ function ReadingNotesWorkspace() {
         onNoteContextMenu={onNoteContextMenu}
         noteMenu={noteMenu}
         onOverviewClick={openOverview}
+        mindMaps={
+          <MindMapTreeGroup
+            maps={maps ?? []}
+            activeMapId={target?.kind === 'mindmap' ? target.mapId : null}
+            open={!closedGroups.has('mindmaps')}
+            onToggle={() => toggleGroup('mindmaps')}
+            onOpen={(mapId) => {
+              setSelection(new Set())
+              setTarget({ kind: 'mindmap', mapId })
+            }}
+            onDeleted={(mapId) =>
+              setTarget((current) =>
+                current?.kind === 'mindmap' && current.mapId === mapId
+                  ? { kind: 'mindmap', mapId: DAILY_MIND_MAP_ID }
+                  : current
+              )
+            }
+          />
+        }
       />
       <S.Workbench $chatCollapsed={chatFolded}>
         <S.EditorPane>
@@ -371,7 +472,8 @@ function ReadingNotesWorkspace() {
             sessionScopeKey={chatScopeKey(target)}
             sessionScopeLabel={title}
             selectedContext={target ? [{ id: title, label: title, type: 'custom' }] : []}
-            selectedContextTitle={t('notesPage.currentNote')}
+            selectedContextTitle={openMap ? t('mindMap.context.current') : t('notesPage.currentNote')}
+            emptyState={emptyState}
             contextPromptBuilder={contextPrompt}
             quickPhrases={quickPhrases}
           />

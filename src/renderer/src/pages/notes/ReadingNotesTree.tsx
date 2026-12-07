@@ -7,7 +7,7 @@ import type { Project, Reference } from '@renderer/types/easyidea'
 import type { ReadingNote } from '@renderer/types/readingNote'
 import type { MenuProps } from 'antd'
 import { Dropdown, Tooltip } from 'antd'
-import type { MouseEvent } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import type { NotesTarget, NotesTree } from './readingNotesModel'
@@ -30,6 +30,8 @@ interface Props {
   onNoteContextMenu: (note: ReadingNote) => void
   noteMenu: (note: ReadingNote) => MenuProps
   onOverviewClick: (reference: Reference, project: Project) => void
+  /** the mind map group, shown above the notes */
+  mindMaps?: ReactNode
 }
 
 const PROJECT_KEY_PREFIX = 'project:'
@@ -108,6 +110,7 @@ export default function ReadingNotesTree(props: Props) {
         </S.FoldedRail>
       ) : (
         <S.TreeScroller>
+          {props.mindMaps}
           <S.TreeSection>
             <S.SectionHead>
               <S.GroupToggle type="button" onClick={() => props.onToggleGroup('global')}>

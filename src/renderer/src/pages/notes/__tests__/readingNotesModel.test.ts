@@ -17,7 +17,8 @@ import {
   notesToDelete,
   pruneSelection,
   referenceOverviewMarkdown,
-  settleTarget
+  settleTarget,
+  targetFromSearch
 } from '../readingNotesModel'
 
 const t = ((key: string, values?: Record<string, unknown>) =>
@@ -152,6 +153,17 @@ describe('text for the AI panel', () => {
     expect(chatScopeKey(null)).toBe('notes:home:empty')
     expect(chatScopeKey({ kind: 'note', noteId: 'n1' })).toBe('notes:note:n1')
     expect(chatScopeKey({ kind: 'overview', referenceId: 'r1', projectId: 'p1' })).toBe('notes:reference-overview:r1')
+    expect(chatScopeKey({ kind: 'mindmap', mapId: 'daily' })).toBe('notes:mindmap:daily')
+  })
+
+  it('reads the map node or the note the address asks for', () => {
+    expect(targetFromSearch(new URLSearchParams('mindmap=daily&node=n7'))).toEqual({
+      target: { kind: 'mindmap', mapId: 'daily' },
+      nodeId: 'n7'
+    })
+    expect(targetFromSearch(new URLSearchParams('mindmap=m2'))).toEqual({ target: { kind: 'mindmap', mapId: 'm2' } })
+    expect(targetFromSearch(new URLSearchParams('note=n1'))).toEqual({ target: { kind: 'note', noteId: 'n1' } })
+    expect(targetFromSearch(new URLSearchParams(''))).toBeNull()
   })
 
   it('works in the note’s project, else the overview’s, else the first project', () => {
@@ -193,6 +205,8 @@ describe('selection', () => {
     expect(settleTarget({ kind: 'note', noteId: 'gone' }, [])).toBeNull()
     expect(settleTarget(open, notes)).toBe(open)
     expect(settleTarget(overview, notes)).toBe(overview)
+    const map: NotesTarget = { kind: 'mindmap', mapId: 'daily' }
+    expect(settleTarget(map, [])).toBe(map)
     expect(settleTarget(null, [])).toBeNull()
   })
 })

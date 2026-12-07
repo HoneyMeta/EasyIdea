@@ -12,6 +12,7 @@ import type { TFunction } from 'i18next'
 export type NotesTarget =
   | { kind: 'note'; noteId: string }
   | { kind: 'overview'; referenceId: string; projectId?: string }
+  | { kind: 'mindmap'; mapId: string }
 
 export interface ReferenceNotes {
   reference: Reference
@@ -149,6 +150,7 @@ export function notesContextPrompt(
  */
 export function chatScopeKey(target: NotesTarget | null): string {
   if (!target) return 'notes:home:empty'
+  if (target.kind === 'mindmap') return `notes:mindmap:${target.mapId}`
   return target.kind === 'note' ? `notes:note:${target.noteId}` : `notes:reference-overview:${target.referenceId}`
 }
 
@@ -192,4 +194,15 @@ export function settleTarget(target: NotesTarget | null, notes: readonly Reading
   if (!target) return first
   if (target.kind === 'note' && !notes.some((note) => note.id === target.noteId)) return first
   return target
+}
+
+/** What the page address asks to open: `?mindmap=<id>&node=<id>` (a notice link) or `?note=<id>`. */
+export function targetFromSearch(search: URLSearchParams): { target: NotesTarget; nodeId?: string } | null {
+  const mapId = search.get('mindmap')
+  if (mapId) {
+    const nodeId = search.get('node')
+    return nodeId ? { target: { kind: 'mindmap', mapId }, nodeId } : { target: { kind: 'mindmap', mapId } }
+  }
+  const noteId = search.get('note')
+  return noteId ? { target: { kind: 'note', noteId } } : null
 }

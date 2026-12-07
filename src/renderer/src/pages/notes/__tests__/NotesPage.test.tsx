@@ -57,6 +57,15 @@ const service = vi.hoisted(() => ({
 
 const chat = vi.hoisted(() => ({ props: {} as Record<string, any>, appendToInput: vi.fn() }))
 
+// the mind maps: two maps, a stand-in for the map editor and the map's outline for the AI panel
+const mindMaps = vi.hoisted(() => ({
+  maps: [
+    { id: 'daily', kind: 'daily', title: '', createdAt: 1, updatedAt: 1 },
+    { id: 'm2', kind: 'user', title: 'Thesis plan', createdAt: 2, updatedAt: 2 }
+  ],
+  ensureDailyMap: vi.fn(async () => undefined)
+}))
+
 vi.mock('react-i18next', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   useTranslation: () => ({
@@ -134,6 +143,27 @@ vi.mock('dexie-react-hooks', async () => {
   }
 })
 
+vi.mock('../mindmap/useMindMapData', () => ({ useMindMaps: () => mindMaps.maps }))
+vi.mock('../mindmap/MindMapWorkspace', () => ({
+  default: (props: Record<string, any>) => (
+    <div
+      data-testid="mindmap"
+      data-map={props.map.id}
+      data-title={props.title}
+      data-focus={props.focusRequest?.nodeId ?? ''}
+    />
+  )
+}))
+vi.mock('../mindmap/mindMapContext', () => ({
+  mindMapContextPrompt: async (mapId: string, title: string) => `outline of ${mapId}: ${title}`
+}))
+vi.mock('@renderer/services/mindMap/store', () => ({
+  ensureDailyMap: mindMaps.ensureDailyMap,
+  createMindMap: vi.fn(),
+  renameMindMap: vi.fn(),
+  deleteMindMap: vi.fn(async () => true)
+}))
+
 import NotesPage from '../NotesPage'
 
 const note = (id: string, extra: Partial<ReadingNote>): ReadingNote => ({
@@ -182,12 +212,17 @@ function seed() {
 }
 
 function Where() {
-  return <output data-testid="where">{useLocation().pathname}</output>
+  const location = useLocation()
+  return (
+    <output data-testid="where" data-search={location.search}>
+      {location.pathname}
+    </output>
+  )
 }
 
-function renderPage(children?: ReactNode) {
+function renderPage(children?: ReactNode, entry = '/notes') {
   return render(
-    <MemoryRouter initialEntries={['/notes']}>
+    <MemoryRouter initialEntries={[entry]}>
       <NotesPage />
       <Where />
       {children}
@@ -359,5 +394,56 @@ describe('My Notes page', () => {
 
     fireEvent.click(screen.getByText('add selection'))
     expect(chat.appendToInput).toHaveBeenCalledWith('\n\nnotesPage.noteFragmentPrefix\npicked text')
+  })
+})
+
+describe('Mind maps on My Notes', () => {
+  it('lists the daily map and the user maps above the notes, and opens a map with its own AI conversation', async () => {
+    renderPage()
+    const panel = within(tree())
+    const group = await panel.findByTestId('mindmap-group')
+    const globalGroup = panel.getByText('notesPage.groupGlobal')
+    expect(group.compareDocumentPosition(globalGroup) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(within(group).getByText('mindMap.daily.title')).toBeTruthy()
+    expect(within(group).getByText('Thesis plan')).toBeTruthy()
+    expect(mindMaps.ensureDailyMap).toHaveBeenCalled()
+
+    fireEvent.click(within(group).getByText('mindMap.daily.title'))
+    await waitFor(() => expect(screen.getByTestId('mindmap').dataset.map).toBe('daily'))
+    expect(screen.queryByTestId('editor')).toBeNull()
+    expect(editorTitle().textContent).toContain('mindMap.daily.title')
+    expect(chat.props.sessionScopeKey).toBe('notes:mindmap:daily')
+    expect(chat.props.selectedContextTitle).toBe('mindMap.context.current')
+    expect(chat.props.emptyState).toMatchObject({ badge: 'mindMap.chatEmpty.badge', title: 'mindMap.chatEmpty.title' })
+    expect(await chat.props.contextPromptBuilder()).toBe('outline of daily: mindMap.daily.title')
+    expect(chat.props.quickPhrases.map((phrase: { label: string }) => phrase.label)).toEqual([
+      'mindMap.quick.studyPathLabel',
+      'mindMap.quick.summaryLabel',
+      'mindMap.quick.gapsLabel'
+    ])
+
+    // back to a note
+    fireEvent.click(within(tree()).getByText('Method comparison'))
+    await waitFor(() => expect(screen.getByTestId('editor').dataset.note).toBe('pn'))
+    expect(chat.props.emptyState).toBeUndefined()
+  })
+
+  it('opens the map node a notice links to, then clears the address', async () => {
+    renderPage(undefined, '/notes?mindmap=daily&node=n7')
+    const map = await screen.findByTestId('mindmap')
+    expect(map.dataset.map).toBe('daily')
+    expect(map.dataset.focus).toBe('n7')
+    await waitFor(() => expect(screen.getByTestId('where').dataset.search).toBe(''))
+    expect(screen.queryByTestId('editor')).toBeNull()
+  })
+
+  it('opens the note a link names', async () => {
+    renderPage(undefined, '/notes?note=rn')
+    await waitFor(() => expect(screen.getByTestId('editor').dataset.note).toBe('rn'))
+  })
+
+  it('falls back to the daily map when the open map is gone', async () => {
+    renderPage(undefined, '/notes?mindmap=deleted')
+    await waitFor(() => expect(screen.getByTestId('mindmap').dataset.map).toBe('daily'))
   })
 })
