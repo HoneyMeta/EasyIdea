@@ -83,6 +83,8 @@ export class WindowService {
   private miniViewReady = false
   private pendingLocalTasks: ResearchClawLocalTaskPayload[] = []
   private pendingRemoteCommands: ResearchClawRemoteCommandPayload[] = []
+  /** Other messages for the ResearchClaw view (a screenshot to attach, …), sent once it is ready. */
+  private pendingViewMessages: Array<{ channel: IpcChannel; payload: unknown }> = []
   private readonly remoteCommandWaiters = new Map<string, Waiter>()
 
   private bubbleWindow: BrowserWindow | null = null
@@ -871,6 +873,12 @@ export class WindowService {
     return this.deliverToMiniView(false)
   }
 
+  /** A message for the ResearchClaw view: the window is shown and focused, the message waits for the view. */
+  public sendToResearchClawView(channel: IpcChannel, payload: unknown): boolean {
+    this.pendingViewMessages.push({ channel, payload })
+    return this.deliverToMiniView(true)
+  }
+
   /** Make sure the mini window and its view exist, then hand over whatever is queued. */
   private deliverToMiniView(reveal: boolean): boolean {
     this.pendingMiniView = 'researchclaw'
@@ -899,6 +907,8 @@ export class WindowService {
     for (const task of tasks) mini.webContents.send(IpcChannel.ResearchClaw_LocalTask, task)
     const commands = this.pendingRemoteCommands.splice(0)
     for (const command of commands) mini.webContents.send(IpcChannel.ResearchClaw_RemoteCommand, command)
+    const messages = this.pendingViewMessages.splice(0)
+    for (const message of messages) mini.webContents.send(message.channel, message.payload)
   }
 
   /** Forward a remote command and wait for the chat's answer (see resolveResearchClawRemoteCommandResult). */

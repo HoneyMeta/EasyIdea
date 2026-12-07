@@ -5112,6 +5112,44 @@
       "undo": "撤销"
     }
   },
+  "screenshot": {
+    "action_failed": "截图没处理成功，请再试一次",
+    "ask_placeholder": "想问这张图什么？",
+    "button": "截图提问",
+    "button_with_keys": "截图提问（{{keys}}）",
+    "capture_failed": "截图失败，请再试一次",
+    "copied": "已复制",
+    "file_name_prefix": "EasyIdea截图",
+    "overlay": {
+      "ask": "问 AI",
+      "ask_tip": "问 AI（空格）",
+      "cancel": "取消",
+      "cancel_tip": "取消（Esc）",
+      "copy": "复制",
+      "copy_tip": "复制（Enter）",
+      "hint": "拖动边角调整 · Enter 复制 · Esc 取消",
+      "save": "保存",
+      "save_tip": "保存（{{keys}}）",
+      "start": "拖动鼠标选择区域 · Esc 退出"
+    },
+    "permission": {
+      "detail": "截图要用到 macOS 的屏幕录制权限。请在“系统设置 › 隐私与安全性 › 屏幕录制”里打开 EasyIdea，然后重启 EasyIdea。授权后要重启才生效，这是 macOS 的规定。",
+      "later": "以后再说",
+      "open_settings": "打开系统设置",
+      "title": "需要允许屏幕录制"
+    },
+    "save_dialog_title": "保存截图",
+    "settings": {
+      "duplicate": "EasyIdea 已经在用这组按键了，换一个吧",
+      "help": "在任何地方按下快捷键都能截图，截完可以复制、保存，或者直接问 AI。各模块右侧的 AI 助手和科研Claw 的输入框旁边也有截图按钮。",
+      "invalid": "这组按键不适合做全局快捷键，换一个吧",
+      "recording": "按下新的快捷键（Esc 取消）",
+      "reset": "恢复默认",
+      "row": "截图提问",
+      "taken": "被其他软件占用，换一个吧",
+      "title": "快捷键"
+    }
+  },
   "settings": {
     "about": {
       "aboutUs": {

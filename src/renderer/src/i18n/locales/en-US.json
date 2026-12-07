@@ -5112,6 +5112,44 @@
       "undo": "Undo"
     }
   },
+  "screenshot": {
+    "action_failed": "Something went wrong with the screenshot. Please try again.",
+    "ask_placeholder": "What would you like to ask about this image?",
+    "button": "Screenshot and ask",
+    "button_with_keys": "Screenshot and ask ({{keys}})",
+    "capture_failed": "Couldn't take the screenshot. Please try again.",
+    "copied": "Copied",
+    "file_name_prefix": "EasyIdea-screenshot",
+    "overlay": {
+      "ask": "Ask AI",
+      "ask_tip": "Ask AI (Space)",
+      "cancel": "Cancel",
+      "cancel_tip": "Cancel (Esc)",
+      "copy": "Copy",
+      "copy_tip": "Copy (Enter)",
+      "hint": "Drag the edges to adjust · Enter to copy · Esc to cancel",
+      "save": "Save",
+      "save_tip": "Save ({{keys}})",
+      "start": "Drag to select an area · Esc to exit"
+    },
+    "permission": {
+      "detail": "Screenshots need the macOS Screen Recording permission. Turn on EasyIdea in System Settings › Privacy & Security › Screen Recording, then restart EasyIdea. macOS applies the permission only after a restart.",
+      "later": "Not now",
+      "open_settings": "Open System Settings",
+      "title": "Allow screen recording"
+    },
+    "save_dialog_title": "Save screenshot",
+    "settings": {
+      "duplicate": "EasyIdea already uses these keys. Try a different combination.",
+      "help": "Press the shortcut anywhere to take a screenshot, then copy it, save it or ask AI about it. The AI panels of the modules and the Research Claw also have a screenshot button next to the input.",
+      "invalid": "These keys can't be a global shortcut. Try a different combination.",
+      "recording": "Press new keys (Esc to cancel)",
+      "reset": "Reset",
+      "row": "Screenshot and ask",
+      "taken": "Another app is using these keys. Try a different combination.",
+      "title": "Shortcuts"
+    }
+  },
   "settings": {
     "about": {
       "aboutUs": {

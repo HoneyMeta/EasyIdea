@@ -133,6 +133,17 @@ import type {
   ResearchClawRemoteCommandPayload
 } from '@shared/researchClaw'
 import type {
+  ScreenshotAttachPayload,
+  ScreenshotOverlayInit,
+  ScreenshotOverlayResult,
+  ScreenshotShortcutSetting,
+  ScreenshotShortcutStatus,
+  ScreenshotStartRequest,
+  ScreenshotStartResult,
+  ScreenshotVisiblePanelQuery,
+  ScreenshotVisiblePanelReply
+} from '@shared/screenshot'
+import type {
   FileExternalBinaryReadResult,
   WritingDocxMigrationRequest,
   WritingDocxMigrationResult,
@@ -690,6 +701,26 @@ const api = {
     startLocalTask: ask<[payload: ResearchClawLocalTaskPayload]>(IpcChannel.ResearchClaw_StartLocalTask, 1),
     onRemoteCommand: listen<(payload: ResearchClawRemoteCommandPayload) => void>(IpcChannel.ResearchClaw_RemoteCommand),
     onLocalTask: listen<(payload: ResearchClawLocalTaskPayload) => void>(IpcChannel.ResearchClaw_LocalTask)
+  },
+  /** Screenshot to copy / save / ask AI (see src/main/services/screenshot). */
+  screenshot: {
+    start: ask<[request: ScreenshotStartRequest], ScreenshotStartResult>(IpcChannel.Screenshot_Start, 1),
+    setShortcut: ask<[setting: ScreenshotShortcutSetting], ScreenshotShortcutStatus>(
+      IpcChannel.Screenshot_SetShortcut,
+      1
+    ),
+    getShortcutStatus: ask<[], ScreenshotShortcutStatus>(IpcChannel.Screenshot_GetShortcutStatus, 0),
+    onAttach: listen<(payload: ScreenshotAttachPayload) => void>(IpcChannel.Screenshot_Attach),
+    onVisiblePanelQuery: listen<(query: ScreenshotVisiblePanelQuery) => void>(IpcChannel.Screenshot_QueryVisiblePanel),
+    replyVisiblePanel: tell<[reply: ScreenshotVisiblePanelReply]>(IpcChannel.Screenshot_VisiblePanelReply, 1),
+    /** Used by the capture overlay page only. */
+    overlay: {
+      getInit: ask<[], ScreenshotOverlayInit | null>(IpcChannel.Screenshot_OverlayGetInit, 0),
+      ready: tell(IpcChannel.Screenshot_OverlayReady, 0),
+      selectionStarted: tell(IpcChannel.Screenshot_OverlaySelectionStarted, 0),
+      finish: tell<[result: ScreenshotOverlayResult]>(IpcChannel.Screenshot_OverlayFinish, 1),
+      onReset: listen<() => void>(IpcChannel.Screenshot_OverlayReset, (callback) => callback())
+    }
   },
   aes: {
     encrypt: ask<[text: string, secretKey: string, iv: string]>(IpcChannel.Aes_Encrypt, 3),

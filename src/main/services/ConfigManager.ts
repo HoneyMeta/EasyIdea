@@ -36,7 +36,11 @@ export enum ConfigKeys {
   GitPath = 'gitPath',
   /** 'manual' | 'auto' | null */
   GitPathSource = 'gitPathSource',
-  GitIgnoreTemplate = 'gitIgnoreTemplate'
+  GitIgnoreTemplate = 'gitIgnoreTemplate',
+  /** The folder the screenshot save dialog last saved into. */
+  ScreenshotSaveFolder = 'screenshotSaveFolder',
+  /** macOS: EasyIdea has asked for the Screen Recording permission once. */
+  ScreenshotAccessRequested = 'screenshotAccessRequested'
 }
 
 /** On/off settings and the value they have until the user changes them. */
@@ -194,6 +198,15 @@ export class ConfigManager {
 
   getShortcuts(): Shortcut[] | [] {
     return this.read<Shortcut[]>(ConfigKeys.Shortcuts, ZOOM_SHORTCUTS)
+  }
+
+  /** Stores one shortcut, replacing the entry with the same key (the others stay as they are). */
+  saveShortcut(shortcut: Shortcut): void {
+    const current = this.getShortcuts()
+    const list = Array.isArray(current) ? current : []
+    const at = list.findIndex((entry) => entry.key === shortcut.key)
+    const next = at === -1 ? [...list, shortcut] : list.map((entry, index) => (index === at ? shortcut : entry))
+    this.write(ConfigKeys.Shortcuts, next)
   }
 
   // --- updates --------------------------------------------------------------------------------

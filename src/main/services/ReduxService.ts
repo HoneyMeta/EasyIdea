@@ -23,7 +23,8 @@ const SECONDARY_PAGES = [
   'pdfPreviewWindow.html',
   'readingNoteWindow.html',
   'researchClawBubble.html',
-  'miniWindow.html'
+  'miniWindow.html',
+  'screenshotOverlay.html'
 ]
 
 /** The main window, or (while it does not exist) the first window showing the main page. */

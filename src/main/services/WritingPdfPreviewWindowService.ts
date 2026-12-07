@@ -46,7 +46,8 @@ const AUXILIARY_WINDOW_URL_MARKERS = [
   'pdfPreviewWindow.html',
   'readingNoteWindow.html',
   'researchClawBubble.html',
-  'miniWindow.html'
+  'miniWindow.html',
+  'screenshotOverlay.html'
 ]
 
 function isPrimaryRendererWindow(candidate: BrowserWindow): boolean {

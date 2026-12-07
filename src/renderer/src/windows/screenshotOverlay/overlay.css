@@ -1,0 +1,221 @@
+/* The capture overlay page (screenshotOverlay.html). It loads none of the app's styles. */
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+body {
+  font:
+    13px / 1.4 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.shot-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.shot-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.shot-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+}
+
+.shot-start {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(24, 24, 27, 0.82);
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* The dim around the selection is its own shadow. */
+.shot-selection {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid #00b96b;
+  box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+}
+
+.shot-handle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+  border: 1px solid #00b96b;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.shot-handle-nw,
+.shot-handle-w,
+.shot-handle-sw {
+  left: -5px;
+}
+
+.shot-handle-ne,
+.shot-handle-e,
+.shot-handle-se {
+  right: -5px;
+}
+
+.shot-handle-n,
+.shot-handle-s {
+  left: calc(50% - 4px);
+}
+
+.shot-handle-nw,
+.shot-handle-n,
+.shot-handle-ne {
+  top: -5px;
+}
+
+.shot-handle-sw,
+.shot-handle-s,
+.shot-handle-se {
+  bottom: -5px;
+}
+
+.shot-handle-w,
+.shot-handle-e {
+  top: calc(50% - 4px);
+}
+
+.shot-size {
+  position: absolute;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: rgba(24, 24, 27, 0.85);
+  color: #fff;
+  font-size: 12px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.shot-toolbar {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  cursor: default;
+}
+
+.shot-toolbar-hidden {
+  visibility: hidden;
+}
+
+.shot-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+}
+
+.shot-actions button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #27272a;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.shot-actions button:hover {
+  background: #f1f1f3;
+}
+
+.shot-actions button.shot-primary {
+  background: #00b96b;
+  color: #fff;
+}
+
+.shot-actions button.shot-primary:hover {
+  background: #00a35f;
+}
+
+.shot-actions button.shot-icon {
+  width: 30px;
+  padding: 0;
+  justify-content: center;
+  color: #52525b;
+}
+
+.shot-separator {
+  width: 1px;
+  height: 18px;
+  margin: 0 3px;
+  background: #e4e4e7;
+}
+
+/* Tooltips with the keys, above the buttons (below when the toolbar is at the top of the screen). */
+.shot-actions button[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(24, 24, 27, 0.92);
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.shot-tips-below .shot-actions button[data-tip]:hover::after {
+  top: calc(100% + 8px);
+  bottom: auto;
+}
+
+.shot-hint {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(24, 24, 27, 0.72);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  white-space: nowrap;
+}

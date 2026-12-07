@@ -13,6 +13,7 @@ import { registerAppChannels } from './appChannels'
 import { registerFileChannels } from './fileChannels'
 import { registerProviderChannels } from './providerChannels'
 import { registerResearchChannels } from './researchChannels'
+import { registerScreenshotChannels } from './screenshotChannels'
 import { registerWindowChannels } from './windowChannels'
 import { registerWorkspaceChannels } from './workspaceChannels'
 
@@ -26,6 +27,7 @@ export async function registerIpc(mainWindow: BrowserWindow, app: Electron.App):
   registerAppChannels(mainWindow, app)
   registerFileChannels()
   registerWindowChannels(mainWindow)
+  registerScreenshotChannels()
   registerResearchChannels()
   registerAgentChannels()
   registerWorkspaceChannels(mainWindow)

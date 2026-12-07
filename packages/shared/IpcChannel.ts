@@ -369,6 +369,20 @@ export const IpcChannel = channels(
     'SetMouseIgnore',
     'AckActivity'
   ]),
+  // screenshots: the global shortcut, the capture overlay windows and "ask AI" into a chat input
+  area('Screenshot', [
+    'Start',
+    'SetShortcut',
+    'GetShortcutStatus',
+    'Attach',
+    'QueryVisiblePanel',
+    'VisiblePanelReply',
+    'OverlayGetInit',
+    'OverlayReady',
+    'OverlaySelectionStarted',
+    'OverlayFinish',
+    'OverlayReset'
+  ]),
   // Python execution
   area('Python', ['Execute']),
   // the Python interpreter EasyIdea uses

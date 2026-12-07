@@ -244,10 +244,14 @@ export default defineConfig({
       rollupOptions: {
         // one HTML entry per window
         input: Object.fromEntries(
-          ['index', 'miniWindow', 'pdfPreviewWindow', 'readingNoteWindow', 'researchClawBubble'].map((page) => [
-            page,
-            resolve(__dirname, `src/renderer/${page}.html`)
-          ])
+          [
+            'index',
+            'miniWindow',
+            'pdfPreviewWindow',
+            'readingNoteWindow',
+            'researchClawBubble',
+            'screenshotOverlay'
+          ].map((page) => [page, resolve(__dirname, `src/renderer/${page}.html`)])
         ),
         // A window's entry chunk runs that window's start-up code (init.ts, render). With Vite's default
         // (false) the bundler may move modules shared with other windows into an entry chunk and export them
