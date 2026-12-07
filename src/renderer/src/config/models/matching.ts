@@ -6,10 +6,15 @@
  * they load, inside import cycles with each other and with the rest of the app.
  */
 import type { Model, ModelType } from '@renderer/types'
-import { getLowerBaseModelName, isUserSelectedModelType } from '@renderer/utils'
+import {
+  anyPattern as sharedAnyPattern,
+  capabilityChoice,
+  isDoubaoCapabilityModel,
+  lowerBaseModelName
+} from '@shared/config/modelCapabilities'
 
 export function baseId(model: Model): string {
-  return getLowerBaseModelName(model.id)
+  return lowerBaseModelName(model.id)
 }
 
 /** A test on a base id. */
@@ -61,15 +66,15 @@ export function onIdOrName(check: (model: Model) => boolean): (model?: Model | n
 
 /** The user's own setting for a capability of this model, when they made one. */
 export function userChoice(model: Model, type: ModelType): boolean | undefined {
-  return isUserSelectedModelType(model, type)
+  return capabilityChoice(model, type)
 }
 
 /** Doubao models are recognised by provider or id; some of their checks also read the display name. */
 export function isDoubaoModel(model: Model): boolean {
-  return model.provider === 'doubao' || baseId(model).includes('doubao')
+  return isDoubaoCapabilityModel(model)
 }
 
 /** One case-insensitive pattern that matches when any of `alternatives` does. */
 export function anyPattern(alternatives: readonly string[], flags = 'i'): RegExp {
-  return new RegExp(alternatives.map((source) => `(?:${source})`).join('|'), flags)
+  return sharedAnyPattern(alternatives, flags)
 }

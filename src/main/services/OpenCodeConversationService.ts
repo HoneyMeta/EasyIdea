@@ -18,6 +18,7 @@ import {
   resolveOpenCodeReasoningVariant
 } from '@main/services/opencode/providerConfig'
 import { reduxService } from '@main/services/ReduxService'
+import { isVisionModel } from '@shared/config/modelCapabilities'
 import { resolveModelLimits } from '@shared/config/modelLimits'
 import {
   type OpenCodeEndpointClass,
@@ -757,13 +758,13 @@ type SentPromptTarget = {
   sessionId: string
 }
 
+/**
+ * Whether OpenCode may send the model images: the same rule as the chat inputs' (isVisionModel), so an
+ * image a user attaches for a model that can see it is not dropped on the way.
+ */
 function resolveOpenCodeModelModalities(model?: Model) {
-  const supportsVision = (model?.capabilities || []).some(
-    (capability) => capability.type === 'vision' && capability.isUserSelected !== false
-  )
-
   return {
-    input: supportsVision ? ['text', 'image'] : ['text'],
+    input: isVisionModel(model) ? ['text', 'image'] : ['text'],
     output: ['text']
   }
 }

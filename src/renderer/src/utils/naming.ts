@@ -2,6 +2,7 @@
 import { getProviderLabel } from '@renderer/i18n/label'
 import type { Provider } from '@renderer/types'
 import { isSystemProvider } from '@renderer/types'
+import { lowerBaseModelName } from '@shared/config/modelCapabilities'
 
 /** Aggregators whose model ids put the family before the first `-`/`_` as well. */
 const FLAT_ID_PROVIDERS = ['aihubmix', 'silicon', 'ocoolai', 'o3', 'dmxapi']
@@ -29,17 +30,9 @@ export const getDefaultGroupName = (modelId: string, providerId?: string): strin
 /** The part after the last `delimiter`: "deepseek-ai/deepseek/deepseek-r1" -> "deepseek-r1". */
 export const getBaseModelName = (id: string, delimiter: string = '/'): string => id.split(delimiter).pop() as string
 
-/** Suffixes marking free or cloud variants (OpenRouter `:free`, EasyIdea `(free)`, Ollama `:cloud`). */
-const VARIANT_SUFFIXES = [':free', '(free)', ':cloud']
-
-/** Lower-cased base name without a variant suffix. */
-export const getLowerBaseModelName = (modelId: string, separator = '/'): string => {
-  let name = getBaseModelName(modelId, separator).toLowerCase()
-  for (const suffix of VARIANT_SUFFIXES) {
-    if (name.endsWith(suffix)) name = name.replace(suffix, '')
-  }
-  return name
-}
+/** Lower-cased base name without a variant suffix (the capability checks read models by it). */
+export const getLowerBaseModelName = (modelId: string, separator = '/'): string =>
+  lowerBaseModelName(modelId, separator)
 
 /** Built-in providers get their translated label, custom ones the name the user gave them. */
 export const getFancyProviderName = (provider: Provider) =>

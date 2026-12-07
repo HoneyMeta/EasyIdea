@@ -3313,6 +3313,49 @@ describe('OpenCodeConversationService', () => {
     })
   })
 
+  it.each([
+    ['a user-added gpt-4o the user set nothing for (known by its name)', 'gpt-4o', undefined, ['text', 'image']],
+    ['a gpt-4o the user marked as not seeing images', 'gpt-4o', false, ['text']],
+    ['a model the user marked as seeing images', 'my-local-model', true, ['text', 'image']],
+    ['a text model', 'deepseek-chat', undefined, ['text']]
+  ])('sends images by the same rule as the chat inputs: %s', async (_case, id, isUserSelected, input) => {
+    const realFs = await vi.importActual<typeof NodeFs>('node:fs')
+    const realOs = await vi.importActual<typeof NodeOs>('node:os')
+    const service = new OpenCodeConversationService()
+    const cwd = realFs.mkdtempSync(path.join(realOs.tmpdir(), 'easyidea-opencode-vision-rule-'))
+    tempDirs.push(cwd)
+
+    await (service as any).writeOpenCodeConfig({
+      config: {
+        binding: {
+          endpointClass: 'openai-chat',
+          preferredNpm: '@ai-sdk/openai-compatible',
+          source: 'provider-default'
+        },
+        modelName: id,
+        npm: '@ai-sdk/openai-compatible',
+        options: { apiKey: 'secret', baseURL: 'http://127.0.0.1:9361/v1' },
+        providerKey: 'my-gateway'
+      },
+      cwd,
+      model: {
+        id,
+        name: id,
+        provider: 'my-gateway',
+        group: 'my-gateway',
+        ...(isUserSelected === undefined ? {} : { capabilities: [{ type: 'vision', isUserSelected }] })
+      } as any,
+      modelId: id,
+      provider: { id: 'my-gateway', apiHost: 'http://127.0.0.1:9361', type: 'openai' } as any,
+      providerKey: 'my-gateway'
+    })
+
+    expect(engineConfigPushes.at(-1)!.config.providers[0].models[0].capabilities).toMatchObject({
+      input,
+      output: ['text']
+    })
+  })
+
   it('uses a separate OpenCode provider key for EasyIdea Anthropic models', async () => {
     const realFs = await vi.importActual<typeof NodeFs>('node:fs')
     const realOs = await vi.importActual<typeof NodeOs>('node:os')
