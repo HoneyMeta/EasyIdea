@@ -67,12 +67,34 @@ export async function removeOldScreenshots(
   return removed
 }
 
-/** The folder the save dialog opens in: the last one used while it still exists, else `fallback`. */
-export async function saveFolder(remembered: string | undefined | null, fallback: string): Promise<string> {
-  if (!remembered) return fallback
+type KnownFolder = 'pictures' | 'desktop' | 'home'
+
+async function isFolder(candidate: string): Promise<boolean> {
   try {
-    return (await fs.stat(remembered)).isDirectory() ? remembered : fallback
+    return (await fs.stat(candidate)).isDirectory()
   } catch {
-    return fallback
+    return false
   }
+}
+
+/**
+ * The folder the save dialog opens in: the last one used, else Pictures, else Desktop, the first that exists, else
+ * home. On Windows Electron throws ("Failed to get 'pictures' path") for some known folders missing from the profile
+ * and names others that do not exist.
+ */
+export async function saveFolder(
+  remembered: string | undefined | null,
+  getPath: (name: KnownFolder) => string
+): Promise<string> {
+  const candidates = [() => remembered, () => getPath('pictures'), () => getPath('desktop')]
+  for (const candidate of candidates) {
+    let folder: string | undefined | null = null
+    try {
+      folder = candidate()
+    } catch {
+      // not in this profile
+    }
+    if (folder && (await isFolder(folder))) return folder
+  }
+  return getPath('home')
 }

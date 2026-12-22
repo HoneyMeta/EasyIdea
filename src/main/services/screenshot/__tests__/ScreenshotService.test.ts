@@ -1,6 +1,7 @@
 import { promises as fs } from 'node:fs'
 
 import { IpcChannel } from '@shared/IpcChannel'
+import { screen } from 'electron'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => {
@@ -168,6 +169,29 @@ describe('saving from the overlay', () => {
     await vi.waitFor(() => expect(overlay.webContents.send).toHaveBeenCalledWith(IpcChannel.Screenshot_OverlayResume))
     service.overlayFinish(overlay.webContents as any, { action: 'cancel' })
     expect(overlay.destroy).toHaveBeenCalled()
+  })
+})
+
+describe('screens changing during a capture', () => {
+  const metricsListener = () => {
+    const calls = vi.mocked(screen.on).mock.calls as unknown as [string, (...args: unknown[]) => void][]
+    return calls.filter(([name]) => name === 'display-metrics-changed').at(-1)![1]
+  }
+
+  it('keeps going when only the work area changes (taskbar, docked side bar)', async () => {
+    const overlay = await capture()
+    metricsListener()({}, mocks.display, ['workArea'])
+    expect(service.isCapturing()).toBe(true)
+    expect(overlay.destroy).not.toHaveBeenCalled()
+    service.overlayFinish(overlay.webContents as any, { action: 'cancel' })
+  })
+
+  it('cancels when a display changes size or scale', async () => {
+    const overlay = await capture()
+    metricsListener()({}, mocks.display, ['workArea', 'scaleFactor'])
+    expect(service.isCapturing()).toBe(false)
+    expect(overlay.destroy).toHaveBeenCalled()
+    expect(screen.removeListener).toHaveBeenCalledWith('display-metrics-changed', expect.any(Function))
   })
 })
 

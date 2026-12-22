@@ -269,13 +269,18 @@ export class ScreenshotService {
         this.finish(session, { action: 'cancel' }, null)
       }
     }
+    // a change of the work area alone (the taskbar, a docked side bar such as a PC manager's) leaves the
+    // pictures and the overlays right; a change of size, scale or rotation makes them stale
+    const metricsChanged = (_event: unknown, _display: Display, changed: string[]) => {
+      if (changed.some((metric) => metric !== 'workArea')) cancel()
+    }
     screen.on('display-added', cancel)
     screen.on('display-removed', cancel)
-    screen.on('display-metrics-changed', cancel)
+    screen.on('display-metrics-changed', metricsChanged)
     return () => {
       screen.removeListener('display-added', cancel)
       screen.removeListener('display-removed', cancel)
-      screen.removeListener('display-metrics-changed', cancel)
+      screen.removeListener('display-metrics-changed', metricsChanged)
     }
   }
 
@@ -431,7 +436,9 @@ export class ScreenshotService {
 
   /** True when the picture was written, false when the user cancelled the dialog. */
   private async save(image: NativeImage): Promise<boolean> {
-    const folder = await saveFolder(configManager.get<string>(ConfigKeys.ScreenshotSaveFolder), app.getPath('pictures'))
+    const folder = await saveFolder(configManager.get<string>(ConfigKeys.ScreenshotSaveFolder), (name) =>
+      app.getPath(name)
+    )
     // the dialog has no parent window, so EasyIdea must be in front for it to show
     if (isMac) app.focus({ steal: true })
     const { canceled, filePath } = await dialog.showSaveDialog({

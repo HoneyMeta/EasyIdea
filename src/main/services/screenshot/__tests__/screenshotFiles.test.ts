@@ -76,10 +76,27 @@ describe('screenshot files on disk', () => {
     expect(path.basename(await freePath(target, 'a.png'))).toBe('a_3.png')
   })
 
-  it('opens the save dialog in the last folder while it exists, else in the fallback', async () => {
-    expect(await saveFolder(dir, '/pictures')).toBe(dir)
-    expect(await saveFolder(path.join(dir, 'gone'), '/pictures')).toBe('/pictures')
-    expect(await saveFolder(touch('file.png', 0, Date.now()), '/pictures')).toBe('/pictures')
-    expect(await saveFolder(undefined, '/pictures')).toBe('/pictures')
+  it('opens the save dialog in the last folder while it exists, else in Pictures', async () => {
+    const pictures = path.join(dir, 'Pictures')
+    fs.mkdirSync(pictures)
+    const known = (name: string) => (name === 'home' ? dir : pictures)
+    expect(await saveFolder(dir, known)).toBe(dir)
+    expect(await saveFolder(path.join(dir, 'gone'), known)).toBe(pictures)
+    expect(await saveFolder(touch('file.png', 0, Date.now()), known)).toBe(pictures)
+    expect(await saveFolder(undefined, known)).toBe(pictures)
+  })
+
+  it('falls back to Desktop, then home, when Windows has no such folder in the profile', async () => {
+    const desktop = path.join(dir, 'Desktop')
+    fs.mkdirSync(desktop)
+    const missing = (name: string): string => {
+      throw new Error(`Failed to get '${name}' path`)
+    }
+    // Pictures cannot be named at all, Desktop exists
+    expect(await saveFolder(undefined, (name) => (name === 'pictures' ? missing(name) : desktop))).toBe(desktop)
+    // Pictures cannot be named, Desktop is named but missing
+    const known = (name: string) =>
+      name === 'pictures' ? missing(name) : name === 'desktop' ? path.join(dir, 'NoDesktop') : dir
+    expect(await saveFolder(null, known)).toBe(dir)
   })
 })
