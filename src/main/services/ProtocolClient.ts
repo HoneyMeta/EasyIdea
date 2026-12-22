@@ -31,9 +31,11 @@ export function registerProtocolClient(electronApp: Electron.App) {
     log.info('Portable build: easyidea:// is not registered')
     return
   }
-  // Running unpackaged (`electron .`), the OS must start electron with the app path as argument.
+  // Running unpackaged (`electron .`), the OS must start electron with the app path as argument. Only that:
+  // Windows keeps the last registration, and a second one without the path would start a bare electron.exe.
   if (process.defaultApp && process.argv.length >= 2) {
-    electronApp.setAsDefaultProtocolClient(EASYIDEA_PROTOCOL, process.execPath, [process.argv[1]])
+    electronApp.setAsDefaultProtocolClient(EASYIDEA_PROTOCOL, process.execPath, [path.resolve(process.argv[1])])
+    return
   }
   electronApp.setAsDefaultProtocolClient(EASYIDEA_PROTOCOL)
 }
