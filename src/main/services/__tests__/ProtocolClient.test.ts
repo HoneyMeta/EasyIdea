@@ -1,19 +1,20 @@
 import path from 'node:path'
 
 import type * as Constants from '@main/constant'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+const h = vi.hoisted(() => ({ portable: false }))
 
 vi.mock('../urlschema/handle-providers', () => ({ handleAddProviderLink: vi.fn() }))
 vi.mock('../urlschema/mcp-install', () => ({ handleMcpInstallLink: vi.fn() }))
+vi.mock('@main/constant', async (importOriginal) => ({
+  ...(await importOriginal<typeof Constants>()),
+  get isPortable() {
+    return h.portable
+  }
+}))
 
-async function loadWith(portable: boolean) {
-  vi.resetModules()
-  vi.doMock('@main/constant', async (importOriginal) => ({
-    ...(await importOriginal<typeof Constants>()),
-    isPortable: portable
-  }))
-  return import('../ProtocolClient')
-}
+import { registerProtocolClient } from '../ProtocolClient'
 
 const fakeApp = () =>
   ({ setAsDefaultProtocolClient: vi.fn(() => true) }) as unknown as Electron.App & {
@@ -21,12 +22,11 @@ const fakeApp = () =>
   }
 
 describe('registerProtocolClient', () => {
-  afterEach(() => {
-    vi.doUnmock('@main/constant')
+  beforeEach(() => {
+    h.portable = false
   })
 
-  it('registers easyidea:// for an installed app', async () => {
-    const { registerProtocolClient } = await loadWith(false)
+  it('registers easyidea:// for an installed app', () => {
     const app = fakeApp()
 
     registerProtocolClient(app)
@@ -34,8 +34,7 @@ describe('registerProtocolClient', () => {
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('easyidea')
   })
 
-  it('running unpackaged, registers only electron started with the app folder', async () => {
-    const { registerProtocolClient } = await loadWith(false)
+  it('running unpackaged, registers only electron started with the app folder', () => {
     const app = fakeApp()
     const { argv, defaultApp } = process
     // true when Electron runs the app from source (`electron .`), unset in a packaged app
@@ -52,8 +51,8 @@ describe('registerProtocolClient', () => {
     expect(app.setAsDefaultProtocolClient).toHaveBeenCalledWith('easyidea', process.execPath, [path.resolve('.')])
   })
 
-  it('leaves the handler alone in the portable build, which runs from a temporary folder', async () => {
-    const { registerProtocolClient } = await loadWith(true)
+  it('leaves the handler alone in the portable build, which runs from a temporary folder', () => {
+    h.portable = true
     const app = fakeApp()
 
     registerProtocolClient(app)

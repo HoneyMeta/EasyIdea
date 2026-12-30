@@ -62,12 +62,21 @@ function sse(events: unknown[], { done = true } = {}) {
   return new Response(text, { status: 200, headers: { 'content-type': 'text/event-stream' } })
 }
 
+/** The OpenAI SDK names the computer it runs on; the recording must be the same on all of them. */
+const MACHINE_HEADERS: Record<string, string> = {
+  'x-stainless-arch': '[arch]',
+  'x-stainless-os': '[os]',
+  'x-stainless-runtime-version': '[runtime version]'
+}
+
 function headerRecord(headers: HeadersInit | undefined): Record<string, string> {
   const entries: Array<[string, string]> = []
   if (headers instanceof Headers) headers.forEach((value, key) => entries.push([key, value]))
   else if (Array.isArray(headers)) entries.push(...(headers as Array<[string, string]>))
   else if (headers) for (const [key, value] of Object.entries(headers)) if (value != null) entries.push([key, value])
-  return Object.fromEntries(entries.map(([key, value]) => [key.toLowerCase(), String(value)]).sort())
+  return Object.fromEntries(
+    entries.map(([key, value]) => [key.toLowerCase(), MACHINE_HEADERS[key.toLowerCase()] ?? String(value)]).sort()
+  )
 }
 
 function bodyRecord(body: BodyInit | null | undefined): unknown {

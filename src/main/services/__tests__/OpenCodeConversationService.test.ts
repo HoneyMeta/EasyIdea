@@ -80,7 +80,8 @@ vi.mock('@shared/utils', () => ({
 vi.mock('electron', () => ({
   app: {
     isPackaged: false,
-    getPath: vi.fn(() => 'F:/tmp')
+    // the service writes its debug log here
+    getPath: vi.fn(() => `${process.env.TMPDIR || process.env.TEMP || '/tmp'}/easyidea-conversation-test`)
   }
 }))
 
