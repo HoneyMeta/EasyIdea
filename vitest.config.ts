@@ -11,6 +11,8 @@ type ProcessConfig = { plugins: any[]; resolve: { alias: Record<string, string> 
 
 // The recordings hold local times. Workers take over the time zone set here; setting it inside a test does nothing.
 process.env.TZ = 'Asia/Shanghai'
+// Outside Electron, require('electron') gives the path of the binary and fails when none was downloaded. No test starts it.
+process.env.ELECTRON_OVERRIDE_DIST_PATH ??= 'no-electron-in-tests'
 
 const processes = electronViteConfig as unknown as { main: ProcessConfig; renderer: ProcessConfig }
 

@@ -66,7 +66,7 @@
     "i18n:sync": "tsx scripts/sync-i18n.ts",
     "i18n:audit": "node scripts/i18n-audit.mjs",
     "languages:generate": "node scripts/generate-code-languages.mjs",
-    "prepare": "prek install",
+    "prepare": "prek install || echo \"The git hooks are not installed. Try again with: pnpm run prepare\"",
     "release:aicore": "pnpm --filter @easyidea/ai-core version patch && pnpm --filter @easyidea/ai-core build && pnpm --filter @easyidea/ai-core publish --access public",
     "release:aicore:beta": "pnpm --filter @easyidea/ai-core version prerelease --preid beta && pnpm --filter @easyidea/ai-core build && pnpm --filter @easyidea/ai-core publish --tag beta --access public",
     "release:aicore:alpha": "pnpm --filter @easyidea/ai-core version prerelease --preid alpha && pnpm --filter @easyidea/ai-core build && pnpm --filter @easyidea/ai-core publish --tag alpha --access public",
@@ -491,8 +491,10 @@
       "@opencode/core@2.4.1": "patches/@opencode__core@2.4.1.patch",
       "opencode-mem@2.43.0": "patches/opencode-mem@2.43.0.patch"
     },
+    "ignoredBuiltDependencies": [
+      "@j178/prek"
+    ],
     "onlyBuiltDependencies": [
-      "@j178/prek",
       "@paymoapp/electron-shutdown-handler",
       "@scarf/scarf",
       "@swc/core",

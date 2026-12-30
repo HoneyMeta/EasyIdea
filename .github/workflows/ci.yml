@@ -15,10 +15,7 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  # the tests need neither the Electron binary nor the git hooks
-  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
-
+# --ignore-scripts: the checks and tests need no Electron binary, no compiled native modules and no git hooks.
 jobs:
   check:
     name: Types, texts and format
@@ -31,21 +28,19 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm typecheck
       - run: pnpm i18n:check
       - run: pnpm format:check
 
   test:
-    name: Tests (${{ matrix.project }}, ${{ matrix.os }})
+    name: Tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        # windows-2022: node-gyp does not know the Visual Studio of windows-latest yet
-        os: [windows-2022, macos-latest]
-        project: [main, renderer]
+        os: [windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -53,5 +48,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm test:${{ matrix.project }}
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm test:main
+      - run: pnpm test:renderer
+        if: success() || failure()
