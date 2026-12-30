@@ -39,6 +39,15 @@ vi.stubGlobal('electron', {
 })
 vi.stubGlobal('api', { file: { read: vi.fn().mockResolvedValue('[]') } })
 
+// No test reaches the network: a page that loads something (a site icon, say) would depend on the connection.
+// Assigned rather than stubbed, so that vi.unstubAllGlobals() in a test does not bring the real one back.
+const realFetch = globalThis.fetch
+globalThis.fetch = async (input, init) => {
+  const url = input instanceof Request ? input.url : String(input)
+  if (/^(data|blob):/.test(url)) return realFetch(input, init)
+  throw new TypeError(`Tests have no network: ${url}`)
+}
+
 function memoryStorage(): Storage {
   const entries = new Map<string, string>()
   return {

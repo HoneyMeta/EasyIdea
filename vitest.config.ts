@@ -8,6 +8,10 @@ import { defineConfig } from 'vitest/config'
 import electronViteConfig from './electron.vite.config'
 
 type ProcessConfig = { plugins: any[]; resolve: { alias: Record<string, string> } }
+
+// The recordings hold local times. Workers take over the time zone set here; setting it inside a test does nothing.
+process.env.TZ = 'Asia/Shanghai'
+
 const processes = electronViteConfig as unknown as { main: ProcessConfig; renderer: ProcessConfig }
 
 /** `*.test.ts(x)` / `*.spec.ts(x)` files under a folder, including its __tests__ folders. */

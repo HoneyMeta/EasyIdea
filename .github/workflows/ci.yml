@@ -43,7 +43,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        # windows-2022: node-gyp does not know the Visual Studio of windows-latest yet
+        os: [windows-2022, macos-latest]
         project: [main, renderer]
     steps:
       - uses: actions/checkout@v4
