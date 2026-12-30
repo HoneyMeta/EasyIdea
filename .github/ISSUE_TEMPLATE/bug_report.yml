@@ -1,0 +1,47 @@
+name: 报告问题 / Bug report
+description: 软件出错、卡住，或者结果和预期不一样 / Something fails, hangs or behaves differently than expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 / What happened
+      description: 做了哪几步、看到什么、本来应该怎样。有截图更好。/ The steps, what you saw and what you expected. Screenshots help.
+      placeholder: |
+        1. 打开……
+        2. 点击……
+        3. 看到……
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: EasyIdea 版本 / Version
+      description: 在“设置 › 关于我们”里能看到；从源码运行请写提交号。/ Settings › About, or the commit you run from source.
+      placeholder: 2.0.47
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: 系统 / Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS（Apple 芯片 / Apple silicon）
+        - macOS（Intel）
+        - 其他 / Other
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: 用的模型和服务商 / Model and provider
+      description: 和 AI 有关的问题请填。不要贴 API Key。/ For problems with the AI. Never paste an API key.
+      placeholder: DeepSeek / deepseek-chat
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / Logs
+      description: 贴出问题那段时间的日志。发之前请删掉 API Key、文件路径和论文内容。/ The part around the problem, without API keys, paths or manuscript text.
+      render: text

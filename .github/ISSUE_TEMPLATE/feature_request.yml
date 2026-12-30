@@ -1,0 +1,23 @@
+name: 功能建议 / Feature request
+description: 希望 EasyIdea 能帮你多做一件事 / Something EasyIdea should help you with
+labels: [enhancement]
+body:
+  - type: textarea
+    id: situation
+    attributes:
+      label: 你在做什么时遇到的 / Your situation
+      description: 说说你的科研场景和现在怎么解决，比直接给方案更有用。/ What you were doing and how you manage today; this helps more than a finished design.
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: 希望它怎样 / What you would like
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: 参与 / Contributing
+      options:
+        - label: 我愿意自己提交 PR / I would like to send a pull request
