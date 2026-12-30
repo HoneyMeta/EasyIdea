@@ -45,6 +45,7 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRe
 import { useTranslation } from 'react-i18next'
 
 import { renderMindMapPng } from './exportMindMap'
+import { focusView } from './focusView'
 import { layoutMindMap } from './layout'
 import { type MindMapView, MindMapViewContext, nodeTypes, QuestionDetails } from './nodes'
 import * as S from './styles'
@@ -154,13 +155,13 @@ const MindMapCanvas = forwardRef<MindMapCanvasHandle, Props>(function MindMapCan
     (id: string) => {
       const node = placed.get(id)
       if (!node) return false
-      void flow.setCenter(node.x + node.width / 2, node.y + node.height / 2, {
-        zoom: Math.max(flow.getZoom(), 0.9),
-        duration: 300
-      })
+      const rootId = ancestorsOf(index, id).find((ancestor) => !ancestor.parentId)?.id
+      const root = rootId ? placed.get(rootId) : undefined
+      const view = focusView(node, root, frame.current?.clientWidth ?? 0, flow.getZoom())
+      void flow.setCenter(view.x, view.y, { zoom: view.zoom, duration: 300 })
       return true
     },
-    [flow, placed]
+    [flow, index, placed]
   )
 
   // fit the map once per map, unless a node is to be focused
@@ -292,6 +293,7 @@ const MindMapCanvas = forwardRef<MindMapCanvasHandle, Props>(function MindMapCan
       matches,
       dropTargetId,
       showLocks: props.showLocks,
+      exporting,
       select: setSelectedId,
       startEdit: (id) => startEditing(id),
       commitTitle: (id, title) => {
@@ -306,7 +308,18 @@ const MindMapCanvas = forwardRef<MindMapCanvasHandle, Props>(function MindMapCan
       toggleFold,
       openQuestion: (node, anchor) => void openQuestion(node, anchor)
     }),
-    [dropTargetId, editingId, mapId, matches, openQuestion, props.showLocks, selectedId, startEditing, toggleFold]
+    [
+      dropTargetId,
+      editingId,
+      exporting,
+      mapId,
+      matches,
+      openQuestion,
+      props.showLocks,
+      selectedId,
+      startEditing,
+      toggleFold
+    ]
   )
 
   const moveSelection = (id: string | undefined) => {

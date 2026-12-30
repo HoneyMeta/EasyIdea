@@ -21,6 +21,8 @@ export interface MindMapView {
   matches: ReadonlySet<string>
   dropTargetId: string | null
   showLocks: boolean
+  /** the map is being drawn into a picture: no selection, search marks or buttons */
+  exporting: boolean
   select: (id: string) => void
   startEdit: (id: string) => void
   commitTitle: (id: string, title: string) => void
@@ -126,8 +128,9 @@ function TitleEditor({ id, title }: { id: string; title: string }) {
 function Fold({ data }: { data: MindNodeData }) {
   const view = useView()
   const { t } = useTranslation()
-  if (data.childCount === 0) return null
   const folded = data.hidden > 0
+  // a picture keeps the count of what a folded topic hides, but not the button to fold it
+  if (data.childCount === 0 || (view.exporting && !folded)) return null
   return (
     <Tooltip title={folded ? t('mindMap.editor.expand') : t('mindMap.editor.collapse')} mouseEnterDelay={0.6}>
       <S.FoldButton
@@ -158,8 +161,8 @@ export const MindNode = memo(function MindNode({ data }: NodeProps<MindFlowNode>
   const colour = S.treeColour(data.tree)
   const flags = {
     $colour: colour,
-    $selected: view.selectedId === record.id,
-    $match: view.matches.has(record.id),
+    $selected: !view.exporting && view.selectedId === record.id,
+    $match: !view.exporting && view.matches.has(record.id),
     $drop: view.dropTargetId === record.id
   }
   const editing = view.editingId === record.id
@@ -187,7 +190,7 @@ export const MindNode = memo(function MindNode({ data }: NodeProps<MindFlowNode>
             {title}
           </Tooltip>
         )}
-        {!editing && record.questionId ? (
+        {!editing && !view.exporting && record.questionId ? (
           <Tooltip title={t('mindMap.question.open')} mouseEnterDelay={0.6}>
             <S.NodeIconButton
               type="button"
@@ -210,7 +213,7 @@ export const MindNode = memo(function MindNode({ data }: NodeProps<MindFlowNode>
     <Box {...flags} onDoubleClick={onDoubleClick} data-node-id={record.id}>
       {handles}
       {title}
-      {view.showLocks && record.locked && !editing ? (
+      {view.showLocks && !view.exporting && record.locked && !editing ? (
         <Tooltip title={t('mindMap.editor.lockedHint')} mouseEnterDelay={0.6}>
           <S.LockMark>
             <LockSimple size={11} weight="bold" />
