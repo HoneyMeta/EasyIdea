@@ -263,16 +263,32 @@ describe('AppUpdater', () => {
       expect(h.updater.checkForUpdates).not.toHaveBeenCalled()
     })
 
-    it('runs on the interval', async () => {
+    it('leaves an update that is already downloaded alone', async () => {
+      h.updater.checkForUpdates.mockResolvedValue(available())
+      h.updater.downloadUpdate.mockResolvedValue([])
+      const updater = new AppUpdater()
+      await updater.runBackgroundCheck()
+      h.listeners.get('update-downloaded')!(available().updateInfo)
+      await updater.runBackgroundCheck()
+      expect(h.updater.checkForUpdates).toHaveBeenCalledTimes(1)
+      // asking on the About page still checks
+      await updater.checkForUpdates()
+      expect(h.updater.checkForUpdates).toHaveBeenCalledTimes(2)
+    })
+
+    it('runs soon after the start and then on the interval', async () => {
       vi.useFakeTimers()
       try {
         h.updater.checkForUpdates.mockResolvedValue({ isUpdateAvailable: false })
         const updater = new AppUpdater()
         const run = vi.spyOn(updater, 'runBackgroundCheck')
-        updater.startBackgroundChecks(1000)
-        updater.startBackgroundChecks(1000)
-        await vi.advanceTimersByTimeAsync(2500)
-        expect(run).toHaveBeenCalledTimes(2)
+        updater.startBackgroundChecks(100, 1000)
+        updater.startBackgroundChecks(100, 1000)
+        await vi.advanceTimersByTimeAsync(150)
+        expect(run).toHaveBeenCalledTimes(1)
+        updater.startBackgroundChecks(100, 1000)
+        await vi.advanceTimersByTimeAsync(2000)
+        expect(run).toHaveBeenCalledTimes(3)
       } finally {
         vi.useRealTimers()
       }

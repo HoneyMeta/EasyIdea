@@ -22,6 +22,7 @@ export default function useUpdateHandler() {
   const dispatch = useAppDispatch()
   const { t } = useTranslation()
   const dialogsShown = useRef(new Set<string>())
+  const errorDialog = useRef<{ destroy: () => void } | null>(null)
 
   useEffect(() => {
     if (!window.electron) return
@@ -83,7 +84,9 @@ export default function useUpdateHandler() {
           report({ ...NOT_BUSY, downloadProgress: 0 })
           if (!onAboutPage()) return
           const title = t('settings.about.updateError')
-          window.modal.info({ title, content: error?.message || title, icon: null })
+          // one at a time: a feed that keeps failing must not pile up dialogs
+          errorDialog.current?.destroy()
+          errorDialog.current = window.modal.info({ title, content: error?.message || title, icon: null })
         }
       ]
     ]

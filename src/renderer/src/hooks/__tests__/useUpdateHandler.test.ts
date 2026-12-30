@@ -17,6 +17,7 @@ vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => k
 import useUpdateHandler from '../useUpdateHandler'
 
 const toast = { success: vi.fn() }
+const closeError = vi.fn()
 const modal = { info: vi.fn() }
 
 beforeEach(() => {
@@ -26,7 +27,8 @@ beforeEach(() => {
   env.removed.length = 0
   env.failedInstall = null
   toast.success.mockReset()
-  modal.info.mockReset()
+  closeError.mockReset()
+  modal.info.mockReset().mockReturnValue({ destroy: closeError })
   window.toast = toast as any
   window.modal = modal as any
   window.location.hash = ''
@@ -110,6 +112,8 @@ describe('useUpdateHandler', () => {
       { title: 'settings.about.updateError', content: 'net', icon: null },
       { title: 'settings.about.updateError', content: 'settings.about.updateError', icon: null }
     ])
+    // the second error took the place of the first
+    expect(closeError).toHaveBeenCalledTimes(1)
   })
 
   it('reopens the dialog for an install that failed last time', async () => {

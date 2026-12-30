@@ -42,7 +42,9 @@ const log = loggerService.withContext('AppUpdater')
 
 /** ConfigManager key; the value shape is part of the stored-data contract. */
 const INSTALL_ATTEMPT_KEY = 'updateInstallAttempt'
-const BACKGROUND_CHECK_INTERVAL_MS = 2 * 60 * 1000
+/** The first background check comes soon after the start, the next ones a few hours apart. */
+const FIRST_BACKGROUND_CHECK_MS = 2 * 60 * 1000
+const BACKGROUND_CHECK_INTERVAL_MS = 3 * 60 * 60 * 1000
 
 export interface UpdateInstallAttempt {
   attemptedAt: number
@@ -82,6 +84,8 @@ export default class AppUpdater {
   private pendingDownload: Promise<unknown> | null = null
   private backgroundTimer: NodeJS.Timeout | null = null
   private backgroundCheckBusy = false
+  /** An update is on disk and waits for the user to install it. */
+  private updateReady = false
   /** quitAndInstall was asked for and the installer has not taken over (or failed) yet. */
   private installRequested = false
 
@@ -115,6 +119,7 @@ export default class AppUpdater {
     updater.on('download-progress', (progress) => notifyRenderer(IpcChannel.DownloadProgress, progress))
     updater.on('update-downloaded', (info: UpdateInfo) => {
       this.pendingDownload = null
+      this.updateReady = true
       const localized = this.localize(info)
       notifyRenderer(IpcChannel.UpdateDownloaded, localized)
       log.info('update downloaded', localized)
@@ -145,12 +150,18 @@ export default class AppUpdater {
   }
 
   /**
-   * Every two minutes, when auto update is on: check, and start downloading whatever was found.
-   * Overlapping runs are skipped.
+   * Shortly after the start and then every few hours, when auto update is on: check, and start downloading
+   * whatever was found. Overlapping runs are skipped, and nothing is checked once an update is downloaded.
    */
-  startBackgroundChecks(intervalMs: number = BACKGROUND_CHECK_INTERVAL_MS): void {
+  startBackgroundChecks(
+    firstMs: number = FIRST_BACKGROUND_CHECK_MS,
+    intervalMs: number = BACKGROUND_CHECK_INTERVAL_MS
+  ): void {
     if (this.backgroundTimer) return
-    this.backgroundTimer = setInterval(() => void this.runBackgroundCheck(), intervalMs)
+    this.backgroundTimer = setTimeout(() => {
+      void this.runBackgroundCheck()
+      this.backgroundTimer = setInterval(() => void this.runBackgroundCheck(), intervalMs)
+    }, firstMs)
   }
 
   async runBackgroundCheck(): Promise<void> {
@@ -160,6 +171,10 @@ export default class AppUpdater {
     }
     if (!configManager.getAutoUpdate()) {
       log.info('Skip auto update check because auto update is disabled')
+      return
+    }
+    if (this.updateReady) {
+      log.info('Skip auto update check because an update is already downloaded')
       return
     }
 
