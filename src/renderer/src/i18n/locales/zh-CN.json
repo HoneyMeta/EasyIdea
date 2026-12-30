@@ -2949,6 +2949,13 @@
     "addedToChatInput": "已加入右侧聊天输入区",
     "authorAi": "AI",
     "authorMe": "我",
+    "chatEmpty": {
+      "badge": "笔记助手",
+      "description": "可以让 AI 整理笔记结构、提炼要点、补上缺的部分，或者把零散想法改写成能放进论文的段落。",
+      "tipSelect": "打开一条笔记再提问，AI 会带上这条笔记的内容",
+      "title": "让 AI 帮你整理笔记",
+      "titleOpen": "围绕这条笔记提问"
+    },
     "clickLocatePdf": "点击定位到 PDF 原文",
     "collapseNoteList": "收起笔记列表",
     "context": {
@@ -6305,6 +6312,35 @@
       "reload": "重载窗口",
       "title": "EasyIdea 启动时间过长"
     }
+  },
+  "stayContext": {
+    "datahub_editor": "{{project}}的{{type}}《{{name}}》编辑器",
+    "module": {
+      "authors": "作者信息",
+      "coding": "实验代码",
+      "datahub": "图表中心",
+      "git": "项目 Git",
+      "idea": "灵感图",
+      "journals": "期刊模块",
+      "references": "参考文献",
+      "report": "一秒报告",
+      "skills": "技能",
+      "writing": "论文写作"
+    },
+    "notes": "我的笔记",
+    "project": "项目《{{name}}》",
+    "projects": "项目列表",
+    "settings": "设置",
+    "settings_claw": "科研Claw 设置",
+    "settings_general": "通用设置",
+    "settings_provider": "模型设置",
+    "submission": "{{project}}的期刊投稿《{{name}}》",
+    "type_chart": "图表",
+    "type_figure": "图片",
+    "type_table": "表格",
+    "unnamed_chart": "未命名图表",
+    "unnamed_project": "项目 {{id}}",
+    "unnamed_submission": "投稿会话"
   },
   "subagents": {
     "agentNames": {

@@ -6990,19 +6990,21 @@ const ModuleChatPanel = ({
 
       {/* 选中上下文显示 */}
       {selectedContext && selectedContext.length > 0 && (
-        <OpenCodeContextTray
-          chipMaxWidth="min(220px, calc(100% - 72px))"
-          label={selectedContextTitle || t('moduleChat.contextLabel')}
-          singleLine
-          items={selectedContext.map((item) => ({
-            key: item.id,
-            label: item.label,
-            title: [item.filePath, item.route, item.description, item.comment, item.preview]
-              .filter(Boolean)
-              .join('\n'),
-            tone: 'context' as const
-          }))}
-        />
+        <SelectedContextRow>
+          <OpenCodeContextTray
+            chipMaxWidth="min(220px, calc(100% - 72px))"
+            label={selectedContextTitle || t('moduleChat.contextLabel')}
+            singleLine
+            items={selectedContext.map((item) => ({
+              key: item.id,
+              label: item.label,
+              title: [item.filePath, item.route, item.description, item.comment, item.preview]
+                .filter(Boolean)
+                .join('\n'),
+              tone: 'context' as const
+            }))}
+          />
+        </SelectedContextRow>
       )}
 
       <MessagesViewport>
@@ -7598,6 +7600,12 @@ const Header = styled.div`
   border-bottom: 0.5px solid var(--color-border);
   flex-shrink: 0;
   background: var(--color-background);
+`
+
+/* in line with the header above it */
+const SelectedContextRow = styled.div`
+  padding: 6px 12px 0;
+  flex-shrink: 0;
 `
 
 const HeaderLeft = styled.div`

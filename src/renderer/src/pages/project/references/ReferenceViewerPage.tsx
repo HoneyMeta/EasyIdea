@@ -4624,8 +4624,15 @@ const PanelHeader = styled.div`
   gap: 10px;
 `
 
+/* gives way to the buttons beside it: long labels end in an ellipsis */
 const ReaderModeSwitch = styled(Segmented)`
   min-width: 0;
+
+  .ant-segmented-group,
+  .ant-segmented-item,
+  .ant-segmented-item-label {
+    min-width: 0;
+  }
 
   .ant-segmented-item-label {
     display: inline-flex;
@@ -4637,10 +4644,22 @@ const ReaderModeLabel = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  min-width: 0;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 `
 
 const PanelHeaderActions = styled.div`
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 8px;
 `

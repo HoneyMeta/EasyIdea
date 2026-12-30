@@ -3,7 +3,8 @@
  * each live route (projects list, the project modules and sub pages, settings, other pages), and how an
  * entity on the page is added to it.
  */
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import i18n from '@renderer/i18n'
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const rows = vi.hoisted(() => ({
   projects: new Map<string, { name?: string }>(),
@@ -25,6 +26,15 @@ vi.mock('@renderer/databases', () => {
 })
 
 import { applyStayContextEntity, resolveResearchClawStayContext } from '../ResearchClawStayContextService'
+
+let previousLanguage: string
+beforeAll(async () => {
+  previousLanguage = i18n.language
+  await i18n.changeLanguage('zh-CN')
+})
+afterAll(async () => {
+  await i18n.changeLanguage(previousLanguage)
+})
 
 beforeEach(() => {
   for (const table of Object.values(rows)) table.clear()
@@ -80,6 +90,31 @@ describe('resolveResearchClawStayContext', () => {
   it.each(LIVE_ROUTES)('%s', async (route) => {
     const context = await resolveResearchClawStayContext(route)
     expect(context).toMatchSnapshot()
+  })
+})
+
+describe('in the English interface', () => {
+  beforeAll(async () => {
+    await i18n.changeLanguage('en-US')
+  })
+  afterAll(async () => {
+    await i18n.changeLanguage('zh-CN')
+  })
+
+  it('names the places in English', async () => {
+    rows.projects.set('p1', { name: 'Casting defects & <more>' })
+    rows.datahub_items.set('d1', { name: 'Confusion matrix', type: 'figure' })
+    const label = async (route: string) => (await resolveResearchClawStayContext(route)).label
+    expect(await label('/projects')).toBe('Projects')
+    expect(await label('/notes')).toBe('My Notes')
+    expect(await label('/settings/provider')).toBe('Settings / Models')
+    expect(await label('/project/p1/writing')).toBe('Project “Casting defects & <more>” / Writing')
+    expect(await label('/project/p1/datahub/d1/editor')).toBe(
+      'Project “Casting defects & <more>” / Figure “Confusion matrix” editor'
+    )
+    for (const route of LIVE_ROUTES.filter((route) => !route.includes('%') && !route.includes('/s1'))) {
+      expect(await label(route)).not.toMatch(/\p{Script=Han}/u)
+    }
   })
 })
 

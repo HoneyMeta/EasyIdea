@@ -553,6 +553,12 @@ function truncateProjectNameInCurrentStayLabel(
         `${CURRENT_STAY_PROJECT_DISPLAY_PREFIX}${truncateCurrentStayProjectName(normalizedProjectName, maxLength)}${CURRENT_STAY_PROJECT_SUFFIX}`
       )
     }
+    // other interface languages write the project differently; the name itself is the same
+    if (normalizedLabel.includes(normalizedProjectName)) {
+      return normalizedLabel.replace(normalizedProjectName, () =>
+        truncateCurrentStayProjectName(normalizedProjectName, maxLength)
+      )
+    }
   }
 
   const projectMatch = normalizedLabel.match(/项目《([^》]+)》/)

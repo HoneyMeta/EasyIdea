@@ -425,7 +425,10 @@ describe('Mind maps on My Notes', () => {
     // back to a note
     fireEvent.click(within(tree()).getByText('Method comparison'))
     await waitFor(() => expect(screen.getByTestId('editor').dataset.note).toBe('pn'))
-    expect(chat.props.emptyState).toBeUndefined()
+    expect(chat.props.emptyState).toMatchObject({
+      badge: 'notesPage.chatEmpty.badge',
+      title: 'notesPage.chatEmpty.titleOpen'
+    })
   })
 
   it('opens the map node a notice links to, then clears the address', async () => {

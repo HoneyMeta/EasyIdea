@@ -330,8 +330,8 @@ function ReadingNotesWorkspace() {
           ],
     [openMapId, t]
   )
-  // with a map open, the empty AI panel talks about the map (the default text is about references)
-  const emptyState = useMemo<ModuleEmptyStateContent | undefined>(
+  // the empty AI panel talks about the open map or about notes (the panel's default text is about references)
+  const emptyState = useMemo<ModuleEmptyStateContent>(
     () =>
       openMapId
         ? {
@@ -340,8 +340,13 @@ function ReadingNotesWorkspace() {
             description: t('mindMap.chatEmpty.description'),
             tips: [t('mindMap.chatEmpty.tipAsk'), t('mindMap.chatEmpty.tipQuick')]
           }
-        : undefined,
-    [openMapId, t]
+        : {
+            badge: t('notesPage.chatEmpty.badge'),
+            title: openNote ? t('notesPage.chatEmpty.titleOpen') : t('notesPage.chatEmpty.title'),
+            description: t('notesPage.chatEmpty.description'),
+            tips: [t('notesPage.chatEmpty.tipSelect'), t('mindMap.chatEmpty.tipQuick')]
+          },
+    [openMapId, openNote, t]
   )
 
   const scopeLabel = openNote

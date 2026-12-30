@@ -1,4 +1,5 @@
 import db from '@renderer/databases'
+import i18n from '@renderer/i18n'
 import {
   isDataHubEditorPath,
   isJournalSubmissionPath,
@@ -17,34 +18,40 @@ export interface ResearchClawStayContext {
   promptContext: string | null
 }
 
-const PROJECT_MODULE_LABELS: Record<string, string> = {
-  idea: '灵感图',
-  coding: '实验代码',
-  writing: '论文写作',
-  report: '一秒报告',
-  datahub: '图表中心',
-  references: '参考文献',
-  authors: '作者信息',
-  journals: '期刊模块',
-  git: '项目 Git',
-  skills: '技能'
-}
+/** The names shown in the Claw's location chip, in the language of the interface. */
+const text = (key: string, values?: Record<string, string>) =>
+  i18n.t(`stayContext.${key}`, { ...values, interpolation: { escapeValue: false } })
 
-const SETTINGS_LABELS: Record<string, string> = {
-  general: '通用设置',
-  provider: '模型设置',
-  'research-claw': '科研Claw 设置'
-}
+const NAMED_MODULES = new Set([
+  'idea',
+  'coding',
+  'writing',
+  'report',
+  'datahub',
+  'references',
+  'authors',
+  'journals',
+  'git',
+  'skills'
+])
+
+const SETTINGS_PAGES = new Map([
+  ['general', 'settings_general'],
+  ['provider', 'settings_provider'],
+  ['research-claw', 'settings_claw']
+])
+
+const moduleLabelOf = (moduleKey: string) => (NAMED_MODULES.has(moduleKey) ? text(`module.${moduleKey}`) : null)
 
 const splitPath = (pathname: string) => pathname.split('/').filter(Boolean)
 
 const getProjectDisplayName = (projectName: string | null, projectId: string) =>
-  projectName?.trim() || `项目 ${projectId}`
+  projectName?.trim() || text('unnamed_project', { id: projectId })
 
 const getDatahubItemTypeLabel = (type?: string | null) => {
-  if (type === 'table') return '表格'
-  if (type === 'figure') return '图片'
-  return '图表'
+  if (type === 'table') return text('type_table')
+  if (type === 'figure') return text('type_figure')
+  return text('type_chart')
 }
 
 const decodePathSegment = (value?: string | null) => {
@@ -119,20 +126,25 @@ export async function resolveResearchClawStayContext(pathname: string): Promise<
   const segments = splitPath(normalizedPath)
 
   if (segments.length === 0 || normalizedPath === '/' || normalizedPath === '/projects') {
-    return createStayContext(normalizedPath, '项目列表')
+    return createStayContext(normalizedPath, text('projects'))
   }
 
   if (segments[0] === 'project' && segments[1]) {
     const projectId = segments[1]
     const projectLabel = getProjectDisplayName((await db.projects.get(projectId))?.name || null, projectId)
+    const projectTitle = text('project', { name: projectLabel })
 
     if (isDataHubEditorPath(normalizedPath)) {
       const itemId = segments[3]
       const item = itemId ? await db.datahub_items.get(itemId) : null
-      const itemLabel = item?.name?.trim() || itemId || '未命名图表'
+      const itemLabel = item?.name?.trim() || itemId || text('unnamed_chart')
       return createStayContext(
         normalizedPath,
-        `项目《${projectLabel}》的${getDatahubItemTypeLabel(item?.type)}《${itemLabel}》编辑器`,
+        text('datahub_editor', {
+          project: projectTitle,
+          type: getDatahubItemTypeLabel(item?.type),
+          name: itemLabel
+        }),
         {
           moduleKey: 'datahub',
           projectId,
@@ -147,8 +159,8 @@ export async function resolveResearchClawStayContext(pathname: string): Promise<
     if (isJournalSubmissionPath(normalizedPath)) {
       const sessionId = segments[4]
       const session = sessionId ? await db.journal_submission_sessions.get(sessionId) : null
-      const sessionLabel = session?.journalName?.trim() || sessionId || '投稿会话'
-      return createStayContext(normalizedPath, `项目《${projectLabel}》的期刊投稿《${sessionLabel}》`, {
+      const sessionLabel = session?.journalName?.trim() || sessionId || text('unnamed_submission')
+      return createStayContext(normalizedPath, text('submission', { project: projectTitle, name: sessionLabel }), {
         moduleKey: 'journals',
         projectId,
         projectLabel,
@@ -162,7 +174,7 @@ export async function resolveResearchClawStayContext(pathname: string): Promise<
     if (projectSubTab?.kind === 'reference-viewer') {
       const reference = await db.references.get(projectSubTab.referenceId)
       const referenceLabel = reference?.title?.trim() || projectSubTab.referenceId
-      return createStayContext(normalizedPath, `项目《${projectLabel}》 / 参考文献 / ${referenceLabel}`, {
+      return createStayContext(normalizedPath, `${projectTitle} / ${moduleLabelOf('references')} / ${referenceLabel}`, {
         moduleKey: 'references',
         projectId,
         projectLabel,
@@ -175,7 +187,7 @@ export async function resolveResearchClawStayContext(pathname: string): Promise<
     if (projectSubTab?.kind === 'journal-detail') {
       const journalSlug = decodePathSegment(segments[5])
       const entityLabel = journalSlug || projectSubTab.journalId
-      return createStayContext(normalizedPath, `项目《${projectLabel}》 / 期刊模块 / ${entityLabel}`, {
+      return createStayContext(normalizedPath, `${projectTitle} / ${moduleLabelOf('journals')} / ${entityLabel}`, {
         moduleKey: 'journals',
         projectId,
         projectLabel,
@@ -186,8 +198,8 @@ export async function resolveResearchClawStayContext(pathname: string): Promise<
     }
 
     const moduleKey = segments[2] || 'idea'
-    const moduleLabel = PROJECT_MODULE_LABELS[moduleKey] || decodePathSegment(moduleKey) || moduleKey
-    return createStayContext(normalizedPath, `项目《${projectLabel}》 / ${moduleLabel}`, {
+    const moduleLabel = moduleLabelOf(moduleKey) || decodePathSegment(moduleKey) || moduleKey
+    return createStayContext(normalizedPath, `${projectTitle} / ${moduleLabel}`, {
       moduleKey,
       projectId,
       projectLabel
@@ -195,9 +207,12 @@ export async function resolveResearchClawStayContext(pathname: string): Promise<
   }
 
   if (segments[0] === 'settings') {
-    const sectionLabel = SETTINGS_LABELS[segments[1] || ''] || decodePathSegment(segments[1]) || '设置'
-    return createStayContext(normalizedPath, `设置 / ${sectionLabel}`)
+    const page = SETTINGS_PAGES.get(segments[1] || '')
+    const sectionLabel = page ? text(page) : decodePathSegment(segments[1]) || text('settings')
+    return createStayContext(normalizedPath, `${text('settings')} / ${sectionLabel}`)
   }
+
+  if (normalizedPath === '/notes') return createStayContext(normalizedPath, text('notes'))
 
   return createStayContext(normalizedPath, decodePathSegment(segments.join(' / ')) || normalizedPath)
 }

@@ -2949,6 +2949,13 @@
     "addedToChatInput": "Added to the chat input on the right",
     "authorAi": "AI",
     "authorMe": "Me",
+    "chatEmpty": {
+      "badge": "Notes assistant",
+      "description": "Ask the AI to structure a note, pull out the key points, fill in what is missing, or turn loose ideas into a paragraph for your paper.",
+      "tipSelect": "Open a note before you ask, and the AI takes its content into account",
+      "title": "Let the AI help with your notes",
+      "titleOpen": "Ask about this note"
+    },
     "clickLocatePdf": "Click to locate the PDF source",
     "collapseNoteList": "Collapse note list",
     "context": {
@@ -4567,7 +4574,7 @@
         "create_note_from_selection": "Create a note from the selected passage",
         "expand_sidebar": "Expand sidebar",
         "new_reading_note": "New reading note",
-        "reading_notes": "Reading notes",
+        "reading_notes": "Notes",
         "view_all_parsed": "View all parsing"
       },
       "paragraph": {
@@ -6305,6 +6312,35 @@
       "reload": "Reload window",
       "title": "EasyIdea is taking too long to start"
     }
+  },
+  "stayContext": {
+    "datahub_editor": "{{project}} / {{type}} “{{name}}” editor",
+    "module": {
+      "authors": "Authors",
+      "coding": "Code",
+      "datahub": "Charts",
+      "git": "Git",
+      "idea": "Idea map",
+      "journals": "Journals",
+      "references": "References",
+      "report": "Report",
+      "skills": "Skills",
+      "writing": "Writing"
+    },
+    "notes": "My Notes",
+    "project": "Project “{{name}}”",
+    "projects": "Projects",
+    "settings": "Settings",
+    "settings_claw": "ResearchClaw",
+    "settings_general": "General",
+    "settings_provider": "Models",
+    "submission": "{{project}} / Submission to “{{name}}”",
+    "type_chart": "Chart",
+    "type_figure": "Figure",
+    "type_table": "Table",
+    "unnamed_chart": "Untitled chart",
+    "unnamed_project": "Project {{id}}",
+    "unnamed_submission": "Submission"
   },
   "subagents": {
     "agentNames": {
