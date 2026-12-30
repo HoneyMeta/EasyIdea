@@ -218,6 +218,9 @@ export function buildOpenCodeChildEnv(extraEnv: Record<string, string>): NodeJS.
     const sep = process.platform === 'win32' ? ';' : ':'
     env.PYTHONPATH = env.PYTHONPATH ? `${pythonPackagesDir}${sep}${env.PYTHONPATH}` : pythonPackagesDir
   }
+  // On Chinese Windows a piped Python writes GBK, which the AI's shell output (read as UTF-8) garbles.
+  // Only the standard streams: open() keeps the system encoding, so the user's scripts behave as usual
+  env.PYTHONIOENCODING = env.PYTHONIOENCODING || 'utf-8'
   // Python's bytecode of those packages (and of the bundled interpreter) goes to userData, not into the app
   applyPythonBytecodeCache(env, app.getPath('userData'))
 

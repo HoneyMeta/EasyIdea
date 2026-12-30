@@ -60,6 +60,14 @@ describe('applyOpenCodeNpmDefaults', () => {
 })
 
 describe('buildOpenCodeChildEnv', () => {
+  it('lets Python write UTF-8 to the shell, unless the user chose another encoding', () => {
+    vi.stubEnv('PYTHONIOENCODING', undefined)
+    expect(buildOpenCodeChildEnv({}).PYTHONIOENCODING).toBe('utf-8')
+    expect(buildOpenCodeChildEnv({ PYTHONIOENCODING: 'gbk' }).PYTHONIOENCODING).toBe('gbk')
+    // the encoding of files stays the system's
+    expect(buildOpenCodeChildEnv({}).PYTHONUTF8).toBe(process.env.PYTHONUTF8)
+  })
+
   it('keeps the bytecode of the Python the AI runs out of the app folder', () => {
     // the electron mock reports /mock/userData
     const env = buildOpenCodeChildEnv({})
