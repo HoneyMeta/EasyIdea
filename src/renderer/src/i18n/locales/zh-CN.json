@@ -5273,6 +5273,19 @@
       "open_settings": "打开系统设置",
       "title": "需要允许屏幕录制"
     },
+    "quick": {
+      "explain_label": "解释这张图",
+      "explain_prompt": "请解释这张图：它展示了什么，关键数据或结构是什么，能得出什么结论。",
+      "latex_label": "公式转 LaTeX",
+      "latex_prompt": "请把图里的公式转成 LaTeX，放进代码块，每个公式单独一段，能直接粘贴进论文。看不清的符号请单独指出来，不要猜。",
+      "table_label": "提取表格",
+      "table_prompt": "请把图里的表格还原成 Markdown 表格，数字和单位保持原样。看不清的单元格写“?”，不要猜。",
+      "text_label": "提取文字",
+      "text_prompt": "请把图里的文字原样提取出来，保留段落和换行，不要改写。",
+      "title": "图片快捷提问",
+      "translate_label": "翻译成中文",
+      "translate_prompt": "请把图里的文字翻译成中文，专业术语后面用括号保留原文。"
+    },
     "save_dialog_title": "保存截图",
     "settings": {
       "duplicate": "EasyIdea 已经在用这组按键了，换一个吧",

@@ -5273,6 +5273,19 @@
       "open_settings": "Open System Settings",
       "title": "Allow screen recording"
     },
+    "quick": {
+      "explain_label": "Explain it",
+      "explain_prompt": "Explain this picture: what it shows, the key data or structure, and what follows from it.",
+      "latex_label": "Formula to LaTeX",
+      "latex_prompt": "Turn the formulas in this picture into LaTeX in a code block, one per paragraph, ready to paste into a paper. Point out symbols you cannot read instead of guessing.",
+      "table_label": "Extract table",
+      "table_prompt": "Rebuild the table in this picture as a Markdown table, with numbers and units unchanged. Write \"?\" for cells you cannot read instead of guessing.",
+      "text_label": "Extract text",
+      "text_prompt": "Copy the text in this picture exactly, keeping paragraphs and line breaks. Do not rephrase it.",
+      "title": "Quick questions about the picture",
+      "translate_label": "Translate to English",
+      "translate_prompt": "Translate the text in this picture into English and keep the original technical terms in brackets."
+    },
     "save_dialog_title": "Save screenshot",
     "settings": {
       "duplicate": "EasyIdea already uses these keys. Try a different combination.",

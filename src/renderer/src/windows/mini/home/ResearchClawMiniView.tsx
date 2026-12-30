@@ -40,6 +40,7 @@ import {
 } from '@renderer/components/QuickPanel'
 import {
   hasImageAttachment,
+  PictureQuickAsks,
   ScreenshotAskButton,
   useScreenshotAsk,
   VisionModelHint
@@ -7339,6 +7340,12 @@ const ResearchClawMiniView: FC<ResearchClawMiniViewProps> = ({
                   model={effectiveResearchClawModel}
                   hasImage={hasImageAttachment(files)}
                   onSelectModel={handleSelectResearchClawModel}
+                />
+                <PictureQuickAsks
+                  hasImage={hasImageAttachment(files)}
+                  draft={input}
+                  disabled={!isSessionReady || !!sessionPermissionRequest || !!sessionQuestionRequest}
+                  onAsk={(question) => void handleSend(question)}
                 />
                 <Input.TextArea
                   key={`researchclaw-composer-${activeTopicId || 'none'}-${composerInstanceKey}`}

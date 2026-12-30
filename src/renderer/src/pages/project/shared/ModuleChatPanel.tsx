@@ -44,7 +44,9 @@ import OpenCodeTimelineMessageItem, {
 import OpenCodeUserAttachments from '@renderer/components/OpenCodeSession/OpenCodeUserAttachments'
 import {
   hasImageAttachment,
+  PictureQuickAsks,
   ScreenshotAskButton,
+  showsPictureQuickAsks,
   useScreenshotAsk,
   VisionModelHint
 } from '@renderer/components/ScreenshotAsk'
@@ -4578,100 +4580,105 @@ const ModuleChatPanel = ({
     manualScrollPauseUntilRef.current = 0
   }, [moduleChatInputOptimization, replaceInput])
 
-  const buildQueuedFollowupFromCurrentInput = useCallback(async (): Promise<QueuedModuleChatFollowup | null> => {
-    if (
-      !input.trim() &&
-      attachments.length === 0 &&
-      selectedSlashReferences.length === 0 &&
-      externalContextRefs.length === 0 &&
-      chatInlineReferences.length === 0
-    ) {
-      return null
-    }
-
-    const images: string[] = []
-    const filePaths: string[] = []
-    let text = ''
-
-    if (attachments.length > 0) {
-      const attachInfo: string[] = []
-      for (const attachment of attachments) {
-        if (attachment.type === 'image' && attachment.dataUrl) {
-          images.push(attachment.dataUrl)
-          attachInfo.push(`[图片: ${attachment.name}]`)
-        } else if (attachment.type === 'file' && attachment.path) {
-          filePaths.push(attachment.path)
-          attachInfo.push(`[附件: ${attachment.path}]`)
-        } else {
-          attachInfo.push(`[附件: ${attachment.name}]`)
-        }
+  // `question` stands in for the input's text (the one-click questions about a picture)
+  const buildQueuedFollowupFromCurrentInput = useCallback(
+    async (question?: string): Promise<QueuedModuleChatFollowup | null> => {
+      const typed = (question ?? input).trim()
+      if (
+        !typed &&
+        attachments.length === 0 &&
+        selectedSlashReferences.length === 0 &&
+        externalContextRefs.length === 0 &&
+        chatInlineReferences.length === 0
+      ) {
+        return null
       }
-      text = attachInfo.join('\n') + (input.trim() ? `\n\n${input.trim()}` : '')
-    } else {
-      text = input.trim()
-    }
 
-    const contextPayload = await buildCurrentContextPayload({
-      includeExternalContextRefs: true,
-      includeSlashReferences: true
-    })
+      const images: string[] = []
+      const filePaths: string[] = []
+      let text = ''
 
-    // 内联引用 chip（#code1 / #file1）作为附件上下文随 prompt 一起发送：
-    // prompt 文本里保留 #token，这里把路径 + 行号 + 真实内容补给 AI。
-    const inlineReferenceFiles: OpenCodeSurfaceSupplementalFile[] = chatInlineReferences.map((reference) => {
-      const range =
-        reference.lineStart != null
-          ? reference.lineEnd != null && reference.lineEnd !== reference.lineStart
-            ? `:L${reference.lineStart}-L${reference.lineEnd}`
-            : `:L${reference.lineStart}`
-          : ''
-      const content = reference.content?.trim()
-      const kindLabel = reference.kind === 'code' ? '代码' : '文件'
-      return {
-        // internal: 走「隐藏上下文」，给 AI 但不会显示在用户消息气泡里（投影会剥离），
-        // 因此历史里仍只显示紧凑的 #code1，而不是展开的文件内容；也避免本地/同步两条气泡。
-        internal: true,
-        // section 标题带上 token，让 AI 把用户提示词里的 #code1 关联到这段内容。
-        filename: `#${reference.token}（${kindLabel} ${reference.path}${range}）`,
-        text: content
-          ? content
-          : `用户通过 #${reference.token} 引用了${kindLabel} ${reference.path}${range}，请读取该文件获取内容。`,
-        mime: 'text/plain',
-        metadata: {
-          source: 'chat-inline-reference',
-          token: reference.token,
-          kind: reference.kind,
-          path: reference.path,
-          lineStart: reference.lineStart,
-          lineEnd: reference.lineEnd
+      if (attachments.length > 0) {
+        const attachInfo: string[] = []
+        for (const attachment of attachments) {
+          if (attachment.type === 'image' && attachment.dataUrl) {
+            images.push(attachment.dataUrl)
+            attachInfo.push(`[图片: ${attachment.name}]`)
+          } else if (attachment.type === 'file' && attachment.path) {
+            filePaths.push(attachment.path)
+            attachInfo.push(`[附件: ${attachment.path}]`)
+          } else {
+            attachInfo.push(`[附件: ${attachment.name}]`)
+          }
         }
+        text = attachInfo.join('\n') + (typed ? `\n\n${typed}` : '')
+      } else {
+        text = typed
       }
-    })
 
-    return buildQueuedFollowupFromDraft(text, {
-      contextItems: contextPayload.contextItems,
-      contextPrompt: contextPayload.contextPrompt,
-      contextTitle: contextPayload.contextTitle,
+      const contextPayload = await buildCurrentContextPayload({
+        includeExternalContextRefs: true,
+        includeSlashReferences: true
+      })
+
+      // 内联引用 chip（#code1 / #file1）作为附件上下文随 prompt 一起发送：
+      // prompt 文本里保留 #token，这里把路径 + 行号 + 真实内容补给 AI。
+      const inlineReferenceFiles: OpenCodeSurfaceSupplementalFile[] = chatInlineReferences.map((reference) => {
+        const range =
+          reference.lineStart != null
+            ? reference.lineEnd != null && reference.lineEnd !== reference.lineStart
+              ? `:L${reference.lineStart}-L${reference.lineEnd}`
+              : `:L${reference.lineStart}`
+            : ''
+        const content = reference.content?.trim()
+        const kindLabel = reference.kind === 'code' ? '代码' : '文件'
+        return {
+          // internal: 走「隐藏上下文」，给 AI 但不会显示在用户消息气泡里（投影会剥离），
+          // 因此历史里仍只显示紧凑的 #code1，而不是展开的文件内容；也避免本地/同步两条气泡。
+          internal: true,
+          // section 标题带上 token，让 AI 把用户提示词里的 #code1 关联到这段内容。
+          filename: `#${reference.token}（${kindLabel} ${reference.path}${range}）`,
+          text: content
+            ? content
+            : `用户通过 #${reference.token} 引用了${kindLabel} ${reference.path}${range}，请读取该文件获取内容。`,
+          mime: 'text/plain',
+          metadata: {
+            source: 'chat-inline-reference',
+            token: reference.token,
+            kind: reference.kind,
+            path: reference.path,
+            lineStart: reference.lineStart,
+            lineEnd: reference.lineEnd
+          }
+        }
+      })
+
+      return buildQueuedFollowupFromDraft(text, {
+        contextItems: contextPayload.contextItems,
+        contextPrompt: contextPayload.contextPrompt,
+        contextTitle: contextPayload.contextTitle,
+        enableReasoning,
+        attachments: attachments.length > 0 ? attachments.map((attachment) => ({ ...attachment })) : undefined,
+        externalContextRefs:
+          externalContextRefs.length > 0 ? externalContextRefs.map((item) => ({ ...item })) : undefined,
+        filePaths: filePaths.length > 0 ? filePaths : undefined,
+        images: images.length > 0 ? images : undefined,
+        selectedSlashReferences:
+          selectedSlashReferences.length > 0 ? selectedSlashReferences.map((item) => ({ ...item })) : undefined,
+        supplementalFiles: [...(contextPayload.supplementalFiles || []), ...inlineReferenceFiles]
+      })
+    },
+    [
+      attachments,
+      buildCurrentContextPayload,
+      buildQueuedFollowupFromDraft,
+      chatInlineReferences,
       enableReasoning,
-      attachments: attachments.length > 0 ? attachments.map((attachment) => ({ ...attachment })) : undefined,
-      externalContextRefs:
-        externalContextRefs.length > 0 ? externalContextRefs.map((item) => ({ ...item })) : undefined,
-      filePaths: filePaths.length > 0 ? filePaths : undefined,
-      images: images.length > 0 ? images : undefined,
-      selectedSlashReferences:
-        selectedSlashReferences.length > 0 ? selectedSlashReferences.map((item) => ({ ...item })) : undefined,
-      supplementalFiles: [...(contextPayload.supplementalFiles || []), ...inlineReferenceFiles]
-    })
-  }, [
-    attachments,
-    buildCurrentContextPayload,
-    buildQueuedFollowupFromDraft,
-    chatInlineReferences,
-    enableReasoning,
-    externalContextRefs,
-    input,
-    selectedSlashReferences
-  ])
+      externalContextRefs,
+      input,
+      selectedSlashReferences
+    ]
+  )
 
   const sendViaOpenCode = useCallback(
     async (
@@ -5783,6 +5790,31 @@ const ModuleChatPanel = ({
     sessionScopeKey
   ])
 
+  // 图片快捷提问：带上输入框里的附件和引用一起发送
+  const handleAskAboutPicture = useCallback(
+    async (question: string) => {
+      if (!guardReadyToSend()) return
+      const followup = await buildQueuedFollowupFromCurrentInput(question)
+      if (!followup) return
+      clearComposerAfterSubmit()
+      if (effectiveSessionBusy) {
+        enqueueFollowup(followup)
+        return
+      }
+      await sendQueuedFollowupAsTurn(followup)
+      setTimeout(() => scrollMessagesToBottom('auto'), 100)
+    },
+    [
+      buildQueuedFollowupFromCurrentInput,
+      clearComposerAfterSubmit,
+      effectiveSessionBusy,
+      enqueueFollowup,
+      guardReadyToSend,
+      scrollMessagesToBottom,
+      sendQueuedFollowupAsTurn
+    ]
+  )
+
   const handleSendQuickPhrase = useCallback(
     async (prompt: string) => {
       const normalizedPrompt = prompt.trim()
@@ -6854,6 +6886,9 @@ const ModuleChatPanel = ({
     )
   }
 
+  // the quick phrases make room for the questions about the picture
+  const asksAboutPicture = showsPictureQuickAsks({ hasImage: hasImageAttachment(attachments), draft: input })
+
   return (
     <Container
       ref={containerRef}
@@ -6962,7 +6997,9 @@ const ModuleChatPanel = ({
           items={selectedContext.map((item) => ({
             key: item.id,
             label: item.label,
-            title: [item.filePath, item.route, item.description, item.comment, item.preview].filter(Boolean).join('\n'),
+            title: [item.filePath, item.route, item.description, item.comment, item.preview]
+              .filter(Boolean)
+              .join('\n'),
             tone: 'context' as const
           }))}
         />
@@ -7084,7 +7121,13 @@ const ModuleChatPanel = ({
           hasImage={hasImageAttachment(attachments)}
           onSelectModel={handleSelectModuleChatModel}
         />
-        {visibleQuickPhrases.length > 0 && (
+        <PictureQuickAsks
+          hasImage={hasImageAttachment(attachments)}
+          draft={input}
+          disabled={isAwaitingSessionRequest}
+          onAsk={(question) => void handleAskAboutPicture(question)}
+        />
+        {visibleQuickPhrases.length > 0 && !asksAboutPicture && (
           <QuickPhraseFloatBar>
             <QuickPhraseTrack>
               {visibleQuickPhrases.map((phrase) => (

@@ -50,9 +50,10 @@ export default function VisionModelHint({ model, hasImage, onSelectModel, classN
 }
 
 const Hint = styled.div`
-  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-  padding: 2px 2px 4px; font-size: 12px; line-height: 1.4; color: var(--color-warning, #d48806);
-  svg { flex-shrink: 0; }
+  /* one running line of text: in a narrow panel the icon stays with the first word */
+  padding: 2px 2px 4px; font-size: 12px; line-height: 1.5; color: var(--color-warning, #d48806);
+  > svg { display: inline; vertical-align: -2px; margin-right: 6px; }
+  > span { margin-right: 6px; }
 `
 
 const SwitchLink = styled.button`
