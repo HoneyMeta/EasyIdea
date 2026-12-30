@@ -72,6 +72,20 @@ The home page lists every project with its status, progress and to-dos. Click "W
 
 <p align="center"><img src="docs/images/readme/home.png" alt="Home: progress and to-dos of the sample project" width="100%" /></p>
 
+### A figure, formula or table you do not understand: capture it and ask
+
+> This section and the next describe features that are in the source and will ship with the next installer; to use them now, [run EasyIdea from source](#-build-from-source).
+
+Press Ctrl+Alt+Q (⌃⌥Q on macOS) in any program and select a region. You can copy it, save it, or click "Ask AI", which puts the picture into the assistant's input box. Above the box are ready-made questions that go out with one click: explain it, turn the formula into LaTeX, extract the table, extract the text, translate it. Or type your own. The AI assistant of every module and Research Claw have a screenshot button next to the input box.
+
+<p align="center"><img src="docs/images/readme/screenshot-ask.png" alt="Ask about a screenshot: the captured picture in the input box, with quick questions such as formula to LaTeX above it" width="100%" /></p>
+
+### The questions you ask the AI, collected in a mind map
+
+My Notes has a daily mind map. The questions you type to the AI are filed under fitting topics, and a small line below the answer says where each one went; click it to go there. Over time you can see what you have been thinking about and where you ask the most. You can edit the map, and the AI leaves the nodes you changed alone. "Reorganise" tidies up the whole map and can be undone. If you do not want this record, turn it off in My Notes.
+
+<p align="center"><img src="docs/images/readme/daily-map.png" alt="The daily mind map with past questions grouped by topic" width="100%" /></p>
+
 ### Without opening the main window: Research Claw
 
 Press Alt+O (Option+O on macOS) to bring up the Research Claw chat window at any time. It can create projects, search the literature, and carry on with your idea map, charts, code and writing. With a Feishu or DingTalk bot set up, you can send it work by message when you are away from your computer; see the [Feishu](docs/RESEARCHCLAW_FEISHU_REMOTE.md) and [DingTalk](docs/RESEARCHCLAW_DINGTALK_REMOTE.md) guides (in Chinese).
@@ -187,6 +201,16 @@ Bug reports, fixes, documentation and features are welcome. Please read [CONTRIB
 Please report vulnerabilities privately to dev@honeymeta.com, not in public issues. See [SECURITY.md](SECURITY.md).
 
 ## 📝 Changelog
+
+### Unreleased (in the next version)
+
+- Ask about a screenshot: press Ctrl+Alt+Q (⌃⌥Q on macOS), select a region, then copy it, save it or ask the AI about it. With a picture attached, one click asks for the formula in LaTeX, the table, the text, an explanation or a translation.
+- Mind maps in My Notes, with a daily map that files the questions you ask the AI by topic.
+- Fewer tokens: paper translation and paper summaries call the model directly instead of sending the agent's whole prompt and tools each time (about 15,000 to 24,000 tokens less per call). Translations of long papers also appear sooner, piece by piece.
+- Automatic update checks run once after the start and then every 3 hours (it used to be every 2 minutes), and a downloaded update is not downloaded again.
+- On Windows, Chinese output of Python scripts run by the AI is no longer garbled.
+- Exported mind maps leave out the selection frame and buttons.
+- English interface: Research Claw's location line is in English, and the tabs beside a paper no longer overlap the buttons.
 
 ### 2.0.47 (2026-12-03)
 
