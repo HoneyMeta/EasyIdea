@@ -127,7 +127,7 @@ const BillingPlanModal: FC<Props> = ({ open, onClose, initialMode = 'plans' }) =
     }
 
     setPurchaseMode(initialMode)
-    void BillingService.syncBillingState()
+    BillingService.refreshInBackground()
   }, [initialMode, open])
 
   useEffect(() => {

@@ -71,7 +71,9 @@ vi.mock('@renderer/components/dnd', async (importOriginal) => {
 })
 vi.mock('@renderer/services/TabsService', () => ({ default: { closeTab: hoisted.closeTab } }))
 vi.mock('@renderer/services/AuthService', () => ({ default: { logout: vi.fn() } }))
-vi.mock('@renderer/services/BillingService', () => ({ default: { syncBillingState: vi.fn() } }))
+vi.mock('@renderer/services/BillingService', () => ({
+  default: { refreshInBackground: vi.fn(), syncBillingState: vi.fn() }
+}))
 vi.mock('@renderer/services/ProjectGitArchiveService', () => ({ getMeaningfulGitStatusFiles: vi.fn(async () => []) }))
 vi.mock('@renderer/hooks/useAvatar', () => ({ default: () => '' }))
 vi.mock('@renderer/hooks/useFullscreen', () => ({ useFullscreen: () => false }))

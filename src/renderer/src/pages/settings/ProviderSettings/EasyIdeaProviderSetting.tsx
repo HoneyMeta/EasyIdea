@@ -47,7 +47,7 @@ const EasyIdeaProviderSetting: FC<Props> = ({ providerId }) => {
 
   useEffect(() => {
     if (auth.isLoggedIn) {
-      void BillingService.syncBillingState()
+      BillingService.refreshInBackground()
     }
   }, [auth.isLoggedIn])
 

@@ -1,3 +1,4 @@
+import { loggerService } from '@logger'
 import { API_BASE_URL } from '@renderer/config/api'
 import { easyideaExpertAgentModel, easyideaTopImageModel, EMPTY_MODEL } from '@renderer/config/models'
 import store from '@renderer/store'
@@ -20,6 +21,8 @@ type ApiEnvelope<T> = {
   success: boolean
   data: T
 }
+
+const logger = loggerService.withContext('BillingService')
 
 const MANAGED_EASYIDEA_API_HOST = `${API_BASE_URL}/api/easyidea`
 
@@ -154,6 +157,11 @@ async function syncBillingState(options?: ManagedEasyIdeaOptions): Promise<void>
   } finally {
     store.dispatch(setBillingLoading(false))
   }
+}
+
+/** A refresh nobody waits for, when a page or menu opens. Offline it changes nothing and leaves a line in the log. */
+function refreshInBackground(): void {
+  syncBillingState().catch((error) => logger.warn('Could not refresh the plan state', error as Error))
 }
 
 async function activateTrial(): Promise<BillingSummary> {
@@ -305,6 +313,7 @@ const BillingService = {
   getSummary,
   getUpgradePreview,
   mockPayOrder,
+  refreshInBackground,
   resetDailyQuota,
   syncBillingState,
   upgrade

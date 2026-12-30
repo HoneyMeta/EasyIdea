@@ -181,7 +181,7 @@ export default function AccountMenu({ onOpenSettings }: AccountMenuProps) {
   const trialOffered = useRef(false)
 
   useEffect(() => {
-    if (account.isLoggedIn) void BillingService.syncBillingState()
+    if (account.isLoggedIn) BillingService.refreshInBackground()
   }, [account.isLoggedIn])
 
   // another page asked for the plan dialog through the navigation state
