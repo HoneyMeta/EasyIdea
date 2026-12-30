@@ -74,12 +74,11 @@ vi.mock('../ConversationService', () => ({
     }
   }
 }))
-vi.mock('../EasyIdeaAiService', () => ({
-  EasyIdeaAiService: {
-    generate: async (input: unknown) => {
-      h.log.push({ easyIdeaGenerate: input })
-      return h.generateFails ? { error: h.generateFails, text: '' } : { text: '# "Topic" title*' }
-    }
+vi.mock('../directCompletion', () => ({
+  completeDirectly: async (input: unknown) => {
+    h.log.push({ completeDirectly: input })
+    if (h.generateFails) throw h.generateFails
+    return '# "Topic" title*'
   }
 }))
 vi.mock('../EasyIdeaLanguagePromptService', () => ({

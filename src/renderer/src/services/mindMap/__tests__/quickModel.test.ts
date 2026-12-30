@@ -37,6 +37,10 @@ vi.mock('@renderer/aiCore/index_new', () => ({
     }
   }
 }))
+vi.mock('@renderer/services/EasyIdeaAiQuotaDialogService', () => ({
+  showEasyIdeaNoValidModelConfiguredDialog: vi.fn(),
+  showEasyIdeaTrialQuotaExceededDialog: vi.fn()
+}))
 vi.mock('@renderer/services/EasyIdeaAiService', () => ({
   EasyIdeaAiService: {
     generate: () => {
@@ -71,7 +75,8 @@ describe('completeWithQuickModel', () => {
       system: 'SYSTEM',
       prompt: 'USER',
       maxOutputTokens: MAX_OUTPUT_TOKENS,
-      temperature: 0.2
+      temperature: 0.2,
+      onError: expect.any(Function)
     })
     expect(call.config).toMatchObject({
       abortSignal: signal,

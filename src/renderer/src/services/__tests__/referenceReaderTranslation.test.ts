@@ -2,7 +2,7 @@ import type { Model } from '@renderer/types'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({
-  generate: vi.fn(),
+  complete: vi.fn(),
   translateModel: undefined as Model | undefined,
   quickModel: undefined as Model | undefined,
   defaultModel: undefined as Model | undefined
@@ -22,9 +22,7 @@ vi.mock('../AssistantService', () => ({
   getDefaultModel: () => mocks.defaultModel
 }))
 
-vi.mock('../EasyIdeaAiService', () => ({
-  default: { generate: mocks.generate }
-}))
+vi.mock('../directCompletion', () => ({ completeDirectly: mocks.complete }))
 
 import {
   chunkTranslationBlocks,
@@ -39,7 +37,7 @@ const marked = (entries: Array<[string, string]>) =>
 
 describe('requestReaderBlockTranslations', () => {
   beforeEach(() => {
-    mocks.generate.mockReset()
+    mocks.complete.mockReset()
     mocks.translateModel = undefined
     mocks.quickModel = undefined
     mocks.defaultModel = undefined
@@ -48,12 +46,12 @@ describe('requestReaderBlockTranslations', () => {
   it('translates with the configured translate model through the app model plumbing', async () => {
     mocks.translateModel = model('translate-model')
     mocks.defaultModel = model('default-model')
-    mocks.generate.mockResolvedValue({
-      text: marked([
+    mocks.complete.mockResolvedValue(
+      marked([
         ['b1', '你好'],
         ['b2', '世界']
       ])
-    })
+    )
 
     const result = await requestReaderBlockTranslations([
       { blockId: 'b1', text: 'Hello' },
@@ -64,23 +62,22 @@ describe('requestReaderBlockTranslations', () => {
       { blockId: 'b1', translation: '你好' },
       { blockId: 'b2', translation: '世界' }
     ])
-    expect(mocks.generate).toHaveBeenCalledTimes(1)
-    const options = mocks.generate.mock.calls[0][0]
+    expect(mocks.complete).toHaveBeenCalledTimes(1)
+    const options = mocks.complete.mock.calls[0][0]
     expect(options.model.id).toBe('translate-model')
-    expect(options.stream).toBe(false)
-    expect(options.enableWebSearch).toBe(false)
+    expect(options.showDialogs).toBe(true)
     expect(options.userPrompt).toContain('[[[BLOCK:b1]]]\nHello\n[[[END:b1]]]')
   })
 
   it('falls back to the quick model, then the default model', async () => {
     mocks.defaultModel = model('default-model')
-    mocks.generate.mockResolvedValue({ text: marked([['b1', '译文']]) })
+    mocks.complete.mockResolvedValue(marked([['b1', '译文']]))
     await requestReaderBlockTranslations([{ blockId: 'b1', text: 'x' }])
-    expect(mocks.generate.mock.calls[0][0].model.id).toBe('default-model')
+    expect(mocks.complete.mock.calls[0][0].model.id).toBe('default-model')
 
     mocks.quickModel = model('quick-model')
     await requestReaderBlockTranslations([{ blockId: 'b1', text: 'x' }])
-    expect(mocks.generate.mock.calls[1][0].model.id).toBe('quick-model')
+    expect(mocks.complete.mock.calls[1][0].model.id).toBe('quick-model')
   })
 
   it('fails with a clear error and no request when no model is configured', async () => {
@@ -88,22 +85,22 @@ describe('requestReaderBlockTranslations', () => {
 
     expect(isReaderTranslationModelMissingError(error)).toBe(true)
     expect((error as Error).message).toBe('translate.error.not_configured')
-    expect(mocks.generate).not.toHaveBeenCalled()
+    expect(mocks.complete).not.toHaveBeenCalled()
   })
 
   it('surfaces model errors', async () => {
     mocks.defaultModel = model('default-model')
-    mocks.generate.mockResolvedValue({ text: '', error: new Error('quota exceeded') })
+    mocks.complete.mockRejectedValue(new Error('quota exceeded'))
 
     await expect(requestReaderBlockTranslations([{ blockId: 'b1', text: 'x' }])).rejects.toThrow('quota exceeded')
   })
 
   it('retries block by block when the batch reply cannot be parsed', async () => {
     mocks.defaultModel = model('default-model')
-    mocks.generate
-      .mockResolvedValueOnce({ text: 'not marked at all' })
-      .mockResolvedValueOnce({ text: marked([['b1', '一']]) })
-      .mockResolvedValueOnce({ text: marked([['b2', '二']]) })
+    mocks.complete
+      .mockResolvedValueOnce('not marked at all')
+      .mockResolvedValueOnce(marked([['b1', '一']]))
+      .mockResolvedValueOnce(marked([['b2', '二']]))
 
     const result = await requestReaderBlockTranslations([
       { blockId: 'b1', text: 'one' },
@@ -114,16 +111,36 @@ describe('requestReaderBlockTranslations', () => {
       { blockId: 'b1', translation: '一' },
       { blockId: 'b2', translation: '二' }
     ])
-    expect(mocks.generate).toHaveBeenCalledTimes(3)
+    expect(mocks.complete).toHaveBeenCalledTimes(3)
+  })
+
+  it('asks once more for the blocks a cut-off reply left out', async () => {
+    mocks.defaultModel = model('default-model')
+    const blocks = ['b1', 'b2', 'b3'].map((blockId) => ({ blockId, text: blockId }))
+    mocks.complete
+      .mockResolvedValueOnce(`${marked([['b1', '一']])}\n\n[[[BLOCK:b2]]]\n二没说完`)
+      .mockResolvedValueOnce(marked([['b2', '二']]))
+
+    expect(await requestReaderBlockTranslations(blocks)).toEqual([
+      { blockId: 'b1', translation: '一' },
+      { blockId: 'b2', translation: '二' }
+    ])
+    expect(mocks.complete).toHaveBeenCalledTimes(2)
+    expect(mocks.complete.mock.calls[1][0].userPrompt).not.toContain('[[[BLOCK:b1]]]')
+
+    // what is already translated is kept when that second request fails
+    mocks.complete.mockReset()
+    mocks.complete.mockResolvedValueOnce(marked([['b1', '一']])).mockRejectedValue(new Error('rate limit'))
+    expect(await requestReaderBlockTranslations(blocks)).toEqual([{ blockId: 'b1', translation: '一' }])
   })
 
   it('stops when the reader task is aborted', async () => {
     mocks.defaultModel = model('default-model')
     const controller = new AbortController()
-    mocks.generate.mockImplementation(async (options: { abortSignal?: AbortSignal }) => {
-      expect(options.abortSignal).toBe(controller.signal)
+    mocks.complete.mockImplementation(async (options: { signal?: AbortSignal }) => {
+      expect(options.signal).toBe(controller.signal)
       controller.abort()
-      return { text: '' }
+      return ''
     })
 
     await expect(
@@ -132,7 +149,7 @@ describe('requestReaderBlockTranslations', () => {
     await expect(requestReaderBlockTranslations([{ blockId: 'b1', text: 'x' }], { aborted: true })).rejects.toThrow(
       'Reader task aborted'
     )
-    expect(mocks.generate).toHaveBeenCalledTimes(1)
+    expect(mocks.complete).toHaveBeenCalledTimes(1)
   })
 })
 

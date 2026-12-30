@@ -15,9 +15,10 @@ const projectRoot = path.resolve(__dirname, '../../../../../')
 
 const openCodeOnlyExpectations: SourceExpectation[] = [
   {
-    description: 'references summary generation stays on EasyIdeaAiService without legacy fallback',
+    description: 'reference summaries go straight to the provider, not through the agent',
     file: 'src/renderer/src/pages/project/references/ReferencesPage.tsx',
-    requiredSnippets: ['EasyIdeaAiService.generate({', 'allowLegacyFallback: false']
+    requiredSnippets: ['completeDirectly({', "callType: 'reference-summary'"],
+    forbiddenSnippets: ['EasyIdeaAiService']
   },
   {
     description: 'report slide editor generation stays on EasyIdeaAiService without legacy fallback',
@@ -58,10 +59,9 @@ const openCodeOnlyExpectations: SourceExpectation[] = [
     ]
   },
   {
-    description: 'summary helpers stay on the OpenCode-only path',
+    description: 'chat replies carry the session naming prompt and title to OpenCode',
     file: 'src/renderer/src/services/ApiService.ts',
     requiredSnippets: [
-      'allowLegacyFallback: false',
       'appendOpenCodeSessionNamingPrompt(',
       'isGenericOpenCodeSessionTitle(currentSessionTitle)',
       'patchDomainMcpSessionHeaders(payload.mcpServers',
@@ -120,12 +120,12 @@ const openCodeOnlyExpectations: SourceExpectation[] = [
     ]
   },
   {
-    description: 'topic and note summary helpers stay on OpenCode-only path',
+    description: 'topic titles go straight to the provider, not through the agent',
     file: 'src/renderer/src/services/ApiService.ts',
     requiredSnippets: [
       'async function generateSummaryText(input: {',
       'export async function fetchMessagesSummary({ messages, assistant }: { messages: Message[]; assistant: Assistant }) {',
-      'allowLegacyFallback: false'
+      "completeDirectly({ ...input, callType: 'topic-naming' })"
     ]
   }
 ]

@@ -46,9 +46,10 @@ import ModuleChatPanel, {
 } from '@renderer/pages/project/shared/ModuleChatPanel'
 import { useDeferredModuleChatSend } from '@renderer/pages/project/shared/useDeferredModuleChatSend'
 import { toFileRenderUri } from '@renderer/services/AssetReferenceService'
+import { getDefaultModel, getQuickModel } from '@renderer/services/AssistantService'
 import { BUILTIN_REFERENCES_WORKFLOW_SKILL } from '@renderer/services/BuiltInSkillService'
 import { CrossModuleService, type ModuleSubItem, type ModuleType } from '@renderer/services/CrossModuleService'
-import { EasyIdeaAiService } from '@renderer/services/EasyIdeaAiService'
+import { completeDirectly } from '@renderer/services/directCompletion'
 import { buildProjectResearchContext } from '@renderer/services/ProjectResearchContextService'
 import {
   commitReferenceCorpusImport,
@@ -1627,7 +1628,9 @@ const ReferencesPage: FC = () => {
       // 截取前8000字符避免token过长
       const truncated = paperContent.substring(0, 8000)
 
-      const result = await EasyIdeaAiService.generate({
+      const summary = await completeDirectly({
+        model: getQuickModel() || getDefaultModel(),
+        callType: 'reference-summary',
         systemPrompt: `你是一个专业的学术论文分析助手。请对以下论文内容生成一份结构化的中文总结，包括：
 - 研究背景与动机
 - 核心方法/贡献
@@ -1636,17 +1639,9 @@ const ReferencesPage: FC = () => {
 
 总结应简洁准确，控制在300-500字。`,
         userPrompt: `论文标题：${selectedRef.title || '未知'}\n\n论文内容：\n${truncated}`,
-        projectId: id,
-        moduleKey: 'references',
-        stream: false,
-        allowLegacyFallback: false
+        showDialogs: true
       })
 
-      if (result.error) {
-        throw result.error
-      }
-
-      const summary = result.text || ''
       if (!summary) {
         messageApi.error(t('references.page.ai_no_content'))
         return
@@ -1662,7 +1657,7 @@ const ReferencesPage: FC = () => {
     } finally {
       setAiGenerating(false)
     }
-  }, [id, messageApi, selectedRef, t])
+  }, [messageApi, selectedRef, t])
 
   // Rename image file
   const handleRenameImage = useCallback(

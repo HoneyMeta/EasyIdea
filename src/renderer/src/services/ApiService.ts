@@ -45,7 +45,7 @@ import AiProviderNew from '../aiCore/index_new'
 import { toFileRenderUri } from './AssetReferenceService'
 import { getDefaultAssistant, getDefaultModel, getProviderByModel, getQuickModel } from './AssistantService'
 import { ConversationService } from './ConversationService'
-import { EasyIdeaAiService } from './EasyIdeaAiService'
+import { completeDirectly } from './directCompletion'
 import { appendEasyIdeaUserLanguageInstruction } from './EasyIdeaLanguagePromptService'
 import {
   buildAssistantOpenCodeSurfaceKey,
@@ -765,11 +765,11 @@ export async function fetchChatCompletion(params: OpenCodeFetchChatCompletionPar
   await tryOpenCodeChat({ ...params, surface: params.surface, baseProvider: getProviderByModel(turnModel) })
 }
 
-/** Topic title from the model; null when the request fails or the title comes back empty. */
+/** Topic title straight from the model's provider; null when the request fails or the title comes back empty. */
 async function generateSummaryText(input: { model: Model; systemPrompt: string; userPrompt: string }) {
   try {
-    const result = await EasyIdeaAiService.generate({ ...input, allowLegacyFallback: false, stream: false })
-    return result.error ? null : removeSpecialCharactersForTopicName(result.text) || null
+    const title = await completeDirectly({ ...input, callType: 'topic-naming' })
+    return removeSpecialCharactersForTopicName(title) || null
   } catch {
     return null
   }

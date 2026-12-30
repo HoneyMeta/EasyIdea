@@ -4,12 +4,15 @@ import i18n from '@renderer/i18n'
 import type { Model } from '@renderer/types'
 
 import { getDefaultModel, getQuickModel, getTranslateModel } from './AssistantService'
-import EasyIdeaAiService from './EasyIdeaAiService'
+import { completeDirectly } from './directCompletion'
 
 const logger = loggerService.withContext('ReferenceReaderTranslation')
 
-/** Max characters of marked source text sent in one translation request. */
-export const TRANSLATION_BATCH_CHAR_LIMIT = 24000
+/**
+ * Max characters of marked source text sent in one translation request. The translation of a batch has to fit
+ * into the reply of models that answer with 4k tokens at most, and small batches show up in the reader sooner.
+ */
+export const TRANSLATION_BATCH_CHAR_LIMIT = 9000
 
 const TRANSLATION_SYSTEM_PROMPT =
   '你是学术论文翻译助手。请将输入中的每个文本块翻译成自然、准确的中文。必须严格保留 [[[BLOCK:<id>]]] 与 [[[END:<id>]]] 边界标记，按原顺序输出，不要补充任何解释、前后缀或 JSON。'
@@ -108,32 +111,53 @@ export function chunkTranslationBlocks(entries: ReaderTranslationBlock[]): Reade
 
 /**
  * Translates one chunk of marked blocks into Chinese with the configured model. When the reply cannot be
- * parsed, retries block by block. Throws ReaderTranslationModelMissingError when no model is configured.
+ * parsed, retries block by block; blocks a cut-off reply left out are asked for once more. Throws
+ * ReaderTranslationModelMissingError when no model is configured.
  */
 export async function requestReaderBlockTranslations(
+  chunk: ReaderTranslationBlock[],
+  abortSignal?: ReaderTranslationAbortSignal
+): Promise<ReaderBlockTranslationEntry[]> {
+  const translated = await requestTranslationsOnce(chunk, abortSignal)
+  const done = new Set(translated.map((entry) => entry.blockId))
+  const missing = chunk.filter((entry) => !done.has(entry.blockId))
+  if (missing.length === 0 || missing.length === chunk.length) return translated
+
+  try {
+    return [...translated, ...(await requestTranslationsOnce(missing, abortSignal))]
+  } catch (error) {
+    throwIfAborted(abortSignal)
+    logger.warn('Blocks the translation left out could not be translated', {
+      missing: missing.length,
+      error: error instanceof Error ? error.message : String(error)
+    })
+    return translated
+  }
+}
+
+async function requestTranslationsOnce(
   chunk: ReaderTranslationBlock[],
   abortSignal?: ReaderTranslationAbortSignal
 ): Promise<ReaderBlockTranslationEntry[]> {
   throwIfAborted(abortSignal)
   const model = resolveReaderTranslationModel()
 
-  const result = await EasyIdeaAiService.generate({
-    allowLegacyFallback: false,
-    enableWebSearch: false,
-    stream: false,
-    model,
-    systemPrompt: TRANSLATION_SYSTEM_PROMPT,
-    userPrompt: buildMarkedTranslationPrompt(chunk),
-    abortSignal: abortSignal?.controller?.signal,
-    sessionTitle: 'EasyIdea · reference translation'
-  })
-
-  throwIfAborted(abortSignal)
-  if (result.error) {
-    throw result.error
+  let rawContent: string
+  try {
+    rawContent = await completeDirectly({
+      model,
+      callType: 'reader-translation',
+      systemPrompt: TRANSLATION_SYSTEM_PROMPT,
+      userPrompt: buildMarkedTranslationPrompt(chunk),
+      signal: abortSignal?.controller?.signal,
+      showDialogs: true
+    })
+  } catch (error) {
+    throwIfAborted(abortSignal)
+    throw error
   }
+  throwIfAborted(abortSignal)
 
-  const rawContent = String(result.text || '')
   const parsed = parseMarkedTranslations(rawContent)
   if (!parsed.length && chunk.length > 0) {
     logger.warn('Reader translation returned no parsable blocks', {
@@ -144,7 +168,7 @@ export async function requestReaderBlockTranslations(
       const fallbackResults: ReaderBlockTranslationEntry[] = []
       for (const entry of chunk) {
         try {
-          fallbackResults.push(...(await requestReaderBlockTranslations([entry], abortSignal)))
+          fallbackResults.push(...(await requestTranslationsOnce([entry], abortSignal)))
         } catch (error) {
           if (abortSignal?.aborted || abortSignal?.controller?.signal.aborted) {
             throw error

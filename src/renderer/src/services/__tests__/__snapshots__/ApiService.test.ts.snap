@@ -1317,29 +1317,27 @@ exports[`providers > validates a provider before checking it 1`] = `
 exports[`summaries > names a topic from its last five messages with the quick model and the naming prompt 1`] = `
 [
   {
-    "easyIdeaGenerate": {
-      "allowLegacyFallback": false,
+    "completeDirectly": {
+      "callType": "topic-naming",
       "model": {
         "group": "g",
         "id": "quick",
         "name": "QUICK",
         "provider": "p1",
       },
-      "stream": false,
       "systemPrompt": "Name it {{model_name}}<vars:QUICK>",
       "userPrompt": "[{"role":"assistant","mainText":"text 2 ![img](x.png)"},{"role":"user","mainText":"text 3 ![img](x.png)"},{"role":"assistant","mainText":"text 4 ![img](x.png)"},{"role":"user","mainText":"text 5 ![img](x.png)"},{"role":"assistant","mainText":"text 6 ![img](x.png)","files":["a.pdf"]}]",
     },
   },
   {
-    "easyIdeaGenerate": {
-      "allowLegacyFallback": false,
+    "completeDirectly": {
+      "callType": "topic-naming",
       "model": {
         "group": "g",
         "id": "m1",
         "name": "M1",
         "provider": "p1",
       },
-      "stream": false,
       "systemPrompt": "prompts.title",
       "userPrompt": "[{"role":"user","mainText":"text 1 ![img](x.png)"}]",
     },
