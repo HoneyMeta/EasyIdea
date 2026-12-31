@@ -211,6 +211,7 @@ Please report vulnerabilities privately to dev@honeymeta.com, not in public issu
 - On Windows, Chinese output of Python scripts run by the AI is no longer garbled.
 - Exported mind maps leave out the selection frame and buttons.
 - English interface: Research Claw's location line is in English, and the tabs beside a paper no longer overlap the buttons.
+- Changing the interface language with a paper open no longer leaves the PDF loading forever or the window white.
 - After many verification codes in one day, you are asked to type the characters in a picture before the next one, so nobody can run up SMS costs.
 - Uninstalling EasyIdea on Windows also removes its notification registration from the system.
 
