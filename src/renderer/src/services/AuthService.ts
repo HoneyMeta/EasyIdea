@@ -422,19 +422,32 @@ async function register(params: {
   }
 }
 
-async function sendCode(
-  identifier: string,
-  type: VerificationCodeType = 'REGISTER'
-): Promise<{ success: boolean; message?: string }> {
-  try {
+/** A picture whose characters the server wants to have read before it sends another code. */
+export type PictureCode = { id: string; image: string }
+type SendCodeResult = { success: boolean; message?: string }
+/** A sent (or refused) code, or the picture to read first; `wrong` when it replaces one that was misread. */
+export type SendCodeReply = SendCodeResult & { pictureCode?: PictureCode; wrong?: boolean }
+
+async function sendCode(identifier: string, type: VerificationCodeType = 'REGISTER'): Promise<SendCodeResult> {
+  const request = async (pictureCode?: { id: string; answer: string }): Promise<SendCodeReply> => {
     const res = await fetch(`${API_BASE_URL}/api/auth/code/send`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ identifier, type, app: 'easyidea' })
+      body: JSON.stringify({ identifier, type, app: 'easyidea', pictureCode })
     })
     const data = await res.json()
-    if (!res.ok) return { success: false, message: data.message || 'Send code failed' }
-    return { success: true }
+    if (res.ok) return { success: true }
+    if (data.error === 'PICTURE_CODE_REQUIRED' && data.pictureCode) {
+      return { success: false, pictureCode: data.pictureCode, wrong: data.reason === 'WRONG' }
+    }
+    return { success: false, message: data.message || 'Send code failed' }
+  }
+
+  try {
+    const reply = await request()
+    if (!reply.pictureCode) return reply
+    const { askPictureCode } = await import('@renderer/components/Auth/PictureCodeDialog')
+    return await askPictureCode(reply.pictureCode, request)
   } catch (err) {
     logger.error('Send code error', err as Error)
     return { success: false, message: 'Network error' }

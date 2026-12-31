@@ -9,6 +9,7 @@ import { useTheme } from './ThemeProvider'
 
 /** antd ships Chinese for everything EasyIdea does not list here. */
 const LOCALES: Partial<Record<LanguageVarious, typeof zhCN>> = { 'en-US': enUS }
+export const antdLocale = (language: LanguageVarious) => LOCALES[language] ?? zhCN
 
 // Values shared by several components below.
 const singleLineControl = { controlHeight: 30, colorBorder: 'var(--color-border)' }
@@ -53,7 +54,7 @@ const COMPONENTS: ThemeConfig['components'] = {
   Splitter: { splitBarSize: 0.5, splitBarDraggableSize: 0, splitTriggerSize: 10 }
 }
 
-function themeConfig(dark: boolean, accent: string): ThemeConfig {
+export function themeConfig(dark: boolean, accent: string): ThemeConfig {
   return {
     cssVar: true,
     hashed: false,
@@ -77,7 +78,7 @@ const AntdProvider = ({ children }: PropsWithChildren) => {
   const config = useMemo(() => themeConfig(dark, userTheme.colorPrimary), [dark, userTheme.colorPrimary])
 
   return (
-    <ConfigProvider locale={LOCALES[language] ?? zhCN} theme={config}>
+    <ConfigProvider locale={antdLocale(language)} theme={config}>
       <AntdApp>{children}</AntdApp>
     </ConfigProvider>
   )
