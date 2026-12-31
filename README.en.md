@@ -7,7 +7,7 @@
 <p>Each project is a folder on your computer. The AI assistant reads and edits the files in it and runs your code, and after every task it saves a version you can go back to.<br/>Windows · macOS · open source under AGPL-3.0</p>
 
 [![Stars](https://img.shields.io/github/stars/HoneyMeta/EasyIdea?style=flat-square&logo=github&color=yellow)](https://github.com/HoneyMeta/EasyIdea/stargazers)
-[![Release](https://img.shields.io/badge/release-2.0.47-blue?style=flat-square)](#-changelog)
+[![Release](https://img.shields.io/badge/release-2.0.48-blue?style=flat-square)](#-changelog)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-0ca56b?style=flat-square)](#-download)
 [![Download](https://img.shields.io/badge/download-installers-0ca56b?style=flat-square)](https://www.honeymeta.com/easyidea/#download)
 [![License](https://img.shields.io/badge/license-AGPL--3.0--only-blue?style=flat-square)](LICENSE)
@@ -19,7 +19,7 @@
 </div>
 
 > [!TIP]
-> **2.0.47 is out (2026-12-03).** Stop now stops all of the work, including the sub-agents the AI started; settings and MCP servers are no longer lost while Research Claw or a second EasyIdea window is open; draw.io diagrams, PDF export of slides and Ctrl+S in the Word editor work again in the installed app. [Download](#-download) · [Changelog](#-changelog)
+> **2.0.48 is out (2026-12-31).** Press Ctrl+Alt+Q (⌃⌥Q on macOS), select part of the screen and ask the AI about it, or turn a formula into LaTeX with one click; My Notes has mind maps; paper translation and summaries use far fewer tokens. [Download](#-download) · [Changelog](#-changelog)
 
 EasyIdea is a desktop app for graduate students and researchers, for Windows and macOS. When you create a project, you create a folder on your computer, and your code, LaTeX or Word manuscripts, reference PDFs, figures and slides all live in it. The Idea, Coding, Writing, References, Charts and Report modules all open that same folder. Each module has an AI assistant on the right that knows what you are doing there and can edit files and run commands.
 
@@ -92,11 +92,11 @@ Press Alt+O (Option+O on macOS) to bring up the Research Claw chat window at any
 
 ## 📥 Download
 
-| System | Installer (2.0.47) |
+| System | Installer (2.0.48) |
 |---|---|
-| Windows (x64) | [EasyIdea-2.0.47-x64-setup.exe](https://releases.honeymeta.com/EasyIdea-2.0.47-x64-setup.exe) |
-| macOS (Apple silicon) | [EasyIdea-2.0.47-arm64.dmg](https://releases.honeymeta.com/EasyIdea-2.0.47-arm64.dmg) |
-| macOS (Intel) | [EasyIdea-2.0.47-x64.dmg](https://releases.honeymeta.com/EasyIdea-2.0.47-x64.dmg) |
+| Windows (x64) | [EasyIdea-2.0.48-x64-setup.exe](https://releases.honeymeta.com/EasyIdea-2.0.48-x64-setup.exe) |
+| macOS (Apple silicon) | [EasyIdea-2.0.48-arm64.dmg](https://releases.honeymeta.com/EasyIdea-2.0.48-arm64.dmg) |
+| macOS (Intel) | [EasyIdea-2.0.48-x64.dmg](https://releases.honeymeta.com/EasyIdea-2.0.48-x64.dmg) |
 
 The same files are on the [website](https://www.honeymeta.com/easyidea/#download). The first time you open EasyIdea, you can sign up for an account and start, or enter your own API key ([guide to free and trial API keys](docs/FREE_API_KEY_GUIDE.md), in Chinese). The app tells you when a new version is available.
 
@@ -202,7 +202,7 @@ Please report vulnerabilities privately to dev@honeymeta.com, not in public issu
 
 ## 📝 Changelog
 
-### Unreleased (in the next version)
+### 2.0.48 (2026-12-31)
 
 - Ask about a screenshot: press Ctrl+Alt+Q (⌃⌥Q on macOS), select a region, then copy it, save it or ask the AI about it. With a picture attached, one click asks for the formula in LaTeX, the table, the text, an explanation or a translation.
 - Mind maps in My Notes, with a daily map that files the questions you ask the AI by topic.
@@ -211,14 +211,19 @@ Please report vulnerabilities privately to dev@honeymeta.com, not in public issu
 - On Windows, Chinese output of Python scripts run by the AI is no longer garbled.
 - Exported mind maps leave out the selection frame and buttons.
 - English interface: Research Claw's location line is in English, and the tabs beside a paper no longer overlap the buttons.
+- After many verification codes in one day, you are asked to type the characters in a picture before the next one, so nobody can run up SMS costs.
+- Uninstalling EasyIdea on Windows also removes its notification registration from the system.
 
-### 2.0.47 (2026-12-03)
+<details>
+<summary><b>2.0.47 (2026-12-03): Stop also stops sub-agents, settings are no longer lost, draw.io and slide export fixed</b></summary>
 
 - Stop now stops all of the work: sub-agents the AI started stop too, and a task cut off by quitting or a crash no longer starts again by itself.
 - Settings and MCP servers are no longer lost while Research Claw or another EasyIdea window is open.
 - Fixed draw.io diagrams in the installed app, chart autosave, PDF export of slides and Ctrl+S in the Word editor; skills now work the first time they are used.
 - The Claude subscription sign-in and the Boxcat desktop-pet skin were removed. To use Claude, add Anthropic with an API key.
 - Rebuilt internals and many smaller fixes.
+
+</details>
 
 <details>
 <summary><b>2.0.46 (2026-11-25): built-in Word editor, sub-agents, pre-submission check and other research tools</b></summary>

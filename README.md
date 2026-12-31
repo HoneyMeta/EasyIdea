@@ -7,7 +7,7 @@
 <p>一个课题就是你电脑上的一个文件夹。AI 助手在里面读写文件、运行代码，每做完一项任务自动存一个版本，随时可以退回。<br/>Windows · macOS · AGPL-3.0 开源</p>
 
 [![Stars](https://img.shields.io/github/stars/HoneyMeta/EasyIdea?style=flat-square&logo=github&color=yellow)](https://github.com/HoneyMeta/EasyIdea/stargazers)
-[![Release](https://img.shields.io/badge/release-2.0.47-blue?style=flat-square)](#-更新日志)
+[![Release](https://img.shields.io/badge/release-2.0.48-blue?style=flat-square)](#-更新日志)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-0ca56b?style=flat-square)](#-下载安装)
 [![Download](https://img.shields.io/badge/download-installers-0ca56b?style=flat-square)](https://www.honeymeta.com/easyidea/#download)
 [![License](https://img.shields.io/badge/license-AGPL--3.0--only-blue?style=flat-square)](LICENSE)
@@ -19,7 +19,7 @@
 </div>
 
 > [!TIP]
-> **2.0.47 已发布（2026-12-03）。** 点“停止”会停下全部工作，AI 派出的子 Agent 也一起停；开着科研 Claw 或另一个 EasyIdea 窗口时，设置和 MCP 服务器不再丢失；安装版里的 draw.io 绘图、幻灯片导出 PDF 和 Word 编辑器的 Ctrl+S 都已修好。[下载](#-下载安装) · [更新日志](#-更新日志)
+> **2.0.48 已发布（2026-12-31）。** 按 Ctrl+Alt+Q（macOS 上是 ⌃⌥Q）框选屏幕，就能把图交给 AI 提问，也能一键把公式转成 LaTeX；我的笔记里新增思维导图；翻译和总结论文用的 token 少了很多。[下载](#-下载安装) · [更新日志](#-更新日志)
 
 EasyIdea 是给研究生和科研人员用的桌面应用，有 Windows 版和 macOS 版。在里面新建一个课题，就是在你电脑上建一个文件夹：代码、LaTeX 或 Word 稿件、参考文献 PDF、图表和幻灯片都存在这里。灵感、编程、写作、文献、图表、汇报几个模块打开的是同一个文件夹。每个模块右侧有一个 AI 助手，它知道你在这个模块里做什么，可以直接改文件、运行命令。
 
@@ -92,11 +92,11 @@ Word 稿件用内置的 .docx 编辑器打开，版式和 Microsoft Word 一致�
 
 ## 📥 下载安装
 
-| 系统 | 安装包（2.0.47） |
+| 系统 | 安装包（2.0.48） |
 |---|---|
-| Windows（x64） | [EasyIdea-2.0.47-x64-setup.exe](https://releases.honeymeta.com/EasyIdea-2.0.47-x64-setup.exe) |
-| macOS（Apple 芯片） | [EasyIdea-2.0.47-arm64.dmg](https://releases.honeymeta.com/EasyIdea-2.0.47-arm64.dmg) |
-| macOS（Intel） | [EasyIdea-2.0.47-x64.dmg](https://releases.honeymeta.com/EasyIdea-2.0.47-x64.dmg) |
+| Windows（x64） | [EasyIdea-2.0.48-x64-setup.exe](https://releases.honeymeta.com/EasyIdea-2.0.48-x64-setup.exe) |
+| macOS（Apple 芯片） | [EasyIdea-2.0.48-arm64.dmg](https://releases.honeymeta.com/EasyIdea-2.0.48-arm64.dmg) |
+| macOS（Intel） | [EasyIdea-2.0.48-x64.dmg](https://releases.honeymeta.com/EasyIdea-2.0.48-x64.dmg) |
 
 [官网](https://www.honeymeta.com/easyidea/#download)上也能下载。第一次打开时，可以注册 EasyIdea 账号直接开始，也可以填自己的 API Key（[免费 / 试用 API Key 获取指南](docs/FREE_API_KEY_GUIDE.md)）。有新版本时应用里会提示更新。
 
@@ -202,7 +202,7 @@ EasyIdea 是自由软件，采用 **GNU Affero 通用公共许可证第 3 版**�
 
 ## 📝 更新日志
 
-### 未发布（随下一个版本）
+### 2.0.48（2026-12-31）
 
 - 截图提问：按 Ctrl+Alt+Q（macOS 上是 ⌃⌥Q）框选屏幕，可以复制、保存，或者把图交给 AI 提问；有图时可以一键“公式转 LaTeX”“提取表格”“提取文字”“解释”“翻译”。
 - 我的笔记里新增思维导图，日常导图会自动归类你平时问 AI 的问题。
@@ -211,14 +211,19 @@ EasyIdea 是自由软件，采用 **GNU Affero 通用公共许可证第 3 版**�
 - Windows 上 AI 运行 Python 时，中文输出不再是乱码。
 - 导出的思维导图不带选中框和按钮。
 - 英文界面：科研 Claw 的位置提示显示英文，文献阅读页左侧的标签不再和按钮叠在一起。
+- 同一天获取验证码次数较多时，需要先输入图中的字符，防止有人盗刷短信。
+- Windows 上卸载 EasyIdea 时，会一并删除它在系统里登记的通知信息。
 
-### 2.0.47（2026-12-03）
+<details>
+<summary><b>2.0.47（2026-12-03）：“停止”会停下子 Agent，设置不再丢失，修复 draw.io 与幻灯片导出</b></summary>
 
 - “停止”现在会停下全部工作：AI 派出的子 Agent 也会停止，因退出或崩溃中断的任务不会再自行重新运行。
 - 打开科研 Claw 或其他 EasyIdea 窗口时，设置和 MCP 服务器不再丢失。
 - 修复了安装版中的 draw.io 绘图、图表自动保存、幻灯片导出 PDF 和 Word 编辑器 Ctrl+S；技能第一次使用就能正常运行。
 - 移除了 Claude 订阅登录和 Boxcat 桌宠皮肤。如需使用 Claude，请用 API Key 添加 Anthropic。
 - 重写了底层代码，并修复了大量小问题。
+
+</details>
 
 <details>
 <summary><b>2.0.46（2026-11-25）：内置 Word 编辑器、子 Agent、投稿前自查等科研工具</b></summary>
