@@ -42,6 +42,9 @@ patchedDependencies:
   '@anthropic-ai/vertex-sdk@0.11.4':
     hash: 12e3275df5632dfe717d4db64df70e9b0128dfac86195da27722effe4749662f
     path: patches/@anthropic-ai-vertex-sdk-npm-0.11.4-c19cb41edb.patch
+  '@embedpdf/plugin-annotation@2.14.2':
+    hash: 650083386fe2a1b996170e2d4ef24b5bfae301a747e64e7ac754e1e8a63c0198
+    path: patches/@embedpdf__plugin-annotation@2.14.2.patch
   '@google/genai@1.0.1':
     hash: 5cf01cdc644f9e1a03dea633c111140f865a17927cdefb48a6dc2d9004f2dcf8
     path: patches/@google-genai-npm-1.0.1-e26f0f9af7.patch
@@ -106,7 +109,7 @@ importers:
         version: 2.14.2
       '@embedpdf/plugin-annotation':
         specifier: 2.14.2
-        version: 2.14.2(44f96db62abfdfdb5c7eae350e45fa41)
+        version: 2.14.2(patch_hash=650083386fe2a1b996170e2d4ef24b5bfae301a747e64e7ac754e1e8a63c0198)(44f96db62abfdfdb5c7eae350e45fa41)
       '@embedpdf/plugin-capture':
         specifier: 2.14.2
         version: 2.14.2(@embedpdf/core@2.14.2(preact@10.29.1)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(svelte@5.55.1)(vue@3.5.32(typescript@5.8.3)))(@embedpdf/plugin-interaction-manager@2.14.2(@embedpdf/core@2.14.2(preact@10.29.1)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(svelte@5.55.1)(vue@3.5.32(typescript@5.8.3)))(preact@10.29.1)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(svelte@5.55.1)(vue@3.5.32(typescript@5.8.3)))(@embedpdf/plugin-render@2.14.2(@embedpdf/core@2.14.2(preact@10.29.1)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(svelte@5.55.1)(vue@3.5.32(typescript@5.8.3)))(preact@10.29.1)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(svelte@5.55.1)(vue@3.5.32(typescript@5.8.3)))(preact@10.29.1)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(svelte@5.55.1)(vue@3.5.32(typescript@5.8.3))
@@ -16292,7 +16295,7 @@ snapshots:
 
   '@embedpdf/pdfium@2.14.2': {}
 
-  '@embedpdf/plugin-annotation@2.14.2(44f96db62abfdfdb5c7eae350e45fa41)':
+  '@embedpdf/plugin-annotation@2.14.2(patch_hash=650083386fe2a1b996170e2d4ef24b5bfae301a747e64e7ac754e1e8a63c0198)(44f96db62abfdfdb5c7eae350e45fa41)':
     dependencies:
       '@embedpdf/core': 2.14.2(preact@10.29.1)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(svelte@5.55.1)(vue@3.5.32(typescript@5.8.3))
       '@embedpdf/models': 2.14.2

@@ -1,0 +1,13 @@
+diff --git a/dist/index.js b/dist/index.js
+index 5153ccd..245a5bf 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -6735,7 +6735,7 @@ const _AnnotationPlugin = class _AnnotationPlugin extends BasePlugin {
+       if (ta.object.id) {
+         const deleteTask = new Task();
+         const removeTask = this.engine.removePageAnnotation(doc, page, ta.object);
+-        removeTask.wait(() => deleteTask.resolve(true), deleteTask.fail);
++        removeTask.wait(() => deleteTask.resolve(true), (error) => deleteTask.fail(error));
+         pendingOps.push({ type: "delete", task: deleteTask, ta, uid });
+       } else {
+         this.dispatch(purgeAnnotation(docId, ta.object.pageIndex, uid));

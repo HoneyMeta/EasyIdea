@@ -489,7 +489,8 @@
       "@ai-sdk/openai-compatible@1.0.28": "patches/@ai-sdk__openai-compatible@1.0.28.patch",
       "@openrouter/ai-sdk-provider": "patches/@openrouter__ai-sdk-provider.patch",
       "@opencode/core@2.4.1": "patches/@opencode__core@2.4.1.patch",
-      "opencode-mem@2.43.0": "patches/opencode-mem@2.43.0.patch"
+      "opencode-mem@2.43.0": "patches/opencode-mem@2.43.0.patch",
+      "@embedpdf/plugin-annotation@2.14.2": "patches/@embedpdf__plugin-annotation@2.14.2.patch"
     },
     "ignoredBuiltDependencies": [
       "@j178/prek"

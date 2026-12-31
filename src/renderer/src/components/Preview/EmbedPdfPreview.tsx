@@ -984,7 +984,7 @@ const PdfPreview = memo(
     const preservedViewStateRef = useRef<PdfPreviewViewState | null>(null)
     const [documentRevision, setDocumentRevision] = useState(0)
     const [pdfBuffer, setPdfBuffer] = useState<ArrayBuffer | null>(null)
-    const [loadError, setLoadError] = useState<string | null>(null)
+    const [loadFailure, setLoadFailure] = useState<{ message: string; noAccess: boolean } | null>(null)
     const [pdfPassword, setPdfPassword] = useState<string | null>(null)
     const [repairInProgress, setRepairInProgress] = useState(false)
     const [repairedFromDamage, setRepairedFromDamage] = useState(false)
@@ -1058,7 +1058,7 @@ const PdfPreview = memo(
       const previousSourceUrl = previousSourceUrlRef.current
       const pathChanged = previousSourceUrl !== source.normalizedUrl
       previousSourceUrlRef.current = source.normalizedUrl
-      setLoadError(null)
+      setLoadFailure(null)
       loadGenerationRef.current += 1
       setRepairedFromDamage(false)
       if (pathChanged) {
@@ -1095,17 +1095,21 @@ const PdfPreview = memo(
             setPdfBuffer(null)
           }
           const message = String(error?.message || '')
-          setLoadError(
-            /ENOENT|EACCES|EPERM|EISDIR/.test(message)
-              ? `${t('writing.pdf.openError.notFound')} (${message})`
-              : message || t('writing.pdfLoadFailed', PDF_LOAD_FAILED_TEXT)
-          )
+          setLoadFailure({ message, noAccess: /ENOENT|EACCES|EPERM|EISDIR/.test(message) })
         })
 
       return () => {
         cancelled = true
       }
-    }, [fileUrl, source.normalizedUrl, t])
+    }, [fileUrl, source.normalizedUrl])
+
+    // Worded here and not in the effect above, which would read the file again after a change of the UI language.
+    let loadError: string | null = null
+    if (loadFailure?.noAccess) {
+      loadError = `${t('writing.pdf.openError.notFound')} (${loadFailure.message})`
+    } else if (loadFailure) {
+      loadError = loadFailure.message || t('writing.pdfLoadFailed', PDF_LOAD_FAILED_TEXT)
+    }
 
     const plugins = useMemo(() => {
       if (!pdfBuffer) {
