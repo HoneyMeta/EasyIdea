@@ -18,7 +18,7 @@ body:
     attributes:
       label: EasyIdea 版本 / Version
       description: 在“设置 › 关于我们”里能看到；从源码运行请写提交号。/ Settings › About, or the commit you run from source.
-      placeholder: 2.0.47
+      placeholder: 2.0.48
     validations:
       required: true
   - type: dropdown
