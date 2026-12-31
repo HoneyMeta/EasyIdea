@@ -895,6 +895,10 @@
 
     GetTempFileName $0 $TEMP
     Delete "$0"
+    ; The uninstaller is a 32-bit process. The 64-bit PowerShell sees the registry the app wrote to; in the
+    ; 32-bit one, Software\Classes\CLSID is the WOW6432Node copy, and the notification key would stay behind.
+    StrCpy $uninstallerPowerShellPath "$WINDIR\Sysnative\WindowsPowerShell\v1.0\powershell.exe"
+    IfFileExists "$uninstallerPowerShellPath" +2 0
     StrCpy $uninstallerPowerShellPath "$SYSDIR\WindowsPowerShell\v1.0\powershell.exe"
     StrCpy $uninstallerDiagnosticLogPath "$0.easyidea-uninstaller.log"
     StrCpy $uninstallerDiagnosticLatestPath "$TEMP\EasyIdea-uninstaller-diagnostics.latest.txt"
