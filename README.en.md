@@ -96,7 +96,7 @@ Press Alt+O (Option+O on macOS) to bring up the Research Claw chat window at any
 |---|---|
 | Windows (x64) | [EasyIdea-2.0.48-x64-setup.exe](https://releases.honeymeta.com/EasyIdea-2.0.48-x64-setup.exe) |
 | macOS (Apple silicon) | [EasyIdea-2.0.48-arm64.dmg](https://releases.honeymeta.com/EasyIdea-2.0.48-arm64.dmg) |
-| macOS (Intel) | [EasyIdea-2.0.48-x64.dmg](https://releases.honeymeta.com/EasyIdea-2.0.48-x64.dmg) |
+| macOS (Intel) | [EasyIdea-2.0.48-intel.dmg](https://releases.honeymeta.com/EasyIdea-2.0.48-intel.dmg) |
 
 The same files are on the [website](https://www.honeymeta.com/easyidea/#download). The first time you open EasyIdea, you can sign up for an account and start, or enter your own API key ([guide to free and trial API keys](docs/FREE_API_KEY_GUIDE.md), in Chinese). The app tells you when a new version is available.
 

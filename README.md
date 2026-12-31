@@ -96,7 +96,7 @@ Word 稿件用内置的 .docx 编辑器打开，版式和 Microsoft Word 一致�
 |---|---|
 | Windows（x64） | [EasyIdea-2.0.48-x64-setup.exe](https://releases.honeymeta.com/EasyIdea-2.0.48-x64-setup.exe) |
 | macOS（Apple 芯片） | [EasyIdea-2.0.48-arm64.dmg](https://releases.honeymeta.com/EasyIdea-2.0.48-arm64.dmg) |
-| macOS（Intel） | [EasyIdea-2.0.48-x64.dmg](https://releases.honeymeta.com/EasyIdea-2.0.48-x64.dmg) |
+| macOS（Intel） | [EasyIdea-2.0.48-intel.dmg](https://releases.honeymeta.com/EasyIdea-2.0.48-intel.dmg) |
 
 [官网](https://www.honeymeta.com/easyidea/#download)上也能下载。第一次打开时，可以注册 EasyIdea 账号直接开始，也可以填自己的 API Key（[免费 / 试用 API Key 获取指南](docs/FREE_API_KEY_GUIDE.md)）。有新版本时应用里会提示更新。
 
